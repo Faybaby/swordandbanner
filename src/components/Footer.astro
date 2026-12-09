@@ -1,0 +1,76 @@
+---
+import { affiliationLine, siteConfig, sitePath } from "../lib/config";
+
+const year = new Date().getUTCFullYear();
+const utility = siteConfig.isTool
+  ? [{ href: "/search/", label: "Search" }]
+  : [
+      { href: "/guides/", label: "All guides" },
+      { href: "/#ledger", label: "Troop Ledger" },
+      { href: "/#tool", label: "Wage Planner" },
+      { href: "/read/", label: "Reading mode" },
+      { href: "/search/", label: "Search" },
+    ];
+const legal = siteConfig.emitLegalPages
+  ? [
+      { href: "/about/", label: "About" },
+      { href: "/privacy/", label: "Privacy" },
+      { href: "/terms/", label: "Terms & DMCA" },
+      { href: "/contact/", label: "Contact" },
+    ]
+  : [];
+const toolHelp =
+  siteConfig.isTool && siteConfig.monetization !== "Affiliate"
+    ? [
+        { href: "/help/presets/", label: "Presets" },
+        { href: "/help/troubleshooting/", label: "Troubleshooting" },
+        { href: "/help/patch-notes/", label: "Patch notes" },
+        { href: "/help/faq/", label: "FAQ" },
+      ]
+    : [];
+const links = [...utility, ...toolHelp, ...legal];
+const friends = siteConfig.friendLinks ?? [];
+---
+
+<footer class="site-footer mt-16">
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+    <div class="disclaimer-box">
+      <p class="font-semibold text-[var(--text-main)]">{siteConfig.siteName}</p>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed">
+        Unofficial fan-made site for the Steam version of {siteConfig.gameName} (App ID {siteConfig.steamAppId}).
+        This site is independent of any community wiki (including swordandbanner.wiki) and does not claim to be an official wiki.
+        {affiliationLine()}
+      </p>
+    </div>
+    {
+      links.length > 0 && (
+        <nav class="flex flex-wrap content-start gap-x-4 gap-y-2 text-sm" aria-label="Legal">
+          {links.map((link) => (
+            <a href={sitePath(link.href)}>{link.label}</a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+  {
+    friends.length > 0 && (
+      <div class="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-wide">Friend links</p>
+        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          {friends.map((link) => (
+            <li>
+              <a href={link.url} rel="noopener noreferrer">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  <div class="border-t border-[var(--border-subtle)]">
+    <p class="mx-auto max-w-6xl px-4 py-4 text-xs sm:px-6">
+      © {year} {siteConfig.siteName}. Unofficial Steam companion for {siteConfig.gameName} (App ID {siteConfig.steamAppId}).
+    </p>
+  </div>
+</footer>

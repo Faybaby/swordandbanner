@@ -1,0 +1,100 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { affiliationLine, contactEmail, siteConfig } from "../lib/config";
+
+const title = "Terms of Use and DMCA";
+const description = `Terms of use, trademark notice, and DMCA procedure for ${siteConfig.siteName}.`;
+const email = contactEmail();
+---
+
+<PageLayout title={title} description={description} path="/terms/">
+  <h1>Terms of Use and DMCA</h1>
+  <p>
+    These terms cover your use of {siteConfig.siteName} at {siteConfig.domain}. By using the site you agree
+    to them. They are a working template for an independent fan site and are not legal advice. Last updated
+    December 8, 2026.
+  </p>
+
+  <h2>The site is unofficial</h2>
+  <p>
+    {siteConfig.siteName} is an unofficial fan-made guide site for {siteConfig.gameName}. {affiliationLine()}
+    Game names, ship names, and interface labels are used so players can follow a route. That use is not a
+    claim of ownership and it is not an endorsement by {siteConfig.developer} or {siteConfig.publisher}.
+  </p>
+
+  <h2>Guides are information, not a promise</h2>
+  <p>
+    Articles describe routes, settings, and economy choices for the game version printed on the page.
+    Patches change numbers. A contract payout, a frame-rate result, or a menu label can differ on your
+    machine. You are responsible for how you use the information in the game. The site is provided as-is,
+    without a warranty of accuracy, fitness for a particular purpose, or uninterrupted availability.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>
+    Do not attempt to break the host, probe the site for non-public files, or present these pages as an
+    official studio support channel. Do not scrape the site in a way that degrades service for other
+    readers. The site has no user accounts and does not accept public comments.
+  </p>
+
+  <h2>Our content and your content</h2>
+  <p>
+    Original guide text on this site is published by its operators. You may quote a short passage with a
+    link to the source page. You may not copy whole articles onto another site, sell them, or remove the
+    unofficial-site notice. If you email us a correction, you grant us permission to use that correction
+    to update the relevant page.
+  </p>
+
+  <h2>Advertising</h2>
+  <p>
+    Pages may show third-party ads. An ad is not a recommendation from {siteConfig.siteName} or from the
+    game’s developer. Your dealings with an advertiser are between you and that advertiser.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the fullest extent the law allows, the operators of {siteConfig.siteName} are not liable for lost
+    credits, lost saves, lost profits, or other damages arising from your use of the guides or from the
+    site being unavailable. Some jurisdictions do not allow certain limitations, so parts of this section
+    may not apply to you.
+  </p>
+
+  <h2>DMCA notices</h2>
+  <p>
+    If you are a copyright owner, or an agent for one, and you believe material on this site infringes
+    your copyright, send a notice to <a href={`mailto:${email}`}>{email}</a>. A complete notice includes:
+  </p>
+  <ol>
+    <li>Your physical or electronic signature.</li>
+    <li>Identification of the copyrighted work you claim is infringed.</li>
+    <li>The exact URL of the material you want removed, enough for us to find it.</li>
+    <li>Your name, mailing address, telephone number, and email address.</li>
+    <li>A statement that you have a good-faith belief the use is not authorized by the owner, its agent, or the law.</li>
+    <li>A statement, under penalty of perjury, that the information in the notice is accurate and that you are the owner or are authorized to act for the owner.</li>
+  </ol>
+  <p>
+    We will review complete notices and remove or disable access to material that appears to infringe.
+    Incomplete notices may be rejected. Knowingly sending a false notice can have legal consequences.
+  </p>
+
+  <h2>Counter-notice</h2>
+  <p>
+    If your material was removed and you believe that was a mistake, you may send a counter-notice to
+    {email}. Include your signature, the URL that was removed, a statement under penalty of perjury that
+    you believe the material was removed by mistake or misidentification, your name and contact details,
+    and a statement that you consent to the jurisdiction of the federal court for your district (or, if
+    you are outside the United States, for any district where the host may be found) and that you will
+    accept service of process from the person who sent the original notice.
+  </p>
+  <p>
+    If we receive a valid counter-notice, we may restore the material after the period the DMCA allows,
+    unless the original claimant files a court action.
+  </p>
+
+  <h2>Changes and contact</h2>
+  <p>
+    Updated terms replace the previous version when they are posted here. Questions about these terms or
+    a copyright notice go to <a href={`mailto:${email}`}>{email}</a>. See also the
+    <a href="/privacy/">privacy policy</a> and the <a href="/contact/">contact page</a>.
+  </p>
+</PageLayout>

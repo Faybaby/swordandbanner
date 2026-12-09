@@ -1,0 +1,19 @@
+{
+  "game": "Sword and Banner",
+  "steamAppId": "4574370",
+  "demoAppId": "5533850",
+  "notice": "Stub data for tool-mode pages (unused in mixed build).",
+  "version": {
+    "label": "Steam Demo 0.4.10"
+  },
+  "faq": [
+    {
+      "q": "Is this tool-mode stub used?",
+      "a": "No. Mixed mode does not emit help pages."
+    }
+  ],
+  "presets": [],
+  "formulas": {},
+  "ledger": [],
+  "slots": []
+}

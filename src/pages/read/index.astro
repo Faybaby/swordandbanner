@@ -1,0 +1,129 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { affiliationLine, siteConfig, sitePath } from "../../lib/config";
+import {
+  formatGuideDate,
+  guideArticleNumber,
+  guideMarkdown,
+  guidesInContentOrder,
+} from "../../lib/guides";
+import { firstParagraph, inlineMarkdownToHtml } from "../../lib/markdown";
+import { pageSchema } from "../../lib/schema";
+
+const ordered = await guidesInContentOrder();
+const rendered = [];
+for (const guide of ordered) {
+  const { Content } = await render(guide);
+  const markdown = guideMarkdown(guide);
+  const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
+  const num = guideArticleNumber(guide, ordered);
+  rendered.push({ guide, Content, quickAnswer, num });
+}
+
+const title = `${siteConfig.gameName} Guides — Continuous Reading Mode [2026]`;
+const description = `Scroll every ${siteConfig.gameName} guide in order with a left catalog for one-tap jumps.`;
+const path = "/read/";
+const jsonLd = pageSchema({
+  title,
+  description,
+  path,
+});
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} chrome="reading" robots="noindex, follow">
+  <div class="reading-shell">
+    <aside class="reading-rail" aria-label="Contents">
+      <p class="rail-kicker">Contents</p>
+      <ol>
+        {
+          rendered.map(({ guide, num }) => (
+            <li>
+              <a href={`#article-${num}`} data-read-nav={num}>
+                <span class="num">{num}</span>
+                <span>{guide.data.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+
+    <div class="reading-stream">
+      {
+        rendered.map(({ guide, Content, quickAnswer, num }) => (
+          <article class="reading-article" id={`article-${num}`} data-article={num}>
+            <h1>{guide.data.title}</h1>
+            <aside class="quick-answer" aria-label="Quick answer">
+              <p class="kicker">Quick Answer</p>
+              <p set:html={inlineMarkdownToHtml(quickAnswer)} />
+            </aside>
+            <p class="text-sm text-[var(--text-muted)]" style="margin:0 0 1rem;">
+              Updated {formatGuideDate(guide)} · {guide.data.game_version}
+            </p>
+            <div class="prose prose-theme">
+              <Content />
+            </div>
+            <p class="text-sm text-[var(--text-muted)]" style="margin-top:1.5rem;">
+              Open this guide:
+              <a href={sitePath(guide.data.slug.startsWith("/") ? guide.data.slug : `/guides/${guide.data.slug}/`)}>
+                {guide.data.title}
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="disclaimer-box mx-auto max-w-3xl text-sm" style="margin:0 auto 2rem;">
+    Unofficial fan-made reading mode for {siteConfig.gameName}. {affiliationLine()}
+  </p>
+
+  <script is:inline>
+    (function () {
+      var articles = Array.prototype.slice.call(document.querySelectorAll("[data-article]"));
+      if (!articles.length) return;
+
+      // Make heading ids unique across the continuous document.
+      articles.forEach(function (section) {
+        var prefix = "article-" + section.getAttribute("data-article") + "-";
+        section.querySelectorAll("[id]").forEach(function (el) {
+          if (el === section) return;
+          var oldId = el.id;
+          if (!oldId || oldId.indexOf(prefix) === 0) return;
+          el.id = prefix + oldId;
+        });
+        section.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          var href = link.getAttribute("href") || "";
+          var id = href.slice(1);
+          if (!id || id.indexOf("article-") === 0) return;
+          if (section.querySelector("#" + CSS.escape(prefix + id))) {
+            link.setAttribute("href", "#" + prefix + id);
+          }
+        });
+      });
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-read-nav]"));
+      if ("IntersectionObserver" in window) {
+        var active = null;
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              active = entry.target.getAttribute("data-article");
+              navLinks.forEach(function (link) {
+                var on = link.getAttribute("data-read-nav") === active;
+                link.setAttribute("aria-current", on ? "true" : "false");
+              });
+            });
+          },
+          { rootMargin: "-20% 0px -60% 0px", threshold: 0.01 }
+        );
+        articles.forEach(function (article) {
+          observer.observe(article);
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

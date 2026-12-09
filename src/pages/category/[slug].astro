@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import { siteConfig, sitePath } from "../../lib/config";
+import { categoriesWithGuides, guidePath, publishedGuides } from "../../lib/guides";
+import { collectionPageSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  if (siteConfig.isTool) return [];
+  const guides = await publishedGuides();
+  return categoriesWithGuides(guides).map(({ category }) => ({
+    params: { slug: category.slug },
+    props: { categoryId: category.id },
+  }));
+}
+
+const { categoryId } = Astro.props;
+const guides = await publishedGuides();
+const entry = categoriesWithGuides(guides).find(({ category }) => category.id === categoryId);
+if (!entry || entry.guides.length === 0) {
+  throw new Error(`Refusing to build an empty category page for ${categoryId}`);
+}
+const { category } = entry;
+const title = category.name === "Guides" ? "Guides" : `${category.name} guides`;
+const description = `${category.name} guides for ${siteConfig.gameName}, including ${entry.guides.length} updated ${entry.guides.length === 1 ? "article" : "articles"} for 2026 players.`;
+const path = sitePath(`/category/${category.slug}/`);
+const jsonLd = collectionPageSchema({
+  title,
+  description,
+  path,
+  items: entry.guides.map((guide) => ({ name: guide.data.title, path: guidePath(guide) })),
+});
+---
+
+<BaseLayout title={`${title} | ${siteConfig.siteName}`} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
+      <a href={sitePath("/")}>Home</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-[var(--text-main)]" aria-current="page">{category.name}</span>
+    </nav>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
+      {description} Each article is written for {siteConfig.gameName} version notes listed on the card.
+    </p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {entry.guides.map((guide) => <GuideCard guide={guide} />)}
+    </div>
+  </div>
+</BaseLayout>

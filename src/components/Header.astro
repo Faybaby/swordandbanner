@@ -1,0 +1,139 @@
+---
+import SearchBox from "./SearchBox.astro";
+import { categoriesWithGuides, type Guide } from "../lib/guides";
+import { siteConfig, sitePath } from "../lib/config";
+
+interface Props {
+  guides: Guide[];
+}
+
+const { guides } = Astro.props;
+const categories = categoriesWithGuides(guides);
+const initials = siteConfig.gameName
+  .split(/\s+/)
+  .filter(Boolean)
+  .filter((word, index) => index === 0 || !["and", "of", "the", "a", "an", "in", "on", "for"].includes(word.toLowerCase()))
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join("")
+  .toUpperCase();
+const home = sitePath("/");
+function shouldShowToolNav() {
+  if (!siteConfig.isTool) return [] as Array<[string, string]>;
+  if (siteConfig.monetization === "Affiliate") {
+    return [["/", "Tool"]] as Array<[string, string]>;
+  }
+  return [
+    ["/", "Compare"],
+    ["/help/presets/", "Presets"],
+    ["/help/faq/", "FAQ"],
+    ["/help/patch-notes/", "Patch notes"],
+  ] as Array<[string, string]>;
+}
+const toolLinks = shouldShowToolNav();
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+    <a href={home} class="site-brand">
+      <span class="brand-mark" aria-hidden="true" title={initials}>
+        <svg class="brand-mark-icon" viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3.8 26 7.2v7.6c0 6.4-4.2 10.9-10 13.4C10.2 25.7 6 21.2 6 14.8V7.2Z"></path>
+          <path d="M16 9v10.6"></path>
+          <path d="M12.9 12.6h6.2"></path>
+          <path d="M14.6 21.3h2.8"></path>
+        </svg>
+      </span>
+      <span>{siteConfig.siteName}</span>
+    </a>
+    {
+      !siteConfig.isTool && (
+        <nav class="site-nav" aria-label="Primary">
+          {siteConfig.isMixed ? (
+            <>
+              <details class="nav-dropdown" data-nav-dropdown>
+                <summary class="nav-link">Guides <span class="nav-caret" aria-hidden="true">▾</span></summary>
+                <div class="nav-menu">
+                  <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
+                  {categories.map(({ category, guides: items }) => (
+                    <a href={sitePath(`/category/${category.slug}/`)}>
+                      <span class="cat-dot" data-cat={category.slug} aria-hidden="true"></span>
+                      {category.name} <span class="nav-count">{items.length}</span>
+                    </a>
+                  ))}
+                </div>
+              </details>
+              <a class="nav-link" href={sitePath("/#ledger")}>Troop Ledger</a>
+              <a class="nav-link" href={sitePath("/#tool")}>Wage Planner</a>
+              <a class="nav-link" href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
+            </>
+          ) : (
+            categories.map(({ category }) => (
+              <a class="nav-link" href={sitePath(`/category/${category.slug}/`)}>
+                {category.name}
+              </a>
+            ))
+          )}
+        </nav>
+      )
+    }
+    {
+      siteConfig.isTool && (
+        <nav class="site-nav" aria-label="Primary">
+          {toolLinks.map(([href, label]) => (
+            <a class="nav-link" href={sitePath(href)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    <div class="site-header-search">
+      <SearchBox />
+    </div>
+    <details class="nav-mobile" data-nav-dropdown>
+      <summary class="nav-mobile-toggle" aria-label="Menu">
+        <span aria-hidden="true">☰</span> Menu
+      </summary>
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-search">
+          <SearchBox />
+        </div>
+        {!siteConfig.isTool && siteConfig.isMixed && (
+          <>
+            <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
+            <a href={sitePath("/#ledger")}>Troop Ledger</a>
+            <a href={sitePath("/#tool")}>Wage Planner</a>
+            <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
+            <p class="nav-mobile-kicker">Categories</p>
+            {categories.map(({ category }) => (
+              <a href={sitePath(`/category/${category.slug}/`)}>{category.name}</a>
+            ))}
+          </>
+        )}
+      </div>
+    </details>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var drops = Array.prototype.slice.call(document.querySelectorAll("[data-nav-dropdown]"));
+    document.addEventListener("click", function (event) {
+      drops.forEach(function (d) {
+        if (d.open && !d.contains(event.target)) d.open = false;
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      drops.forEach(function (d) {
+        if (d.open) {
+          d.open = false;
+          var s = d.querySelector("summary");
+          if (s) s.focus();
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,45 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { contactEmail, siteConfig } from "../lib/config";
+
+const title = "Contact";
+const description = `Contact ${siteConfig.siteName} for corrections, copyright notices, and advertising questions.`;
+const email = contactEmail();
+---
+
+<PageLayout title={title} description={description} path="/contact/">
+  <h1>Contact</h1>
+  <p>
+    {siteConfig.siteName} is a static site, so there is no account inbox on the server. Email is the
+    contact channel: <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+  <p>
+    We read mail for this domain when a mailbox is actually attached to it. Until then, the address
+    is the designated contact for corrections, privacy questions, and DMCA notices for {siteConfig.domain}.
+    {siteConfig.domainPurchase === "unconfirmed" && ` ${siteConfig.domainNote}`}
+  </p>
+
+  <h2>Corrections</h2>
+  <p>Send the page URL, the game version printed on the article, the version you are playing, and the sentence that is wrong. A short description of what you saw in game is enough. Please do not send account passwords or save files that contain personal data.</p>
+
+  <h2>Copyright and trademarks</h2>
+  <p>
+    Copyright takedown notices must include the items listed on the <a href="/terms/">Terms and DMCA page</a>.
+    Trademark questions about {siteConfig.gameName}, {siteConfig.developer}, or {siteConfig.publisher} can use
+    the same address. The site already states that it is unofficial and does not claim those marks.
+  </p>
+
+  <h2>Advertising</h2>
+  <p>
+    Advertising questions, including Google AdSense review, can be sent to the same contact. The privacy
+    policy explains cookies and third-party ads. We do not offer paid placement inside the editorial steps
+    of a guide.
+  </p>
+
+  <h2>What to expect</h2>
+  <p>
+    There is no live chat and no phone support. Editorial mail is handled in the order it arrives. We
+    cannot help with Steam purchases, refunds, bans, or lost studio accounts. Those requests belong to
+    Steam Support and to {siteConfig.developer}.
+  </p>
+</PageLayout>

@@ -1,0 +1,55 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { affiliationLine, contactEmail, siteConfig, sitePath } from "../lib/config";
+
+const isTool = siteConfig.isTool;
+const title = isTool ? `About ${siteConfig.siteName} (2026)` : "About";
+const description = `${siteConfig.siteName} is an unofficial fan-made ${isTool ? "tool" : "guide site"} for the Steam version of ${siteConfig.gameName}. It is not affiliated with ${siteConfig.developer}.`;
+const newsUrl = (siteConfig as any).authoritativeOutbound || `https://store.steampowered.com/news/app/${siteConfig.steamAppId}/`;
+---
+
+<PageLayout title={title} description={description} path={sitePath("/about/")} documentTitle={isTool ? title : undefined}>
+  {isTool ? (
+    <>
+      <h1>About this tool</h1>
+      <p>
+        {siteConfig.siteName} is an unofficial fan-made tool for {siteConfig.gameName}. {affiliationLine()}
+      </p>
+    </>
+  ) : (
+    <>
+      <h1>About this guide site</h1>
+      <p>
+        {siteConfig.siteName} is an <strong>Unofficial Fan-Made Guide Site</strong> for the Steam version of {siteConfig.gameName}
+        (App ID {siteConfig.steamAppId}, Demo App ID {(siteConfig as any).demoAppId || "5533850"}).
+        {affiliationLine()}
+      </p>
+      <p>
+        Display name on this site is <strong>Sword and Banner</strong> (Steam formal title uses &amp;). The site is not affiliated with Bitrot Games and is not the same project as any community wiki such as swordandbanner.wiki.
+      </p>
+      <h2>Data verification</h2>
+      <p>
+        Guides and the homepage calculator follow Steam Demo 0.4.10 research. Verified figures include Human tier wages (0.75 / 1.5 / 2.25 / 4.5 / 7.5), 1 food feeding 15 men a day, desertion below -10 cohesion, and siege workshop prices for catapults and mantlets. Pay-level multipliers, recruit hire prices, and Campaign Goal wage buffs stay labeled unverified and are not hard-coded as facts.
+      </p>
+      <h2>What you will find here</h2>
+      <p>
+        The homepage Troops Pay and Payroll Reserve Calculator, a compact verified facts ledger, and Economy / Warband / Siege / Reference guides. Full release remains Q1 2027 on the Steam store.
+      </p>
+      <h2>Who operates it</h2>
+      <p>
+        The site is run independently of {siteConfig.developer}. Editors summarize routes and numbers in their own words. They do not speak for the studio, sell in-game items, or ask for account credentials.
+      </p>
+      <h2>Corrections</h2>
+      <p>
+        If a step, number, or screenshot note is wrong for the listed game version, write to
+        <a href={`mailto:${contactEmail()}`}>{contactEmail()}</a> with the page URL and the version you are playing.
+        The <a href={sitePath("/contact/")}>contact page</a> explains what to include.
+      </p>
+      <p>
+        Store page used as the official reference:
+        <a href={siteConfig.steamUrl} rel="noopener noreferrer">{siteConfig.steamUrl}</a>.
+        Patch-note reference: <a href={newsUrl} rel="noopener noreferrer">{newsUrl}</a>.
+      </p>
+    </>
+  )}
+</PageLayout>

@@ -1,0 +1,80 @@
+{
+  "siteName": "Sword and Banner Guide",
+  "domain": "swordandbannerguide.com",
+  "domainPurchase": "confirmed",
+  "domainNote": "",
+  "primaryKeyword": "Sword and Banner troop pay",
+  "gameName": "Sword and Banner",
+  "steamAppId": "4574370",
+  "steamUrl": "https://store.steampowered.com/app/4574370/Sword_Banner/",
+  "demoAppId": "5533850",
+  "developer": "Bitrot Games",
+  "publisher": "Bitrot Games",
+  "accentColor": "#E5B546",
+  "themeMode": "dark",
+  "gscVerification": "",
+  "ga4Id": "",
+  "showTodoPlaceholders": true,
+  "siteMode": "mixed",
+  "routeTag": "[工具+撰写混用站]",
+  "pathPrefix": "",
+  "monetization": "AdSense",
+  "contentMixTarget": "1 homepage interactive calculator + 1 compact ledger + 10 guides",
+  "patchLabel": "Steam Demo 0.4.10",
+  "forbidSteamStoreLinks": false,
+  "authoritativeOutbound": "https://steamdb.info/patchnotes/26442483/",
+  "friendLinks": [],
+  "themeTokens": {
+    "geometryLanguage": "medieval / dark fantasy classic radii",
+    "geometryRationale": "Steam header and gameplay UI for App 4574370 show parchment maps, dark wood panels, and gold sword branding. Prompt 05 medieval/dark fantasy lane: cards 6–8px, buttons/inputs 4–6px, 1px solid borders. Locked one classic system; no soft capsule radii and no hard sci-fi corners.",
+    "canvas": "#121110",
+    "surface": "#1C1917",
+    "text": "#D8D0C4",
+    "muted": "#A89E90",
+    "primaryAccent": "#E5B546",
+    "secondaryAccent": "#B91C1C",
+    "borderSubtle": "#4A3D2A",
+    "borderAccent": "#E5B546",
+    "borderWidth": "1px",
+    "radiusLg": "6px",
+    "radiusMd": "5px",
+    "radiusSm": "4px",
+    "fontDisplay": "Georgia, 'Times New Roman', Times, serif",
+    "fontBody": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "header": "rgb(18 17 16 / 0.94)",
+    "shadow": "0 14px 36px rgb(0 0 0 / 0.4)",
+    "onAccent": "#121110",
+    "heading": "#F5EFE6",
+    "surfaceAlt": "#262220",
+    "categoryEconomy": "#E5B546",
+    "categoryWarband": "#C9BBA6",
+    "categorySiege": "#FF8A80",
+    "categoryReference": "#C9A87A",
+    "statusSafe": "#4ADE80",
+    "statusCaution": "#E5B546",
+    "statusWarning": "#FF8A80"
+  },
+  "categories": [
+    {
+      "id": "Economy",
+      "name": "Economy",
+      "slug": "economy"
+    },
+    {
+      "id": "Warband",
+      "name": "Warband",
+      "slug": "warband"
+    },
+    {
+      "id": "Siege",
+      "name": "Siege",
+      "slug": "siege"
+    },
+    {
+      "id": "Reference",
+      "name": "Reference",
+      "slug": "reference"
+    }
+  ]
+}

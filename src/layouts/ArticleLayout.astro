@@ -1,0 +1,209 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import GuideCard from "../components/GuideCard.astro";
+import { siteConfig, sitePath } from "../lib/config";
+import {
+  categoryOf,
+  formatGuideDate,
+  guideDate,
+  guidePath,
+  guideMarkdown,
+  relatedGuides,
+  type Guide,
+} from "../lib/guides";
+import { extractFaqs, extractSteps, extractToc, firstParagraph, inlineMarkdownToHtml } from "../lib/markdown";
+import { articleGraph } from "../lib/schema";
+
+function freshnessLabel(version: string | undefined, updated: string | Date | undefined): string {
+  const rawVersion = version?.trim() ?? "";
+  if (!rawVersion || updated == null || updated === "") return "";
+  const stamp =
+    updated instanceof Date ? updated.toISOString().slice(0, 10) : String(updated).slice(0, 10);
+  const match = /^(\d{4})-(\d{2})/.exec(stamp);
+  if (!match) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const month = months[Number(match[2]) - 1];
+  if (!month) return "";
+  if (rawVersion.length > 18 || /demo|update|baseline|unreleased/i.test(rawVersion)) {
+    return `Updated for ${rawVersion} · ${month} ${match[1]}`;
+  }
+  const shown = /^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`;
+  return `Updated for Patch ${shown} · ${month} ${match[1]}`;
+}
+
+interface Props {
+  guide: Guide;
+  guides: Guide[];
+}
+
+const { guide, guides } = Astro.props;
+const category = categoryOf(guide);
+const path = guidePath(guide);
+const markdown = guideMarkdown(guide);
+const published = guide.data.published_at
+  ? (guide.data.published_at instanceof Date
+      ? guide.data.published_at.toISOString().slice(0, 10)
+      : String(guide.data.published_at).slice(0, 10))
+  : guideDate(guide);
+const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
+const adSlot = "<!-- Ad Slot -->";
+const toc = extractToc(markdown);
+const steps = extractSteps(markdown).map((step) => ({
+  ...step,
+  id: toc.find((item) => item.text === step.heading)?.id,
+}));
+const faqs = extractFaqs(markdown);
+const related = relatedGuides(guide, guides);
+const image = guide.data.featured_image || "/images/hero.png";
+const featuredAlreadyInBody = Boolean(
+  guide.data.featured_image && markdown.includes(guide.data.featured_image),
+);
+const patchLabel = freshnessLabel(guide.data.game_version, guide.data.updated_at);
+const jsonLd = articleGraph({
+  title: guide.data.seo_title,
+  description: guide.data.meta_description,
+  path,
+  datePublished: published,
+  dateModified: guideDate(guide),
+  image,
+  breadcrumbs: [
+    { name: "Home", path: "/" },
+    { name: category.name, path: sitePath(`/category/${category.slug}/`) },
+    { name: guide.data.title, path },
+  ],
+  steps,
+  faqs,
+});
+---
+
+<BaseLayout
+  title={guide.data.seo_title}
+  description={guide.data.meta_description}
+  path={path}
+  ogType="article"
+  image={image}
+  jsonLd={jsonLd}
+  articleTimes={{ published, modified: guideDate(guide) }}
+>
+  <article class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <nav class="crumbs mb-6 text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href={sitePath("/")}>Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={sitePath(`/category/${category.slug}/`)}>{category.name}</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-[var(--text-main)]" aria-current="page">{guide.data.title}</li>
+      </ol>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,48rem)_17rem] lg:justify-center">
+      <div class="min-w-0">
+        <header class="max-w-3xl">
+          {patchLabel && <p class="patch-bar">{patchLabel}</p>}
+          <p class="text-sm font-semibold text-[var(--text-muted)]">
+            <a href={sitePath(`/category/${category.slug}/`)}>{category.name}</a>
+            {!patchLabel && <span> · Updated {formatGuideDate(guide)}</span>}
+          </p>
+          <h1 class="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            {guide.data.title}
+          </h1>
+          <p class="mt-3 text-[var(--text-muted)]">{guide.data.description || guide.data.meta_description}</p>
+        </header>
+
+        <aside class="quick-answer max-w-3xl" aria-label="Quick answer">
+          <p class="kicker">Quick Answer</p>
+          <p set:html={inlineMarkdownToHtml(quickAnswer)} />
+        </aside>
+        <Fragment set:html={adSlot} />
+
+        {
+          toc.length > 0 && (
+            <details class="toc mb-8 max-w-3xl lg:hidden">
+              <summary class="cursor-pointer text-sm font-semibold">On this page</summary>
+              <ol class="mt-3 space-y-2">
+                {toc.map((item) => (
+                  <li class:list={[item.depth === 3 && "pl-3"]}>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )
+        }
+
+        {
+          guide.data.featured_image && !featuredAlreadyInBody && (
+            <figure class="my-6 max-w-3xl">
+              <img
+                src={guide.data.featured_image}
+                alt={`${siteConfig.gameName} illustration for ${guide.data.title}`}
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full border border-[var(--border-subtle)]" style="border-radius: var(--radius-lg);"
+              />
+            </figure>
+          )
+        }
+
+        <div class="prose prose-theme max-w-3xl">
+          <slot />
+          <p>
+              Official references:
+              <a href={siteConfig.steamUrl} rel="noopener noreferrer">Steam store page</a>
+              and
+              <a href={(siteConfig as any).authoritativeOutbound || `https://store.steampowered.com/news/app/${siteConfig.steamAppId}/`} rel="noopener noreferrer">Demo 0.4.x patch notes</a>
+              (Steam App ID {siteConfig.steamAppId}).
+            </p>
+        </div>
+
+        {
+          siteConfig.isMixed && (
+            <aside class="card mt-10 max-w-3xl p-5" aria-label="Calculator">
+              <p class="text-sm font-semibold uppercase tracking-wide text-[var(--accent-primary)]">Calculator</p>
+              <h2 class="mt-2 text-xl font-semibold tracking-tight">Use the homepage calculator</h2>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Lock payroll reserve from HUD Pay/d or Human tier estimates before you spend Silver on recruits, food, or siege engines.
+              </p>
+              <a class="btn mt-4" href={sitePath("/#tool")}>Open Troop Pay calculator</a>
+            </aside>
+          )
+        }
+
+        {
+          related.length > 0 && (
+            <section class="mt-12 max-w-3xl" aria-labelledby="related-heading">
+              <h2 id="related-heading" class="text-2xl font-semibold tracking-tight">Related guides</h2>
+              <div class="mt-4 grid gap-4">
+                {related.map((item) => (
+                  <GuideCard guide={item} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="lg:pt-28">
+        <div class="toc-sticky space-y-4">
+          <Fragment set:html={adSlot} />
+          {
+            toc.length > 0 && (
+              <nav class="toc hidden lg:block" aria-label="On this page">
+                <p class="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">On this page</p>
+                <ol class="mt-3 space-y-2">
+                  {toc.map((item) => (
+                    <li class:list={[item.depth === 3 && "pl-3"]}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,224 @@
+---
+/** Side-by-side compare of text the visitor types. No unpublished formulas. */
+---
+
+<form class="tool-grid" data-gear-compare>
+  <fieldset class="card tool-panel p-4">
+    <legend class="font-semibold text-[var(--text-main)]">Piece A</legend>
+    <label>Label <input name="a-label" type="text" autocomplete="off" maxlength="80" /></label>
+    <label>
+      Confirmed quality endpoint
+      <select name="a-quality">
+        <option value="Crude">Crude</option>
+        <option value="Mythic">Mythic</option>
+      </select>
+    </label>
+    <label>
+      Other tier name
+      <input name="a-other" type="text" autocomplete="off" maxlength="40" placeholder="Middle six names are unpublished" />
+    </label>
+    <label>
+      Masterworking rank (0–12)
+      <input name="a-rank" type="range" min="0" max="12" value="0" />
+    </label>
+    <p class="mt-1 text-sm text-[var(--text-main)]" data-rank-readout="a">Rank 0</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--text-main)]">Affix lines you type</p>
+    {[0, 1, 2].map((row) => (
+      <div class="mt-2 grid grid-cols-[1.4fr_0.8fr] gap-2">
+        <input name={`a-name-${row}`} type="text" autocomplete="off" maxlength="40" placeholder="Affix name" aria-label={`Piece A affix ${row + 1} name`} />
+        <input name={`a-value-${row}`} type="text" autocomplete="off" maxlength="24" placeholder="Value" aria-label={`Piece A affix ${row + 1} value`} />
+      </div>
+    ))}
+  </fieldset>
+
+  <fieldset class="card tool-panel p-4">
+    <legend class="font-semibold text-[var(--text-main)]">Piece B</legend>
+    <label>Label <input name="b-label" type="text" autocomplete="off" maxlength="80" /></label>
+    <label>
+      Confirmed quality endpoint
+      <select name="b-quality">
+        <option value="Crude">Crude</option>
+        <option value="Mythic">Mythic</option>
+      </select>
+    </label>
+    <label>
+      Other tier name
+      <input name="b-other" type="text" autocomplete="off" maxlength="40" placeholder="Middle six names are unpublished" />
+    </label>
+    <label>
+      Masterworking rank (0–12)
+      <input name="b-rank" type="range" min="0" max="12" value="0" />
+    </label>
+    <p class="mt-1 text-sm text-[var(--text-main)]" data-rank-readout="b">Rank 0</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--text-main)]">Affix lines you type</p>
+    {[0, 1, 2].map((row) => (
+      <div class="mt-2 grid grid-cols-[1.4fr_0.8fr] gap-2">
+        <input name={`b-name-${row}`} type="text" autocomplete="off" maxlength="40" placeholder="Affix name" aria-label={`Piece B affix ${row + 1} name`} />
+        <input name={`b-value-${row}`} type="text" autocomplete="off" maxlength="24" placeholder="Value" aria-label={`Piece B affix ${row + 1} value`} />
+      </div>
+    ))}
+  </fieldset>
+
+  <fieldset class="card tool-panel p-4 md:col-span-2">
+    <legend class="font-semibold text-[var(--text-main)]">Team Rune Board (6 slots)</legend>
+    <p class="mt-2 text-sm text-[var(--text-muted)]">
+      Official copy: a shared 6-Slot Team Rune Board triggers set synergies. Rune names and set bonus numbers are not published, so these boxes only store text.
+    </p>
+    <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {[0, 1, 2, 3, 4, 5].map((slot) => (
+        <label>
+          Slot {slot + 1}
+          <input name={`rune-${slot}`} type="text" autocomplete="off" maxlength="40" />
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="flex flex-wrap gap-2 md:col-span-2">
+    <button class="btn" type="button" data-preset="endpoints">Preset: Crude vs Mythic</button>
+    <button class="btn" type="button" data-preset="rank12">Preset: rank 12 reminder</button>
+    <button class="btn btn-secondary" type="button" data-reset>Reset</button>
+  </div>
+</form>
+
+<div class="compare-output" data-compare-output aria-live="polite">
+  <p>Type two pieces to compare the words and numbers you entered. This box does not apply a hidden stat weight.</p>
+</div>
+
+<script>
+  const STORAGE_KEY = "afk-throne-compare-v1";
+  const form = document.querySelector<HTMLFormElement>("[data-gear-compare]");
+  const output = document.querySelector<HTMLElement>("[data-compare-output]");
+  if (form && output) {
+    const fields = [
+      "a-label", "a-quality", "a-other", "a-rank",
+      "b-label", "b-quality", "b-other", "b-rank",
+      ...[0, 1, 2].flatMap((row) => [`a-name-${row}`, `a-value-${row}`, `b-name-${row}`, `b-value-${row}`]),
+      ...[0, 1, 2, 3, 4, 5].map((slot) => `rune-${slot}`),
+    ];
+
+    const read = (name: string) => {
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) return el.value;
+      return "";
+    };
+    const write = (name: string, value: string) => {
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) el.value = value;
+    };
+
+    const blank = () => {
+      for (const name of fields) write(name, name.endsWith("quality") ? "Crude" : name.endsWith("rank") ? "0" : "");
+    };
+
+    const presets: Record<string, Record<string, string>> = {
+      endpoints: {
+        "a-label": "Piece A",
+        "a-quality": "Crude",
+        "a-other": "",
+        "a-rank": "0",
+        "b-label": "Piece B",
+        "b-quality": "Mythic",
+        "b-other": "",
+        "b-rank": "0",
+      },
+      rank12: {
+        "a-label": "Current piece",
+        "a-quality": "Mythic",
+        "a-other": "",
+        "a-rank": "0",
+        "b-label": "Same piece at the published cap",
+        "b-quality": "Mythic",
+        "b-other": "",
+        "b-rank": "12",
+      },
+    };
+
+    const qualityText = (side: "a" | "b") => {
+      const other = read(`${side}-other`).trim();
+      return other || read(`${side}-quality`);
+    };
+
+    const render = () => {
+      for (const side of ["a", "b"] as const) {
+        const readout = form.querySelector(`[data-rank-readout="${side}"]`);
+        if (readout) readout.textContent = `Rank ${read(`${side}-rank`)}`;
+      }
+      const lines: string[] = [];
+      lines.push(`${read("a-label") || "Piece A"} (${qualityText("a")}, rank ${read("a-rank")})`);
+      lines.push(`${read("b-label") || "Piece B"} (${qualityText("b")}, rank ${read("b-rank")})`);
+      const deltas: string[] = [];
+      for (let row = 0; row < 3; row += 1) {
+        const leftName = read(`a-name-${row}`).trim();
+        const rightName = read(`b-name-${row}`).trim();
+        const leftValue = read(`a-value-${row}`).trim();
+        const rightValue = read(`b-value-${row}`).trim();
+        if (!leftName && !rightName && !leftValue && !rightValue) continue;
+        lines.push(`Line ${row + 1}: ${leftName || "—"} ${leftValue || "—"}  vs  ${rightName || "—"} ${rightValue || "—"}`);
+        const leftNum = Number(leftValue);
+        const rightNum = Number(rightValue);
+        if (leftValue !== "" && rightValue !== "" && Number.isFinite(leftNum) && Number.isFinite(rightNum)) {
+          const delta = rightNum - leftNum;
+          deltas.push(`Line ${row + 1} difference of the numbers you typed (B − A): ${delta}`);
+        }
+      }
+      const runes = [0, 1, 2, 3, 4, 5].map((slot) => read(`rune-${slot}`).trim()).filter(Boolean);
+      const counts = new Map<string, number>();
+      for (const rune of runes) counts.set(rune.toLowerCase(), (counts.get(rune.toLowerCase()) ?? 0) + 1);
+      const repeated = [...counts.values()].some((count) => count > 1);
+      const official = "Official store phrase: push 12-rank Masterworking (+25% milestone crits). Which ranks trigger that crit is unpublished, so the selected rank does not change a computed stat.";
+      const runeLine = `Rune slots filled: ${runes.length} of 6. Set bonus numbers are not published, so no synergy bonus is calculated.`;
+      const repeatLine = repeated
+        ? "You typed the same rune text in more than one slot. That match is not a confirmed set bonus."
+        : "";
+      output.replaceChildren();
+      const add = (text: string) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        p.style.margin = "0 0 0.5rem";
+        output.append(p);
+      };
+      for (const line of lines) add(line);
+      for (const delta of deltas) add(delta);
+      add(official);
+      add(runeLine);
+      if (repeatLine) add(repeatLine);
+      if (!deltas.length) add("No numeric affix difference, because a keep/replace weight is not published.");
+      const payload: Record<string, string> = {};
+      for (const name of fields) payload[name] = read(name);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    };
+
+    const apply = (values: Record<string, string>) => {
+      blank();
+      for (const [name, value] of Object.entries(values)) write(name, value);
+      render();
+    };
+
+    form.addEventListener("input", render);
+    form.querySelector("[data-reset]")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      blank();
+      render();
+    });
+    form.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.preset || "";
+        apply(presets[id] ?? {});
+      });
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as Record<string, string>;
+        for (const name of fields) {
+          if (typeof parsed[name] === "string") write(name, parsed[name]);
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+    render();
+  }
+</script>

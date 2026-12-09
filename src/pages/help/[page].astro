@@ -1,0 +1,115 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { siteConfig, sitePath } from "../../lib/config";
+import { faqPageSchema } from "../../lib/schema";
+import toolData from "../../../profiles/mode-b-tool/data.json";
+
+const pages = {
+  presets: {
+    title: "AFK Throne Compare Presets (2026)",
+    description: "Two empty AFK Throne compare presets. They set labels and ranks only, with no invented affix rolls.",
+  },
+  troubleshooting: {
+    title: "AFK Throne Compare Troubleshooting (2026)",
+    description: "What to check when the AFK Throne compare tool cannot show a stat: missing formulas, demo reset, and login requirements.",
+  },
+  "patch-notes": {
+    title: "AFK Throne Patch Notes Status (2026)",
+    description: "AFK Throne patch notes are not published yet. This page records that gap instead of writing a fake changelog.",
+  },
+  faq: {
+    title: "AFK Throne Gear FAQ (2026)",
+    description: "Answers taken from the AFK Throne store package: demo reset, gear tiers, Forge names, the rune board, and dedicated servers.",
+  },
+};
+
+export function getStaticPaths() {
+  if (!siteConfig.isTool) return [];
+  if (siteConfig.monetization === "Affiliate") return [];
+  return ["presets", "troubleshooting", "patch-notes", "faq"].map((page) => ({
+    params: { page },
+  }));
+}
+
+const page = Astro.params.page as keyof typeof pages;
+const meta = pages[page];
+const faqs = toolData.faq.map((item) => ({ q: item.q, a: item.a }));
+---
+
+<PageLayout
+  title={meta.title}
+  documentTitle={meta.title}
+  description={meta.description}
+  path={`/help/${page}/`}
+  jsonLd={page === "faq" ? faqPageSchema(`/help/faq/`, faqs) : undefined}
+>
+  <h1>{meta.title}</h1>
+  {page === "presets" && (
+    <>
+      <p>
+        The compare form has two presets. Neither one contains an affix name, a roll range, or a rune bonus. Those numbers are null in the source package, so the buttons only set labels, the confirmed quality endpoints, and a Masterworking rank.
+      </p>
+      <h2>Crude vs Mythic</h2>
+      <p>
+        Piece A is labeled Crude and rank 0. Piece B is labeled Mythic and rank 0. Affix lines stay empty. Use this when you want the side-by-side layout without pretending a Crude piece has a published stat line.
+      </p>
+      <h2>Rank 12 reminder</h2>
+      <p>
+        Both pieces use the Mythic endpoint. Piece A stays at rank 0 and piece B moves to rank 12, the published cap. The result repeats the store phrase “push 12-rank Masterworking (+25% milestone crits).” It does not multiply any affix, because milestone ranks and the formula are unpublished.
+      </p>
+      <p>Reset clears the form and the browser's local copy of what you typed. Presets do not call a game server.</p>
+    </>
+  )}
+  {page === "troubleshooting" && (
+    <>
+      <p>
+        If the compare result looks empty, the usual reason is that affix weights were never published. The form will not fill them in. Type only values you can read on your own item, or leave the lines blank.
+      </p>
+      <h2>Demo save and login</h2>
+      <p>
+        Official demo copy: demo progress resets prior to full launch. An internet connection and a Steam login are required. One Steam account is one game account. This site cannot see your Steam inventory, so it cannot repair a missing item or a wiped demo save.
+      </p>
+      <h2>Team talent control</h2>
+      <p>
+        A Steam discussion reports a team-talent control that players could not click. The thread is <a href={toolData.rune_board.related_discussion}>on the Steam community</a>. The store still describes a shared 6-slot board and set synergies, and it does not publish a fix or a bonus table. This page does not add one.
+      </p>
+      <h2>Mac and dedicated servers</h2>
+      <p>
+        App details include a Mac requirements block, while the store platform flag for Mac is false. Treat Mac support as pending verification. There is no player dedicated-server package: the source notes no Dedicated Server category and no Valve Dedicated Servers List entry.
+      </p>
+    </>
+  )}
+  {page === "patch-notes" && (
+    <>
+      <p>
+        No AFK Throne patch notes are published in this package. The Steam News API result was empty (count 0), and the store news page had no patch announcement. This page does not invent balance changes, hotfix numbers, or a build id.
+      </p>
+      <h2>Dates that are on record</h2>
+      <p>
+        Demo release recorded here: {toolData.version.demo_release}. Full game planned release recorded here: {toolData.version.full_planned_release}. The patch build field is empty. Version label from the package: {toolData.version.label}.
+      </p>
+      <p>{toolData.version.alignment_note}</p>
+      <p>{toolData.version.patch_notes}</p>
+      <h2>What is named as playable on the demo</h2>
+      <ul>
+        {toolData.upcoming_systems.demo_playable_now.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
+        Later store items, including World Bosses, Void Spire, and four Paragon Throne Keystones, are listed as full release or updates. They are names only. No drop table is included.
+      </p>
+    </>
+  )}
+  {page === "faq" && (
+    <>
+      <p>
+        These answers are copied from the tool package's FAQ, which cites the Steam store pages. They do not add stat formulas.
+      </p>
+      {faqs.map((faq) => (
+        <>
+          <h2>{faq.q}</h2>
+          <p>{faq.a}</p>
+        </>
+      ))}
+    </>
+  )}
+</PageLayout>

@@ -1,0 +1,86 @@
+{
+  "hud-pay-food-cohesion-topbar.jpg": {
+    "src": "topic-01/p32hFdf_D50_06m46s.jpg",
+    "alt": "Top-bar Silver, Food days, Pay per day, and Cohesion on the overworld map",
+    "reason": "01-existing+hud",
+    "width": 1920,
+    "height": 1080
+  },
+  "midgame-pay-pressure-marketplace.jpg": {
+    "src": "topic-01/kKArz5E3SC4_22m47s.jpg",
+    "alt": "Seaton marketplace with mid-game Pay 34 per day on the top bar",
+    "reason": "01-todo-14m-pay-pressure",
+    "width": 1920,
+    "height": 1080
+  },
+  "army-warband-wages-panel.jpg": {
+    "src": "topic-01/playcraft_warband_trailer00m20s.jpg",
+    "alt": "Your Warband Units panel showing troop groups and daily wages",
+    "reason": "01-todo-22m-army",
+    "width": 1560,
+    "height": 878
+  },
+  "food-cohesion-sergeant-warning.jpg": {
+    "src": "topic-02/p32hFdf_D50_06m38s.jpg",
+    "alt": "Sergeant food warning with Food days and Cohesion on the top bar",
+    "reason": "02-todo-06m38",
+    "width": 1920,
+    "height": 1080
+  },
+  "hud-food-pay-cohesion-jobs.jpg": {
+    "src": "topic-02/p32hFdf_D50_09m38s.jpg",
+    "alt": "Seaton Jobs board with Food, Pay, and Cohesion visible in the HUD",
+    "reason": "02-todo-08m-approx",
+    "width": 1920,
+    "height": 1080
+  },
+  "town-jobs-board-seaton.jpg": {
+    "src": "topic-02/p32hFdf_D50_09m38s.jpg",
+    "alt": "Seaton Jobs tab listing lord commissions and silver rewards",
+    "reason": "03-todo-jobs",
+    "width": 1920,
+    "height": 1080
+  },
+  "town-prisoners-ransom-panel.jpg": {
+    "src": "topic-02/p32hFdf_D50_08m40s.jpg",
+    "alt": "Seaton Prisoners tab with ransom controls for captured soldiers",
+    "reason": "03-todo-prisoners",
+    "width": 1920,
+    "height": 1080
+  },
+  "recruit-panel-settlement.jpg": {
+    "src": "topic-03/kKArz5E3SC4_19m22s.jpg",
+    "alt": "Thornholt Village Recruit tab with Town Recruits and Your Warband",
+    "reason": "04-todo-recruit",
+    "width": 1920,
+    "height": 1080
+  },
+  "units-upgrade-routes-panel.jpg": {
+    "src": "topic-01/playcraft_warband_trailer00m20s.jpg",
+    "alt": "Units panel with Peasant and Archer upgrade route buttons",
+    "reason": "04-todo-upgrades",
+    "width": 1560,
+    "height": 878
+  },
+  "human-upgrade-routes-warband.jpg": {
+    "src": "topic-01/playcraft_warband_trailer00m20s.jpg",
+    "alt": "Warband Units list showing Human upgrade routes from Peasant and Archer",
+    "reason": "07-todo-routes",
+    "width": 1560,
+    "height": 878
+  },
+  "recruit-before-upgrade-panel.jpg": {
+    "src": "topic-04/kKArz5E3SC4_14m50s.jpg",
+    "alt": "Lindon Recruit panel listing available Human troop types",
+    "reason": "07-todo-training",
+    "width": 1920,
+    "height": 1080
+  },
+  "jobs-commissions-board.jpg": {
+    "src": "topic-02/p32hFdf_D50_09m38s.jpg",
+    "alt": "Town Jobs board with Accept buttons for local commissions",
+    "reason": "08-todo-jobs",
+    "width": 1920,
+    "height": 1080
+  }
+}

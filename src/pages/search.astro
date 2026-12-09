@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SearchBox from "../components/SearchBox.astro";
+import { siteConfig, sitePath } from "../lib/config";
+import { pageSchema } from "../lib/schema";
+
+const title = siteConfig.isTool ? "Search tool pages" : "Search guides";
+const description = `Search ${siteConfig.siteName} by title and keyword. This utility page is noindex.`;
+const path = sitePath("/search/");
+---
+
+<BaseLayout
+  title={`${title} | ${siteConfig.siteName}`}
+  description={description}
+  path={path}
+  robots="noindex, follow"
+  jsonLd={pageSchema({ title, description, path })}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-semibold tracking-tight">{title}</h1>
+    <p class="mt-3 text-[var(--text-muted)]">
+      Search runs in your browser against the local index. Try a keyword from the homepage or a guide title.
+    </p>
+    <div class="mt-6">
+      <SearchBox large label={`Search ${siteConfig.gameName}`} />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { siteConfig } from "../lib/config";
+import { pageSchema } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  documentTitle?: string;
+  jsonLd?: string;
+}
+
+const { title, description, path, documentTitle, jsonLd } = Astro.props;
+---
+
+<BaseLayout
+  title={documentTitle ?? `${title} | ${siteConfig.siteName}`}
+  description={description}
+  path={path}
+  jsonLd={jsonLd ?? pageSchema({ title, description, path })}
+>
+  <article class="prose prose-theme mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <slot />
+  </article>
+</BaseLayout>

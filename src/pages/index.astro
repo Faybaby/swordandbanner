@@ -1,0 +1,150 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GuideCard from "../components/GuideCard.astro";
+import MixedTool from "../components/MixedTool.astro";
+import ToolHome from "../components/ToolHome.astro";
+import { siteConfig, sitePath } from "../lib/config";
+import { cardTitle, categoriesWithGuides, guidePath, guidesInContentOrder } from "../lib/guides";
+import { websiteSchema } from "../lib/schema";
+
+const isTool = siteConfig.isTool;
+const guides = isTool ? [] : await guidesInContentOrder();
+const categories = categoriesWithGuides(guides);
+// Homepage featured grid: exactly 9 cards (3×3) so no orphan card; the rest live on /guides/.
+const featuredCount = 9;
+const homepageGuides = guides.slice(0, featuredCount);
+const featured = homepageGuides;
+// Homepage first row only: in-game 16:9 thumbnails (other cards stay text-only).
+const featuredThumbs: Array<{ src: string; alt: string } | undefined> = [
+  { src: "/images/guides/card-troop-pay.jpg", alt: "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee" },
+  { src: "/images/guides/card-cohesion-food.jpg", alt: "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields" },
+  { src: "/images/guides/card-early-silver.jpg", alt: "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners" },
+];
+const description = siteConfig.isMixed
+  ? `Verified Sword and Banner Steam Demo guides, human troop upgrade costs, payroll calculator, and siege prep tips to keep your warband funded.`
+  : `Unofficial ${siteConfig.primaryKeyword} covering beginner routes, settings, and progression for ${siteConfig.gameName}.`;
+const title = siteConfig.isMixed
+  ? `Sword and Banner Guide: Troop Wages, Siege & Silver [2026]`
+  : `${siteConfig.gameName} Guide 2026`;
+const heroKeyArt = `${import.meta.env.BASE_URL}images/keyart-capsule.jpg`;
+const catIcons: Record<string, string> = {
+  economy:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M8 4.6v6.8M6.2 6.3c.5-.7 1.1-1 1.8-1s1.4.4 1.4 1.2c0 1.5-3.2 1.1-3.2 2.9 0 .8.7 1.3 1.8 1.3.8 0 1.4-.3 1.8-.8"/></svg>',
+  warband:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.7 13.2 3.5v4c0 3.3-2.2 5.6-5.2 6.8C5 13.1 2.8 10.8 2.8 7.5v-4Z"/><path d="M8 5v5.2M6.5 7.2h3"/></svg>',
+  siege:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.2h11"/><path d="M3.5 13.2V7.2l1.3-1.2h1.4V4.6h1.6v1.4h1.4V4.6h1.6v1.4h1.4L13 7.2v6"/><path d="M8 8.4c.9-1.6 1.7-1.6 2.4 0 .5 1.1-.1 2.1-1.1 2.6-.4.2-.9.2-1.3 0-1-.5-1.6-1.5-1.1-2.6.2-.4.6-.7 1.1-.8z"/></svg>',
+  reference:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.6h6.2c1 0 1.8.8 1.8 1.8v8.2c0 .4-.3.6-.7.5l-1.5-.4c-.2 0-.4 0-.6.1l-1.2.5c-.2.1-.5.1-.7 0l-1.2-.5c-.2-.1-.4-.1-.6-.1l-1.5.4c-.4.1-.7-.1-.7-.5V4.4c0-1 .8-1.8 1.7-1.8z"/><path d="M5.5 5.6h5M5.5 8h5M5.5 10.4h3.2"/></svg>',
+};
+---
+
+{isTool ? (
+  <ToolHome />
+) : (
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  image="/images/hero.png"
+  preloadImage={true}
+  preloadSrc="/images/keyart-capsule.jpg"
+  jsonLd={websiteSchema(guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })))}
+>
+  {siteConfig.isMixed ? (
+    <>
+      <section class="hero-split text-[var(--text-main)]">
+        <div class="hero-split-inner mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 sm:py-9 lg:grid-cols-[1fr_1.02fr] lg:gap-10">
+          <div class="hero-split-copy">
+            <p class="version-bar">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+            <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.6rem]">
+              Sword and Banner Guide
+            </h1>
+            <p class="mt-3 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+              Troop wages, payroll planning, siege prep, and silver guides for the Steam demo, plus a wage planner that uses the verified Human tier wages.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn" href={sitePath("/#tool")}>Open the wage planner</a>
+              <a class="btn btn-secondary" href={sitePath("/guides/")}>Browse all {guides.length} guides</a>
+            </div>
+          </div>
+          <figure class="hero-keyart-frame">
+            <img
+              class="hero-keyart-img"
+              src={heroKeyArt}
+              width="616"
+              height="353"
+              alt="Official Sword and Banner key art: gold SWORD &amp; BANNER logo with a sword between a blue army and a red-and-white army"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
+        <div class="hero-divider" aria-hidden="true">
+          <span class="hero-divider-line hero-divider-line-start"></span>
+          <span class="hero-divider-ornament">✦</span>
+          <span class="hero-divider-line hero-divider-line-end"></span>
+        </div>
+      </section>
+
+      <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <MixedTool />
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <section aria-labelledby="guides-heading">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="guides-heading" class="section-heading text-2xl font-semibold tracking-tight"><span class="section-ornament" aria-hidden="true">✦</span>Starter Guides</h2>
+              <p class="mt-1 text-sm text-[var(--text-muted)]">Troop pay, cohesion and food, early silver, recruitment, upgrades, and siege prep.</p>
+            </div>
+            <a class="text-link-arrow" href={sitePath("/guides/")}>View all {guides.length} guides →</a>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2" aria-label="Guide categories">
+            {categories.map(({ category, guides: items }) => (
+              <a class="cat-chip" data-cat={category.slug} href={sitePath(`/category/${category.slug}/`)}>
+                <span class="cat-icon" set:html={catIcons[category.slug] || catIcons.economy} />
+                {category.name} · {items.length}
+              </a>
+            ))}
+          </div>
+          <div class="guide-grid mt-6">
+            {homepageGuides.map((guide, index) => <GuideCard guide={guide} thumbnail={featuredThumbs[index]} />)}
+          </div>
+          {
+            guides.length > homepageGuides.length && (
+              <p class="mt-6 text-center">
+                <a class="btn btn-secondary" href={sitePath("/guides/")}>View all {guides.length} guides →</a>
+              </p>
+            )
+          }
+        </section>
+      </div>
+    </>
+  ) : (
+    <>
+      <section class="hero-frame text-[var(--text-main)]">
+        <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+              Unofficial fan-made guide
+            </p>
+            <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-[var(--text-muted)]">{description}</p>
+          </div>
+          <div class="hero-shell">
+            <img src={heroSrc} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </section>
+      <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="latest-heading">
+        <h2 id="latest-heading" class="text-2xl font-semibold tracking-tight">Guides</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {guides.map((guide) => <GuideCard guide={guide} />)}
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>
+)}

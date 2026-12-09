@@ -1,0 +1,125 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { absoluteUrl, siteConfig, sitePath, siteUrl, themeCss } from "../lib/config";
+import { publishedGuides } from "../lib/guides";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogType?: "website" | "article";
+  image?: string;
+  jsonLd?: string;
+  robots?: string;
+  preloadImage?: boolean;
+  preloadSrc?: string;
+  articleTimes?: { published?: string; modified?: string };
+  chrome?: "site" | "reading";
+}
+
+const {
+  title,
+  description,
+  path,
+  ogType = "website",
+  image = "/images/hero.png",
+  jsonLd,
+  robots = "index, follow, max-image-preview:large",
+  preloadImage = false,
+  preloadSrc,
+  articleTimes,
+  chrome = "site",
+} = Astro.props;
+
+const canonical = absoluteUrl(path);
+const imageUrl = /^https?:\/\//i.test(image) ? image : absoluteUrl(image);
+const guides = siteConfig.isTool || chrome === "reading" ? [] : await publishedGuides();
+const ga4 = siteConfig.ga4Id.trim();
+const gsc = siteConfig.gscVerification.trim();
+const tokenCss = themeCss();
+const publicImage = image.startsWith("http") ? image : `${import.meta.env.BASE_URL}${image.replace(/^\//, "")}`;
+const faviconHref = `${import.meta.env.BASE_URL}favicon.svg`;
+const showRss = !siteConfig.isTool;
+const defaultTheme = siteConfig.themeMode === "light" ? "light" : "dark";
+const isReading = chrome === "reading";
+---
+
+<!doctype html>
+<html lang="en" data-theme={defaultTheme} class:list={[isReading && "reading-mode"]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ defaultTheme }}>
+      (function () {
+        try {
+          var stored = null;
+          var theme = stored === "light" || stored === "dark" ? stored : defaultTheme;
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", defaultTheme);
+        }
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    <meta name="theme-color" content={siteConfig.themeTokens.canvas} />
+    {gsc && <meta name="google-site-verification" content={gsc} />}
+    <meta property="og:site_name" content={siteConfig.siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    {articleTimes?.published && <meta property="article:published_time" content={articleTimes.published} />}
+    {articleTimes?.modified && <meta property="article:modified_time" content={articleTimes.modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {preloadImage && <link rel="preload" as="image" href={preloadSrc ? (preloadSrc.startsWith("http") ? preloadSrc : `${import.meta.env.BASE_URL}${preloadSrc.replace(/^\//, "")}`) : publicImage} fetchpriority="high" />}
+    {showRss && <link rel="alternate" type="application/rss+xml" title={`${siteConfig.siteName} RSS`} href={absoluteUrl("/feed.xml")} />}
+    <style is:inline set:html={tokenCss}></style>
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    {
+      ga4 && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />
+          <script is:inline define:vars={{ ga4 }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", ga4);
+          </script>
+        </>
+      )
+    }
+    <meta name="generator" content={Astro.generator} />
+    <link rel="sitemap" href={absoluteUrl("/sitemap.xml")} />
+  </head>
+  <body class:list={[isReading && "reading-body"]}>
+    {
+      isReading ? (
+        <div class="reading-topbar" role="navigation" aria-label="Reading controls">
+          <a class="theme-chip" href={sitePath("/")}>Exit reading</a>
+        </div>
+      ) : (
+        <Header guides={guides} />
+      )
+    }
+    <main id="main">
+      <slot />
+    </main>
+    {!isReading && <Footer />}
+  </body>
+</html>

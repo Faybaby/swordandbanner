@@ -1,0 +1,148 @@
+---
+interface Props {
+  large?: boolean;
+  label?: string;
+}
+
+const { large = false, label = "Search guides" } = Astro.props;
+const inputId = `search-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={["search", large && "search-large"]} data-search>
+  <label class="sr-only" for={inputId}>{label}</label>
+  <input
+    id={inputId}
+    type="search"
+    data-search-input
+    placeholder={label}
+    autocomplete="off"
+    enterkeyhint="search"
+  />
+  <ul class="search-panel" data-search-panel hidden></ul>
+</div>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .search-large input {
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+  }
+</style>
+
+<script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
+  type Hit = { title: string; url: string; description: string; category: string; keywords: string[] };
+
+  let indexPromise: Promise<Hit[]> | null = null;
+
+  function loadIndex(): Promise<Hit[]> {
+    if (!indexPromise) {
+      const url = `${baseUrl}search-index.json`;
+      indexPromise = fetch(url).then((response) => {
+        if (!response.ok) throw new Error("Search index failed");
+        return response.json();
+      });
+    }
+    return indexPromise;
+  }
+
+  function matches(hit: Hit, query: string): boolean {
+    const haystack = [hit.title, ...hit.keywords].join(" ").toLowerCase();
+    return query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .every((part) => haystack.includes(part));
+  }
+
+  function render(panel: HTMLElement, hits: Hit[], active: number) {
+    panel.replaceChildren();
+    if (!hits.length) {
+      const empty = document.createElement("li");
+      empty.textContent = "No matching guides.";
+      empty.style.padding = "0.6rem 0.7rem";
+      panel.append(empty);
+      return;
+    }
+    hits.forEach((hit, index) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = hit.url;
+      link.setAttribute("aria-selected", index === active ? "true" : "false");
+      const title = document.createElement("strong");
+      title.textContent = hit.title;
+      title.style.display = "block";
+      const meta = document.createElement("span");
+      meta.textContent = hit.category;
+      meta.style.color = "var(--text-muted)";
+      meta.style.fontSize = "0.82rem";
+      link.append(title, meta);
+      item.append(link);
+      panel.append(item);
+    });
+  }
+
+  function mount(root: HTMLElement) {
+    const input = root.querySelector<HTMLInputElement>("[data-search-input]");
+    const panel = root.querySelector<HTMLElement>("[data-search-panel]");
+    if (!input || !panel) return;
+    let hits: Hit[] = [];
+    let active = 0;
+
+    const run = async () => {
+      const query = input.value.trim();
+      if (query.length < 2) {
+        panel.hidden = true;
+        hits = [];
+        return;
+      }
+      const index = await loadIndex();
+      hits = index.filter((hit) => matches(hit, query)).slice(0, 8);
+      active = 0;
+      render(panel, hits, active);
+      panel.hidden = false;
+    };
+
+    input.addEventListener("input", () => {
+      void run();
+    });
+    input.addEventListener("keydown", (event) => {
+      if (panel.hidden || !hits.length) return;
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        active = (active + 1) % hits.length;
+        render(panel, hits, active);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        active = (active - 1 + hits.length) % hits.length;
+        render(panel, hits, active);
+      } else if (event.key === "Enter" && hits[active]) {
+        event.preventDefault();
+        window.location.href = hits[active].url;
+      } else if (event.key === "Escape") {
+        panel.hidden = true;
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!root.contains(event.target as Node)) panel.hidden = true;
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get("q");
+    if (initial && window.location.pathname.startsWith("/search")) {
+      input.value = initial;
+      void run();
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-search]").forEach(mount);
+</script>

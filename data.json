@@ -1,0 +1,219 @@
+{
+  "game": "Sword and Banner",
+  "steamAppId": "4574370",
+  "demoAppId": "5533850",
+  "notice": "Human tier wages (0.75 / 1.5 / 2.25 / 4.5 / 7.5), 1 food feeds 15 men, desertion below -10 cohesion, and siege workshop prices come from verified Demo 0.4.x patch notes. Pay-level multipliers (half / generous), recruit hire prices, and Campaign Goal wage buffs are unverified \u2014 treat any multiplier field as a user-adjustable estimate defaulting to 1.0.",
+  "version": {
+    "label": "Steam Demo 0.4.10"
+  },
+  "data_notice_title": "Transparent Data Notice",
+  "calculator": {
+    "id": "troop_pay_payroll_reserve",
+    "modes": [
+      {
+        "id": "hud_daily_pay",
+        "label": "Use HUD Pay/d",
+        "inputs": [
+          "current_silver",
+          "daily_pay",
+          "reserve_days",
+          "planned_one_time_costs",
+          "troop_count",
+          "food_units"
+        ]
+      },
+      {
+        "id": "tier_estimate",
+        "label": "Estimate from Human tier counts",
+        "inputs": [
+          "tier1_count",
+          "tier2_count",
+          "tier3_count",
+          "tier4_count",
+          "tier5_count",
+          "pay_level",
+          "wage_buff_percent",
+          "current_silver",
+          "reserve_days",
+          "planned_one_time_costs",
+          "food_units"
+        ]
+      }
+    ],
+    "formulas": {
+      "daily_pay_est": "sum(tier_count[t] * human_tier_wages[t]) * pay_level_mult * (1 - wage_buff_percent/100)",
+      "payroll_reserve": "daily_pay * reserve_days",
+      "spendable_silver": "current_silver - payroll_reserve - planned_one_time_costs",
+      "days_affordable": "floor(current_silver / daily_pay)",
+      "food_days_est": "floor(food_units * men_fed_per_food / troop_count)"
+    },
+    "default_reserve_day_presets": [
+      3,
+      5,
+      15,
+      20
+    ],
+    "warnings": [
+      {
+        "id": "under_15_days_wages",
+        "when": "days_affordable < 15",
+        "text": "Official demo warns with coin jingle when holding less than 15 days of wages."
+      },
+      {
+        "id": "desertion_risk",
+        "when": "cohesion_below_minus_10",
+        "text": "Below -10 cohesion, men start deserting at night."
+      }
+    ]
+  },
+  "formulas": {
+    "human_tier_wages": [
+      0.75,
+      1.5,
+      2.25,
+      4.5,
+      7.5
+    ],
+    "men_fed_per_food": 15,
+    "wage_warning_days": 15,
+    "desertion_threshold": -10,
+    "default_pay_level_mult": 1.0,
+    "reserve_presets": [
+      3,
+      5,
+      15,
+      20
+    ]
+  },
+  "presets": [
+    {
+      "id": "early-warband",
+      "label": "Early warband buffer",
+      "mode": "hud_daily_pay",
+      "values": {
+        "current_silver": 500,
+        "daily_pay": 18,
+        "reserve_days": 5,
+        "planned_one_time_costs": 0,
+        "troop_count": 15,
+        "food_units": 20,
+        "late_wages": false
+      },
+      "notes": "HUD Pay/d style: lock 5 days of wages before shopping."
+    },
+    {
+      "id": "siege-prep",
+      "label": "Siege prep estimate",
+      "mode": "tier_estimate",
+      "values": {
+        "tier1_count": 20,
+        "tier2_count": 10,
+        "tier3_count": 8,
+        "tier4_count": 4,
+        "tier5_count": 0,
+        "pay_level_mult": 1,
+        "wage_buff_percent": 0,
+        "current_silver": 3500,
+        "reserve_days": 15,
+        "planned_one_time_costs": 2250,
+        "food_units": 40,
+        "late_wages": false
+      },
+      "notes": "Estimate Human tiers, reserve 15 days, and set planned costs to one catapult (2,250)."
+    }
+  ],
+  "ledger": [
+    {
+      "name": "Human Tier 1 daily wage",
+      "kind": "Human troop wages (tier 1)",
+      "value": "0.75 silver/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Human Tier 2 daily wage",
+      "kind": "Human troop wages (tier 2)",
+      "value": "1.5 silver/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Human Tier 3 daily wage",
+      "kind": "Human troop wages (tier 3)",
+      "value": "2.25 silver/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Human Tier 4 daily wage",
+      "kind": "Human troop wages (tier 4)",
+      "value": "4.5 silver/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Human Tier 5 daily wage",
+      "kind": "Human troop wages (tier 5)",
+      "value": "7.5 silver/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Men fed per 1 food per day",
+      "kind": "1 food now feeds 15 men a day",
+      "value": "15 men/food/day",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Night desertion threshold",
+      "kind": "Below -10, men start deserting at night",
+      "value": "-10 cohesion",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Low wages warning threshold",
+      "kind": "less than 15 days of wages",
+      "value": "15 days",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Catapult workshop price",
+      "kind": "catapults (2,250 silver)",
+      "value": "2250 silver",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    },
+    {
+      "name": "Mantlet workshop price",
+      "kind": "mantlets (450)",
+      "value": "450 silver",
+      "source": "Demo 0.4.x patch notes",
+      "status": "verified"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are current Human daily wages by tier in the demo?",
+      "a": "Demo 0.4.0 lists 0.75, 1.5, 2.25, 4.5, and 7.5 silver a day by Human tier after a 25% reduction."
+    },
+    {
+      "q": "When do troops start deserting?",
+      "a": "Below -10 cohesion, men start deserting at night. Late wages sink cohesion fast."
+    },
+    {
+      "q": "How much food does one unit feed?",
+      "a": "Since Demo 0.4.0, 1 food feeds 15 men a day."
+    },
+    {
+      "q": "What silver costs do siege engines have?",
+      "a": "Siege workshops sell catapults for 2,250 silver and mantlets for 450 silver."
+    },
+    {
+      "q": "Is the full game out?",
+      "a": "No. Steam still lists Q1 2027; the public demo (App 5533850) is on Demo 0.4.10 for this research pass."
+    }
+  ]
+}

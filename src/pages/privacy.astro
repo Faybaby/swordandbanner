@@ -1,0 +1,119 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { contactEmail, siteConfig } from "../lib/config";
+
+const title = "Privacy Policy";
+const description = `Privacy policy for ${siteConfig.siteName}: cookies, server logs, client-side search, and third-party advertising.`;
+const email = contactEmail();
+const analyticsOn = siteConfig.ga4Id.trim().length > 0;
+---
+
+<PageLayout title={title} description={description} path="/privacy/">
+  <h1>Privacy Policy</h1>
+  <p>
+    This policy describes how {siteConfig.siteName} ({siteConfig.domain}) handles information when you read
+    guides for {siteConfig.gameName}. The site is a static publication. It does not offer accounts, comments,
+    or a checkout. This policy is a working template for an independent fan site and is not legal advice.
+    Last updated December 8, 2026.
+  </p>
+
+  {
+    siteConfig.siteMode === "tool" && (
+      <>
+        <h2>Compare form on this device</h2>
+        <p>
+          The gear compare form stores the labels, ranks, affix text, and rune text you type in localStorage under the key afk-throne-compare-v1. That copy stays in your browser. The static site does not receive it. Reset deletes the key. Do not type passwords or account names into the affix boxes.
+        </p>
+      </>
+    )
+  }
+
+  <h2>Who we are</h2>
+  <p>
+    {siteConfig.siteName} is an independent fan publication. It is not {siteConfig.developer} and it is not
+    {siteConfig.publisher}. Privacy questions go to <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>Information this site processes</h2>
+  <ul>
+    <li>
+      <strong>Pages you request.</strong> The host that serves the static files (for example Cloudflare,
+      Vercel, or an Nginx server) may log IP address, user agent, and the URL you requested in order to
+      operate and secure the site.
+    </li>
+    <li>
+      <strong>Search.</strong> The search box downloads <code>/search-index.json</code> and filters it in
+      your browser. The words you type are not sent to a search backend. If you open
+      <code>/search/?q=</code>, the query is part of the address and can appear in host logs.
+    </li>
+    <li>
+      <strong>Messages you send.</strong> If you email {email}, we receive whatever you put in that message
+      and use it to answer corrections, takedown notices, and advertising questions.
+    </li>
+  </ul>
+  <p>We do not ask for Steam passwords, payment cards, or government ID numbers.</p>
+
+  <h2>Cookies</h2>
+  <p>
+    The guide pages themselves do not set a login cookie. Cookies can still appear from optional
+    measurement and advertising tools described below. You can block or delete cookies in your browser.
+    Blocking them does not remove access to the articles.
+  </p>
+
+  <h2>Analytics</h2>
+  {
+    analyticsOn ? (
+      <p>
+        This deployment loads Google Analytics 4 with measurement ID {siteConfig.ga4Id.trim()}. Google may
+        set cookies and receive usage data such as pages viewed, approximate location, and device type.
+        See Google’s policy at{" "}
+        <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. You can opt out of
+        Google Analytics with the browser add-on at{" "}
+        <a href="https://tools.google.com/dlpage/gaoptout">tools.google.com/dlpage/gaoptout</a>.
+      </p>
+    ) : (
+      <p>
+        This deployment does not load Google Analytics. The configuration file has an empty measurement ID.
+        If the operator later adds a GA4 ID, the site will load Google’s tag, which may set cookies and
+        receive pages viewed, approximate location, and device information under
+        <a href="https://policies.google.com/privacy"> Google’s privacy policy</a>.
+      </p>
+    )
+  }
+
+  <h2>Third-party advertising</h2>
+  <p>
+    Article templates reserve positions for third-party ads, including Google AdSense if the operator is
+    approved. Those positions are HTML comments until an ad script is installed, so this demo does not
+    contact an ad network by itself. When ads are enabled, the advertising partner may use cookies or
+    similar identifiers to measure impressions, limit how often you see an ad, and, where the law allows,
+    personalize ads. Google describes those technologies at
+    <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.
+  </p>
+  <p>
+    You can manage Google ad personalization at
+    <a href="https://adssettings.google.com">adssettings.google.com</a>. Industry opt-out pages include
+    <a href="https://optout.networkadvertising.org/">optout.networkadvertising.org</a> and
+    <a href="https://optout.aboutads.info/">optout.aboutads.info</a>.
+  </p>
+
+  <h2>How long information is kept</h2>
+  <p>
+    Host log retention is set by the hosting provider. Email we receive is kept long enough to handle the
+    request and any follow-up dispute, then deleted when it is no longer needed for that purpose. The
+    published articles stay online until an editor replaces or removes them.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    The site is written for a general game audience. It is not directed at children under 13, and we do
+    not knowingly collect personal information from them. If you believe a child sent us personal
+    information, email {email} and we will delete it.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    When this policy changes, the updated text is published on this page with a new date. Continued use of
+    the site after that date means you are reading the current version.
+  </p>
+</PageLayout>

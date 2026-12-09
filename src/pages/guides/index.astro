@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import { siteConfig, sitePath } from "../../lib/config";
+import { cardTitle, categoriesWithGuides, guidePath, guidesInContentOrder } from "../../lib/guides";
+import { collectionPageSchema } from "../../lib/schema";
+
+const guides = siteConfig.isTool ? [] : await guidesInContentOrder();
+const categories = categoriesWithGuides(guides);
+const title = `All ${siteConfig.gameName} Guides: Wages, Warband & Siege [2026]`;
+const description = `All ${guides.length} ${siteConfig.gameName} guides in one list: troop pay and payroll, cohesion and food, early silver, recruitment, upgrades, garrisons, and siege prep.`;
+const path = sitePath("/guides/");
+const jsonLd = collectionPageSchema({
+  title: `All ${siteConfig.gameName} Guides`,
+  description,
+  path,
+  items: guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
+});
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
+      <a href={sitePath("/")}>Home</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-[var(--text-main)]" aria-current="page">All guides</span>
+    </nav>
+    <p class="version-bar mt-4">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">All {siteConfig.gameName} Guides</h1>
+    <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
+      {guides.length} guides on troop pay, cohesion and food, early silver, recruitment, upgrades, garrisons, siege prep,
+      mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
+      <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {categories.map(({ category, guides: items }) => (
+        <a class="cat-chip" data-cat={category.slug} href={`#group-${category.slug}`}>{category.name} · {items.length}</a>
+      ))}
+    </div>
+
+    {
+      categories.map(({ category, guides: items }) => (
+        <section class="mt-10 scroll-mt-24" id={`group-${category.slug}`} aria-labelledby={`group-${category.slug}-heading`}>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id={`group-${category.slug}-heading`} class="flex items-center gap-3 text-2xl font-semibold tracking-tight">
+              <span class="cat-chip" data-cat={category.slug}>{category.name}</span>
+              {category.name} guides
+            </h2>
+            <a class="text-link-arrow" href={sitePath(`/category/${category.slug}/`)}>{category.name} category page →</a>
+          </div>
+          <div class="guide-grid mt-5">
+            {items.map((guide) => <GuideCard guide={guide} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

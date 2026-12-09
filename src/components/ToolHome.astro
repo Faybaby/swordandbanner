@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GearCompare from "./GearCompare.astro";
+import { siteConfig, sitePath } from "../lib/config";
+import { toolHomeSchema } from "../lib/schema";
+import toolData from "../../profiles/mode-b-tool/data.json";
+
+const faqs = toolData.faq.map((item) => ({ q: item.q, a: item.a }));
+const description =
+  "Compare two AFK Throne gear pieces by the text you type, and note a 6-slot Team Rune Board. Official formulas for affix weights and rune bonuses are not published.";
+const title = "Compare AFK Throne Gear (2026)";
+const quickAnswer =
+  "Type two gear pieces and up to six rune names. The page compares that text only. Store copy confirms eight quality tiers from Crude to Mythic, a shared 6-Slot Team Rune Board, and 12-rank Masterworking (+25% milestone crits). Affix weights, rune bonuses, and milestone ranks are unpublished.";
+const forge = toolData.forge.operations;
+const adSlot = "<!-- Ad Slot -->";
+---
+
+<BaseLayout title={title} description={description} path="/" jsonLd={toolHomeSchema(description, faqs)}>
+  {
+    siteConfig.domainPurchase === "unconfirmed" && (
+      <p class="domain-banner px-4 py-3 text-center">
+        Hostname {siteConfig.domain} is a recommended placeholder. Purchase is not confirmed.
+      </p>
+    )
+  }
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+      Unofficial tool · demo {toolData.version.demo_release} · full release planned {toolData.version.full_planned_release} · no patch number published
+    </p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+    <aside class="quick-answer max-w-3xl" aria-label="Quick answer">
+      <p class="kicker">Quick Answer</p>
+      <p>{quickAnswer}</p>
+    </aside>
+    <aside class="data-notice max-w-3xl" aria-label="Transparent data notice">
+      <p class="kicker">Transparent Data Notice</p>
+      <p class="mt-1 text-[var(--text-main)]">
+        The upstream package marks gear formulas as expression null and [待验证]. This tool does not invent affix weights, rune set bonuses, hatchery odds, or masterwork costs. The only arithmetic is the difference between numbers you type into the affix boxes.
+      </p>
+    </aside>
+    <Fragment set:html={adSlot} />
+
+    <GearCompare />
+
+    <div class="prose prose-theme mt-10 max-w-3xl">
+      <h2>What you can compare</h2>
+      <p>
+        The Steam store describes comparing affixes side-by-side and equipping an upgrade with a right-click. It also says there are eight quality tiers from Crude to Mythic across eight gear slots. The six names between Crude and Mythic, and the eight slot names, are not on the store page. The quality menu therefore offers only those two confirmed endpoints, plus a free-text field if you already know another official word.
+      </p>
+      <p>
+        Affix pools and roll ranges are unpublished. Leave the affix lines blank, or type a name and a value from your own gear. If both values are numbers, the result line is B minus A for those typed numbers. It is not a recommendation to keep or replace a piece, because no scoring weight was published.
+      </p>
+      <h2>Masterworking, in the store's words</h2>
+      <p>
+        Official copy: “push 12-rank Masterworking (+25% milestone crits).” The rank control stops at 12 because that cap is published. The package's masterworking object has a null formula, a null cost table, and null milestone ranks. Moving the slider does not multiply a stat by 25 percent. The +25% phrase stays on screen as a quotation, not as a calculator.
+      </p>
+      <h2>Forge names, not a recipe list</h2>
+      <p>
+        The store names these Forge operations. Material counts and success rates were not published, so this list is names only.
+      </p>
+      <ul>
+        {
+          forge.map((item) => (
+            <li data-ledger-row>
+              <strong>{item.label}</strong>
+              {item.detail ? ` — ${item.detail}` : " — detail unpublished"}
+            </li>
+          ))
+        }
+      </ul>
+      <h2>Team Rune Board</h2>
+      <p>
+        Official copy calls it a shared 6-Slot Team Rune Board that triggers set synergies. The rune list and the set bonus table are null in the source package. Filling the six boxes, or typing the same word twice, does not light up a bonus. A Steam discussion mentions a team-talent control that some players could not click; that thread is linked from troubleshooting, and it is not a published synergy table.
+      </p>
+      <h2>Nearby systems this page does not score</h2>
+      <p>
+        Hatchery copy says eggs can follow Blue, then Purple, then Ancient Red, described as a double mutation, with three nests that charge by idling. Mutation chances are unpublished, so there is no odds control. Rifts are solo or with Steam friends, through Safe Blue Doors and Danger Red Doors, and no reward multiplier was published. Primary attributes named on the store are Strength, Agility, and Intelligence. Combat Talent has three branches and a free respec. None of those facts include a number this form can apply.
+      </p>
+      <p>
+        Demo progress resets prior to full launch. The full game is planned for Dec 30, 2026, and the demo store date is Nov 27, 2026. No patch build number was available. Play asks for an internet connection and a Steam login. One Steam account is one game account. This is not a dedicated-server tool: the package records no Dedicated Server category and no Valve Dedicated Servers List entry.
+      </p>
+      <h2>Frequently asked questions</h2>
+      {
+        faqs.map((faq) => (
+          <>
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </>
+        ))
+      }
+      {
+        siteConfig.monetization === "Affiliate" ? (
+          <>
+            <h2>Hosting note for co-op sessions</h2>
+            <p>
+              AFK Throne requires an internet connection and Steam login. This page is not a dedicated-server configurator.
+              If you later rent a community voice or companion host for friends, compare uptime and region first. The card below is a placeholder affiliate slot, not an endorsement of any unpaid claim.
+            </p>
+            <aside class="card p-5" aria-label="Affiliate host slot">
+              <p class="kicker">Affiliate host slot</p>
+              <p class="mt-2">Mount your approved host offer here. Keep claims limited to published store facts.</p>
+              <!-- Affiliate Slot -->
+            </aside>
+          </>
+        ) : (
+          <p>
+            More on the two empty presets, the missing patch list, and the limits of this page: <a href={sitePath("/help/presets/")}>presets</a>, <a href={sitePath("/help/troubleshooting/")}>troubleshooting</a>, <a href={sitePath("/help/patch-notes/")}>patch notes</a>, and <a href={sitePath("/help/faq/")}>the FAQ page</a>.
+          </p>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

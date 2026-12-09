@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GuideCard from "../components/GuideCard.astro";
+import SearchBox from "../components/SearchBox.astro";
+import { siteConfig, sitePath } from "../lib/config";
+import { publishedGuides } from "../lib/guides";
+
+const isTool = siteConfig.isTool;
+const guides = isTool ? [] : (await publishedGuides()).slice(0, 3);
+const title = "Page not found";
+const description = isTool
+  ? `That page is not on ${siteConfig.siteName}. Search the compare pages or go back to the tool.`
+  : `That page is not on ${siteConfig.siteName}. Search the guides or start from the latest articles.`;
+const toolLinks = [
+  { href: "/", label: "Gear compare" },
+  { href: "/help/presets/", label: "Presets" },
+  { href: "/help/troubleshooting/", label: "Troubleshooting" },
+  { href: "/help/patch-notes/", label: "Patch notes" },
+  { href: "/help/faq/", label: "FAQ" },
+];
+---
+
+<BaseLayout title={`${title} | ${siteConfig.siteName}`} description={description} path={sitePath("/404/")} robots="noindex, follow">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wide text-[var(--accent-primary)]">404</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-2xl text-[var(--text-muted)]">{description}</p>
+    <div class="mt-6 max-w-xl">
+      <SearchBox large label="Search the site" />
+    </div>
+    {
+      isTool ? (
+        <>
+          <h2 class="mt-12 text-2xl font-semibold tracking-tight">Tool pages</h2>
+          <ul class="mt-4 flex flex-wrap gap-4">
+            {toolLinks.map((link) => (
+              <li>
+                <a href={sitePath(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <h2 class="mt-12 text-2xl font-semibold tracking-tight">Latest guides</h2>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            {guides.map((guide) => (
+              <GuideCard guide={guide} />
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
