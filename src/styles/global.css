@@ -3055,3 +3055,21 @@ html[data-theme="light"] .reading-pager-link:hover {
     background: rgb(48 34 18 / 0.42);
   }
 }
+
+/* Whole guide card is clickable: the title link stretches over the card */
+.guide-card {
+  cursor: pointer;
+}
+.guide-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.guide-card-title a:focus-visible {
+  outline: none;
+}
+.guide-card:has(.guide-card-title a:focus-visible) {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
