@@ -1,56 +1,71 @@
 ---
-import { affiliationLine, siteConfig, sitePath } from "../lib/config";
+import { siteConfig, sitePath } from "../lib/config";
 
 const year = new Date().getUTCFullYear();
-const utility = siteConfig.isTool
-  ? [{ href: "/search/", label: "Search" }]
-  : [
-      { href: "/guides/", label: "All guides" },
-      { href: "/#ledger", label: "Troop Ledger" },
-      { href: "/#tool", label: "Wage Planner" },
-      { href: "/read/", label: "Reading mode" },
-      { href: "/search/", label: "Search" },
-    ];
-const legal = siteConfig.emitLegalPages
+const guideLinks = [
+  { href: "/#tool", label: "Wage Planner" },
+  { href: "/#ledger", label: "Troop Ledger" },
+  { href: "/guides/", label: "All 10 Guides" },
+  { href: "/guides/demo-vs-full-game/", label: "Demo vs Full Game" },
+  { href: "/read/", label: "Reading mode" },
+];
+const siteLinks = siteConfig.emitLegalPages
   ? [
+      { href: "/search/", label: "Search" },
       { href: "/about/", label: "About" },
+      { href: "/contact/", label: "Contact" },
       { href: "/privacy/", label: "Privacy" },
       { href: "/terms/", label: "Terms & DMCA" },
-      { href: "/contact/", label: "Contact" },
     ]
-  : [];
-const toolHelp =
-  siteConfig.isTool && siteConfig.monetization !== "Affiliate"
-    ? [
-        { href: "/help/presets/", label: "Presets" },
-        { href: "/help/troubleshooting/", label: "Troubleshooting" },
-        { href: "/help/patch-notes/", label: "Patch notes" },
-        { href: "/help/faq/", label: "FAQ" },
-      ]
-    : [];
-const links = [...utility, ...toolHelp, ...legal];
+  : [{ href: "/search/", label: "Search" }];
 const friends = siteConfig.friendLinks ?? [];
 ---
 
 <footer class="site-footer mt-16">
-  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
-    <div class="disclaimer-box">
-      <p class="font-semibold text-[var(--text-main)]">{siteConfig.siteName}</p>
-      <p class="mt-2 max-w-xl text-sm leading-relaxed">
-        Unofficial fan-made site for the Steam version of {siteConfig.gameName} (App ID {siteConfig.steamAppId}).
-        This site is independent of any community wiki (including swordandbanner.wiki) and does not claim to be an official wiki.
-        {affiliationLine()}
+  <div class="footer-grid mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="footer-brand">
+      <a href={sitePath("/")} class="footer-brand-head">
+        <span class="brand-mark footer-brand-mark" aria-hidden="true">
+          <svg class="brand-mark-icon" viewBox="0 0 32 32" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3.8 26 7.2v7.6c0 6.4-4.2 10.9-10 13.4C10.2 25.7 6 21.2 6 14.8V7.2Z"></path>
+            <path d="M16 9v10.6"></path>
+            <path d="M12.9 12.6h6.2"></path>
+            <path d="M14.6 21.3h2.8"></path>
+          </svg>
+        </span>
+        <span class="font-semibold text-[var(--text-main)]">{siteConfig.siteName}</span>
+      </a>
+      <p class="footer-disclaimer mt-4 max-w-xl text-sm leading-relaxed">
+        Unofficial fan-made companion for {siteConfig.gameName} (Steam App ID {siteConfig.steamAppId}).
+        Not affiliated with {siteConfig.developer}. All trademarks belong to their respective owners.
       </p>
     </div>
     {
-      links.length > 0 && (
-        <nav class="flex flex-wrap content-start gap-x-4 gap-y-2 text-sm" aria-label="Legal">
-          {links.map((link) => (
-            <a href={sitePath(link.href)} data-reading-entry={link.href === "/read/" ? "" : undefined}>{link.label}</a>
-          ))}
+      !siteConfig.isTool && (
+        <nav class="footer-col" aria-label="Guides and tools">
+          <p class="footer-col-title">Guides &amp; Tools</p>
+          <ul>
+            {guideLinks.map((link) => (
+              <li>
+                <a href={sitePath(link.href)} data-reading-entry={link.href === "/read/" ? "" : undefined}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
         </nav>
       )
     }
+    <nav class="footer-col" aria-label="Site">
+      <p class="footer-col-title">Site</p>
+      <ul>
+        {
+          siteLinks.map((link) => (
+            <li>
+              <a href={sitePath(link.href)}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
   {
     friends.length > 0 && (

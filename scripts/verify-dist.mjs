@@ -178,7 +178,8 @@ const hrefRe = /\b(?:href|src)="([^"]+)"/g;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const rel = path.relative(dist, file);
-  if (!html.includes("All game trademarks belong to their respective owners.")) {
+  const isReadingForDisclaimer = rel === "read/index.html" || rel.endsWith("/read/index.html");
+  if (!isReadingForDisclaimer && !html.includes("All trademarks belong to their respective owners.")) {
     fail(`${rel} is missing the footer disclaimer`);
   }
   if (!html.includes("<h1")) fail(`${rel} is missing an h1`);

@@ -1,7 +1,7 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-09T21:28:29.082Z
+- **Built at (UTC)**: 2026-12-09T22:33:30.510Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
@@ -48,7 +48,7 @@
 
 | # | Check | Result | Detail |
 | --- | --- | --- | --- |
-| 1 | Dead links (anchors + assets) | PASS | 761 checked, 0 broken |
+| 1 | Dead links (anchors + assets) | PASS | 805 checked, 0 broken |
 | 2 | Orphan pages | PASS | every published HTML page has >=1 inbound link |
 | 3 | Trailing slash consistency | PASS | canonical, sitemap, and internal links use trailing slash |
 | 4 | Blank categories / empty tool modules | PASS | categories ok; ledger rows=10 |
@@ -153,7 +153,7 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 ## Internal links
 
 - HTML files: 23
-- Root-relative links checked: 761
+- Root-relative links checked: 805
 - Broken: 0
 
 ## Problems
