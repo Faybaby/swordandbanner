@@ -92,6 +92,17 @@ const toolLinks = shouldShowToolNav();
       )
     }
     {!siteConfig.isTool && <ReadingModeLink variant="header" />}
+    {!siteConfig.isTool && (
+      <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch theme">
+        <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle class="theme-icon-sun" cx="12" cy="12" r="3.4"></circle>
+          <path class="theme-icon-sun" d="M12 2.8v1.8M12 19.4v1.8M4.6 12H2.8M21.2 12h-1.8M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M16.9 7.1l1.3-1.3M5.8 18.2l1.3-1.3"></path>
+          <path class="theme-icon-moon" d="M16.4 14.2A6.2 6.2 0 0 1 9.8 7.6 5.4 5.4 0 1 0 16.4 14.2Z"></path>
+        </svg>
+        <span class="theme-when-dark">Day</span>
+        <span class="theme-when-light">Night</span>
+      </button>
+    )}
     <div class="site-header-search">
       <SearchBox />
     </div>
@@ -107,6 +118,10 @@ const toolLinks = shouldShowToolNav();
           <>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
             <ReadingModeLink variant="mobile" />
+            <button type="button" class="theme-toggle theme-toggle-mobile" data-theme-toggle aria-label="Switch theme">
+              <span class="theme-when-dark">Day mode</span>
+              <span class="theme-when-light">Night mode</span>
+            </button>
             <a href={sitePath("/#ledger")}>Troop Ledger</a>
             <a href={sitePath("/#tool")}>Wage Planner</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>

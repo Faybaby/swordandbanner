@@ -56,15 +56,23 @@ const isReading = chrome === "reading";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline define:vars={{ defaultTheme, isReading }}>
       (function () {
+        var root = document.documentElement;
         try {
-          // Reading mode keeps its own Day/Night choice; the rest of the site stays on its default theme.
-          var stored = isReading ? localStorage.getItem("sb-reading-theme") : null;
+          // One shared Day/Night choice for the whole site, reading mode included.
+          var stored = localStorage.getItem("sb-theme");
+          if (stored !== "light" && stored !== "dark") {
+            var legacy = localStorage.getItem("sb-reading-theme");
+            if (legacy === "light" || legacy === "dark") {
+              stored = legacy;
+              try { localStorage.setItem("sb-theme", legacy); } catch (e) {}
+            }
+          }
           var theme = stored === "light" || stored === "dark" ? stored : defaultTheme;
-          document.documentElement.setAttribute("data-theme", theme);
-          document.documentElement.style.colorScheme = theme;
-          if (isReading) document.documentElement.classList.add("reading-js");
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          if (isReading) root.classList.add("reading-js");
         } catch (e) {
-          document.documentElement.setAttribute("data-theme", defaultTheme);
+          root.setAttribute("data-theme", defaultTheme);
         }
       })();
     </script>
@@ -73,7 +81,7 @@ const isReading = chrome === "reading";
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={faviconHref} type="image/svg+xml" />
-    <meta name="theme-color" content={siteConfig.themeTokens.canvas} />
+    <meta name="theme-color" content={defaultTheme === "light" ? "#E7DEC8" : siteConfig.themeTokens.canvas} />
     {gsc && <meta name="google-site-verification" content={gsc} />}
     <meta property="og:site_name" content={siteConfig.siteName} />
     <meta property="og:locale" content="en_US" />
@@ -131,9 +139,9 @@ const isReading = chrome === "reading";
             </button>
             <div class="reading-topbar-actions">
               <a class="reading-pill" href={sitePath("/")} data-reading-exit>Exit reading</a>
-              <button type="button" class="reading-pill" data-reading-theme-toggle>
-                <span class="reading-when-dark">Day</span>
-                <span class="reading-when-light">Night</span>
+              <button type="button" class="reading-pill" data-theme-toggle aria-label="Switch theme">
+                <span class="theme-when-dark">Day</span>
+                <span class="theme-when-light">Night</span>
               </button>
             </div>
           </div>
@@ -146,5 +154,45 @@ const isReading = chrome === "reading";
       <slot />
     </main>
     {!isReading && <Footer />}
+      <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        function current() {
+          return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        }
+        function sync(theme) {
+          var light = theme === "light";
+          Array.prototype.forEach.call(document.querySelectorAll("[data-theme-toggle]"), function (btn) {
+            btn.setAttribute("aria-label", light ? "Switch to night theme" : "Switch to day theme");
+            btn.setAttribute("aria-pressed", light ? "false" : "true");
+          });
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", light ? "#E7DEC8" : "#121110");
+        }
+        function apply(theme) {
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          try {
+            localStorage.setItem("sb-theme", theme);
+            localStorage.setItem("sb-reading-theme", theme);
+          } catch (e) {}
+          sync(theme);
+        }
+        sync(current());
+        document.addEventListener("click", function (event) {
+          var btn = event.target.closest && event.target.closest("[data-theme-toggle]");
+          if (!btn) return;
+          apply(current() === "light" ? "dark" : "light");
+        });
+        window.addEventListener("storage", function (event) {
+          if (event.key !== "sb-theme") return;
+          if (event.newValue === "light" || event.newValue === "dark") {
+            root.setAttribute("data-theme", event.newValue);
+            root.style.colorScheme = event.newValue;
+            sync(event.newValue);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

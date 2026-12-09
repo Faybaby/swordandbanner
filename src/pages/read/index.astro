@@ -330,25 +330,6 @@ const jsonLd = pageSchema({
         exitReading();
       });
 
-      // ---- Day / Night ----
-      var themeToggle = document.querySelector("[data-reading-theme-toggle]");
-      function syncThemeButton() {
-        var light = root.getAttribute("data-theme") === "light";
-        if (themeToggle) {
-          themeToggle.setAttribute("aria-label", light ? "Switch to night theme" : "Switch to day theme");
-          themeToggle.setAttribute("aria-pressed", light ? "true" : "false");
-        }
-      }
-      syncThemeButton();
-      if (themeToggle) {
-        themeToggle.addEventListener("click", function () {
-          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-          root.setAttribute("data-theme", next);
-          root.style.colorScheme = next;
-          try { localStorage.setItem("sb-reading-theme", next); } catch (e) {}
-          syncThemeButton();
-        });
-      }
     })();
   </script>
 </BaseLayout>

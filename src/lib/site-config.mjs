@@ -219,19 +219,28 @@ export function textOnAccent(hex) {
 export function themeTokensCss(config) {
   const t = config.themeTokens;
   const light = {
-    canvas: "#F3F4F6",
-    surface: "#FFFFFF",
-    text: "#111827",
-    muted: "#4B5563",
-    primaryAccent: "#C2410C",
-    secondaryAccent: "#3F8F00",
-    borderSubtle: "#E5E7EB",
-    borderAccent: "#C2410C",
-    header: "rgb(255 255 255 / 0.92)",
-    shadow: "0 10px 28px rgb(17 24 39 / 0.08)",
-    onAccent: "#FFF7ED",
-    quickAnswerBg: "#FFEDD5",
-    quickAnswerBorder: "#F07800",
+    canvas: "#E7DEC8",
+    surface: "#F6F0E2",
+    text: "#231C16",
+    muted: "#635544",
+    primaryAccent: "#6B4714", // darkened bronze for AA text/links on parchment
+    secondaryAccent: "#8C2318", // wax-seal crimson
+    borderSubtle: "#C9B796",
+    borderAccent: "#9A6B26", // tarnished bronze for borders/rules only
+    header: "rgb(246 240 226 / 0.92)",
+    shadow: "0 12px 32px rgba(48, 34, 18, 0.14)",
+    onAccent: "#F6F0E2",
+    quickAnswerBg: "#F0E4C8",
+    quickAnswerBorder: "#8C2318",
+    heading: "#231C16",
+    surfaceAlt: "#EFE6D3",
+    categoryEconomy: "#6B4714",
+    categoryWarband: "#5C4E3A",
+    categorySiege: "#8C2318",
+    categoryReference: "#6B4714",
+    statusSafe: "#2F6B3A",
+    statusCaution: "#6B4714",
+    statusWarning: "#8C2318",
   };
   const block = (prefix, tokens, extras = {}) => `${prefix}{
 --bg-canvas:${tokens.canvas};
