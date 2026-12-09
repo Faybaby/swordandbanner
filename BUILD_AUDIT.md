@@ -1,7 +1,7 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-09T19:27:27.089Z
+- **Built at (UTC)**: 2026-12-09T20:08:28.574Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
@@ -28,7 +28,7 @@
 - **radiusLg**: `6px`
 - **radiusMd**: `5px`
 - **radiusSm**: `4px`
-- **fontDisplay**: `Georgia, 'Times New Roman', Times, serif`
+- **fontDisplay**: `'Cinzel', Georgia, 'Times New Roman', Times, serif`
 - **fontBody**: `Inter, ui-sans-serif, system-ui, sans-serif`
 - **fontMono**: `ui-monospace, SFMono-Regular, Menlo, monospace`
 - **header**: `rgb(18 17 16 / 0.94)`
