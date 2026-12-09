@@ -1,5 +1,7 @@
 ---
 import SearchBox from "./SearchBox.astro";
+import ReadingModeLink from "./ReadingModeLink.astro";
+import ReadingEntryScript from "./ReadingEntryScript.astro";
 import { categoriesWithGuides, type Guide } from "../lib/guides";
 import { siteConfig, sitePath } from "../lib/config";
 
@@ -89,6 +91,7 @@ const toolLinks = shouldShowToolNav();
         </nav>
       )
     }
+    {!siteConfig.isTool && <ReadingModeLink variant="header" />}
     <div class="site-header-search">
       <SearchBox />
     </div>
@@ -103,6 +106,7 @@ const toolLinks = shouldShowToolNav();
         {!siteConfig.isTool && siteConfig.isMixed && (
           <>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
+            <ReadingModeLink variant="mobile" />
             <a href={sitePath("/#ledger")}>Troop Ledger</a>
             <a href={sitePath("/#tool")}>Wage Planner</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
@@ -137,3 +141,5 @@ const toolLinks = shouldShowToolNav();
     });
   })();
 </script>
+
+{!siteConfig.isTool && <ReadingEntryScript />}

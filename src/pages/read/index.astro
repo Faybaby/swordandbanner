@@ -1,11 +1,13 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { affiliationLine, siteConfig, sitePath } from "../../lib/config";
+import { absoluteUrl, affiliationLine, siteConfig } from "../../lib/config";
 import {
   formatGuideDate,
   guideArticleNumber,
   guideMarkdown,
+  guidePath,
+  guideSectionSlug,
   guidesInContentOrder,
 } from "../../lib/guides";
 import { firstParagraph, inlineMarkdownToHtml } from "../../lib/markdown";
@@ -18,11 +20,12 @@ for (const guide of ordered) {
   const markdown = guideMarkdown(guide);
   const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
   const num = guideArticleNumber(guide, ordered);
-  rendered.push({ guide, Content, quickAnswer, num });
+  rendered.push({ guide, Content, quickAnswer, num, leaf: guideSectionSlug(guide).leaf, path: guidePath(guide) });
 }
 
-const title = `${siteConfig.gameName} Guides — Continuous Reading Mode [2026]`;
-const description = `Scroll every ${siteConfig.gameName} guide in order with a left catalog for one-tap jumps.`;
+const first = rendered[0];
+const title = `${siteConfig.gameName} Guides — Reading Mode [2026]`;
+const description = `Read all ${rendered.length} ${siteConfig.gameName} guides in order in a distraction-free handbook view with a contents sidebar.`;
 const path = "/read/";
 const jsonLd = pageSchema({
   title,
@@ -31,17 +34,33 @@ const jsonLd = pageSchema({
 });
 ---
 
-<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} chrome="reading" robots="noindex, follow">
-  <div class="reading-shell">
-    <aside class="reading-rail" aria-label="Contents">
-      <p class="rail-kicker">Contents</p>
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  canonicalPath={first.path}
+  jsonLd={jsonLd}
+  chrome="reading"
+  robots="noindex, follow"
+>
+  <div class="reading-shell" data-reading-root>
+    <div class="reading-backdrop" data-reading-backdrop hidden></div>
+    <aside class="reading-rail" id="reading-contents" aria-label="Contents" data-reading-rail>
+      <div class="reading-rail-head">
+        <p class="rail-kicker">Contents</p>
+        <button type="button" class="reading-drawer-close" data-reading-drawer-close aria-label="Close contents">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
       <ol>
         {
-          rendered.map(({ guide, num }) => (
+          rendered.map(({ guide, num, leaf }, index) => (
             <li>
-              <a href={`#article-${num}`} data-read-nav={num}>
+              <a href={`#${leaf}`} data-read-nav={leaf} data-read-index={index} aria-current={index === 0 ? "true" : undefined}>
                 <span class="num">{num}</span>
-                <span>{guide.data.title}</span>
+                <span class="rail-item-title">{guide.data.title}</span>
               </a>
             </li>
           ))
@@ -51,41 +70,72 @@ const jsonLd = pageSchema({
 
     <div class="reading-stream">
       {
-        rendered.map(({ guide, Content, quickAnswer, num }) => (
-          <article class="reading-article" id={`article-${num}`} data-article={num}>
-            <h1>{guide.data.title}</h1>
-            <aside class="quick-answer" aria-label="Quick answer">
-              <p class="kicker">Quick Answer</p>
-              <p set:html={inlineMarkdownToHtml(quickAnswer)} />
-            </aside>
-            <p class="text-sm text-[var(--text-muted)]" style="margin:0 0 1rem;">
-              Updated {formatGuideDate(guide)} · {guide.data.game_version}
-            </p>
-            <div class="prose prose-theme">
-              <Content />
-            </div>
-            <p class="text-sm text-[var(--text-muted)]" style="margin-top:1.5rem;">
-              Open this guide:
-              <a href={sitePath(guide.data.slug.startsWith("/") ? guide.data.slug : `/guides/${guide.data.slug}/`)}>
-                {guide.data.title}
-              </a>
-            </p>
-          </article>
-        ))
+        rendered.map(({ guide, Content, quickAnswer, num, leaf, path: guideUrl }, index) => {
+          const prev = index > 0 ? rendered[index - 1] : null;
+          const next = index < rendered.length - 1 ? rendered[index + 1] : null;
+          return (
+            <article
+              class:list={["reading-article", "parchment-sheet", index === 0 && "is-active"]}
+              id={`article-${num}`}
+              data-article={num}
+              data-leaf={leaf}
+              data-canonical={absoluteUrl(guideUrl)}
+              data-read-index={index}
+            >
+              <p class="reading-progress">Guide {num} of {String(rendered.length).padStart(2, "0")}</p>
+              <h1>{guide.data.title}</h1>
+              <aside class="quick-answer" aria-label="Quick answer">
+                <p class="kicker">Quick Answer</p>
+                <p set:html={inlineMarkdownToHtml(quickAnswer)} />
+              </aside>
+              <p class="reading-updated">
+                Updated {formatGuideDate(guide)} · {guide.data.game_version}
+              </p>
+              <div class="prose prose-theme">
+                <Content />
+              </div>
+
+              <nav class="reading-pager" aria-label="Previous and next guide">
+                {prev ? (
+                  <a class="reading-pager-link reading-pager-prev" href={`#${prev.leaf}`} data-read-goto={prev.leaf} rel="prev">
+                    <span class="reading-pager-kicker">← Previous guide</span>
+                    <span class="reading-pager-title">{prev.guide.data.title}</span>
+                  </a>
+                ) : (
+                  <span class="reading-pager-spacer" aria-hidden="true"></span>
+                )}
+                {next ? (
+                  <a class="reading-pager-link reading-pager-next" href={`#${next.leaf}`} data-read-goto={next.leaf} rel="next">
+                    <span class="reading-pager-kicker">Next guide →</span>
+                    <span class="reading-pager-title">{next.guide.data.title}</span>
+                  </a>
+                ) : (
+                  <span class="reading-pager-spacer" aria-hidden="true"></span>
+                )}
+              </nav>
+
+              <p class="reading-standard-link">
+                Standard page:
+                <a href={guideUrl}>{guide.data.title}</a>
+              </p>
+            </article>
+          );
+        })
       }
     </div>
   </div>
 
-  <p class="disclaimer-box mx-auto max-w-3xl text-sm" style="margin:0 auto 2rem;">
+  <p class="reading-disclaimer">
     Unofficial fan-made reading mode for {siteConfig.gameName}. {affiliationLine()}
   </p>
 
   <script is:inline>
     (function () {
-      var articles = Array.prototype.slice.call(document.querySelectorAll("[data-article]"));
+      var root = document.documentElement;
+      var articles = Array.prototype.slice.call(document.querySelectorAll(".reading-article[data-leaf]"));
       if (!articles.length) return;
 
-      // Make heading ids unique across the continuous document.
+      // Make heading ids unique across the 10 articles that coexist in the DOM.
       articles.forEach(function (section) {
         var prefix = "article-" + section.getAttribute("data-article") + "-";
         section.querySelectorAll("[id]").forEach(function (el) {
@@ -105,23 +155,198 @@ const jsonLd = pageSchema({
       });
 
       var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-read-nav]"));
-      if ("IntersectionObserver" in window) {
-        var active = null;
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (!entry.isIntersecting) return;
-              active = entry.target.getAttribute("data-article");
-              navLinks.forEach(function (link) {
-                var on = link.getAttribute("data-read-nav") === active;
-                link.setAttribute("aria-current", on ? "true" : "false");
-              });
-            });
-          },
-          { rootMargin: "-20% 0px -60% 0px", threshold: 0.01 }
-        );
-        articles.forEach(function (article) {
-          observer.observe(article);
+      var canonicalLink = document.querySelector('link[rel="canonical"]');
+      var current = 0;
+
+      function decode(value) {
+        try { return decodeURIComponent(value); } catch (e) { return value; }
+      }
+
+      // Resolve a hash to { index, anchor } — accepts #<leaf-slug> and legacy #article-NN (+ "-heading").
+      function resolveHash(hash) {
+        var raw = decode(String(hash || "").replace(/^#/, ""));
+        if (!raw) return { index: 0, anchor: null };
+        for (var i = 0; i < articles.length; i++) {
+          if (articles[i].getAttribute("data-leaf") === raw) return { index: i, anchor: null };
+        }
+        var m = /^article-(\d{2})(?:-(.+))?$/.exec(raw);
+        if (m) {
+          for (var j = 0; j < articles.length; j++) {
+            if (articles[j].getAttribute("data-article") === m[1]) {
+              return { index: j, anchor: m[2] ? raw : null };
+            }
+          }
+        }
+        // In-article heading id (already prefixed) or an unprefixed heading id.
+        var el = document.getElementById(raw);
+        if (el) {
+          for (var k = 0; k < articles.length; k++) {
+            if (articles[k].contains(el)) return { index: k, anchor: raw };
+          }
+        }
+        return { index: 0, anchor: null };
+      }
+
+      function setActive(index) {
+        current = index;
+        articles.forEach(function (article, i) {
+          var on = i === index;
+          article.classList.toggle("is-active", on);
+          if (on) article.removeAttribute("hidden");
+          else article.setAttribute("hidden", "");
+        });
+        var leaf = articles[index].getAttribute("data-leaf");
+        navLinks.forEach(function (link) {
+          var on = link.getAttribute("data-read-nav") === leaf;
+          if (on) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+        var canonical = articles[index].getAttribute("data-canonical");
+        if (canonicalLink && canonical) canonicalLink.setAttribute("href", canonical);
+      }
+
+      function scrollTop() {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+
+      function show(index, opts) {
+        opts = opts || {};
+        setActive(index);
+        if (opts.push) {
+          var leaf = articles[index].getAttribute("data-leaf");
+          if (decode(location.hash.replace(/^#/, "")) !== leaf) {
+            history.pushState({ reading: index }, "", "#" + leaf);
+          }
+        }
+        if (opts.anchor) {
+          var target = document.getElementById(opts.anchor);
+          if (target) {
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+            return;
+          }
+        }
+        scrollTop();
+      }
+
+      root.classList.add("reading-js");
+      try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+      var initial = resolveHash(location.hash);
+      setActive(initial.index);
+
+      document.addEventListener("click", function (event) {
+        var link = event.target.closest && event.target.closest("[data-read-nav], [data-read-goto]");
+        if (!link) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        var leaf = link.getAttribute("data-read-nav") || link.getAttribute("data-read-goto");
+        var index = articles.findIndex(function (a) { return a.getAttribute("data-leaf") === leaf; });
+        if (index < 0) return;
+        show(index, { push: true });
+        closeDrawer(false);
+        var heading = articles[index].querySelector("h1");
+        if (heading && link.hasAttribute("data-read-goto")) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+      });
+
+      window.addEventListener("popstate", function () {
+        var resolved = resolveHash(location.hash);
+        show(resolved.index, { anchor: resolved.anchor });
+        closeDrawer(false);
+      });
+
+      // ---- Mobile contents drawer ----
+      var toggle = document.querySelector("[data-reading-contents-toggle]");
+      var rail = document.querySelector("[data-reading-rail]");
+      var backdrop = document.querySelector("[data-reading-backdrop]");
+      var closeBtn = document.querySelector("[data-reading-drawer-close]");
+
+      function drawerOpen() {
+        return root.classList.contains("reading-drawer-open");
+      }
+      function openDrawer() {
+        root.classList.add("reading-drawer-open");
+        if (backdrop) backdrop.hidden = false;
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        var active = rail && rail.querySelector('a[aria-current="true"]');
+        if (active) active.focus({ preventScroll: true });
+      }
+      function closeDrawer(returnFocus) {
+        if (!drawerOpen()) return;
+        root.classList.remove("reading-drawer-open");
+        if (backdrop) backdrop.hidden = true;
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+        if (returnFocus && toggle) toggle.focus({ preventScroll: true });
+      }
+      if (toggle) toggle.addEventListener("click", function () { drawerOpen() ? closeDrawer(true) : openDrawer(); });
+      if (backdrop) backdrop.addEventListener("click", function () { closeDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener("click", function () { closeDrawer(true); });
+      var desktop = window.matchMedia("(min-width: 960px)");
+      (desktop.addEventListener ? desktop.addEventListener.bind(desktop, "change") : desktop.addListener.bind(desktop))(function () {
+        if (desktop.matches) closeDrawer(false);
+      });
+
+      // ---- Exit ----
+      function safePath(value) {
+        if (!value) return null;
+        try {
+          var url = new URL(value, location.origin);
+          if (url.origin !== location.origin) return null;
+          if (/\/read\/?$/.test(url.pathname)) return null;
+          return url.pathname + url.search + url.hash;
+        } catch (e) {
+          return null;
+        }
+      }
+      function exitTarget() {
+        var stored = null;
+        try { stored = sessionStorage.getItem("sb-reading-from"); } catch (e) {}
+        var fromStored = safePath(stored);
+        if (fromStored) return fromStored;
+        var fromReferrer = safePath(document.referrer);
+        if (fromReferrer) return fromReferrer;
+        var exit = document.querySelector("[data-reading-exit]");
+        return exit ? exit.getAttribute("href") : "/";
+      }
+      function exitReading() {
+        try { sessionStorage.removeItem("sb-reading-from"); } catch (e) {}
+        location.assign(exitTarget());
+      }
+      var exitLink = document.querySelector("[data-reading-exit]");
+      if (exitLink) {
+        exitLink.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          exitReading();
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        if (drawerOpen()) {
+          closeDrawer(true);
+          return;
+        }
+        exitReading();
+      });
+
+      // ---- Day / Night ----
+      var themeToggle = document.querySelector("[data-reading-theme-toggle]");
+      function syncThemeButton() {
+        var light = root.getAttribute("data-theme") === "light";
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-label", light ? "Switch to night theme" : "Switch to day theme");
+          themeToggle.setAttribute("aria-pressed", light ? "true" : "false");
+        }
+      }
+      syncThemeButton();
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          root.style.colorScheme = next;
+          try { localStorage.setItem("sb-reading-theme", next); } catch (e) {}
+          syncThemeButton();
         });
       }
     })();

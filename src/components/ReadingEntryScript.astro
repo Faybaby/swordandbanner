@@ -1,0 +1,42 @@
+---
+// Marks reading-mode entry links: remembers the page the reader came from (same-origin
+// path) and, on a guide article, deep-links straight to that guide inside /read/.
+// Uses a capturing click listener so links rendered later in the page (footer) are covered.
+---
+<script is:inline>
+  (function () {
+    var m = /^(.*\/guides\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(location.pathname);
+    var leaf = m ? m[2] : "";
+    function isReadLink(link) {
+      try {
+        var url = new URL(link.getAttribute("href"), location.origin);
+        return url.origin === location.origin && /\/read\/$/.test(url.pathname);
+      } catch (e) {
+        return false;
+      }
+    }
+    function rewrite(link) {
+      if (!leaf || !isReadLink(link)) return;
+      var url = new URL(link.getAttribute("href"), location.origin);
+      url.hash = leaf;
+      link.setAttribute("href", url.pathname + url.search + url.hash);
+    }
+    function rewriteAll() {
+      Array.prototype.forEach.call(document.querySelectorAll("a[data-reading-entry]"), rewrite);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rewriteAll);
+    else rewriteAll();
+    document.addEventListener(
+      "click",
+      function (event) {
+        var link = event.target.closest && event.target.closest("a[data-reading-entry]");
+        if (!link) return;
+        rewrite(link);
+        try {
+          sessionStorage.setItem("sb-reading-from", location.pathname + location.search);
+        } catch (e) {}
+      },
+      true
+    );
+  })();
+</script>

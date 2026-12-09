@@ -1,0 +1,27 @@
+---
+import { sitePath } from "../lib/config";
+
+interface Props {
+  variant?: "header" | "mobile" | "guides";
+  class?: string;
+}
+
+const { variant = "header", class: className } = Astro.props;
+const label = variant === "guides" ? "Open in reading mode →" : "Reading mode";
+---
+
+<a
+  class:list={["reading-entry", `reading-entry-${variant}`, className]}
+  href={sitePath("/read/")}
+  data-reading-entry
+>
+  {
+    variant !== "guides" && (
+      <svg class="reading-entry-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6.5C10.2 5 7.8 4.5 4 4.8v13.4c3.8-.3 6.2.2 8 1.8 1.8-1.6 4.2-2.1 8-1.8V4.8c-3.8-.3-6.2.2-8 1.7Z"></path>
+        <path d="M12 6.5V20"></path>
+      </svg>
+    )
+  }
+  <span>{label}</span>
+</a>

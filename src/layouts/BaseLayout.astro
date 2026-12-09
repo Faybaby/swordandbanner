@@ -17,6 +17,8 @@ interface Props {
   preloadSrc?: string;
   articleTimes?: { published?: string; modified?: string };
   chrome?: "site" | "reading";
+  /** Override the canonical URL path (reading mode points at the guide being shown). */
+  canonicalPath?: string;
 }
 
 const {
@@ -31,9 +33,10 @@ const {
   preloadSrc,
   articleTimes,
   chrome = "site",
+  canonicalPath,
 } = Astro.props;
 
-const canonical = absoluteUrl(path);
+const canonical = absoluteUrl(canonicalPath ?? path);
 const imageUrl = /^https?:\/\//i.test(image) ? image : absoluteUrl(image);
 const guides = siteConfig.isTool || chrome === "reading" ? [] : await publishedGuides();
 const ga4 = siteConfig.ga4Id.trim();
@@ -51,13 +54,15 @@ const isReading = chrome === "reading";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline define:vars={{ defaultTheme }}>
+    <script is:inline define:vars={{ defaultTheme, isReading }}>
       (function () {
         try {
-          var stored = null;
+          // Reading mode keeps its own Day/Night choice; the rest of the site stays on its default theme.
+          var stored = isReading ? localStorage.getItem("sb-reading-theme") : null;
           var theme = stored === "light" || stored === "dark" ? stored : defaultTheme;
           document.documentElement.setAttribute("data-theme", theme);
           document.documentElement.style.colorScheme = theme;
+          if (isReading) document.documentElement.classList.add("reading-js");
         } catch (e) {
           document.documentElement.setAttribute("data-theme", defaultTheme);
         }
@@ -111,7 +116,27 @@ const isReading = chrome === "reading";
     {
       isReading ? (
         <div class="reading-topbar" role="navigation" aria-label="Reading controls">
-          <a class="theme-chip" href={sitePath("/")}>Exit reading</a>
+          <div class="reading-topbar-inner">
+            <button
+              type="button"
+              class="reading-pill reading-contents-toggle"
+              data-reading-contents-toggle
+              aria-expanded="false"
+              aria-controls="reading-contents"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10"></path>
+              </svg>
+              <span>Contents</span>
+            </button>
+            <div class="reading-topbar-actions">
+              <a class="reading-pill" href={sitePath("/")} data-reading-exit>Exit reading</a>
+              <button type="button" class="reading-pill" data-reading-theme-toggle>
+                <span class="reading-when-dark">Day</span>
+                <span class="reading-when-light">Night</span>
+              </button>
+            </div>
+          </div>
         </div>
       ) : (
         <Header guides={guides} />

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../../components/GuideCard.astro";
+import ReadingModeLink from "../../components/ReadingModeLink.astro";
 import { siteConfig, sitePath } from "../../lib/config";
 import { cardTitle, categoriesWithGuides, guidePath, guidesInContentOrder } from "../../lib/guides";
 import { collectionPageSchema } from "../../lib/schema";
@@ -32,10 +33,13 @@ const jsonLd = collectionPageSchema({
       mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
       <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
     </p>
-    <div class="mt-4 flex flex-wrap gap-2">
-      {categories.map(({ category, guides: items }) => (
-        <a class="cat-chip" data-cat={category.slug} href={`#group-${category.slug}`}>{category.name} · {items.length}</a>
-      ))}
+    <div class="guides-filter-row mt-4">
+      <div class="flex flex-wrap gap-2">
+        {categories.map(({ category, guides: items }) => (
+          <a class="cat-chip" data-cat={category.slug} href={`#group-${category.slug}`}>{category.name} · {items.length}</a>
+        ))}
+      </div>
+      {!siteConfig.isTool && <ReadingModeLink variant="guides" />}
     </div>
 
     {

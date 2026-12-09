@@ -1,7 +1,7 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-09T20:08:28.574Z
+- **Built at (UTC)**: 2026-12-09T20:41:18.542Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
@@ -48,7 +48,7 @@
 
 | # | Check | Result | Detail |
 | --- | --- | --- | --- |
-| 1 | Dead links (anchors + assets) | PASS | 716 checked, 0 broken |
+| 1 | Dead links (anchors + assets) | PASS | 761 checked, 0 broken |
 | 2 | Orphan pages | PASS | every published HTML page has >=1 inbound link |
 | 3 | Trailing slash consistency | PASS | canonical, sitemap, and internal links use trailing slash |
 | 4 | Blank categories / empty tool modules | PASS | categories ok; ledger rows=10 |
@@ -107,7 +107,7 @@ WebPage, BreadcrumbList, CollectionPage, ItemList, Article, Organization, HowTo,
 | guides/wound-healing-field-surgeon/index.html | Sword and Banner Field Surgeon Guide [2026] | PASS | ok |
 | index.html | Sword and Banner Guide: Troop Wages, Siege &amp; Silver [2026] | PASS | ok |
 | privacy/index.html | Privacy Policy / Sword and Banner Guide | PASS | ok |
-| read/index.html | Sword and Banner Guides — Continuous Reading Mode [2026] | PASS | ok |
+| read/index.html | Sword and Banner Guides — Reading Mode [2026] | PASS | ok |
 | search/index.html | Search guides / Sword and Banner Guide | PASS | ok |
 | terms/index.html | Terms of Use and DMCA / Sword and Banner Guide | PASS | ok |
 
@@ -129,7 +129,7 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 - `guides/wound-healing-field-surgeon/index.html`: 138 chars (target 145–158)
 - `index.html`: 140 chars (target 145–158)
 - `privacy/index.html`: 113 chars (target 145–158)
-- `read/index.html`: 83 chars (target 145–158)
+- `read/index.html`: 105 chars (target 145–158)
 - `terms/index.html`: 78 chars (target 145–158)
 
 ## Homepage dilution
@@ -153,7 +153,7 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 ## Internal links
 
 - HTML files: 23
-- Root-relative links checked: 716
+- Root-relative links checked: 761
 - Broken: 0
 
 ## Problems
