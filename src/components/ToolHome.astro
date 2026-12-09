@@ -12,7 +12,6 @@ const title = "Compare AFK Throne Gear (2026)";
 const quickAnswer =
   "Type two gear pieces and up to six rune names. The page compares that text only. Store copy confirms eight quality tiers from Crude to Mythic, a shared 6-Slot Team Rune Board, and 12-rank Masterworking (+25% milestone crits). Affix weights, rune bonuses, and milestone ranks are unpublished.";
 const forge = toolData.forge.operations;
-const adSlot = "<!-- Ad Slot -->";
 ---
 
 <BaseLayout title={title} description={description} path="/" jsonLd={toolHomeSchema(description, faqs)}>
@@ -38,7 +37,6 @@ const adSlot = "<!-- Ad Slot -->";
         The upstream package marks gear formulas as expression null and [待验证]. This tool does not invent affix weights, rune set bonuses, hatchery odds, or masterwork costs. The only arithmetic is the difference between numbers you type into the affix boxes.
       </p>
     </aside>
-    <Fragment set:html={adSlot} />
 
     <GearCompare />
 

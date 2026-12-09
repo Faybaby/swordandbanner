@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { absoluteUrl, siteConfig, sitePath, siteUrl, themeCss } from "../lib/config";
 import { publishedGuides } from "../lib/guides";
+import { getAdsensePubId } from "../lib/adsense.mjs";
 
 interface Props {
   title: string;
@@ -47,6 +48,7 @@ const faviconHref = `${import.meta.env.BASE_URL}favicon.svg`;
 const showRss = !siteConfig.isTool;
 const defaultTheme = siteConfig.themeMode === "light" ? "light" : "dark";
 const isReading = chrome === "reading";
+const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
 ---
 
 <!doctype html>
@@ -119,6 +121,14 @@ const isReading = chrome === "reading";
     }
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href={absoluteUrl("/sitemap.xml")} />
+    {adsensePubId && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePubId}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
   </head>
   <body class:list={[isReading && "reading-body"]}>
     {

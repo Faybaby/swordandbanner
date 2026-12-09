@@ -225,9 +225,17 @@ if (sampleHtml) {
   if (sampleArticle.body.includes("### Step") && !sampleHtml.includes("HowTo")) {
     fail("sample guide with steps missing HowTo");
   }
-  if (!sampleHtml.includes("<!-- Ad Slot -->")) fail("sample guide missing an ad slot comment");
-  if ((sampleHtml.match(/<!-- Ad Slot -->/g) || []).length < 2) {
-    fail("article pages need an intro ad slot and a sidebar ad slot");
+  for (const slot of ["article-after-hero-image", "article-after-faq", "article-sidebar-below-toc"]) {
+    if (!sampleHtml.includes(`data-ad-slot="${slot}"`) && !sampleHtml.includes(`<!-- Ad Slot: ${slot} -->`)) {
+      fail(`sample guide missing ad slot ${slot}`);
+    }
+  }
+  const beforeStep = sampleHtml.indexOf('id="step-by-step-guide"');
+  const qaEnd = sampleHtml.indexOf('aria-label="Quick answer"');
+  if (beforeStep > 0 && qaEnd > 0 && /<!-- Ad Slot|data-ad-slot=/.test(sampleHtml.slice(qaEnd, beforeStep).replace(/article-after-hero-image/g, ""))) {
+    const seg = sampleHtml.slice(qaEnd, beforeStep);
+    const slots = (seg.match(/data-ad-slot="[^"]+"|<!-- Ad Slot: [^>]+ -->/g) || []).filter((x) => !x.includes("article-after-hero-image"));
+    if (slots.length) fail(`unexpected ad slot before Step-by-Step Guide: ${slots.join(", ")}`);
   }
   const title = sampleHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
   if (title.length > 60) fail(`sample <title> is ${title.length} characters`);

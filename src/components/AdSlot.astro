@@ -1,0 +1,18 @@
+---
+import { siteConfig } from "../lib/config";
+import { adSlotHtml, getAdsensePubId } from "../lib/adsense.mjs";
+
+interface Props {
+  name:
+    | "home-after-tool"
+    | "home-after-starter-guides"
+    | "article-after-hero-image"
+    | "article-after-faq"
+    | "article-sidebar-below-toc";
+}
+
+const { name } = Astro.props;
+const html = adSlotHtml(name, getAdsensePubId(siteConfig));
+---
+
+<Fragment set:html={html} />

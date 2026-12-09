@@ -10,6 +10,8 @@ import { rehypeLazyImages } from "./src/plugins/rehype-lazy-images.mjs";
 import { rehypeAdSlots } from "./src/plugins/rehype-ad-slots.mjs";
 import { rehypeDropQuickAnswer } from "./src/plugins/rehype-drop-quick-answer.mjs";
 import { imageTodoInventory } from "./src/integrations/image-todo-inventory.mjs";
+import { getAdsensePubId } from "./src/lib/adsense.mjs";
+import { adsenseOutputs } from "./src/integrations/adsense-outputs.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const site = loadSiteConfig(root);
@@ -24,6 +26,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
+    adsenseOutputs({ pubId: getAdsensePubId(site) }),
     imageTodoInventory({
       root,
       show: site.showTodoPlaceholders !== false,
@@ -36,7 +39,7 @@ export default defineConfig({
       [rehypeImageTodo, { show: site.showTodoPlaceholders !== false }],
       rehypeWrapTables,
       rehypeLazyImages,
-      rehypeAdSlots,
+      [rehypeAdSlots, { pubId: getAdsensePubId(site) }],
     ],
   },
 });

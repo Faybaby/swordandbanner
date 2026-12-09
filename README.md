@@ -21,3 +21,23 @@ npm run preview
 ## Deploy
 
 Upload `dist/` to Cloudflare Pages, Vercel, or any static host. `_headers` is included for caching.
+
+## AdSense ad slots
+
+Slots are controlled by the `ADSENSE_PUB_ID` environment variable (or `"adsensePubId"` in `site.config.json`).
+
+- **Empty (default, before approval):** each slot outputs only an HTML comment such as `<!-- Ad Slot: article-after-faq -->`. Nothing is rendered and no height is reserved.
+- **Set to `ca-pub-XXXXXXXXXXXXXXXX`:** each slot renders an AdSense `<ins class="adsbygoogle">` unit inside a wrapper with a fixed `min-height` (280px in content, 250px in the sidebar) to limit CLS, the AdSense loader is added to `<head>`, and `ads.txt` is written to `dist/`.
+
+Slot positions:
+
+| Page | Slot name | Position |
+|---|---|---|
+| Home | `home-after-tool` | Directly below the wage planner |
+| Home | `home-after-starter-guides` | Below the Starter Guides grid, above the footer |
+| Guide (standard) | `article-after-hero-image` | Below Quick Answer and the first image |
+| Guide (standard) | `article-after-faq` | After the FAQ section, before the in-body Related Guides |
+| Guide (standard) | `article-sidebar-below-toc` | Below the "On this page" card, inside the sticky sidebar |
+| Reading mode `/read/` | none | All slots removed at build time |
+
+Example: `ADSENSE_PUB_ID=ca-pub-XXXXXXXXXXXXXXXX npm run build`

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import GuideCard from "../components/GuideCard.astro";
+import AdSlot from "../components/AdSlot.astro";
 import { siteConfig, sitePath } from "../lib/config";
 import {
   categoryOf,
@@ -46,7 +47,6 @@ const published = guide.data.published_at
       : String(guide.data.published_at).slice(0, 10))
   : guideDate(guide);
 const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
-const adSlot = "<!-- Ad Slot -->";
 const toc = extractToc(markdown);
 const steps = extractSteps(markdown).map((step) => ({
   ...step,
@@ -114,7 +114,6 @@ const jsonLd = articleGraph({
           <p class="kicker">Quick Answer</p>
           <p set:html={inlineMarkdownToHtml(quickAnswer)} />
         </aside>
-        <Fragment set:html={adSlot} />
 
         {
           toc.length > 0 && (
@@ -146,6 +145,8 @@ const jsonLd = articleGraph({
             </figure>
           )
         }
+
+        <AdSlot name="article-after-hero-image" />
 
         <div class="prose prose-theme max-w-3xl">
           <slot />
@@ -187,7 +188,6 @@ const jsonLd = articleGraph({
 
       <aside class="lg:pt-28">
         <div class="toc-sticky space-y-4">
-          <Fragment set:html={adSlot} />
           {
             toc.length > 0 && (
               <nav class="toc hidden lg:block" aria-label="On this page">
@@ -202,6 +202,7 @@ const jsonLd = articleGraph({
               </nav>
             )
           }
+          <AdSlot name="article-sidebar-below-toc" />
         </div>
       </aside>
     </div>

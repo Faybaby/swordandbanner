@@ -1,4 +1,5 @@
 ---
+import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
 
 const presets = mixedData.presets;
@@ -219,7 +220,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <p class="mt-1">{notice}</p>
         <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier. Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Food days = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
       </div>
-      <!-- Ad Slot -->
+      <AdSlot name="home-after-tool" />
     </div>
   </div>
 </section>

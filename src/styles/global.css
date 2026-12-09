@@ -3073,3 +3073,23 @@ html[data-theme="light"] .reading-pager-link:hover {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
+
+/* AdSense slots: rendered only when ADSENSE_PUB_ID is set. Fixed min-height locks CLS. */
+.ad-slot {
+  display: block;
+  width: 100%;
+  min-height: var(--ad-min-h, 280px);
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+.prose .ad-slot {
+  margin: 2rem 0;
+}
+.toc-sticky .ad-slot-sidebar {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .ad-slot {
+    min-height: var(--ad-min-h-mobile, 250px);
+  }
+}

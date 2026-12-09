@@ -1,4 +1,5 @@
 ---
+import AdSlot from "../components/AdSlot.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideCard from "../components/GuideCard.astro";
 import MixedTool from "../components/MixedTool.astro";
@@ -120,6 +121,7 @@ const catIcons: Record<string, string> = {
             )
           }
         </section>
+        <AdSlot name="home-after-starter-guides" />
       </div>
     </>
   ) : (
