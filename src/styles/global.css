@@ -3220,3 +3220,11 @@ html[data-theme="light"] .reading-pager-link:hover {
     display: inline-block;
   }
 }
+
+.reading-slug-anchor {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  scroll-margin-top: 4rem;
+}

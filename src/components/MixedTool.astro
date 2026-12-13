@@ -555,7 +555,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
             tier3_count: els.tiers[2].value,
             tier4_count: els.tiers[3].value,
             tier5_count: els.tiers[4].value,
-            pay_level_mult: els.payMult.value,
+            pay_level_mult: storedPayMult(),
             wage_buff_percent: els.wageBuff.value,
             reserve_days: els.reserveDays.value,
             planned_one_time_costs: els.plannedCosts.value,
@@ -572,6 +572,14 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       if (saved) {
         applyValues(saved, saved.mode);
         if (saved.preset_id) setCurrentPreset(saved.preset_id);
+        const savedMult = Number(saved.pay_level_mult);
+        const multRule = fieldRules.pay_level_mult;
+        if (String(saved.pay_level_mult ?? "").trim() !== "" && (!Number.isFinite(savedMult) || savedMult < multRule.min || savedMult > multRule.max)) {
+          els.payMult.value = String(multRule.blank);
+          lastValidMult = Number(multRule.blank) || 1;
+        } else if (Number.isFinite(savedMult)) {
+          lastValidMult = savedMult;
+        }
         restored = true;
       }
     } catch (_) {}
@@ -637,6 +645,14 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       );
       render();
     });
+    function storedPayMult() {
+      const rule = fieldRules.pay_level_mult;
+      if (isBlank(els.payMult)) return els.payMult.value;
+      const typed = Number(els.payMult.value);
+      if (!Number.isFinite(typed) || typed < rule.min || typed > rule.max) return String(lastValidMult);
+      return els.payMult.value;
+    }
+
     function editAndRender() {
       persistEnabled = true;
       render();
@@ -645,6 +661,16 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       el.addEventListener("input", editAndRender);
       el.addEventListener("change", editAndRender);
     });
+    els.payMult?.addEventListener("blur", () => {
+      const rule = fieldRules.pay_level_mult;
+      if (isBlank(els.payMult)) return;
+      const typed = Number(els.payMult.value);
+      if (!Number.isFinite(typed) || typed < rule.min || typed > rule.max) {
+        els.payMult.value = String(lastValidMult);
+        render();
+      }
+    });
+
     syncMode();
     render();
 

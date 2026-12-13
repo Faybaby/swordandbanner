@@ -38,8 +38,7 @@ const adsOn = adsensePubId.length > 0;
   <h2>Information this site processes</h2>
   <ul>
     <li>
-      <strong>Pages you request.</strong> The host that serves the static files (for example Cloudflare,
-      Vercel, or an Nginx server) may log IP address, user agent, and the URL you requested in order to
+      <strong>Pages you request.</strong> Pages served through Cloudflare's network may log IP address, user agent, and the URL you requested in order to
       operate and secure the site.
     </li>
     <li>
@@ -98,7 +97,7 @@ const adsOn = adsensePubId.length > 0;
       </p>
     ) : (
       <p>
-        This deployment does not load Google Analytics. The configuration file has an empty measurement ID.
+        This deployment does not load Google Analytics.
         If the operator later adds a GA4 ID, the site will load Google’s tag, which may set cookies and
         receive pages viewed, approximate location, and device information under
         <a href="https://policies.google.com/privacy"> Google’s privacy policy</a>.

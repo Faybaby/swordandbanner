@@ -83,6 +83,7 @@ const jsonLd = pageSchema({
               data-canonical={absoluteUrl(guideUrl)}
               data-read-index={index}
             >
+              <span id={leaf} class="reading-slug-anchor" aria-hidden="true"></span>
               <p class="reading-progress">Guide {num} of {String(rendered.length).padStart(2, "0")}</p>
               <h1>{guide.data.title}</h1>
               <aside class="quick-answer" aria-label="Quick answer">
@@ -145,6 +146,7 @@ const jsonLd = pageSchema({
           if (el === section) return;
           var oldId = el.id;
           if (!oldId || oldId.indexOf(prefix) === 0) return;
+          if (el.classList && el.classList.contains("reading-slug-anchor")) return;
           el.id = prefix + oldId;
         });
         section.querySelectorAll('a[href^="#"]').forEach(function (link) {
