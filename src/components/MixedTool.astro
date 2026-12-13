@@ -10,6 +10,17 @@ const notice = mixedData.notice;
 const wages = formulas.human_tier_wages;
 const rosterPreset = presets.find((p) => p.mode === "tier_estimate") ?? presets[0];
 const roster = rosterPreset.values as Record<string, number | boolean>;
+const fieldRules = {
+  tier_count: { min: 0, step: 1, integer: true, blank: 0 },
+  pay_level_mult: { min: 0.1, max: 3, step: 0.05, integer: false, blank: 1 },
+  wage_buff_percent: { min: 0, max: 50, step: 1, integer: true, blank: 0 },
+  daily_pay: { min: 0, step: 0.01, integer: false, blank: 0 },
+  troop_count: { min: 0, step: 1, integer: true, blank: 0 },
+  current_silver: { min: 0, step: 1, integer: true, blank: 0 },
+  reserve_days: { min: 1, step: 1, integer: true, blank: "preset" },
+  planned_one_time_costs: { min: 0, step: 1, integer: true, blank: 0 },
+  food_units: { min: 0, step: 1, integer: true, blank: 0 },
+};
 const tierIcons = ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5 14.5 5.2v4.2c0 3.2-2.2 5.4-5.5 6.6-3.3-1.2-5.5-3.4-5.5-6.6V5.2Z\"/><path d=\"M15.5 21 21 15.5\"/><path d=\"M14.3 17.6l2.6 2.6\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21 17 7\"/><path d=\"M16.2 2.6c3 .6 4.8 2.6 5.2 5.6l-5 .9-1.6-1.6Z\"/><path d=\"M7.4 15.8l2.4 2.2\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4.5h9v6c0 3.4-1.8 5.8-4.5 7.3C4.8 16.3 3 13.9 3 10.5Z\"/><path d=\"M21 3v13\"/><path d=\"M18.2 13.2h5.6\"/><path d=\"M21 16v4.5\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 4h9.5v6.6c0 3.6-1.9 6.2-4.75 7.8C4.4 16.8 2.5 14.2 2.5 10.6Z\"/><path d=\"M7.25 4v14.4\"/><path d=\"M18.5 3v18.5\"/><path d=\"M18.5 5.2c2.8.2 4.4 1.6 4.8 4-1.3 1.2-3 1.7-4.8 1.5\"/><path d=\"M18.5 5.2c-1.6.2-2.6 1-3.2 2.4 1 1 2 1.5 3.2 1.6\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 1.8c2.4.2 4.2 1.4 5 3.6\"/><path d=\"M5.5 10.2C5.5 6.4 8.3 4.2 12 4.2s6.5 2.2 6.5 6v5c0 3.4-2.6 6-6.5 7.1-3.9-1.1-6.5-3.7-6.5-7.1Z\"/><path d=\"M5.8 11.6h12.4\"/><path d=\"M12 11.6v5.4\"/><path d=\"M8.4 14.6h1.6M14 14.6h1.6\"/></svg>"];
 const resIcons = {"coin": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.2\"/><circle cx=\"12\" cy=\"12\" r=\"5.4\" stroke-width=\"1.2\"/><path d=\"M12 8.4v7.2M10.3 10c.4-.6 1-1 1.7-1 1 0 1.7.6 1.7 1.4 0 1.7-3.4 1.2-3.4 3 0 .9.8 1.5 1.7 1.5.8 0 1.4-.3 1.8-.9\"/></svg>", "wheat": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21V8\"/><path d=\"M12 8c0-2.5.8-4.4 2.2-5.5C15.3 4 15.6 6.3 14.2 8.6\"/><path d=\"M12 8c0-2.5-.8-4.4-2.2-5.5C8.7 4 8.4 6.3 9.8 8.6\"/><path d=\"M12 13c2.4-.2 4-1.3 4.8-3.2-2.4-.6-4.2.4-4.8 3.2Z\"/><path d=\"M12 13c-2.4-.2-4-1.3-4.8-3.2 2.4-.6 4.2.4 4.8 3.2Z\"/><path d=\"M12 17.6c2.4-.2 4-1.3 4.8-3.2-2.4-.6-4.2.4-4.8 3.2Z\"/><path d=\"M12 17.6c-2.4-.2-4-1.3-4.8-3.2 2.4-.6 4.2.4 4.8 3.2Z\"/></svg>", "banner": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 21V3.5\"/><path d=\"M6 4.5h12.5l-2.6 4 2.6 4H6\"/></svg>", "coins": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6.5\" rx=\"7\" ry=\"3\"/><path d=\"M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"/><path d=\"M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"/></svg>", "hourglass": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 3.5h11M6.5 20.5h11\"/><path d=\"M8 3.5v3.2c0 2 4 3.6 4 5.3 0-1.7 4-3.3 4-5.3V3.5\"/><path d=\"M8 20.5v-3.2c0-2 4-3.6 4-5.3 0 1.7 4 3.3 4 5.3v3.2\"/></svg>", "pouch": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5h6l-1 3h-4Z\"/><path d=\"M10 6.5c-3.5 2-5.5 5.4-5.5 8.8 0 3.2 3.2 5.2 7.5 5.2s7.5-2 7.5-5.2c0-3.4-2-6.8-5.5-8.8\"/><path d=\"M10.2 14.2h3.6\"/></svg>", "chest": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10.5C3.5 7.2 7.3 5 12 5s8.5 2.2 8.5 5.5V19h-17Z\"/><path d=\"M3.5 11.5h17\"/><path d=\"M10.5 11.5v3h3v-3\"/></svg>"};
 const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] ?? 0));
@@ -71,8 +82,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
                   <button type="button" class="step-btn" data-step="-1" data-step-for={`tier${i + 1}`} aria-label={`Remove one Human Tier ${i + 1} soldier`}>−</button>
                   <input
                     type="number"
-                    min="0"
-                    step="1"
+                    min={fieldRules.tier_count.min}
+                    step={fieldRules.tier_count.step}
                     inputmode="numeric"
                     value={tierDefaults[i]}
                     aria-labelledby={`tier-${i + 1}-label`}
@@ -97,11 +108,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           <div class="field-grid mt-2">
             <label>
               Pay-level multiplier (default 1.0)
-              <input name="pay_level_mult" type="number" min="0.1" max="3" step="0.05" value="1" data-pay-mult />
+              <input name="pay_level_mult" type="number" min={fieldRules.pay_level_mult.min} max={fieldRules.pay_level_mult.max} step={fieldRules.pay_level_mult.step} value="1" data-pay-mult />
             </label>
             <label>
               Wage buff percent (optional)
-              <input name="wage_buff_percent" type="number" min="0" max="50" step="1" value="0" data-wage-buff />
+              <input name="wage_buff_percent" type="number" min={fieldRules.wage_buff_percent.min} max={fieldRules.wage_buff_percent.max} step={fieldRules.wage_buff_percent.step} value="0" data-wage-buff />
             </label>
           </div>
           <p class="mt-2 text-xs text-[var(--text-muted)]">Half / generous pay-level multipliers and Campaign Goal wage buffs are not verified. Leave the multiplier at 1.0 and the buff at 0 unless you measured your own HUD Pay/d ratio.</p>
@@ -112,11 +123,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <div class="field-grid">
           <label>
             HUD Pay / day (top-bar Pay: X/d)
-            <input name="daily_pay" type="number" min="0" step="0.01" value="18" data-daily-pay />
+            <input name="daily_pay" type="number" min={fieldRules.daily_pay.min} step={fieldRules.daily_pay.step} value="18" data-daily-pay />
           </label>
           <label>
             Troop count (for food days)
-            <input name="troop_count" type="number" min="0" step="1" value="15" data-troop-count />
+            <input name="troop_count" type="number" min={fieldRules.troop_count.min} step={fieldRules.troop_count.step} value="15" data-troop-count />
           </label>
         </div>
         <p class="mt-2 text-xs text-[var(--text-muted)]">Use the live top-bar <strong>Pay: X/d</strong> for a warband already on the map.</p>
@@ -125,12 +136,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div class="field-grid shared-fields">
         <label>
           <span class="label-line"><span class="field-icon" set:html={resIcons.coin} />Current Silver</span>
-          <input name="current_silver" type="number" min="0" step="1" value={Number(roster.current_silver ?? 0)} data-current-silver />
+          <input name="current_silver" type="number" min={fieldRules.current_silver.min} step={fieldRules.current_silver.step} value={Number(roster.current_silver ?? 0)} data-current-silver />
         </label>
         <div class="field-block">
           <label>
             Reserve days
-            <input name="reserve_days" type="number" min="1" step="1" value={Number(roster.reserve_days ?? 5)} data-reserve-days />
+            <input name="reserve_days" type="number" min={fieldRules.reserve_days.min} step={fieldRules.reserve_days.step} value={Number(roster.reserve_days ?? 5)} data-reserve-days />
           </label>
           <div class="chip-row" data-reserve-presets>
             {
@@ -143,11 +154,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <label>
           Planned one-time costs
           <span class="field-hint">recruits, food, engines</span>
-          <input name="planned_costs" type="number" min="0" step="1" value={Number(roster.planned_one_time_costs ?? 0)} data-planned-costs />
+          <input name="planned_costs" type="number" min={fieldRules.planned_one_time_costs.min} step={fieldRules.planned_one_time_costs.step} value={Number(roster.planned_one_time_costs ?? 0)} data-planned-costs />
         </label>
         <label>
           <span class="label-line"><span class="field-icon" set:html={resIcons.wheat} />Food units in stock</span>
-          <input name="food_units" type="number" min="0" step="1" value={Number(roster.food_units ?? 0)} data-food-units />
+          <input name="food_units" type="number" min={fieldRules.food_units.min} step={fieldRules.food_units.step} value={Number(roster.food_units ?? 0)} data-food-units />
         </label>
       </div>
 
@@ -159,6 +170,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         Related guide: <a class="inline-link" href={sitePath("/guides/cohesion-food-desertion/")}>food, cohesion, and desertion</a>
       </p>
 
+      <p class="field-hint" data-input-rules hidden></p>
       <div class="preset-row">
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Preset: {presets[0].label}</button>
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Preset: {presets[1].label}</button>
@@ -225,7 +237,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div class="tool-notice">
         <p class="kicker">Transparent Data Notice</p>
         <p class="mt-1">{notice}</p>
-        <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier. Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Food days = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
+        <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Food days = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
       </div>
       <AdSlot name="home-after-tool" />
     </div>
@@ -272,7 +284,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
   </div>
 </section>
 
-<script is:inline define:vars={{ presets, formulas, defaultMode: "tier_estimate" }}>
+<script is:inline define:vars={{ presets, formulas, fieldRules, defaultMode: "tier_estimate" }}>
   (() => {
     const root = document.querySelector("[data-payroll-calculator]");
     if (!root) return;
@@ -301,13 +313,53 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     };
     const q = (sel) => root.querySelector(sel);
 
+    // Blank reserve days restore the current preset's default (siege 15; early warband 5).
+    let currentPresetId = defaultPreset?.id || "siege-prep";
+    let reserveBlankFallback = Number(defaultPreset?.values?.reserve_days) || 15;
+    let lastValidMult = Number(fieldRules.pay_level_mult.blank) || 1;
+    let persistEnabled = true;
+
+    function presetReserve(id) {
+      const preset = byId[id] || defaultPreset;
+      const days = Number(preset?.values?.reserve_days);
+      return Number.isFinite(days) && days >= 1 ? days : 15;
+    }
+
+    function setCurrentPreset(id) {
+      if (!id || !byId[id]) return;
+      currentPresetId = id;
+      reserveBlankFallback = presetReserve(id);
+    }
+    const earlyPreset = byId["early-warband"];
+    const hudDefaults = {
+      daily_pay: earlyPreset?.values?.daily_pay ?? 18,
+      troop_count: earlyPreset?.values?.troop_count ?? 15,
+    };
+
+    function isBlank(el) {
+      return el == null || String(el.value ?? "").trim() === "";
+    }
+
     function num(el, fallback = 0) {
-      const v = Number(el?.value);
+      if (isBlank(el)) return fallback;
+      const v = Number(el.value);
       return Number.isFinite(v) ? v : fallback;
     }
 
     function fmt(n, digits = 2) {
       return Number(n).toLocaleString("en-US", { maximumFractionDigits: digits });
+    }
+
+    function setRulesHint(messages) {
+      const el = q("[data-input-rules]");
+      if (!el) return;
+      if (!messages.length) {
+        el.hidden = true;
+        el.textContent = "";
+        return;
+      }
+      el.hidden = false;
+      el.textContent = messages.join(" ");
     }
 
     function syncMode() {
@@ -339,31 +391,76 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       if (values.late_wages != null) els.lateWages.checked = Boolean(values.late_wages);
     }
 
+    function readBounded(el, rule, blankValue, hints, label) {
+      if (isBlank(el)) return blankValue;
+      let v = Number(el.value);
+      if (!Number.isFinite(v)) return blankValue;
+      if (rule.integer) v = Math.floor(v);
+      let next = v;
+      if (rule.min != null) next = Math.max(rule.min, next);
+      if (rule.max != null) next = Math.min(rule.max, next);
+      if (next !== Number(el.value) || (rule.integer && Number(el.value) !== Math.floor(Number(el.value)))) {
+        if (rule.max != null) hints.push(`${label} is limited to ${rule.min}–${rule.max}.`);
+        else hints.push(`${label} must be a whole number of at least ${rule.min}.`);
+      }
+      return next;
+    }
+
     function compute() {
       const mode = modeEl.value;
       let dailyPay = 0;
       let troopCount = 0;
-      const currentSilver = Math.max(0, num(els.currentSilver));
-      const counts = els.tiers.map((el) => Math.max(0, Math.floor(num(el))));
+      const hints = [];
+      const currentSilver = readBounded(els.currentSilver, fieldRules.current_silver, fieldRules.current_silver.blank, hints, "Current Silver");
+      const counts = els.tiers.map((el) => readBounded(el, fieldRules.tier_count, fieldRules.tier_count.blank, hints, "Tier count"));
       const subs = counts.map((c, i) => c * wages[i]);
       const rosterBase = subs.reduce((a, b) => a + b, 0);
       const rosterCount = counts.reduce((a, b) => a + b, 0);
-      const mult = Math.max(0.1, num(els.payMult, 1));
-      const buff = Math.max(0, Math.min(50, num(els.wageBuff))) / 100;
+
+      // Pay-level multiplier: blank → 1.0. Outside 0.1–3, keep the last valid value and hint.
+      const multRule = fieldRules.pay_level_mult;
+      let mult = lastValidMult;
+      if (isBlank(els.payMult)) {
+        mult = multRule.blank;
+        lastValidMult = mult;
+      } else {
+        const typed = Number(els.payMult.value);
+        if (!Number.isFinite(typed) || typed < multRule.min || typed > multRule.max) {
+          mult = lastValidMult;
+          hints.push(`Pay-level multiplier is limited to ${multRule.min}–${multRule.max}.`);
+        } else {
+          mult = typed;
+          lastValidMult = typed;
+        }
+      }
+
+      const buffPct = readBounded(els.wageBuff, fieldRules.wage_buff_percent, fieldRules.wage_buff_percent.blank, hints, "Wage buff percent");
+      const buff = buffPct / 100;
+
       if (mode === "hud_daily_pay") {
-        dailyPay = Math.max(0, num(els.dailyPay));
-        troopCount = Math.max(0, num(els.troopCount));
+        dailyPay = readBounded(els.dailyPay, fieldRules.daily_pay, fieldRules.daily_pay.blank, hints, "HUD Pay / day");
+        troopCount = readBounded(els.troopCount, fieldRules.troop_count, fieldRules.troop_count.blank, hints, "Troop count");
       } else {
         dailyPay = rosterBase * mult * (1 - buff);
         troopCount = rosterCount;
       }
-      const reserveDays = Math.max(1, num(els.reserveDays, 5));
-      const planned = Math.max(0, num(els.plannedCosts));
-      const foodUnits = Math.max(0, num(els.foodUnits));
+
+      // Reserve days: blank → current preset default, never a silent drop to 1.
+      let reserveDays;
+      if (isBlank(els.reserveDays)) {
+        reserveDays = Math.max(fieldRules.reserve_days.min, reserveBlankFallback);
+        hints.push(`Blank reserve days use the current preset default (${reserveDays}).`);
+      } else {
+        reserveDays = readBounded(els.reserveDays, fieldRules.reserve_days, reserveBlankFallback, hints, "Reserve days");
+      }
+
+      const planned = readBounded(els.plannedCosts, fieldRules.planned_one_time_costs, fieldRules.planned_one_time_costs.blank, hints, "Planned one-time costs");
+      const foodUnits = readBounded(els.foodUnits, fieldRules.food_units, fieldRules.food_units.blank, hints, "Food units");
       const payrollReserve = dailyPay * reserveDays;
       const spendable = currentSilver - payrollReserve - planned;
       const daysAffordable = dailyPay > 0 ? Math.floor(currentSilver / dailyPay) : null;
       const foodDays = troopCount > 0 ? Math.floor((foodUnits * menFed) / troopCount) : null;
+      setRulesHint(hints);
       return { mode, dailyPay, troopCount, currentSilver, reserveDays, planned, payrollReserve, spendable, daysAffordable, foodDays, counts, subs, rosterBase, rosterCount, mult, buff };
     }
 
@@ -443,10 +540,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-reserve-preset")) === r.reserveDays));
       });
 
+      if (!persistEnabled) return;
       try {
         localStorage.setItem(
           key,
           JSON.stringify({
+            preset_id: currentPresetId,
             mode: modeEl.value,
             current_silver: els.currentSilver.value,
             daily_pay: els.dailyPay.value,
@@ -472,10 +571,14 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       const saved = JSON.parse(localStorage.getItem(key) || "null");
       if (saved) {
         applyValues(saved, saved.mode);
+        if (saved.preset_id) setCurrentPreset(saved.preset_id);
         restored = true;
       }
     } catch (_) {}
-    if (!restored) applyValues(defaultPreset.values, defaultMode);
+    if (!restored) {
+      applyValues({ ...hudDefaults, ...(defaultPreset.values || {}) }, defaultMode);
+      persistEnabled = false;
+    }
 
     root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -490,6 +593,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         if (!input) return;
         const next = Math.max(0, Math.floor(num(input)) + Number(btn.getAttribute("data-step")));
         input.value = String(next);
+        persistEnabled = true;
         render();
       });
     });
@@ -497,13 +601,16 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       btn.addEventListener("click", () => {
         const preset = byId[btn.getAttribute("data-preset")];
         if (!preset) return;
+        setCurrentPreset(preset.id);
         applyValues(preset.values, preset.mode);
+        persistEnabled = true;
         render();
       });
     });
     root.querySelectorAll("[data-reserve-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         els.reserveDays.value = btn.getAttribute("data-reserve-preset");
+        persistEnabled = true;
         render();
       });
     });
@@ -511,12 +618,32 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       try {
         localStorage.removeItem(key);
       } catch (_) {}
-      applyValues(defaultPreset.values, defaultMode);
+      persistEnabled = false;
+      setCurrentPreset(defaultPreset?.id);
+      lastValidMult = Number(fieldRules.pay_level_mult.blank) || 1;
+      // Restore every field for both modes: HUD defaults + default (siege) tier/shared values.
+      applyValues(
+        {
+          ...hudDefaults,
+          ...(earlyPreset?.values || {}),
+          ...(defaultPreset?.values || {}),
+          pay_level_mult: defaultPreset?.values?.pay_level_mult ?? 1,
+          wage_buff_percent: defaultPreset?.values?.wage_buff_percent ?? 0,
+          late_wages: false,
+          daily_pay: hudDefaults.daily_pay,
+          troop_count: hudDefaults.troop_count,
+        },
+        defaultMode,
+      );
       render();
     });
+    function editAndRender() {
+      persistEnabled = true;
+      render();
+    }
     root.querySelectorAll("input, select").forEach((el) => {
-      el.addEventListener("input", render);
-      el.addEventListener("change", render);
+      el.addEventListener("input", editAndRender);
+      el.addEventListener("change", editAndRender);
     });
     syncMode();
     render();

@@ -1,6 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-import { affiliationLine, contactEmail, siteConfig } from "../lib/config";
+import { affiliationLine, contactEmail, siteConfig, studioAttribution } from "../lib/config";
 
 const title = "Terms of Use and DMCA";
 const description = `Terms of use, trademark notice, and DMCA procedure for ${siteConfig.siteName}.`;
@@ -18,7 +18,7 @@ const email = contactEmail();
   <p>
     {siteConfig.siteName} is an unofficial fan-made guide site for {siteConfig.gameName}. {affiliationLine()}
     Game names, ship names, and interface labels are used so players can follow a route. That use is not a
-    claim of ownership and it is not an endorsement by {siteConfig.developer} or {siteConfig.publisher}.
+    claim of ownership and it is not an endorsement by {studioAttribution()}.
   </p>
 
   <h2>Guides are information, not a promise</h2>

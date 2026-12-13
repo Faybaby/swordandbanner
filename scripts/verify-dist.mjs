@@ -297,12 +297,24 @@ for (const html of [sampleHtml, home]) {
   }
 }
 
-if (site.showTodoPlaceholders) {
-  const withTodo = articles.find((article) => article.body.includes("[IMAGE_TODO:"));
-  if (withTodo) {
-    const html = read(`${withTodo.slug.replace(/^\/+|\/$/g, "")}/index.html`);
-    if (html && !html.includes("image-todo")) fail("IMAGE_TODO was not rendered as a tip box");
-    if (html && html.includes("[IMAGE_TODO:")) fail("raw IMAGE_TODO marker leaked into HTML");
+// Production builds must not publish screenshot placeholders.
+{
+  const htmlFiles = walk(dist).filter((file) => file.endsWith(".html"));
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    const rel = path.relative(dist, file);
+    if (html.includes("Screenshot placeholder")) {
+      fail(`public HTML contains Screenshot placeholder: ${rel}`);
+    }
+    if (html.includes("image-todo")) {
+      fail(`public HTML contains image-todo placeholder class: ${rel}`);
+    }
+    if (html.includes("[IMAGE_TODO")) {
+      fail(`raw IMAGE_TODO marker leaked into HTML: ${rel}`);
+    }
+    if (html.includes("截图库")) {
+      fail(`public HTML contains screenshot-library todo copy: ${rel}`);
+    }
   }
 }
 
@@ -352,6 +364,19 @@ if (!subdir && redirects) {
   }
   if (!redirects.includes("/library/guides/demo-vs-full-game/index.html")) {
     fail("_redirects missing demo-vs-full-game compatibility redirect");
+  }
+}
+
+if (!toolMode) {
+  const readHtml = read("read/index.html");
+  if (readHtml) {
+    const ids = [...readHtml.matchAll(/\sid=["']([^"']+)["']/gi)].map((m) => m[1]);
+    const seen = new Map();
+    for (const id of ids) {
+      seen.set(id, (seen.get(id) || 0) + 1);
+    }
+    const dupes = [...seen.entries()].filter(([, n]) => n > 1).map(([id, n]) => `${id}×${n}`);
+    if (dupes.length) fail(`read/index.html has duplicate ids: ${dupes.slice(0, 8).join(", ")}`);
   }
 }
 

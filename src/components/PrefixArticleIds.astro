@@ -1,0 +1,30 @@
+---
+/**
+ * Build-time unique heading ids for reading mode: prefix every id in the slot
+ * HTML and rewrite in-slot fragment links to match.
+ */
+interface Props {
+  prefix: string;
+}
+
+const { prefix } = Astro.props;
+let html = await Astro.slots.render("default");
+
+html = html.replace(/\sid=(["'])([^"']+)\1/gi, (full, quote, id) => {
+  if (!id || id.startsWith(prefix)) return full;
+  return ` id=${quote}${prefix}${id}${quote}`;
+});
+
+const prefixedIds = new Set(
+  [...html.matchAll(/\sid=(["'])([^"']+)\1/gi)].map((m) => m[2]),
+);
+
+html = html.replace(/\shref=(["'])#([^"']+)\1/gi, (full, quote, id) => {
+  if (!id || id.startsWith(prefix) || id.startsWith("article-")) return full;
+  const next = `${prefix}${id}`;
+  if (!prefixedIds.has(next)) return full;
+  return ` href=${quote}#${next}${quote}`;
+});
+---
+
+<Fragment set:html={html} />

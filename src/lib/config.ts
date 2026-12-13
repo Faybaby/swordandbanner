@@ -113,10 +113,14 @@ export function categoryByKey(key: string): Category | undefined {
   return siteConfig.categories.find((category) => category.id === key || category.slug === key);
 }
 
-export function affiliationLine(): string {
+/** Studio name(s) with developer/publisher deduped. */
+export function studioAttribution(separator = " or "): string {
   const { developer, publisher } = siteConfig;
-  const owners = developer === publisher ? developer : `${developer} or ${publisher}`;
-  return `Not affiliated with ${owners}. All game trademarks belong to their respective owners.`;
+  return developer === publisher ? developer : `${developer}${separator}${publisher}`;
+}
+
+export function affiliationLine(): string {
+  return `Not affiliated with ${studioAttribution()}. All game trademarks belong to their respective owners.`;
 }
 
 export function contactEmail(): string {

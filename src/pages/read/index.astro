@@ -12,6 +12,7 @@ import {
 } from "../../lib/guides";
 import { firstParagraph, inlineMarkdownToHtml } from "../../lib/markdown";
 import { pageSchema } from "../../lib/schema";
+import PrefixArticleIds from "../../components/PrefixArticleIds.astro";
 
 const ordered = await guidesInContentOrder();
 const rendered = [];
@@ -92,7 +93,9 @@ const jsonLd = pageSchema({
                 Updated {formatGuideDate(guide)} · {guide.data.game_version}
               </p>
               <div class="prose prose-theme">
-                <Content />
+                <PrefixArticleIds prefix={`article-${num}-`}>
+                  <Content />
+                </PrefixArticleIds>
               </div>
 
               <nav class="reading-pager" aria-label="Previous and next guide">
