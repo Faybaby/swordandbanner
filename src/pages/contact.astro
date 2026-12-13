@@ -11,7 +11,7 @@ const email = contactEmail();
   <h1>Contact</h1>
   <p>
     {siteConfig.siteName} is a static site, so there is no account inbox on the server. Email is the
-    contact channel: <a href={`mailto:${email}`}>{email}</a>.
+    contact channel: <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>.
   </p>
   <p>
     We read mail for this domain when a mailbox is actually attached to it. Until then, the address

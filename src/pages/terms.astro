@@ -11,8 +11,7 @@ const email = contactEmail();
   <h1>Terms of Use and DMCA</h1>
   <p>
     These terms cover your use of {siteConfig.siteName} at {siteConfig.domain}. By using the site you agree
-    to them. They are a working template for an independent fan site and are not legal advice. Last updated
-    December 8, 2026.
+    to them. Last updated December 13, 2026.
   </p>
 
   <h2>The site is unofficial</h2>
@@ -62,7 +61,7 @@ const email = contactEmail();
   <h2>DMCA notices</h2>
   <p>
     If you are a copyright owner, or an agent for one, and you believe material on this site infringes
-    your copyright, send a notice to <a href={`mailto:${email}`}>{email}</a>. A complete notice includes:
+    your copyright, send a notice to <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>. A complete notice includes:
   </p>
   <ol>
     <li>Your physical or electronic signature.</li>
@@ -80,7 +79,7 @@ const email = contactEmail();
   <h2>Counter-notice</h2>
   <p>
     If your material was removed and you believe that was a mistake, you may send a counter-notice to
-    {email}. Include your signature, the URL that was removed, a statement under penalty of perjury that
+    {email.split("@")[0]}@<wbr />{email.split("@")[1]}. Include your signature, the URL that was removed, a statement under penalty of perjury that
     you believe the material was removed by mistake or misidentification, your name and contact details,
     and a statement that you consent to the jurisdiction of the federal court for your district (or, if
     you are outside the United States, for any district where the host may be found) and that you will
@@ -94,7 +93,7 @@ const email = contactEmail();
   <h2>Changes and contact</h2>
   <p>
     Updated terms replace the previous version when they are posted here. Questions about these terms or
-    a copyright notice go to <a href={`mailto:${email}`}>{email}</a>. See also the
+    a copyright notice go to <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>. See also the
     <a href="/privacy/">privacy policy</a> and the <a href="/contact/">contact page</a>.
   </p>
 </PageLayout>

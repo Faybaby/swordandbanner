@@ -1,6 +1,7 @@
 ---
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
+import { sitePath } from "../lib/config";
 
 const presets = mixedData.presets;
 const ledger = mixedData.ledger.slice(0, 10);
@@ -154,12 +155,18 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <input type="checkbox" data-late-wages />
         <span>Late wages or cohesion already at risk (show desertion warning)</span>
       </label>
+      <p class="tool-guide-link">
+        Related guide: <a class="inline-link" href={sitePath("/guides/cohesion-food-desertion/")}>food, cohesion, and desertion</a>
+      </p>
 
       <div class="preset-row">
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Preset: {presets[0].label}</button>
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Preset: {presets[1].label}</button>
         <button class="btn btn-secondary btn-sm" type="button" data-reset>Reset</button>
       </div>
+      <p class="tool-guide-link">
+        Related guide: <a class="inline-link" href={sitePath("/guides/siege-prep-engines-costs/")}>siege prep and engine costs</a>
+      </p>
     </div>
 
     <div class="card tool-panel planner-results">

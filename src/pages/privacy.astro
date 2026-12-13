@@ -1,11 +1,14 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
 import { contactEmail, siteConfig } from "../lib/config";
+import { getAdsensePubId } from "../lib/adsense.mjs";
 
 const title = "Privacy Policy";
-const description = `Privacy policy for ${siteConfig.siteName}: cookies, server logs, client-side search, and third-party advertising.`;
+const description = `Privacy policy for ${siteConfig.siteName}: cookies, browser storage, server logs, client-side search, and third-party advertising.`;
 const email = contactEmail();
 const analyticsOn = siteConfig.ga4Id.trim().length > 0;
+const adsensePubId = getAdsensePubId(siteConfig);
+const adsOn = adsensePubId.length > 0;
 ---
 
 <PageLayout title={title} description={description} path="/privacy/">
@@ -13,8 +16,7 @@ const analyticsOn = siteConfig.ga4Id.trim().length > 0;
   <p>
     This policy describes how {siteConfig.siteName} ({siteConfig.domain}) handles information when you read
     guides for {siteConfig.gameName}. The site is a static publication. It does not offer accounts, comments,
-    or a checkout. This policy is a working template for an independent fan site and is not legal advice.
-    Last updated December 8, 2026.
+    or a checkout. Last updated December 13, 2026.
   </p>
 
   {
@@ -30,8 +32,7 @@ const analyticsOn = siteConfig.ga4Id.trim().length > 0;
 
   <h2>Who we are</h2>
   <p>
-    {siteConfig.siteName} is an independent fan publication. It is not {siteConfig.developer} and it is not
-    {siteConfig.publisher}. Privacy questions go to <a href={`mailto:${email}`}>{email}</a>.
+    {siteConfig.siteName} is an independent fan site. It is not affiliated with Bitrot Games. Privacy questions go to <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>.
   </p>
 
   <h2>Information this site processes</h2>
@@ -47,11 +48,35 @@ const analyticsOn = siteConfig.ga4Id.trim().length > 0;
       <code>/search/?q=</code>, the query is part of the address and can appear in host logs.
     </li>
     <li>
-      <strong>Messages you send.</strong> If you email {email}, we receive whatever you put in that message
+      <strong>Messages you send.</strong> If you email {email.split("@")[0]}@<wbr />{email.split("@")[1]}, we receive whatever you put in that message
       and use it to answer corrections, takedown notices, and advertising questions.
     </li>
   </ul>
   <p>We do not ask for Steam passwords, payment cards, or government ID numbers.</p>
+
+  <h2>Browser storage</h2>
+  <p>
+    Some pages keep settings on your device so they survive a refresh. Those values stay in your browser and
+    are not sent to our servers. Clearing this site’s cookies and site data in your browser resets them.
+  </p>
+  <ul>
+    <li>
+      <strong><code>sword-banner-payroll-calc-v2</code></strong> (localStorage). Saves Troop Pay and Payroll
+      Reserve Calculator settings: payroll mode, current Silver, HUD daily pay, Human tier counts, pay-level
+      multiplier, wage buff percent, reserve days, planned one-time costs, food units, and the late-wages
+      warning checkbox. Reset on the calculator deletes this key.
+    </li>
+    <li>
+      <strong><code>sb-theme</code></strong> (localStorage). Saves the Day or Night theme preference. An older
+      key, <code>sb-reading-theme</code>, is still read as a fallback when <code>sb-theme</code> is missing and
+      is rewritten whenever you toggle the theme.
+    </li>
+    <li>
+      <strong><code>sb-reading-from</code></strong> (sessionStorage). Remembers the page you came from before
+      opening reading mode so the back control can return there. It is removed when the tab closes or when
+      you leave reading mode.
+    </li>
+  </ul>
 
   <h2>Cookies</h2>
   <p>
@@ -80,16 +105,33 @@ const analyticsOn = siteConfig.ga4Id.trim().length > 0;
       </p>
     )
   }
+  <p>
+    This deployment does not load Cloudflare Web Analytics. If the operator later enables that beacon, this
+    section will be updated to match the live configuration before that change is treated as active.
+  </p>
 
   <h2>Third-party advertising</h2>
-  <p>
-    Article templates reserve positions for third-party ads, including Google AdSense if the operator is
-    approved. Those positions are HTML comments until an ad script is installed, so this demo does not
-    contact an ad network by itself. When ads are enabled, the advertising partner may use cookies or
-    similar identifiers to measure impressions, limit how often you see an ad, and, where the law allows,
-    personalize ads. Google describes those technologies at
-    <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.
-  </p>
+  {
+    adsOn ? (
+      <p>
+        This deployment loads Google AdSense with publisher ID {adsensePubId}. Ad units may appear on the
+        homepage and on guide pages (not in reading mode). Google may use cookies or similar identifiers to
+        measure impressions, limit how often you see an ad, and, where the law allows, personalize ads.
+        Google describes those technologies at
+        <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.
+      </p>
+    ) : (
+      <p>
+        This deployment does not load an advertising network. Article templates reserve positions for
+        third-party ads, including Google AdSense if the operator is approved, but those positions stay as
+        HTML comments until a publisher ID is configured. No ad script runs and the site does not contact an
+        ad network by itself. When ads are enabled later, the advertising partner may use cookies or similar
+        identifiers to measure impressions, limit how often you see an ad, and, where the law allows,
+        personalize ads. Google describes those technologies at
+        <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.
+      </p>
+    )
+  }
   <p>
     You can manage Google ad personalization at
     <a href="https://adssettings.google.com">adssettings.google.com</a>. Industry opt-out pages include
@@ -108,7 +150,7 @@ const analyticsOn = siteConfig.ga4Id.trim().length > 0;
   <p>
     The site is written for a general game audience. It is not directed at children under 13, and we do
     not knowingly collect personal information from them. If you believe a child sent us personal
-    information, email {email} and we will delete it.
+    information, email {email.split("@")[0]}@<wbr />{email.split("@")[1]} and we will delete it.
   </p>
 
   <h2>Changes</h2>

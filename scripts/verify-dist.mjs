@@ -312,12 +312,69 @@ if (!subdir && site.emitLegalPages) {
     fail("about page must state Unofficial Fan-Made Guide Site");
   }
   if (about && !about.includes("Data verification")) fail("about page must describe data verification");
+  if (about && !toolMode) {
+    if (!about.includes('/#tool') || !about.includes("/guides/")) {
+      fail("about page must link the wage planner and the guides directory");
+    }
+  }
   const privacy = read("privacy/index.html");
   if (privacy && (!/cookie/i.test(privacy) || !/ad/i.test(privacy))) {
     fail("privacy page must cover cookies and third-party ads");
   }
+  if (privacy && /working template/i.test(privacy)) {
+    fail("privacy page still contains working-template disclaimer");
+  }
+  if (privacy && !/Browser storage/i.test(privacy)) {
+    fail("privacy page must include Browser storage section");
+  }
+  if (privacy && !privacy.includes("sword-banner-payroll-calc-v2")) {
+    fail("privacy page must name the payroll calculator storage key");
+  }
+  if (privacy && !privacy.includes("sb-theme")) {
+    fail("privacy page must name the theme storage key");
+  }
   const terms = read("terms/index.html");
   if (terms && !/DMCA/i.test(terms)) fail("terms page must include the DMCA procedure");
+  if (terms && /working template/i.test(terms)) {
+    fail("terms page still contains working-template disclaimer");
+  }
+}
+
+const redirects = read("_redirects");
+if (!subdir && redirects) {
+  const hasLibrarySlash = /(?:^|\n)\/library\/\s+\/\s+301(?:\s|$)/.test(redirects);
+  const hasLibraryBare = /(?:^|\n)\/library\s+\/\s+301(?:\s|$)/.test(redirects);
+  if (!hasLibrarySlash || !hasLibraryBare) {
+    fail("_redirects must map /library/ and /library exactly to / with 301");
+  }
+  if (/\/library\/\*\s+\/\s+/.test(redirects)) {
+    fail("_redirects must not catch-all /library/* to /");
+  }
+  if (!redirects.includes("/library/guides/demo-vs-full-game/index.html")) {
+    fail("_redirects missing demo-vs-full-game compatibility redirect");
+  }
+}
+
+if (!toolMode) {
+  const guidesIndex = read("guides/index.html");
+  if (guidesIndex) {
+    for (const slug of [
+      "/guides/troop-pay-payroll-reserve/",
+      "/guides/recruitment-settlement-specialty/",
+      "/guides/siege-prep-engines-costs/",
+    ]) {
+      if (!guidesIndex.includes(`href="${slug}"`)) fail(`guides index missing beginner route ${slug}`);
+    }
+  }
+  const homeHtml = read("index.html");
+  if (homeHtml && mixedMode) {
+    if (!homeHtml.includes("/guides/siege-prep-engines-costs/")) {
+      fail("home calculator missing siege prep guide link");
+    }
+    if (!homeHtml.includes("/guides/cohesion-food-desertion/")) {
+      fail("home calculator missing cohesion guide link");
+    }
+  }
 }
 
 const audit = writeBuildAudit(root, { extraErrors: errors });

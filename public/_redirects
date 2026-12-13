@@ -1,0 +1,4 @@
+# Exact aliases only — do not catch-all /library/* to /
+/library/  /  301
+/library   /  301
+/library/guides/demo-vs-full-game/index.html  /guides/demo-vs-full-game/  301

@@ -33,6 +33,24 @@ const jsonLd = collectionPageSchema({
       mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
       <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
     </p>
+    <section class="beginner-routes mt-6" aria-labelledby="beginner-routes-heading">
+      <h2 id="beginner-routes-heading" class="text-lg font-semibold tracking-tight">Beginner reading routes</h2>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">Three short paths through the existing guides. The full list stays below.</p>
+      <ol class="beginner-route-list mt-3">
+        <li>
+          <span class="beginner-route-label">Wage planning</span>
+          <a class="inline-link" href={sitePath("/guides/troop-pay-payroll-reserve/")}>Troop pay and payroll reserve</a>
+        </li>
+        <li>
+          <span class="beginner-route-label">Recruitment &amp; garrison</span>
+          <a class="inline-link" href={sitePath("/guides/recruitment-settlement-specialty/")}>Recruitment and settlement specialty</a>
+        </li>
+        <li>
+          <span class="beginner-route-label">Siege preparation</span>
+          <a class="inline-link" href={sitePath("/guides/siege-prep-engines-costs/")}>Siege prep and engine costs</a>
+        </li>
+      </ol>
+    </section>
     <div class="guides-filter-row mt-4">
       <div class="flex flex-wrap gap-2">
         {categories.map(({ category, guides: items }) => (

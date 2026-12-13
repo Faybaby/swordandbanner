@@ -1068,7 +1068,7 @@ html:not([data-theme="light"]) .game-intro {
 }
 
 .text-link-arrow:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* Header */
@@ -1776,6 +1776,33 @@ a.cat-chip:hover {
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.4rem;
+}
+
+.tool-guide-link {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.beginner-route-list {
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 1.35rem;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  list-style: decimal;
+}
+
+.beginner-route-list li {
+  margin: 0.35rem 0;
+}
+
+.beginner-route-label {
+  display: inline-block;
+  min-width: 11.5rem;
+  margin-right: 0.35rem;
+  color: var(--text-main);
+  font-weight: 600;
 }
 
 .btn-sm {
@@ -2609,7 +2636,7 @@ html[data-theme="light"] select {
   color: var(--accent-primary);
 }
 .reading-entry-guides:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* Top bar */
@@ -3138,4 +3165,58 @@ html[data-theme="light"] .reading-pager-link:hover {
 }
 .footer-col a {
   font-size: 0.9rem;
+}
+
+/* Content links: color and weight mark them; no underline, including hover. */
+.prose :where(a),
+.prose :where(a):hover,
+.prose :where(a):focus,
+.inline-link,
+.inline-link:hover,
+.inline-link:focus {
+  text-decoration: none;
+}
+
+.text-link-arrow:hover,
+.reading-entry-guides:hover {
+  text-decoration: none;
+}
+
+/* Mobile fit: keep the header inside narrow screens, wrap long URLs, stack beginner routes. */
+@media (max-width: 1151px) {
+  .site-header-inner {
+    gap: 0.75rem;
+  }
+  .site-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .site-brand > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .nav-mobile {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+.prose :where(a),
+.prose :where(code),
+.prose :where(p, li, td, th, dd),
+.inline-link {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media (max-width: 640px) {
+  .beginner-route-label {
+    display: block;
+    min-width: 0;
+    margin-right: 0;
+  }
+  .beginner-route-list a {
+    display: inline-block;
+  }
 }
