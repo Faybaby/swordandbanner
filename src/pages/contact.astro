@@ -14,8 +14,7 @@ const email = contactEmail();
     contact channel: <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>.
   </p>
   <p>
-    We read mail for this domain when a mailbox is actually attached to it. Until then, the address
-    is the designated contact for corrections, privacy questions, and DMCA notices for {siteConfig.domain}.
+    This address is the designated contact for corrections, privacy questions, and DMCA notices for {siteConfig.domain}.
     {siteConfig.domainPurchase === "unconfirmed" && ` ${siteConfig.domainNote}`}
   </p>
 

@@ -120,7 +120,7 @@ export function affiliationLine(): string {
 }
 
 export function contactEmail(): string {
-  return `contact@${siteConfig.domain}`;
+  return "charminghermione@gmail.com";
 }
 
 export function themeCss(): string {
