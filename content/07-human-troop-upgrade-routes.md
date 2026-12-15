@@ -44,7 +44,7 @@ Open **Your Warband → Army → Units**. Find the soldier by name. Choose one u
 - From **Archer**, choose **Crossbowman** or **Longbowman**.
 - From **Light Cavalry**, choose **Knight** or **Mounted Archer**.
 
-If you still need to recruit the base troop, match the settlement specialty first. Forest towns offer **archers** and **longbowmen**, and they do not offer **swordsmen**. See [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/).
+If you still need to recruit the base troop, check the **Settlement Recruits** tooltip and local roster in **Recruit**. See [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/).
 
 ![Lindon Recruit panel listing available Human troop types](/images/guides/recruit-before-upgrade-panel.jpg)
 
@@ -59,7 +59,7 @@ Read top-bar **Pay: X/d** after you confirm the upgrade. If the daily burn rises
 - Do not upgrade several soldiers at once and skip the top bar. **Pay: X/d** is the daily burn to trust.
 - Do not treat older Demo **0.2.0** wage examples as current. Demo **0.4.0** cut Human **Wages** by 25%, and the current five tiers are **0.75**, **1.5**, **2.25**, **4.5**, and **7.5** silver a day.
 - A community suggestion is to expand early with **Peasants**. If you do, still count the daily **Wages** before you upgrade that batch.
-- Do not wait in a logging **hamlet** for **knights**. Recruit where the specialty matches, then upgrade along the route above.
+- Check which base units are available locally before planning your upgrade route.
 
 ## Frequently Asked Questions
 
@@ -69,7 +69,7 @@ A **Peasant** can upgrade into an **Archer**, a **Spearman**, or a **Swordsman**
 
 ### Where does an Archer go next?
 
-An **Archer** can upgrade into a **Crossbowman** or a **Longbowman**. Earn experience in combat, then open **Your Warband → Army → Units** and choose one of those two routes. Forest towns also offer **archers** and **longbowmen** on **Recruit**, which is a new hire rather than this upgrade.
+An **Archer** can upgrade into a **Crossbowman** or a **Longbowman**. Earn experience in combat, then open **Your Warband → Army → Units** and choose one of those two routes. Hiring from **Recruit** adds a new soldier. An upgrade changes the soldier you already have.
 
 ### How do Light Cavalry upgrades split?
 
@@ -77,5 +77,5 @@ An **Archer** can upgrade into a **Crossbowman** or a **Longbowman**. Earn exper
 
 ## Related Guides
 
-- [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/)
+- [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/)
 - [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-reserve/)

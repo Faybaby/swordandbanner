@@ -41,7 +41,7 @@ See [Sword and Banner Cohesion Food Rations and Desertion](/guides/cohesion-food
 
 ### Step 4: Keep the roster you meant to keep
 
-If you are also leaving troops in a settlement, check the garrison limit. A garrison over the limit removes the lowest-tier troops first. See [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/).
+If you are also leaving troops in a settlement, check the garrison limit. A garrison over the limit removes the lowest-tier troops first. See [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/).
 
 ## Tips & Common Mistakes
 
@@ -66,4 +66,4 @@ Yes, if troops are wounded or **Cohesion** is low. Town rest doubles wound heali
 ## Related Guides
 
 - [Sword and Banner Cohesion Food Rations and Desertion](/guides/cohesion-food-desertion/)
-- [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/)
+- [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/)
