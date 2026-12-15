@@ -59,7 +59,7 @@ See [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-r
 
 The full game is not out. The Steam store still lists **Q1 2027** and does not give a day. Do not plan around a launch day that is not on the store page.
 
-Recruitment by settlement is covered in [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/).
+Recruitment by settlement is covered in [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/).
 
 ## Tips & Common Mistakes
 
@@ -85,4 +85,4 @@ Use the Demo **0.4.0** Human daily **Wages** by tier: **0.75**, **1.5**, **2.25*
 ## Related Guides
 
 - [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-reserve/)
-- [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/)
+- [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/)

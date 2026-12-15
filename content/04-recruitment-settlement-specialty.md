@@ -1,38 +1,27 @@
 ---
-title: "Sword and Banner Recruitment by Settlement Specialty"
+title: "Sword and Banner Recruitment: How to Check Available Troops"
 slug: "/guides/recruitment-settlement-specialty/"
 category: "Warband"
 tags: ["recruitment", "warband", "settlements", "peasant", "knights", "troop pay"]
 target_keyword: "Sword and Banner recruit"
-seo_title: "Sword and Banner Recruit Guide by Town Type [2026]"
-meta_description: "Recruit in the settlement whose specialty matches the troops you want. A hamlet has almost no recruits. A city has the full roster, including knights."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
+seo_title: "Sword and Banner Guide: How to Check Settlement Recruits"
+meta_description: "Open Recruit, read the Settlement Recruits tooltip and check the local roster before hiring. Compare daily pay with your Silver reserve."
+game_version: "Steam Demo 0.4.11 patch notes · earlier gameplay examples"
+updated_at: "2026-12-15"
 featured_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/3fb394700560099b3dfb8efaca73d8d40edd62ef/ss_3fb394700560099b3dfb8efaca73d8d40edd62ef.1920x1080.jpg?t=1796333250"
 ---
-> **Quick Answer:** Recruit in the settlement whose specialty matches the troops you want. A **hamlet** has almost no recruits. A **village** offers basic troops, a **town** offers specialty troops, and a **city** has the full roster, including noble sons and **knights**.
+> **Quick Answer:** Open **Recruit** in the settlement, read the **Settlement Recruits** tooltip, then check the list for the unit you want. If you need a **Knight**, look for one in the current list before budgeting for the hire.
 
-Each soldier has a name, experience, and an upgrade route. Pick the settlement first, then decide which upgrade you want after the fight.
+[Demo 0.4.2](https://steamdb.info/patchnotes/26959852/) removed town specialities. The [0.4.11 developer notes](https://steamcommunity.com/app/4574370/allnews/) describe a new tooltip explaining where recruits come from. They do not give a guaranteed roster for each town.
 
 ## Getting Started
 
-Check that the **Warband** still has room, and keep your payroll reserve before you open **Recruit**. Do not wait in a logging **hamlet** for **knights**.
-
-| Settlement | Who you can recruit |
+| Check | What to look for |
 | --- | --- |
-| **hamlet** | Almost no troops |
-| **village** | Basic troops |
-| **town** | Specialty troops |
-| **city** | Full roster, including noble sons and **knights** |
-
-| Town specialty | Troops tied to that specialty |
-| --- | --- |
-| Forest towns | **archers** and **longbowmen**, no **swordsmen** |
-| Mining and smithy towns | Sword and spear veterans |
-| Fishing and farming towns | Spear levies |
-| Horse town | **knights**, outside a **city** |
-
-A horse town is the only place besides a **city** that commonly offers **knights**.
+| **Warband** | Room for the new soldiers |
+| **Settlement Recruits** | The tooltip explaining the source of recruits |
+| **Recruit** list | Units available here now |
+| **Pay: X/d** | Current daily cost before hiring |
 
 ## Step-by-Step Guide
 
@@ -42,9 +31,9 @@ Before you hire, estimate the daily **Wages** of the troops you want to add. Use
 
 [Try our interactive tool](/#tool) to compare that daily pay with the **Silver** you can spare.
 
-### Step 2: Go to the matching settlement
+### Step 2: Check the local roster
 
-Open **Recruit** in the settlement that matches the troop. For **archers** and **longbowmen**, look for a forest town. For sword and spear veterans, look for a mining or smithy town. For spear levies, look for a fishing or farming town. For **knights**, go to a horse town or a **city**.
+Open **Recruit** and hover over **Settlement Recruits**. Read the tooltip, then scan the available troops. If the unit is missing, compare the list at another settlement before spending Silver. The older screenshot below shows the panel layout before the new tooltip.
 
 ![Thornholt Village Recruit tab with Town Recruits and Your Warband](/images/guides/recruit-panel-settlement.jpg)
 
@@ -64,7 +53,7 @@ See the [garrison limits guide](/guides/garrison-limits/).
 
 ## Tips & Common Mistakes
 
-- Do not sit in the wrong specialty town waiting for **knights**.
+- Check the current list again when you change settlements.
 - Do not ignore a garrison that is over its limit. The overflow removes the lowest-tier troops first.
 - A community suggestion is to expand early with **Peasants**, but count the daily **Wages** at the same time.
 - Before you upgrade into an elite, check whether the troop is Human or Goblin. **Goblin troop wages** are halved.
@@ -73,11 +62,11 @@ See the [garrison limits guide](/guides/garrison-limits/).
 
 ### Where do I recruit knights?
 
-Go to a horse town or a **city**. A horse town is the only place besides a **city** that commonly offers **knights**. A **hamlet** has almost no recruits, so do not wait there. Check daily **Pay: X/d** before you add them, and keep your payroll reserve.
+Look for **Knight** in the local **Recruit** list. If you already have **Light Cavalry**, check the upgrade options in **Units** as well.
 
-### What troops come from each settlement size?
+### Does each settlement offer the same troops?
 
-A **hamlet** has almost no troops. A **village** offers basic troops. A **town** offers specialty troops. A **city** has the full roster, including noble sons and **knights**. Match the town specialty too. Forest towns offer **archers** and **longbowmen**, and they do not offer **swordsmen**.
+The patch notes do not establish that. Check **Settlement Recruits** and the actual list in each place you visit.
 
 ### How do Peasant upgrades work?
 

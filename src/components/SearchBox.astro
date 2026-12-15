@@ -39,7 +39,8 @@ const inputId = `search-${Math.random().toString(36).slice(2, 8)}`;
   }
 </style>
 
-<script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
+<script>
+  const baseUrl = import.meta.env.BASE_URL;
   type Hit = { title: string; url: string; description: string; category: string; keywords: string[] };
 
   let indexPromise: Promise<Hit[]> | null = null;
