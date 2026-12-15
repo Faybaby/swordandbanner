@@ -15,13 +15,22 @@ test('a bad build is rejected without touching the real output',()=>{
       fs.writeFileSync(p,changed);
     };
     edit('index.html',html=>html.replace('rel="canonical"','rel="invalid"').replace('href="/#tool"','href="/#no-such-anchor"').replace('"@type":"WebSite"','"@type":"Unknown"'));
+    edit('guides/index.html',html=>html.replace('</main>', `
+      <a href="../index.html?ref=test#tool">home</a>
+      <a href="https://swordandbannerguide.com/guides/index.html#invalid-fragment">guides</a>
+      <a href="https://other.example/index.html">external</a></main>`));
+    edit('_redirects',s=>s+'\n/about/index.html / 301\n');
     edit('robots.txt',s=>s.replace('Allow: /','Disallow: /'));
     edit('sitemap.xml',s=>s.replace('</urlset>','</broken>'));
     edit('search/index.html',s=>s.replace('content="noindex','content="index'));
     edit('guides/troop-pay-payroll-reserve/index.html',s=>s.replace(/"acceptedAnswer":\{"@type":"Answer","text":"/,'$&A made up answer '));
     const result=spawnSync(process.execPath,['seo/scripts/audit/static.mjs','--dist',bad,'--out',path.join(root,'report')],{encoding:'utf8'});
     assert.equal(result.status,1,result.stderr);
-    for (const word of ['canonical','missing-fragment','missing-node','review-robots-change','invalid-xml','robots-policy','faq-not-in-html'])
+    const problems=JSON.parse(fs.readFileSync(path.join(root,'report/technical/crawl-audit.json'))).issues;
+    assert.deepEqual(problems.filter(i=>i.code==='noncanonical-index-link').map(i=>i.detail),
+      ['../index.html?ref=test#tool','https://swordandbannerguide.com/guides/index.html#invalid-fragment']);
+    assert.ok(problems.some(i=>i.code==='missing-fragment'&&i.detail.endsWith('#invalid-fragment')));
+    for (const word of ['unexpected-redirect','canonical','missing-fragment','missing-node','review-robots-change','invalid-xml','robots-policy','faq-not-in-html'])
       assert.ok(result.stdout.includes(word),word+' '+result.stderr);
   } finally {fs.rmSync(root,{recursive:true,force:true});}
 });

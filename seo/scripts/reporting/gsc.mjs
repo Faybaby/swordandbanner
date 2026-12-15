@@ -34,19 +34,43 @@ function grouped(rows, field) {
   return [...buckets].map(([value,items]) => ({[field]: value,...summary(items)})).sort((a,b)=>b.impressions-a.impressions);
 }
 
+// Page-only data includes traffic for which the search terms may be unavailable.
+// Compare each exact URL with the reviewed build without attributing or pooling clicks.
+function reviewPages(rows) {
+  const load = file => JSON.parse(fs.readFileSync(path.join(repo,'seo',file),'utf8'));
+  const routes = new Map(load('mapping/page-mapping.json').map(route => [route.page,route]));
+  const redirects = new Map(load('technical/crawl-audit.json').redirects.map(r => [r.from,r]));
+  return rows.map(({page,pathname,clicks,impressions,position}) => {
+    const url = new URL(page);
+    const route = routes.get(pathname) ?? routes.get(pathname.replace(/\/index\.html$/, '/'));
+    const redirect = redirects.get(pathname);
+    const reasons = [];
+    if (url.origin !== origin) reasons.push('other-origin');
+    if (url.search || url.hash) reasons.push('query-or-fragment');
+    if (redirect) reasons.push('configured-redirect');
+    if (!route && !redirect) reasons.push('unmapped-path');
+    if (route && pathname !== route.page) reasons.push('index-file-alias');
+    if (route && !route.candidate) reasons.push('excluded-from-sitemap');
+    if (route && route.canonical !== origin + route.page) reasons.push('different-canonical');
+    return {page,clicks,impressions,position,reasons,
+      buildCanonical:route?.canonical ?? null,configuredRedirect:redirect ?? null};
+  });
+}
+
 export function analyze(input) {
   const {siteUrl,startDate,endDate,dimensions,rows,type='web',scope='overall'} = input ?? {};
   check([origin+'/', 'sc-domain:'+domain].includes(siteUrl),'Wrong Search Console property');
   check(date(startDate) && date(endDate) && startDate<=endDate, 'Invalid startDate or endDate');
   check(type==='web' && ['overall','generativeAi'].includes(scope),'Unsupported search type or scope');
-  check(Array.isArray(dimensions) && dimensions.length===2 && dimensions.includes('query') && dimensions.includes('page'),
-    'Expected query and page dimensions only');
+  const pagesOnly = Array.isArray(dimensions) && dimensions.length===1 && dimensions[0]==='page';
+  check(pagesOnly || (Array.isArray(dimensions) && dimensions.length===2 && dimensions.includes('query') && dimensions.includes('page')),
+    'Expected page or query and page dimensions');
   check(Array.isArray(rows),'Expected Search Analytics rows');
   const seen = new Set();
   const visible = rows.map((row,i)=>{
     const {keys,clicks,impressions,position,ctr} = row ?? {};
-    check(Array.isArray(keys) && keys.length===2 && keys.every(s=>typeof s==='string'&&s.trim()), 'Invalid keys at row '+i);
-    const query=keys[dimensions.indexOf('query')], page=keys[dimensions.indexOf('page')];
+    check(Array.isArray(keys) && keys.length===dimensions.length && keys.every(s=>typeof s==='string'&&s.trim()), 'Invalid keys at row '+i);
+    const query=pagesOnly?'':keys[dimensions.indexOf('query')], page=keys[dimensions.indexOf('page')];
     let url;
     try { url=new URL(page); } catch { throw new Error('Malformed page at row '+i); }
     check(['https:','http:'].includes(url.protocol) && !url.username && !url.password && !url.port &&
@@ -60,6 +84,12 @@ export function analyze(input) {
     seen.add(pair);
     return {query,page,clicks,impressions,position,normalized:normalize(query),pathname:url.pathname};
   });
+  if (pagesOnly) {
+    const pages=reviewPages(visible);
+    return {siteUrl,startDate,endDate,type,scope,dimensions,
+      limitation:'Page observations only. No inferred search terms, live routing or Google-selected canonical. Review before deployment.',
+      reviewCount:pages.filter(row=>row.reasons.length).length,pages};
+  }
   const groups = {};
   for (const token of ['calculator','demo','library']) {
     const selected=visible.filter(r=>r.normalized.split(' ').includes(token));

@@ -14,6 +14,17 @@ const tmp=fs.mkdtempSync(path.join(tmpdir(),'sword-audit-'));
 try {
   run('audit/static','--out',tmp);
   run('validation/budget');
+  // Protect the reviewed URL inventory even if a page and its sitemap entry disappear together.
+  const readJson=(dir,file)=>JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
+  const reviewed=readJson('seo','mapping/page-mapping.json');
+  const generated=new Map(readJson(tmp,'mapping/page-mapping.json').map(row=>[row.page,row]));
+  for(const {page,canonical,candidate} of reviewed) {
+    const now=generated.get(page);
+    assert(now && now.canonical===canonical && now.candidate===candidate,
+      'Review missing route or changed canonical/indexing policy: '+page);
+  }
+  assert.deepEqual(readJson(tmp,'technical/crawl-audit.json').redirects,
+    readJson('seo','technical/crawl-audit.json').redirects,'Review changed redirect rules');
   if(!build) {
     for(const file of fs.readdirSync(tmp,{recursive:true}).filter(p=>p.endsWith('.json'))){
       const local=fs.readFileSync(path.join('seo',file),'utf8');

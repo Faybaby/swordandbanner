@@ -1,48 +1,7 @@
 {
   "scope": "static-build",
   "origin": "https://swordandbannerguide.com",
-  "issues": [
-    {
-      "severity": "warning",
-      "page": "/category/economy/",
-      "code": "heading-skip",
-      "detail": {
-        "from": 1,
-        "to": 3,
-        "heading": "Cohesion Food Rations and Desertion"
-      }
-    },
-    {
-      "severity": "warning",
-      "page": "/category/reference/",
-      "code": "heading-skip",
-      "detail": {
-        "from": 1,
-        "to": 3,
-        "heading": "Demo 0.4.10 vs Full Game Q1 2027"
-      }
-    },
-    {
-      "severity": "warning",
-      "page": "/category/siege/",
-      "code": "heading-skip",
-      "detail": {
-        "from": 1,
-        "to": 3,
-        "heading": "Siege Prep: Engines and Silver Costs"
-      }
-    },
-    {
-      "severity": "warning",
-      "page": "/category/warband/",
-      "code": "heading-skip",
-      "detail": {
-        "from": 1,
-        "to": 3,
-        "heading": "Recruitment: How to Check Available Troops"
-      }
-    }
-  ],
+  "issues": [],
   "pages": [
     {
       "page": "/404.html",
@@ -58,25 +17,25 @@
     },
     {
       "page": "/category/economy/",
-      "headings": "13333",
+      "headings": "12222",
       "images": 0,
       "ariaReferences": 0
     },
     {
       "page": "/category/reference/",
-      "headings": "13",
+      "headings": "12",
       "images": 0,
       "ariaReferences": 0
     },
     {
       "page": "/category/siege/",
-      "headings": "13",
+      "headings": "12",
       "images": 0,
       "ariaReferences": 0
     },
     {
       "page": "/category/warband/",
-      "headings": "13333",
+      "headings": "12222",
       "images": 0,
       "ariaReferences": 0
     },
@@ -184,10 +143,10 @@
     }
   ],
   "note": "Static checks only. Keyboard, screen reader and contrast testing remain separate.",
-  "status": "review",
+  "status": "pass",
   "summary": {
     "pages": 23,
     "errors": 0,
-    "warnings": 4
+    "warnings": 0
   }
 }

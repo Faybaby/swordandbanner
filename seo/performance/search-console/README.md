@@ -7,7 +7,13 @@ node seo/scripts/reporting/gsc.mjs "$HOME/private/sword-gsc.json"
 node --test seo/tests/mapping/gsc.test.mjs
 ```
 
-## Preparing one input
+## Review historical pages before deployment
+
+Run the same command on a separate web export with `"dimensions": ["page"]`. Each row has `keys: [absolutePageUrl]`, clicks, impressions and average position. Keep this file outside the repository. The result retains the original URL, checks it against the reviewed page map and exact redirect rules, and flags index-file aliases, unlisted paths, differing hosts and other cases for review. Use the page report even when queries are missing. Do not combine its totals with a query export.
+
+Use URL Inspection and live HTTP responses to confirm the actual state. An impression is historical evidence only. A build canonical or redirect rule cannot establish what Google selected or what a host serves. Do not remove, redirect or deindex a flagged URL automatically.
+
+## Preparing a query and page input
 
 Use [Search Analytics query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) with web search, a single consistent set of filters, and exactly the two dimensions `query` and `page`. Keep the same date interval and filters across paginated requests. Preserve each row's original `keys`, `clicks`, `impressions`, `position` and optional fractional `ctr`. Append the returned rows once, in their original dimension order. Never join a query-only export to a page-only export. Exclude credentials.
 

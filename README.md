@@ -18,7 +18,13 @@ npm run preview
 - Site config and theme tokens live in `profiles/sword-banner-mixed/site.config.json`.
 - Set `showTodoPlaceholders` to `false` before AdSense review when IMAGE_TODO markers are cleared.
 
+## Search checks
+
+Sword mixed builds run offline search checks after the original build audit. Run `node seo/run.mjs ci` for mapping and regression tests. See the [search runbook](seo/README.md).
+
 ## Deploy
+
+[Review historical URLs in a preview](seo/reports/recommendations/hosting.md) before changing the deployed version. A host may start honoring existing redirect rules when the artifact or hosting settings change.
 
 Upload `dist/` to Cloudflare Pages, Vercel, or any static host. `_headers` is included for caching.
 

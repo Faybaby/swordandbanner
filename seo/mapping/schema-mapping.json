@@ -564,13 +564,28 @@
         "id": "https://swordandbannerguide.com/#website",
         "type": "WebSite",
         "links": {
-          "publisher": "https://swordandbannerguide.com/#organization"
+          "publisher": "https://swordandbannerguide.com/#organization",
+          "about": "https://swordandbannerguide.com/#game"
         }
       },
       {
         "id": "https://swordandbannerguide.com/#organization",
         "type": "Organization",
         "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/#game",
+        "type": "VideoGame",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/#tool",
+        "type": "WebApplication",
+        "links": {
+          "about": "https://swordandbannerguide.com/#game",
+          "isPartOf": "https://swordandbannerguide.com/#website",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
       },
       {
         "id": "https://swordandbannerguide.com/#featured-guides",

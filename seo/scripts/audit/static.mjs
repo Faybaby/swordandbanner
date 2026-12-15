@@ -111,7 +111,7 @@ if (rules.join('|') !== 'user-agent:*|allow:/') issue('crawl', '/robots.txt', 'r
 const redirects = fileText('_redirects').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'))
   .map(s => { const [from,to,status] = s.split(/\s+/); return { from,to,status }; });
 for (const r of redirects) {
-  if (!pages.has(r.to) || !['301','302'].includes(r.status) || r.from.includes('*') || pages.has(r.from))
+  if (!pages.has(r.to) || !['301','302'].includes(r.status) || r.from.includes('*') || pages.has(r.from) || files.has(r.from.slice(1)))
     issue('crawl', '/_redirects', 'unexpected-redirect', r);
 }
 for (const [from,to] of [['/library/','/'],['/library','/'],['/library/guides/demo-vs-full-game/index.html','/guides/demo-vs-full-game/']]) {
@@ -156,13 +156,11 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
     } catch (e) { issue('schema', page, 'json-ld', e.message); }
   }
   const types = graph.map(n => n['@type']);
-  const required = page === '/' ? ['WebSite','Organization','ItemList'] :
+  const required = page === '/' ? ['WebSite','Organization','ItemList','VideoGame','WebApplication'] :
     /^\/guides\/[^/]+\/$/.test(page) ? ['Article','WebPage','BreadcrumbList'] :
     page === '/guides/' || page.startsWith('/category/') ? ['CollectionPage','ItemList'] :
     excluded.has(page) ? [] : ['WebPage'];
   for (const t of required) if (!types.includes(t)) issue('schema', page, 'missing-node', t);
-  if(page==='/' && ids.has('tool') && !types.includes('WebApplication'))
-    warn('schema',page,'optional-calculator-description','Visible planner has no WebApplication node. Evaluate separately, no ranking claim.');
   const visit = (obj, key, links) => {
     if (!obj || typeof obj !== 'object') return;
     if (obj['@id'] && !obj['@type']) {
@@ -209,8 +207,10 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
       if (node.mainEntityOfPage?.['@id'] !== origin + page + '#webpage') issue('schema', page, 'main-entity', id);
       if (node.dateModified !== modified || modified !== sitemap.get(origin + page) || !validDate(modified))
         issue('schema', page, 'modified-date-mismatch', id);
-      if (node.datePublished && !posts.get(page)?.published_at)
-        warn('schema',page,'publication-source-missing','No independent published_at in frontmatter');
+      const sourceDate = posts.get(page)?.published_at;
+      const published = sourceDate instanceof Date ? sourceDate.toISOString().slice(0,10) : sourceDate?.slice(0,10);
+      if (node.datePublished !== published)
+        issue('schema',page,'publication-source-mismatch','Check published_at in frontmatter');
       if (node.datePublished && (!validDate(node.datePublished) || node.datePublished > node.dateModified))
         issue('schema', page, 'invalid-published-date', id);
     }
@@ -238,10 +238,10 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
         return {path:attr(anchor,'href'),label:text(anchor)};
       });
       const items=node.itemListElement.map(i=>({path:internal(i.url,page)?.pathname,label:i.name}));
-      if(items.length!==cards.length) warn('schema',page,'list-size',{cards:cards.length,items:items.length});
+      if(items.length!==cards.length) issue('schema',page,'list-size',{cards:cards.length,items:items.length});
       if(items.map(i=>i.path).join('|')!==cards.map(c=>c.path).join('|') && cards.length===items.length)
-        warn('schema',page,'list-order','ItemList order differs from cards');
-      if(cards.some(c=>items.find(i=>i.path===c.path)?.label!==c.label)) warn('schema',page,'list-label','Review full names versus shortened cards');
+        issue('schema',page,'list-order','ItemList order differs from cards');
+      if(cards.some(c=>items.find(i=>i.path===c.path)?.label!==c.label)) issue('schema',page,'list-label','Review full names versus shortened cards');
     }
     if (['ItemList','BreadcrumbList'].includes(type)) {
       if (!Array.isArray(node.itemListElement)) issue('schema', page, 'invalid-list', id);
@@ -307,7 +307,7 @@ for (const [page, { nodes, tags, idSet, file }] of pages) {
   let level = 0;
   for (const h of headings) {
     const next = Number(h.tagName[1]);
-    if (next > level+1) warn('accessibility', page, 'heading-skip', { from: level, to: next, heading: text(h) });
+    if (next > level+1) issue('accessibility', page, 'heading-skip', { from: level, to: next, heading: text(h) });
     if (!text(h)) warn('accessibility', page, 'empty-heading', h.tagName);
     level = next;
   }
@@ -345,7 +345,16 @@ for (const [page, { nodes, tags, idSet, file }] of pages) {
     catch { issue('crawl', page, 'invalid-url-encoding', raw); continue; }
     const redirect = redirects.find(r => r.from === path);
     if (redirect) warn('crawl', page, 'redirected-link', raw);
-    const target = redirect?.to || path;
+    let target = redirect?.to || path;
+    // index.html exists on disk but is not the directory URL used by our canonical and sitemap.
+    // Preserve the original finding, then check its anchor and count the edge on the real page.
+    if (link && target.endsWith('/index.html')) {
+      const directory = target.slice(0, -'index.html'.length);
+      if (pages.has(directory)) {
+        issue('crawl', page, 'noncanonical-index-link', raw);
+        target = directory;
+      }
+    }
     if (!pages.has(target)) {
       if (!files.has(target.slice(1))) issue('crawl', page, 'missing-local-target', raw);
       continue;

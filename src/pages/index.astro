@@ -14,7 +14,7 @@ const categories = categoriesWithGuides(guides);
 // Homepage featured grid: exactly 9 cards (3×3) so no orphan card; the rest live on /guides/.
 const featuredCount = 9;
 const homepageGuides = guides.slice(0, featuredCount);
-const featured = homepageGuides;
+const featured = siteConfig.isMixed ? homepageGuides : guides;
 // Homepage first row only: in-game 16:9 thumbnails (other cards stay text-only).
 const featuredThumbs: Array<{ src: string; alt: string } | undefined> = [
   { src: "/images/guides/card-troop-pay.jpg", alt: "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee" },
@@ -50,7 +50,7 @@ const catIcons: Record<string, string> = {
   image="/images/hero.png"
   preloadImage={true}
   preloadSrc="/images/keyart-capsule.jpg"
-  jsonLd={websiteSchema(guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })))}
+  jsonLd={websiteSchema(featured.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })))}
 >
   {siteConfig.isMixed ? (
     <>

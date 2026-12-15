@@ -1,113 +1,7 @@
 {
   "scope": "static-build",
   "origin": "https://swordandbannerguide.com",
-  "issues": [
-    {
-      "severity": "warning",
-      "page": "/category/economy/",
-      "code": "list-label",
-      "detail": "Review full names versus shortened cards"
-    },
-    {
-      "severity": "warning",
-      "page": "/category/reference/",
-      "code": "list-label",
-      "detail": "Review full names versus shortened cards"
-    },
-    {
-      "severity": "warning",
-      "page": "/category/siege/",
-      "code": "list-label",
-      "detail": "Review full names versus shortened cards"
-    },
-    {
-      "severity": "warning",
-      "page": "/category/warband/",
-      "code": "list-label",
-      "detail": "Review full names versus shortened cards"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/cohesion-food-desertion/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/demo-vs-full-game/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/early-silver-jobs-ransoms/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/garrison-limits/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/human-troop-upgrade-routes/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/",
-      "code": "list-order",
-      "detail": "ItemList order differs from cards"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/mercenary-contracts/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/recruitment-settlement-specialty/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/siege-prep-engines-costs/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/troop-pay-payroll-reserve/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/guides/wound-healing-field-surgeon/",
-      "code": "publication-source-missing",
-      "detail": "No independent published_at in frontmatter"
-    },
-    {
-      "severity": "warning",
-      "page": "/",
-      "code": "optional-calculator-description",
-      "detail": "Visible planner has no WebApplication node. Evaluate separately, no ranking claim."
-    },
-    {
-      "severity": "warning",
-      "page": "/",
-      "code": "list-size",
-      "detail": {
-        "cards": 9,
-        "items": 10
-      }
-    }
-  ],
+  "issues": [],
   "pages": [
     {
       "page": "/404.html",
@@ -318,6 +212,8 @@
       "types": [
         "WebSite",
         "Organization",
+        "VideoGame",
+        "WebApplication",
         "ItemList"
       ],
       "faqCount": 0,
@@ -361,10 +257,10 @@
     }
   ],
   "note": "Local JSON-LD structure, references and page alignment. Does not establish rich result eligibility.",
-  "status": "review",
+  "status": "pass",
   "summary": {
     "pages": 23,
     "errors": 0,
-    "warnings": 17
+    "warnings": 0
   }
 }

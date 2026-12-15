@@ -189,6 +189,8 @@ try {
     }
     await interactions(page, current, result.interactions);
     console.log(result);
+    // Image route handlers can still be disposing a response after the final navigation.
+    await page.context().unrouteAll({behavior:'wait'});
     await page.context().close();
 
   }

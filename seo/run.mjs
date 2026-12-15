@@ -1,4 +1,4 @@
-// Isolated tooling. The site's own build and deployment configuration stay untouched.
+// Build checks stay offline. Only the explicit live command contacts production.
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));

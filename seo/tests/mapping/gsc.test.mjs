@@ -34,3 +34,22 @@ test('reject invalid exports and repository files',()=>{
     assert.throws(()=>analyze({...fixture,rows:[r],...invalid}));
   assert.throws(()=>loadExport(fileURLToPath(import.meta.url)),/outside/);
 });
+
+test('page-only rows preserve historical landings even when no query is visible',()=>{
+  const input={...fixture,dimensions:['page']};
+  const entry=(path)=>({keys:[siteUrl+path],clicks:1,impressions:3,position:2});
+  const rows=['','index.html','library/','missing-example/','read/','?example=1'].map(entry);
+  const report=analyze({...input,rows});
+  assert.equal(report.pages.length,6);
+  assert.equal(report.reviewCount,5);
+  assert.equal(report.pages[1].buildCanonical,siteUrl);
+  assert.deepEqual(report.pages[1].reasons,['index-file-alias']);
+  assert.equal(report.pages[2].configuredRedirect.to,'/');
+  assert.deepEqual(report.pages[3].reasons,['unmapped-path']);
+  assert.ok(report.pages[4].reasons.includes('excluded-from-sitemap'));
+  assert.deepEqual(report.pages[5].reasons,['query-or-fragment']);
+  assert.deepEqual(report.pages.map(p=>p.page),rows.map(r=>r.keys[0]));
+  assert.equal(report.queryGroups,undefined);
+  assert.throws(()=>analyze({...input,rows:[rows[0],rows[0]]}),/Duplicate/);
+  assert.throws(()=>analyze({...input,rows:[row('synthetic')]}),/Invalid keys/);
+});

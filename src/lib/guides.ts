@@ -41,6 +41,19 @@ export function guideDate(guide: Guide): string {
   return dateStamp(guide.data.updated_at);
 }
 
+/** Updates do not establish first publication. Omit the field when it is unknown. */
+export function guidePublishedDate(guide: Guide): string | undefined {
+  const value = guide.data.published_at;
+  if (!value) return undefined;
+  const day = dateStamp(value);
+  const timestamp = Date.parse(day);
+  if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== day ||
+      day > guideDate(guide)) {
+    throw new Error(`Invalid published_at for ${guide.data.slug}: ${day}`);
+  }
+  return day;
+}
+
 export function formatGuideDate(guide: Guide): string {
   const [year, month, day] = guideDate(guide).split("-").map(Number);
   const date = new Date(Date.UTC(year, (month || 1) - 1, day || 1));

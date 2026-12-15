@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../../components/GuideCard.astro";
 import { siteConfig, sitePath } from "../../lib/config";
-import { categoriesWithGuides, guidePath, publishedGuides } from "../../lib/guides";
+import { cardTitle, categoriesWithGuides, guidePath, publishedGuides } from "../../lib/guides";
 import { collectionPageSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
@@ -28,7 +28,7 @@ const jsonLd = collectionPageSchema({
   title,
   description,
   path,
-  items: entry.guides.map((guide) => ({ name: guide.data.title, path: guidePath(guide) })),
+  items: entry.guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
 });
 ---
 
@@ -44,7 +44,7 @@ const jsonLd = collectionPageSchema({
       {description} Each article is written for {siteConfig.gameName} version notes listed on the card.
     </p>
     <div class="mt-8 grid gap-4 md:grid-cols-2">
-      {entry.guides.map((guide) => <GuideCard guide={guide} />)}
+      {entry.guides.map((guide) => <GuideCard guide={guide} headingLevel="h2" />)}
     </div>
   </div>
 </BaseLayout>
