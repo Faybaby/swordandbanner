@@ -50,7 +50,7 @@ After you change the **Warband**, read top-bar **Pay: X/d** again. If the daily 
 
 - Do not ignore a garrison overflow. The lowest-tier troops go first, so lower-tier troops can disappear while higher-tier troops stay.
 - Do not treat a **hamlet** like a **city**. The gap is **25** against **300** before any **barracks**.
-- Match recruiting to the settlement specialty, then decide how many of those troops you can leave behind. See [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/).
+- Check the current Recruit list, then decide how many of those troops you can leave behind. See [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/).
 
 ## Frequently Asked Questions
 
@@ -68,5 +68,5 @@ Yes. A **barracks** adds **40** troops to the settlement's garrison limit. A **t
 
 ## Related Guides
 
-- [Sword and Banner Recruitment by Settlement Specialty](/guides/recruitment-settlement-specialty/)
+- [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/)
 - [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-reserve/)

@@ -159,6 +159,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <label>
           <span class="label-line"><span class="field-icon" set:html={resIcons.wheat} />Food units in stock</span>
           <input name="food_units" type="number" min={fieldRules.food_units.min} step={fieldRules.food_units.step} value={Number(roster.food_units ?? 0)} data-food-units />
+          <span class="field-hint">Use food units, not item counts. In Demo 0.4.11 grain feeds fewer troops than bread. Food days use the older estimate until the conversion is verified.</span>
         </label>
       </div>
 
@@ -237,7 +238,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div class="tool-notice">
         <p class="kicker">Transparent Data Notice</p>
         <p class="mt-1">{notice}</p>
-        <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Food days = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
+        <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Estimated food days (Demo 0.4.0) = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
       </div>
       <AdSlot name="home-after-tool" />
     </div>
