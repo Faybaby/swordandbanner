@@ -15,7 +15,7 @@ const jsonLd = collectionPageSchema({
   title: `All ${siteConfig.gameName} Guides`,
   description,
   path,
-  items: guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
+  items: categories.flatMap(({ guides }) => guides).map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
 });
 ---
 

@@ -31,6 +31,7 @@ export function websiteSchema(featured: Array<{ name: string; path: string }>): 
         description: `${siteConfig.primaryKeyword} for ${siteConfig.gameName}.`,
         inLanguage: "en",
         publisher: { "@id": `${siteUrl}/#organization` },
+        ...(siteConfig.isMixed && { about: { "@id": `${siteUrl}/#game` } }),
         potentialAction: {
           "@type": "SearchAction",
           target: {
@@ -41,6 +42,25 @@ export function websiteSchema(featured: Array<{ name: string; path: string }>): 
         },
       },
       organizationNode(),
+      ...(siteConfig.isMixed ? [
+        {
+          "@type": "VideoGame",
+          "@id": `${siteUrl}/#game`,
+          name: siteConfig.gameName,
+          sameAs: siteConfig.steamUrl,
+        },
+        {
+          "@type": "WebApplication",
+          "@id": absoluteUrl("/#tool"),
+          url: absoluteUrl("/#tool"),
+          name: "Troop Pay and Payroll Reserve Calculator",
+          featureList: ["Human tier counts", "Use HUD Pay/d"],
+          inLanguage: "en",
+          about: { "@id": `${siteUrl}/#game` },
+          isPartOf: { "@id": `${siteUrl}/#website` },
+          publisher: { "@id": `${siteUrl}/#organization` },
+        },
+      ] : []),
       {
         "@type": "ItemList",
         "@id": `${siteUrl}/#featured-guides`,
@@ -174,7 +194,7 @@ export function articleGraph(options: {
   title: string;
   description: string;
   path: string;
-  datePublished: string;
+  datePublished?: string;
   dateModified: string;
   image: string;
   breadcrumbs: Array<{ name: string; path: string }>;

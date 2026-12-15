@@ -1,0 +1,6 @@
+[
+  {"id":"brand","terms":["Sword and Banner","Sword & Banner"],"scope":"brand spelling"},
+  {"id":"pay","terms":["troop pay","wages","daily payroll","Pay: X/d"],"scope":"related in a payroll query, not interchangeable numerical inputs"},
+  {"id":"planner","terms":["calculator","planner"],"scope":"tool discovery"},
+  {"id":"recruit","terms":["recruit","hire"],"scope":"finding troops"}
+]

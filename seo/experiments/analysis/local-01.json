@@ -1,0 +1,168 @@
+{
+  "experiment": "LOCAL-01",
+  "scope": "Top-1 match against one editorial topic per probe. Other relevant topics may exist. Does not score answer accuracy or external citations.",
+  "results": {
+    "ai-queries": {
+      "n": 12,
+      "plain": 8,
+      "context": 10,
+      "wins": 2,
+      "losses": 0,
+      "trials": [
+        {
+          "query": "Can I plan silver expenses using the daily cost on my HUD?",
+          "target": "tool",
+          "plain": "ledger",
+          "context": "ledger"
+        },
+        {
+          "query": "Is there a table of tier costs?",
+          "target": "ledger",
+          "plain": "ledger",
+          "context": "ledger"
+        },
+        {
+          "query": "How much money should I save before expanding my roster?",
+          "target": "troop-pay-payroll-reserve",
+          "plain": "siege-prep-engines-costs",
+          "context": "siege-prep-engines-costs"
+        },
+        {
+          "query": "How do I deal with desertion when cohesion gets low?",
+          "target": "cohesion-food-desertion",
+          "plain": "wound-healing-field-surgeon",
+          "context": "cohesion-food-desertion"
+        },
+        {
+          "query": "Which first jobs are good sources of silver?",
+          "target": "early-silver-jobs-ransoms",
+          "plain": "ledger",
+          "context": "early-silver-jobs-ransoms"
+        },
+        {
+          "query": "How can I find knights for hire in a settlement?",
+          "target": "recruitment-settlement-specialty",
+          "plain": "recruitment-settlement-specialty",
+          "context": "recruitment-settlement-specialty"
+        },
+        {
+          "query": "What does a mantlet cost in the workshop?",
+          "target": "siege-prep-engines-costs",
+          "plain": "siege-prep-engines-costs",
+          "context": "siege-prep-engines-costs"
+        },
+        {
+          "query": "How many troops fit inside a hamlet?",
+          "target": "garrison-limits",
+          "plain": "garrison-limits",
+          "context": "garrison-limits"
+        },
+        {
+          "query": "Can light cavalry become mounted archers?",
+          "target": "human-troop-upgrade-routes",
+          "plain": "human-troop-upgrade-routes",
+          "context": "human-troop-upgrade-routes"
+        },
+        {
+          "query": "How long does mercenary work last?",
+          "target": "mercenary-contracts",
+          "plain": "mercenary-contracts",
+          "context": "mercenary-contracts"
+        },
+        {
+          "query": "Which features came with the 0.4.10 update?",
+          "target": "demo-vs-full-game",
+          "plain": "demo-vs-full-game",
+          "context": "demo-vs-full-game"
+        },
+        {
+          "query": "How do I recover faster from wounds?",
+          "target": "wound-healing-field-surgeon",
+          "plain": "wound-healing-field-surgeon",
+          "context": "wound-healing-field-surgeon"
+        }
+      ]
+    },
+    "holdout-queries": {
+      "n": 12,
+      "plain": 8,
+      "context": 9,
+      "wins": 1,
+      "losses": 0,
+      "trials": [
+        {
+          "query": "Is there a calculator for my army budget?",
+          "target": "tool",
+          "plain": "recruitment-settlement-specialty",
+          "context": "human-troop-upgrade-routes"
+        },
+        {
+          "query": "Where can I see the daily wage of human tier 5?",
+          "target": "ledger",
+          "plain": "ledger",
+          "context": "ledger"
+        },
+        {
+          "query": "Why am I getting a coin warning with 14 days of wages left?",
+          "target": "troop-pay-payroll-reserve",
+          "plain": "troop-pay-payroll-reserve",
+          "context": "troop-pay-payroll-reserve"
+        },
+        {
+          "query": "My men keep leaving at night, can rations help?",
+          "target": "cohesion-food-desertion",
+          "plain": "cohesion-food-desertion",
+          "context": "cohesion-food-desertion"
+        },
+        {
+          "query": "What does the bounty board pay?",
+          "target": "early-silver-jobs-ransoms",
+          "plain": "early-silver-jobs-ransoms",
+          "context": "early-silver-jobs-ransoms"
+        },
+        {
+          "query": "Can I rely on seeing the same units at every town?",
+          "target": "recruitment-settlement-specialty",
+          "plain": "early-silver-jobs-ransoms",
+          "context": "early-silver-jobs-ransoms"
+        },
+        {
+          "query": "How many catapult hits bring down a section of wall?",
+          "target": "siege-prep-engines-costs",
+          "plain": "siege-prep-engines-costs",
+          "context": "siege-prep-engines-costs"
+        },
+        {
+          "query": "Which soldiers disappear if my castle is over capacity?",
+          "target": "garrison-limits",
+          "plain": "tool",
+          "context": "garrison-limits"
+        },
+        {
+          "query": "How can I turn an archer into a longbowman?",
+          "target": "human-troop-upgrade-routes",
+          "plain": "human-troop-upgrade-routes",
+          "context": "human-troop-upgrade-routes"
+        },
+        {
+          "query": "Does the retainer cover all my payroll?",
+          "target": "mercenary-contracts",
+          "plain": "early-silver-jobs-ransoms",
+          "context": "early-silver-jobs-ransoms"
+        },
+        {
+          "query": "Did the developer announce a specific launch day?",
+          "target": "demo-vs-full-game",
+          "plain": "demo-vs-full-game",
+          "context": "demo-vs-full-game"
+        },
+        {
+          "query": "Which Field Surgeon upgrade reduces deaths?",
+          "target": "wound-healing-field-surgeon",
+          "plain": "wound-healing-field-surgeon",
+          "context": "wound-healing-field-surgeon"
+        }
+      ]
+    }
+  }
+}

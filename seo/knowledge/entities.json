@@ -1,0 +1,23 @@
+[
+  {"id":"game","name":"Sword and Banner","type":"VideoGame","steamAppId":"4574370"},
+  {"id":"demo","name":"Sword and Banner Demo","type":"Demo","steamAppId":"5533850"},
+  {"id":"wages","name":"Wages","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"silver","name":"Silver","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"cohesion","name":"Cohesion","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"food","name":"Food","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"jobs","name":"Jobs","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"prisoners","name":"Prisoners","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"settlement-recruits","name":"Settlement Recruits","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"knight","name":"Knight","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"catapult","name":"Catapult","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"mantlet","name":"Mantlet","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"garrison","name":"Garrison","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"barracks","name":"Barracks","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"peasant","name":"Peasant","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"archer","name":"Archer","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"daily-retainer","name":"Daily retainer","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"steam","name":"Steam","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"field-surgeon","name":"Field Surgeon","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"wounds","name":"Wounds","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"human-tier","name":"Human tier","type":"GuideTerm","context":"Sword and Banner Demo"}
+]

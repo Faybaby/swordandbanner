@@ -1,0 +1,19 @@
+[
+  {
+    "id":"LOCAL-01","question":"Does adding the existing internal passage label help a lexical retriever select the editorial topic?",
+    "background":"Short answers may omit context. No public markup changes.",
+    "evidence":["M06"],"null":"Topic match rate does not improve.","alternative":"Topic match rate improves.",
+    "independent":"Include passage title","dependent":"Top-1 topic match","controls":["44 published answer excerpts","same tokenizer and tie breaking","same probe order"],
+    "control":"Direct answer","treatment":"Passage title plus direct answer","baseline":"8 of 12 on each split",
+    "dataset":"benchmarks/ai-queries/probes.json","holdout":"benchmarks/holdout-queries/probes.json",
+    "sampleSize":"12 development and 12 held-out phrasings across the same 12 topics",
+    "platforms":["Local binary bag-of-words cosine"],"duration":"Single paired offline run on 2026-12-15",
+    "confounders":["Author-selected prompts and target labels","Overlapping relevant topics","Multiple examples from the same source","Internal labels are sometimes editorial","No independent gold-standard grading"],
+    "success":"Positive held-out change with two-sided exact paired p below 0.05 and independent replication.",
+    "failure":"Significant held-out decrease. Otherwise treat insufficient evidence as inconclusive.",
+    "rollback":"Drop context from the offline index. Nothing deployed.",
+    "rawData":"experiments/analysis/local-01.json","analysis":"Development 8 to 10. Holdout 8 to 9. One discordant pair in the holdout and zero reversals, exact two-sided sign p=1. Exploratory retrospective criteria.",
+    "conclusion":"Insufficient evidence. No external inference or change to public pages.",
+    "status":"Inconclusive","reproduction":"Same software rerun only. Next use independent prompts and adjudicators."
+  }
+]

@@ -198,7 +198,7 @@ function readArticles(root) {
         seo_title: String(fm.seo_title || ""),
         meta_description: String(fm.meta_description || ""),
         updated_at: String(fm.updated_at || ""),
-        published_at: String(fm.published_at || fm.updated_at || ""),
+        published_at: String(fm.published_at || ""),
       };
     });
 }

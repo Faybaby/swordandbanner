@@ -1,0 +1,175 @@
+{
+  "scope": "static-build",
+  "origin": "https://swordandbannerguide.com",
+  "issues": [],
+  "pages": [
+    {
+      "page": "/404.html",
+      "mainTextLength": 832,
+      "mainTextSHA256": "c993d0d1e3ff608692d53712436a1e07405b19cf4831dc0e139e4b5afde6fe1b",
+      "ledgerRows": 0,
+      "scripts": 5
+    },
+    {
+      "page": "/about/",
+      "mainTextLength": 1663,
+      "mainTextSHA256": "0950ad6dc25803a3c163318b71d8f2b5bea6ff778ee238d73ef95cc225773bc3",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/category/economy/",
+      "mainTextLength": 1071,
+      "mainTextSHA256": "cf8e7b8dd7c7e49f401ec39b7d21301a33f0b6fdcc48c37216c45332ce2a8056",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/category/reference/",
+      "mainTextLength": 382,
+      "mainTextSHA256": "77df4ccff8831f7e569329ef7eb90ad1eb0c7ddd696130f84325e6704346f81b",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/category/siege/",
+      "mainTextLength": 372,
+      "mainTextSHA256": "7d5ead08f0cb21c3b64197015c51aa5d2d6a88fd4d21dfb1e3269673b4a36ac0",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/category/warband/",
+      "mainTextLength": 1105,
+      "mainTextSHA256": "74c8a320020c19b31bfb687535cd766dbce0fb262754f1ff1fb626c115bce587",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/contact/",
+      "mainTextLength": 1289,
+      "mainTextSHA256": "7abee995903f2b7b8a3c5be7be4dc03a642e466fbeadf62291e6f0d375086cab",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/cohesion-food-desertion/",
+      "mainTextLength": 6157,
+      "mainTextSHA256": "2db4200f7e24e0e918b0f448f9688d6fdf8daa4088461bd7520c6acd96aae7ab",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/demo-vs-full-game/",
+      "mainTextLength": 5643,
+      "mainTextSHA256": "c713d8e439381b31d78a111592f2232767c3ed0e410cee8217384d0f3cec25ca",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/early-silver-jobs-ransoms/",
+      "mainTextLength": 6009,
+      "mainTextSHA256": "6574d19d4cf0b329530c3e2d540242244ed823ae07623d1fc10de13a95ae01d7",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/garrison-limits/",
+      "mainTextLength": 5306,
+      "mainTextSHA256": "2458f2bbadca07d6f8ced34e71333104b6023e472e9c5705a5393ee6c8c3352b",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/human-troop-upgrade-routes/",
+      "mainTextLength": 5590,
+      "mainTextSHA256": "2c981ebd5684b9a2f9b810abaaf952f3b3a67417020e1497f503311bc9521535",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/",
+      "mainTextLength": 3001,
+      "mainTextSHA256": "4b50fac6f199b2330e44bcfe9ed1d9e3d66ddbc35ff4677a5d26d7d711c9a552",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/mercenary-contracts/",
+      "mainTextLength": 5670,
+      "mainTextSHA256": "b5f96f35504e9721b602fbfcd7cb62fad81a0e9eb959be264df9008de640965c",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/recruitment-settlement-specialty/",
+      "mainTextLength": 5416,
+      "mainTextSHA256": "2ff5220b3f891869d1991d1738a71e9e852452bee2b88d9678e98bcb1742b822",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/siege-prep-engines-costs/",
+      "mainTextLength": 5970,
+      "mainTextSHA256": "807140ec61e6a717ba8ee1ee07a62fe379dfe59af242db4c8e3070ede0ac6b7e",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/troop-pay-payroll-reserve/",
+      "mainTextLength": 6187,
+      "mainTextSHA256": "c471c4962b9fc41263ad07f1ecbaaafbdb231ad644a0d7ab42f59c3bfe22fe96",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/guides/wound-healing-field-surgeon/",
+      "mainTextLength": 4970,
+      "mainTextSHA256": "481a6d6fbf96c405f28be9a759bf2e3f9620e565ed9d54d26aae9e1b4c636072",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/",
+      "mainTextLength": 6450,
+      "mainTextSHA256": "4b33d504d7b378c77638934f86528927e6d36a1aeb4d5bfb2cb1711f0fd3724e",
+      "ledgerRows": 10,
+      "scripts": 7
+    },
+    {
+      "page": "/privacy/",
+      "mainTextLength": 4214,
+      "mainTextSHA256": "eb0f5a3ea305949538102d5499f739e63c38c1fd8d28297680ff0be26e692a34",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/read/",
+      "mainTextLength": 37538,
+      "mainTextSHA256": "5b2d9222659fb356a5b1912015ecc521b674a5fc3a5398cac01c67f0cbf5dcf2",
+      "ledgerRows": 0,
+      "scripts": 4
+    },
+    {
+      "page": "/search/",
+      "mainTextLength": 140,
+      "mainTextSHA256": "0fcd770b58a2745732fb2957a624a33b1d792e97357e1599c651f713348d1bda",
+      "ledgerRows": 0,
+      "scripts": 6
+    },
+    {
+      "page": "/terms/",
+      "mainTextLength": 4055,
+      "mainTextSHA256": "20d95f6a7b43c66e5edbb8f262f2a17e99c9f0507c71008c488c7813c55e34bc",
+      "ledgerRows": 0,
+      "scripts": 6
+    }
+  ],
+  "note": "Raw SSG HTML only. Browser rendering, interaction and performance require separate tests.",
+  "status": "pass",
+  "summary": {
+    "pages": 23,
+    "errors": 0,
+    "warnings": 0
+  }
+}

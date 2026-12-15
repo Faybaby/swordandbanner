@@ -7,6 +7,7 @@ import {
   categoryOf,
   formatGuideDate,
   guideDate,
+  guidePublishedDate,
   guidePath,
   guideMarkdown,
   relatedGuides,
@@ -41,11 +42,7 @@ const { guide, guides } = Astro.props;
 const category = categoryOf(guide);
 const path = guidePath(guide);
 const markdown = guideMarkdown(guide);
-const published = guide.data.published_at
-  ? (guide.data.published_at instanceof Date
-      ? guide.data.published_at.toISOString().slice(0, 10)
-      : String(guide.data.published_at).slice(0, 10))
-  : guideDate(guide);
+const published = guidePublishedDate(guide);
 const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
 const toc = extractToc(markdown);
 const steps = extractSteps(markdown).map((step) => ({

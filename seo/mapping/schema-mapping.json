@@ -1,0 +1,665 @@
+[
+  {
+    "page": "/404.html",
+    "nodes": []
+  },
+  {
+    "page": "/about/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/about/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/about/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/category/economy/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/economy/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/economy/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/category/reference/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/reference/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/reference/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/category/siege/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/siege/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/siege/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/category/warband/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/warband/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/category/warband/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/contact/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/contact/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/contact/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-vs-full-game/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-vs-full-game/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/demo-vs-full-game/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-vs-full-game/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-vs-full-game/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-vs-full-game/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/garrison-limits/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/garrison-limits/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/garrison-limits/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/garrison-limits/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/garrison-limits/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/garrison-limits/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/mercenary-contracts/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/mercenary-contracts/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/mercenary-contracts/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/mercenary-contracts/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/mercenary-contracts/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/mercenary-contracts/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/#website",
+        "type": "WebSite",
+        "links": {
+          "publisher": "https://swordandbannerguide.com/#organization",
+          "about": "https://swordandbannerguide.com/#game"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/#game",
+        "type": "VideoGame",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/#tool",
+        "type": "WebApplication",
+        "links": {
+          "about": "https://swordandbannerguide.com/#game",
+          "isPartOf": "https://swordandbannerguide.com/#website",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#featured-guides",
+        "type": "ItemList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/privacy/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/privacy/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/read/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/read/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/read/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/search/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/search/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/search/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/terms/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/terms/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/terms/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  }
+]

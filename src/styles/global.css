@@ -1358,6 +1358,7 @@ a.cat-chip:hover {
 }
 
 .guide-card-title {
+  font-family: var(--font-body);
   margin: 0.75rem 0 0;
   font-size: 1.2rem;
   line-height: 1.35;

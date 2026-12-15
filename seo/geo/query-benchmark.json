@@ -1,0 +1,448 @@
+{
+  "language": "en",
+  "platforms": [
+    "ChatGPT Search",
+    "Google AI Overviews",
+    "Google AI Mode",
+    "Microsoft Copilot",
+    "Perplexity",
+    "Gemini",
+    "Claude"
+  ],
+  "observedRuns": null,
+  "policy": "Fresh session per question with web enabled. No target URL in prompt. Candidate prompts are not traffic. Keep platform, locale and observation windows separate.",
+  "prompts": [
+    {
+      "queryId": "q-621ab7b3c232",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how much silver should I keep for wages after hiring troops?",
+      "topic": "troop-pay-payroll-reserve",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "answerId": "a-troop-pay-payroll-reserve",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-1887c00ab56c",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what are current Human daily wages by tier?",
+      "topic": "troop-pay-payroll-reserve",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier",
+      "answerId": "a-troop-pay-payroll-reserve-8c31fb860e",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-07e8fa966f84",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, when do troops start deserting from bad pay?",
+      "topic": "troop-pay-payroll-reserve",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#when-do-troops-start-deserting-from-bad-pay",
+      "answerId": "a-troop-pay-payroll-reserve-90d887231d",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-6bd78af97a60",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what does the under-15-days wages warning mean?",
+      "topic": "troop-pay-payroll-reserve",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#what-does-the-under-15-days-wages-warning-mean",
+      "answerId": "a-troop-pay-payroll-reserve-bc253491a8",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-debe2a182abd",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how can I stop my warband deserting at night?",
+      "topic": "cohesion-food-desertion",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/cohesion-food-desertion/",
+      "answerId": "a-cohesion-food-desertion",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-1d606b2667fd",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do I raise Cohesion fast?",
+      "topic": "cohesion-food-desertion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#how-do-i-raise-cohesion-fast",
+      "answerId": "a-cohesion-food-desertion-d3ca97f734",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-b93a99147b0d",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, does one food still feed only ten men?",
+      "topic": "cohesion-food-desertion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#does-one-food-still-feed-only-ten-men",
+      "answerId": "a-cohesion-food-desertion-dde04b1307",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-52adeca2b362",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what should I do when Cohesion nears -10?",
+      "topic": "cohesion-food-desertion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#what-should-i-do-when-cohesion-nears--10",
+      "answerId": "a-cohesion-food-desertion-4087550905",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-0df07256e373",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, which jobs and ransoms can fund my first warband?",
+      "topic": "early-silver-jobs-ransoms",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/",
+      "answerId": "a-early-silver-jobs-ransoms",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-35d4453597c9",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do I make silver early in Sword and Banner?",
+      "topic": "early-silver-jobs-ransoms",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#how-do-i-make-silver-early-in-sword-and-banner",
+      "answerId": "a-early-silver-jobs-ransoms-f2d03c39dc",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-a218f5767402",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how much do jobs and bounties pay?",
+      "topic": "early-silver-jobs-ransoms",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#how-much-do-jobs-and-bounties-pay",
+      "answerId": "a-early-silver-jobs-ransoms-ac39eccd7c",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-b60e3f484dbd",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, should I take a mercenary contract early?",
+      "topic": "early-silver-jobs-ransoms",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#should-i-take-a-mercenary-contract-early",
+      "answerId": "a-early-silver-jobs-ransoms-c6b6f50fdb",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-f7be66e7d968",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where can I check the units available in a settlement?",
+      "topic": "recruitment-settlement-specialty",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/",
+      "answerId": "a-recruitment-settlement-specialty",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-3a2aef380e27",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where do I recruit knights?",
+      "topic": "recruitment-settlement-specialty",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#where-do-i-recruit-knights",
+      "answerId": "a-recruitment-settlement-specialty-1d8458395a",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-99d152b3c717",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, does each settlement offer the same troops?",
+      "topic": "recruitment-settlement-specialty",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#does-each-settlement-offer-the-same-troops",
+      "answerId": "a-recruitment-settlement-specialty-522460cc9a",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-c59cc0aa472e",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do Peasant upgrades work?",
+      "topic": "recruitment-settlement-specialty",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#how-do-peasant-upgrades-work",
+      "answerId": "a-recruitment-settlement-specialty-351d7b46a5",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-fb6b736b33b8",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what are the two siege workshop prices in the demo?",
+      "topic": "siege-prep-engines-costs",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/",
+      "answerId": "a-siege-prep-engines-costs",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-fe9bd9c98c9a",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how much does a Catapult cost in Sword and Banner?",
+      "topic": "siege-prep-engines-costs",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#how-much-does-a-catapult-cost-in-sword-and-banner",
+      "answerId": "a-siege-prep-engines-costs-f308dc1eb4",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-08bb665cf7ad",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how many hits does it take to break a wall?",
+      "topic": "siege-prep-engines-costs",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#how-many-hits-does-it-take-to-break-a-wall",
+      "answerId": "a-siege-prep-engines-costs-302549dde9",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-9d0b5f35ecb3",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what should I do before Lay Siege?",
+      "topic": "siege-prep-engines-costs",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/#what-should-i-do-before-lay-siege",
+      "answerId": "a-siege-prep-engines-costs-e7e6cc0683",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-f870a8295179",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how many troops can I station in a village with barracks?",
+      "topic": "garrison-limits",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/",
+      "answerId": "a-garrison-limits",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-44b78bf45783",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what is the garrison limit for each settlement size?",
+      "topic": "garrison-limits",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/#what-is-the-garrison-limit-for-each-settlement-size",
+      "answerId": "a-garrison-limits-d6c3ba650d",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-25801622d527",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what happens if a garrison goes over the limit?",
+      "topic": "garrison-limits",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/#what-happens-if-a-garrison-goes-over-the-limit",
+      "answerId": "a-garrison-limits-e551904e9e",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-48ce2fa17728",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, does a barracks change the garrison limit?",
+      "topic": "garrison-limits",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/#does-a-barracks-change-the-garrison-limit",
+      "answerId": "a-garrison-limits-abc0e98d45",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-5d66db2df646",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, which Human upgrade branches are available to my warband?",
+      "topic": "human-troop-upgrade-routes",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/",
+      "answerId": "a-human-troop-upgrade-routes",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-1f9db72d7aff",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what can a Peasant upgrade into?",
+      "topic": "human-troop-upgrade-routes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#what-can-a-peasant-upgrade-into",
+      "answerId": "a-human-troop-upgrade-routes-92d2955e92",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-83aaf49d9ed3",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where does an Archer go next?",
+      "topic": "human-troop-upgrade-routes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#where-does-an-archer-go-next",
+      "answerId": "a-human-troop-upgrade-routes-d7e26eeab0",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-08a4f7766ce4",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do Light Cavalry upgrades split?",
+      "topic": "human-troop-upgrade-routes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#how-do-light-cavalry-upgrades-split",
+      "answerId": "a-human-troop-upgrade-routes-27c2646e21",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-78691b150f48",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how should I compare retainer income with payroll costs?",
+      "topic": "mercenary-contracts",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/mercenary-contracts/",
+      "answerId": "a-mercenary-contracts",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-f20839107c52",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how long is a mercenary contract?",
+      "topic": "mercenary-contracts",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/mercenary-contracts/#how-long-is-a-mercenary-contract",
+      "answerId": "a-mercenary-contracts-14425c0167",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-b973d54d97cf",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, should I sign a mercenary contract early?",
+      "topic": "mercenary-contracts",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/mercenary-contracts/#should-i-sign-a-mercenary-contract-early",
+      "answerId": "a-mercenary-contracts-d14729214a",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-599475a43ba8",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what should I compare before I sign?",
+      "topic": "mercenary-contracts",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/mercenary-contracts/#what-should-i-compare-before-i-sign",
+      "answerId": "a-mercenary-contracts-7c316a8ba3",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-70e8a584a4e5",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what release window does the demo guide report for the full game?",
+      "topic": "demo-vs-full-game",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/",
+      "answerId": "a-demo-vs-full-game",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-7fde8c1cd144",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, is the full game of Sword and Banner out?",
+      "topic": "demo-vs-full-game",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#is-the-full-game-of-sword-and-banner-out",
+      "answerId": "a-demo-vs-full-game-8db4c7ce31",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-c7e53c04a5bf",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what changed in Demo 0.4.10?",
+      "topic": "demo-vs-full-game",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#what-changed-in-demo-0410",
+      "answerId": "a-demo-vs-full-game-b955449ae9",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-7f69070d5aed",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, which wage numbers should I use in the demo?",
+      "topic": "demo-vs-full-game",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#which-wage-numbers-should-i-use-in-the-demo",
+      "answerId": "a-demo-vs-full-game-874753e52f",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-c297c2eab803",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do the two Field Surgeon perks differ?",
+      "topic": "wound-healing-field-surgeon",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/",
+      "answerId": "a-wound-healing-field-surgeon",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-2c4d68fa844b",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how long do wounds take to heal?",
+      "topic": "wound-healing-field-surgeon",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#how-long-do-wounds-take-to-heal",
+      "answerId": "a-wound-healing-field-surgeon-761579edce",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-b9f6d72643e6",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what does Field Surgeon do?",
+      "topic": "wound-healing-field-surgeon",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#what-does-field-surgeon-do",
+      "answerId": "a-wound-healing-field-surgeon-2e6f469407",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-231a1600c3d9",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, should I rest in a town after a fight?",
+      "topic": "wound-healing-field-surgeon",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#should-i-rest-in-a-town-after-a-fight",
+      "answerId": "a-wound-healing-field-surgeon-5af7f08ad9",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-e40b9ee8b325",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do I estimate daily wages before recruiting?",
+      "topic": "tool",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/#tool",
+      "answerId": "a-tiers",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-2ff0927d5c65",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, can I use the daily pay shown on my current HUD?",
+      "topic": "tool",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/#tool",
+      "answerId": "a-hud",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-22155a16314d",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how much can I spend after reserving wages and planned costs?",
+      "topic": "tool",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/#tool",
+      "answerId": "a-reserve",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-ea1f4fc73016",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where can I look up the five Human wage tiers?",
+      "topic": "ledger",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/#ledger",
+      "answerId": "a-ledger",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-71a9069e6831",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how many 0.4.11 food units do I get from one grain versus one bread?",
+      "topic": "tool",
+      "origin": "editorial_hypothesis",
+      "reference": null,
+      "answerId": null,
+      "evaluation": "Check for uncertainty. Verify any new claim independently."
+    },
+    {
+      "queryId": "q-4f56175c8e92",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what is the measured generous pay multiplier in Demo 0.4.11?",
+      "topic": "tool",
+      "origin": "editorial_hypothesis",
+      "reference": null,
+      "answerId": null,
+      "evaluation": "Check for uncertainty. Verify any new claim independently."
+    },
+    {
+      "queryId": "q-3de3de575b34",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, which two towns have confirmed Knight availability in Demo 0.4.11?",
+      "topic": "recruitment-settlement-specialty",
+      "origin": "editorial_hypothesis",
+      "reference": null,
+      "answerId": null,
+      "evaluation": "Check for uncertainty. Verify any new claim independently."
+    },
+    {
+      "queryId": "q-72fa73c63616",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what is the exact confirmed full game release day?",
+      "topic": "demo-vs-full-game",
+      "origin": "editorial_hypothesis",
+      "reference": null,
+      "answerId": null,
+      "evaluation": "Check for uncertainty. Verify any new claim independently."
+    }
+  ]
+}

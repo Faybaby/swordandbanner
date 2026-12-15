@@ -1,0 +1,129 @@
+{
+  "scope": "static-build",
+  "origin": "https://swordandbannerguide.com",
+  "issues": [],
+  "pages": [
+    {
+      "page": "/404.html",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/about/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/category/economy/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/category/reference/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/category/siege/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/category/warband/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/contact/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/cohesion-food-desertion/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/demo-vs-full-game/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/early-silver-jobs-ransoms/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/garrison-limits/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/human-troop-upgrade-routes/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/mercenary-contracts/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/recruitment-settlement-specialty/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/siege-prep-engines-costs/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/troop-pay-payroll-reserve/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/wound-healing-field-surgeon/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/privacy/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/read/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/search/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/terms/",
+      "lang": "en",
+      "alternatives": []
+    }
+  ],
+  "note": "English only. Additional locales need reciprocal hreflang review.",
+  "status": "pass",
+  "summary": {
+    "pages": 23,
+    "errors": 0,
+    "warnings": 0
+  }
+}

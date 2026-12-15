@@ -1,0 +1,65 @@
+{
+  "scope": "Offline Chromium on loopback, third-party traffic blocked. No production, CDN or field measurements.",
+  "compared": true,
+  "pagesPerViewport": 23,
+  "method": "Visible body text and first viewport PNGs after fonts, local visible images and paint. No baseline means no visual comparison.",
+  "tolerance": "At most 100 color channels per viewport with no channel differing by more than 2/255. Non-identical PNGs are logged separately.",
+  "lab": "Single unthrottled home navigation per viewport. FCP and latest observed LCP candidate at capture, not final Core Web Vitals.",
+  "checks": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rendered": 23,
+      "sameTextAndMeta": 23,
+      "sameScreenshot": 22,
+      "pixelNoise": [
+        {
+          "path": "/guides/troop-pay-payroll-reserve/",
+          "channels": 19,
+          "maxDelta": 2
+        }
+      ],
+      "interactions": [
+        "payroll, invalid multiplier, reload, reset",
+        "guide search and navigation",
+        "reading contents navigation"
+      ],
+      "homeLabMs": {
+        "ttfb": 6,
+        "fcp": 56,
+        "lcpCandidate": 140
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rendered": 23,
+      "sameTextAndMeta": 23,
+      "sameScreenshot": 22,
+      "pixelNoise": [
+        {
+          "path": "/guides/troop-pay-payroll-reserve/",
+          "channels": 5,
+          "maxDelta": 1
+        }
+      ],
+      "interactions": [
+        "payroll, invalid multiplier, reload, reset",
+        "guide search and navigation",
+        "reading contents navigation"
+      ],
+      "homeLabMs": {
+        "ttfb": 5,
+        "fcp": 64,
+        "lcpCandidate": 120
+      }
+    }
+  ],
+  "failures": [],
+  "chromium": "158.0.8127.0",
+  "status": "passed"
+}
