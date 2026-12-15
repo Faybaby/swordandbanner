@@ -1,0 +1,12 @@
+[
+  {"id":"informational","need":"Look up a mechanic or rule"},
+  {"id":"functional","need":"Calculate or filter"},
+  {"id":"temporal","need":"Check a version or date"},
+  {"id":"situational","need":"Solve a specific in-game problem"},
+  {"id":"comparative","need":"Choose between options"},
+  {"id":"navigational","need":"Find an in-game menu or destination"},
+  {"id":"exploratory","need":"Explore available strategies"},
+  {"id":"commercial","need":"Evaluate a purchase"},
+  {"id":"transactional","need":"Complete a purchase or signup"},
+  {"id":"local","need":"Find a real-world local service"}
+]

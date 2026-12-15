@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "revision": "52397bfb66b2e97b73e9579fea93bd3a6e5c9474",
+    "bytes": {
+      "home": 79405,
+      "largestPage": 98302,
+      "totalHtml": 864173,
+      "css": 95143,
+      "hero": 110326,
+      "executableJs": 166664
+    }
+  },
+  "bytes": {
+    "home": 79405,
+    "largestPage": 98302,
+    "totalHtml": 864173,
+    "css": 95143,
+    "hero": 110326,
+    "executableJs": 166664
+  },
+  "scope": "Local file bytes. JS counts repeated inline code across pages, excluding JSON-LD. Browser lab timings recorded separately.",
+  "field": {
+    "LCP": null,
+    "INP": null,
+    "CLS": null
+  },
+  "status": "within internal byte thresholds"
+}

@@ -1,0 +1,5 @@
+[
+  {"agent":"Googlebot","purpose":"Google Search","reference":"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"},
+  {"agent":"OAI-SearchBot","purpose":"ChatGPT search","reference":"https://developers.openai.com/api/docs/bots"},
+  {"agent":"GPTBot","purpose":"potential training use, separate from search","reference":"https://developers.openai.com/api/docs/bots"}
+]

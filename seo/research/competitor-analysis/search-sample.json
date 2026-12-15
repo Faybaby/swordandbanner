@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "source": "Public web search tool, one sample per query, up to six returned references each. No specified location. Not an engine rank, index verdict, AI answer or citation measurement.",
+  "samples": [
+    {
+      "query": "\"Sword & Banner\" troop pay reserve calculator human tiers demo Bitrot",
+      "urls": [
+        "https://store.steampowered.com/app/4574370/Sword__Banner?l=english",
+        "https://store.steampowered.com/app/4574370/Sword__Banner/",
+        "https://playcraft.space/gallery/sword-banner/your-warband-army-roster/",
+        "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/",
+        "https://steamraw.com/app/5533850/sword-amp-banner-demo/",
+        "https://steamcommunity.com/app/4574370"
+      ]
+    },
+    {
+      "query": "\"Sword & Banner\" recruit knights settlement recruits Bitrot demo guide",
+      "urls": [
+        "https://store.steampowered.com/news/posts/?enddate=1784386747&feed=steam_community_announcements",
+        "https://steamdb.info/patchnotes/26959852/",
+        "https://store.steampowered.com/oldnews/?appids=xxxxxx&feed=steam_community_announcements&l=brazilian",
+        "https://store.steampowered.com/oldnews/?appgroupname=iwin&feed=steam_community_announcements&l=polish",
+        "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/",
+        "https://store.steampowered.com/news/posts/?enddate=1787936488&feed=steam_community_announcements"
+      ]
+    },
+    {
+      "query": "site:swordandbannerguide.com Sword and Banner guide",
+      "urls": []
+    }
+  ]
+}

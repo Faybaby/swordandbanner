@@ -1,0 +1,116 @@
+{
+  "observedDate": "2026-12-15",
+  "method": "Public web search and Steam announcement review. Manually selected sources for the same game and overlapping player questions. The queries are analyst probes. No traffic, ranking, competitive difficulty or search-volume data was collected.",
+  "limitations": [
+    "Results include first-party references, competing answers, press, game directories and community feedback. A result does not establish a direct business competitor, a backlink or a citation of this site.",
+    "No geographical ranking was measured. Domain exclusions are for source discovery only. Source coverage is limited to the material inspected.",
+    "Patch notes document changes announced by the developer. Numbers observed in game require separate evidence."
+  ],
+  "queries": {
+    "pay": "\"Sword & Banner\" Bitrot troop pay calculator wages how to make money demo guide Steam",
+    "recruit": "\"Sword & Banner\" game Bitrot recruitment roster food supply cohesion guide demo mercenary contract",
+    "community": "\"Sword & Banner\" \"guide\" beginner tips game silver demo troops Bitrot -site:steampowered.com -site:steamdb.info",
+    "patch": "\"Sword & Banner\" \"0.4.11\" grain settlement recruits daily pay",
+    "demo": "\"Sword & Banner\" Steam demo Bitrot games RTS management early game article -site:store.steampowered.com -site:steamcommunity.com -site:itch.io -site:steamdb.info"
+  },
+  "sources": [
+    {
+      "id": "store",
+      "query": "pay",
+      "type": "official store",
+      "url": "https://store.steampowered.com/app/4574370",
+      "observed": "Bitrot Games lists a Q1 2027 release window for the full game."
+    },
+    {
+      "id": "demo-store",
+      "query": "pay",
+      "type": "official demo",
+      "url": "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/",
+      "observed": "The demo overview covers recruitment, contracts and trading."
+    },
+    {
+      "id": "old-economy",
+      "query": "recruit",
+      "type": "patch archive",
+      "url": "https://steamdb.info/patchnotes/26442483/",
+      "published": "2026-11-04",
+      "observed": "The 0.4.0 notes describe the contract term and daily retainer."
+    },
+    {
+      "id": "town-change",
+      "query": "pay",
+      "type": "patch archive",
+      "url": "https://steamdb.info/patchnotes/26959852/",
+      "published": "2026-11-26",
+      "observed": "The 0.4.2 notes remove town specialities."
+    },
+    {
+      "id": "update",
+      "query": "patch",
+      "type": "developer announcement",
+      "url": "https://steamcommunity.com/app/4574370/allnews/?l=turkish",
+      "published": "2026-12-14",
+      "locator": "Demo update 0.4.11, Changes",
+      "observed": "The announcement adds a recruit-source tooltip and differentiates grain from bread without a conversion ratio. Contract compensation covers wages plus 5 silver per head."
+    },
+    {
+      "id": "itch",
+      "query": "community",
+      "type": "community discussion",
+      "url": "https://bitrotgames.itch.io/sword-banner/comments",
+      "observed": "Historical player feedback describes trouble finding supplies. It predates the Steam demo and cannot establish current availability."
+    },
+    {
+      "id": "press",
+      "query": "demo",
+      "type": "editorial competitor",
+      "url": "https://www.pcgamer.com/games/strategy/upcoming-rts-sword-and-banner-tickles-all-the-mount-and-blade-loving-parts-of-my-brain-and-you-can-try-the-demo-right-now/",
+      "published": "2026-12-03",
+      "observed": "A release preview introduces the demo and strategic gameplay."
+    },
+    {
+      "id": "directory",
+      "query": "demo",
+      "type": "demo directory",
+      "url": "https://gameswithdemos.com/games/sword-banner/",
+      "observed": "The listing distinguishes the public demo from the full release window."
+    }
+  ],
+  "opportunities": [
+    {
+      "priority": "P0",
+      "page": "/guides/demo-vs-full-game/",
+      "sourceIds": ["store", "update", "directory", "press"],
+      "finding": "The guide calls 0.4.10 current. A newer 0.4.11 announcement is available.",
+      "recommendation": "Verify the actual public branch and distinguish announced build, tested build and planned full release. Obtain approval before changing the title, metadata or visible answer."
+    },
+    {
+      "priority": "P0",
+      "page": "/guides/mercenary-contracts/",
+      "sourceIds": ["old-economy", "update"],
+      "finding": "The existing retainer comparison predates revised compensation.",
+      "recommendation": "Collect contract and HUD screenshots before and after a roster change. Separate compensation from base wage calculations. Hold visible edits for approval."
+    },
+    {
+      "priority": "P1",
+      "page": "/guides/cohesion-food-desertion/",
+      "sourceIds": ["update", "itch"],
+      "finding": "The old food-unit example does not establish the new item-to-unit conversion.",
+      "recommendation": "Compare equal grain and bread stacks with identical headcount and wounds. Record build and HUD evidence in docs/demo-checks.md. Do not invent a conversion rate."
+    },
+    {
+      "priority": "P1",
+      "page": "/guides/recruitment-settlement-specialty/",
+      "sourceIds": ["town-change", "update"],
+      "finding": "The live page title mentions town type. The repository already describes the newer tooltip.",
+      "recommendation": "Retest production after deployment. Record two settlement observations before inferring any troop exclusivity."
+    },
+    {
+      "priority": "P1",
+      "page": "/#tool",
+      "sourceIds": ["demo-store", "old-economy", "press"],
+      "finding": "The site provides a roster-specific reserve calculation beyond the scope of the sampled overview material.",
+      "recommendation": "Preserve both roster and HUD modes. Validate estimates against screenshots and keep the reload regression test. No uniqueness or ranking claim."
+    }
+  ]
+}

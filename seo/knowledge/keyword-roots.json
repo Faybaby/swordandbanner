@@ -1,0 +1,14 @@
+[
+  {"id":"troop-pay-payroll-reserve","root":"payroll reserve","language":"en","origin":"editorial_hypothesis"},
+  {"id":"cohesion-food-desertion","root":"cohesion","language":"en","origin":"editorial_hypothesis"},
+  {"id":"early-silver-jobs-ransoms","root":"early silver","language":"en","origin":"editorial_hypothesis"},
+  {"id":"recruitment-settlement-specialty","root":"recruitment","language":"en","origin":"editorial_hypothesis"},
+  {"id":"siege-prep-engines-costs","root":"siege costs","language":"en","origin":"editorial_hypothesis"},
+  {"id":"garrison-limits","root":"garrison capacity","language":"en","origin":"editorial_hypothesis"},
+  {"id":"human-troop-upgrade-routes","root":"troop upgrades","language":"en","origin":"editorial_hypothesis"},
+  {"id":"mercenary-contracts","root":"mercenary contracts","language":"en","origin":"editorial_hypothesis"},
+  {"id":"demo-vs-full-game","root":"demo release window","language":"en","origin":"editorial_hypothesis"},
+  {"id":"wound-healing-field-surgeon","root":"wound healing","language":"en","origin":"editorial_hypothesis"},
+  {"id":"tool","root":"wage calculator","language":"en","origin":"editorial_hypothesis"},
+  {"id":"ledger","root":"tier wages","language":"en","origin":"editorial_hypothesis"}
+]

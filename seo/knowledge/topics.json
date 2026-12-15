@@ -1,0 +1,14 @@
+[
+  {"id":"troop-pay-payroll-reserve","name":"payroll reserve","clusterId":"Economy","page":"/guides/troop-pay-payroll-reserve/","entityIds":["game","demo","wages","silver"]},
+  {"id":"cohesion-food-desertion","name":"cohesion","clusterId":"Economy","page":"/guides/cohesion-food-desertion/","entityIds":["game","demo","cohesion","food"]},
+  {"id":"early-silver-jobs-ransoms","name":"early silver","clusterId":"Economy","page":"/guides/early-silver-jobs-ransoms/","entityIds":["game","demo","jobs","prisoners"]},
+  {"id":"recruitment-settlement-specialty","name":"recruitment","clusterId":"Warband","page":"/guides/recruitment-settlement-specialty/","entityIds":["game","demo","settlement-recruits","knight"]},
+  {"id":"siege-prep-engines-costs","name":"siege costs","clusterId":"Siege","page":"/guides/siege-prep-engines-costs/","entityIds":["game","demo","catapult","mantlet"]},
+  {"id":"garrison-limits","name":"garrison capacity","clusterId":"Warband","page":"/guides/garrison-limits/","entityIds":["game","demo","garrison","barracks"]},
+  {"id":"human-troop-upgrade-routes","name":"troop upgrades","clusterId":"Warband","page":"/guides/human-troop-upgrade-routes/","entityIds":["game","demo","peasant","archer"]},
+  {"id":"mercenary-contracts","name":"mercenary contracts","clusterId":"Economy","page":"/guides/mercenary-contracts/","entityIds":["game","demo","daily-retainer","wages"]},
+  {"id":"demo-vs-full-game","name":"demo release window","clusterId":"Reference","page":"/guides/demo-vs-full-game/","entityIds":["game","demo","steam"]},
+  {"id":"wound-healing-field-surgeon","name":"wound healing","clusterId":"Warband","page":"/guides/wound-healing-field-surgeon/","entityIds":["game","demo","field-surgeon","wounds"]},
+  {"id":"tool","name":"wage calculator","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","wages"]},
+  {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","silver"]}
+]

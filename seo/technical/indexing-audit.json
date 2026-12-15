@@ -1,0 +1,179 @@
+{
+  "scope": "static-build",
+  "origin": "https://swordandbannerguide.com",
+  "issues": [],
+  "pages": [
+    {
+      "page": "/404.html",
+      "candidate": false,
+      "canonical": "https://swordandbannerguide.com/404/",
+      "robots": "noindex, follow",
+      "listed": false
+    },
+    {
+      "page": "/about/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/about/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/category/economy/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/category/economy/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/category/reference/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/category/reference/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/category/siege/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/category/siege/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/category/warband/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/category/warband/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/contact/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/contact/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/cohesion-food-desertion/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/cohesion-food-desertion/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/demo-vs-full-game/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/demo-vs-full-game/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/early-silver-jobs-ransoms/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/garrison-limits/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/garrison-limits/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/human-troop-upgrade-routes/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/mercenary-contracts/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/mercenary-contracts/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/recruitment-settlement-specialty/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/siege-prep-engines-costs/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/troop-pay-payroll-reserve/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/wound-healing-field-surgeon/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/privacy/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/privacy/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/read/",
+      "candidate": false,
+      "canonical": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "robots": "noindex, follow",
+      "listed": false
+    },
+    {
+      "page": "/search/",
+      "candidate": false,
+      "canonical": "https://swordandbannerguide.com/search/",
+      "robots": "noindex, follow",
+      "listed": false
+    },
+    {
+      "page": "/terms/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/terms/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    }
+  ],
+  "xRobotsTagConfig": [],
+  "liveXRobotsTag": null,
+  "indexedPages": null,
+  "note": "Candidates reflect the site policy and build only. Search engine index status requires external evidence.",
+  "candidates": 20,
+  "status": "pass",
+  "summary": {
+    "pages": 23,
+    "errors": 0,
+    "warnings": 0
+  }
+}

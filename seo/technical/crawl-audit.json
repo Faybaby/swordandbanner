@@ -1,0 +1,180 @@
+{
+  "scope": "static-build",
+  "origin": "https://swordandbannerguide.com",
+  "issues": [],
+  "pages": [
+    {
+      "page": "/404.html",
+      "externalReferences": []
+    },
+    {
+      "page": "/about/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/category/economy/",
+      "externalReferences": []
+    },
+    {
+      "page": "/category/reference/",
+      "externalReferences": []
+    },
+    {
+      "page": "/category/siege/",
+      "externalReferences": []
+    },
+    {
+      "page": "/category/warband/",
+      "externalReferences": []
+    },
+    {
+      "page": "/contact/",
+      "externalReferences": []
+    },
+    {
+      "page": "/guides/cohesion-food-desertion/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/demo-vs-full-game/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/early-silver-jobs-ransoms/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/garrison-limits/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/human-troop-upgrade-routes/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/",
+      "externalReferences": []
+    },
+    {
+      "page": "/guides/mercenary-contracts/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/recruitment-settlement-specialty/",
+      "externalReferences": [
+        "https://steamdb.info/patchnotes/26959852/",
+        "https://steamcommunity.com/app/4574370/allnews/",
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/siege-prep-engines-costs/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/troop-pay-payroll-reserve/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/guides/wound-healing-field-surgeon/",
+      "externalReferences": [
+        "https://store.steampowered.com/app/4574370/Sword_Banner/",
+        "https://steamdb.info/patchnotes/26442483/"
+      ]
+    },
+    {
+      "page": "/",
+      "externalReferences": []
+    },
+    {
+      "page": "/privacy/",
+      "externalReferences": [
+        "https://policies.google.com/technologies/ads",
+        "https://adssettings.google.com/",
+        "https://optout.networkadvertising.org/",
+        "https://optout.aboutads.info/"
+      ]
+    },
+    {
+      "page": "/read/",
+      "externalReferences": [
+        "https://steamdb.info/patchnotes/26959852/",
+        "https://steamcommunity.com/app/4574370/allnews/"
+      ]
+    },
+    {
+      "page": "/search/",
+      "externalReferences": []
+    },
+    {
+      "page": "/terms/",
+      "externalReferences": []
+    }
+  ],
+  "robots": [
+    "User-agent: *",
+    "Allow: /",
+    "Sitemap: https://swordandbannerguide.com/sitemap.xml"
+  ],
+  "redirects": [
+    {
+      "from": "/library/",
+      "to": "/",
+      "status": "301"
+    },
+    {
+      "from": "/library",
+      "to": "/",
+      "status": "301"
+    },
+    {
+      "from": "/library/guides/demo-vs-full-game/index.html",
+      "to": "/guides/demo-vs-full-game/",
+      "status": "301"
+    }
+  ],
+  "sitemapFormat": "urlset",
+  "sitemapEntries": 20,
+  "liveChecks": {
+    "httpStatus": null,
+    "redirectResponses": null,
+    "https": null,
+    "botAccess": null
+  },
+  "maxCandidateDepth": 2,
+  "internalAnchors": 1203,
+  "status": "pass",
+  "summary": {
+    "pages": 23,
+    "errors": 0,
+    "warnings": 0
+  }
+}

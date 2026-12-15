@@ -1,0 +1,7 @@
+{
+  "id":null,"status":"Hypothesis","question":null,"background":null,"evidence":[],
+  "null":null,"alternative":null,"independent":[],"dependent":[],"controls":[],
+  "control":null,"treatment":null,"baseline":null,"dataset":null,"holdout":null,"sampleSize":null,
+  "platforms":[],"duration":null,"confounders":[],"success":null,"failure":null,
+  "rollback":null,"rawData":null,"analysis":null,"conclusion":null,"reproduction":null
+}

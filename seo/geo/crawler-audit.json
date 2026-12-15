@@ -1,0 +1,32 @@
+{
+  "scope": "Built policy only. Actual visits, CDN responses and search inclusion require separate evidence.",
+  "agents": [
+    {
+      "agent": "Googlebot",
+      "purpose": "Google Search",
+      "reference": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "policy": "allowed by wildcard",
+      "verifiedVisits": null,
+      "discovery": null,
+      "indexed": null
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "purpose": "ChatGPT search",
+      "reference": "https://developers.openai.com/api/docs/bots",
+      "policy": "allowed by wildcard",
+      "verifiedVisits": null,
+      "discovery": null,
+      "indexed": null
+    },
+    {
+      "agent": "GPTBot",
+      "purpose": "potential training use, separate from search",
+      "reference": "https://developers.openai.com/api/docs/bots",
+      "policy": "allowed by wildcard",
+      "verifiedVisits": null,
+      "discovery": null,
+      "indexed": null
+    }
+  ]
+}

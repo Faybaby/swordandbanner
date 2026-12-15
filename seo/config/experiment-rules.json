@@ -1,0 +1,6 @@
+{
+  "evidence":{"A":"Official document or standard, within scope","B":"Peer-reviewed or independently reproducible study","C":"Industry data with disclosed methods","D":"Exploration or hypothesis"},
+  "states":["Hypothesis","Planned","Testing","Preliminary","Validated","Replicated","Disproved","Inconclusive","Superseded"],
+  "requireBeforeTesting":["fixed hypothesis","control","frozen holdout","sample size rationale","metrics","decision criteria","rollback","approval for production"],
+  "forbid":["hidden keywords","different bot content","prompt injection","invented observations","fabricated evidence","unapproved public changes"]
+}

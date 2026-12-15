@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+# Do not validate a different worktree from the files about to be committed.
+git diff --quiet -- src content public scripts data.json site.config.json seo package.json package-lock.json || {
+  echo 'Unstaged site changes. Review the staged snapshot before running SEO checks.' >&2
+  exit 1
+}
+node seo/run.mjs ci

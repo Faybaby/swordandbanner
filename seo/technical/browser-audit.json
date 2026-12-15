@@ -1,0 +1,75 @@
+{
+  "scope": "Offline Chromium on loopback, third-party traffic blocked. No production, CDN or field measurements.",
+  "compared": true,
+  "pagesPerViewport": 23,
+  "method": "Visible body text and first viewport PNGs after fonts, local visible images and paint. No baseline means no visual comparison.",
+  "tolerance": "At most 100 color channels per viewport with no channel differing by more than 2/255. Non-identical PNGs are logged separately.",
+  "lab": "Single unthrottled home navigation per viewport. FCP and latest observed LCP candidate at capture, not final Core Web Vitals.",
+  "checks": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rendered": 23,
+      "sameTextAndMeta": 23,
+      "sameScreenshot": 20,
+      "pixelNoise": [
+        {
+          "path": "/404.html",
+          "channels": 9,
+          "maxDelta": 2
+        },
+        {
+          "path": "/guides/garrison-limits/",
+          "channels": 52,
+          "maxDelta": 2
+        },
+        {
+          "path": "/guides/mercenary-contracts/",
+          "channels": 10,
+          "maxDelta": 2
+        }
+      ],
+      "interactions": [
+        "payroll, invalid multiplier, reload, reset",
+        "guide search and navigation",
+        "reading contents navigation"
+      ],
+      "homeLabMs": {
+        "ttfb": 10,
+        "fcp": 92,
+        "lcpCandidate": 172
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rendered": 23,
+      "sameTextAndMeta": 23,
+      "sameScreenshot": 22,
+      "pixelNoise": [
+        {
+          "path": "/guides/troop-pay-payroll-reserve/",
+          "channels": 4,
+          "maxDelta": 1
+        }
+      ],
+      "interactions": [
+        "payroll, invalid multiplier, reload, reset",
+        "guide search and navigation",
+        "reading contents navigation"
+      ],
+      "homeLabMs": {
+        "ttfb": 6,
+        "fcp": 72,
+        "lcpCandidate": 132
+      }
+    }
+  ],
+  "failures": [],
+  "chromium": "158.0.8127.0",
+  "status": "passed"
+}

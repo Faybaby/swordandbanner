@@ -1,0 +1,14 @@
+[
+  {"id":"troop-pay-payroll-reserve","keyword":"Sword and Banner troop pay","rootId":"troop-pay-payroll-reserve","language":"en","origin":"guide_frontmatter"},
+  {"id":"cohesion-food-desertion","keyword":"Sword and Banner cohesion","rootId":"cohesion-food-desertion","language":"en","origin":"guide_frontmatter"},
+  {"id":"early-silver-jobs-ransoms","keyword":"Sword and Banner jobs","rootId":"early-silver-jobs-ransoms","language":"en","origin":"guide_frontmatter"},
+  {"id":"recruitment-settlement-specialty","keyword":"Sword and Banner recruit","rootId":"recruitment-settlement-specialty","language":"en","origin":"guide_frontmatter"},
+  {"id":"siege-prep-engines-costs","keyword":"Sword and Banner siege","rootId":"siege-prep-engines-costs","language":"en","origin":"guide_frontmatter"},
+  {"id":"garrison-limits","keyword":"Sword and Banner garrison limits","rootId":"garrison-limits","language":"en","origin":"guide_frontmatter"},
+  {"id":"human-troop-upgrade-routes","keyword":"Sword and Banner peasant upgrade","rootId":"human-troop-upgrade-routes","language":"en","origin":"guide_frontmatter"},
+  {"id":"mercenary-contracts","keyword":"Sword and Banner mercenary contract","rootId":"mercenary-contracts","language":"en","origin":"guide_frontmatter"},
+  {"id":"demo-vs-full-game","keyword":"Sword and Banner demo","rootId":"demo-vs-full-game","language":"en","origin":"guide_frontmatter"},
+  {"id":"wound-healing-field-surgeon","keyword":"Sword and Banner field surgeon","rootId":"wound-healing-field-surgeon","language":"en","origin":"guide_frontmatter"},
+  {"id":"tool","keyword":"Sword and Banner wage calculator","rootId":"tool","language":"en","origin":"editorial_hypothesis"},
+  {"id":"ledger","keyword":"Sword and Banner Human tier wages","rootId":"ledger","language":"en","origin":"editorial_hypothesis"}
+]

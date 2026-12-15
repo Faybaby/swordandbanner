@@ -1,0 +1,222 @@
+{
+  "observedDate": "2026-12-15",
+  "method": "Single public HTTPS GET per sampled path via curl, certificate verification on, no redirects followed. SHA-256 hashes cover the response body. Compare legacy paths with public/_redirects and expect an unknown path to return HTTP 404.",
+  "limitations": [
+    "One network vantage. A CDN, proxy or deployment version may affect results. Response headers apply only to this public sample.",
+    "No bot impersonation. Actual Google indexing, crawler access, field web vitals and AI citations are unobserved."
+  ],
+  "samples": [
+    {
+      "url": "https://swordandbannerguide.com/",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:42 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "0bed6fb54f7c3ed11f1271756c8839fda5b3f4042c15564969af99850a4b927e",
+      "statusAndRedirectMatch": true,
+      "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
+      "canonical": "https://swordandbannerguide.com/",
+      "metaRobots": "index, follow, max-image-preview:large"
+    },
+    {
+      "url": "https://swordandbannerguide.com/robots.txt",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:42 GMT",
+        "location": null,
+        "content-type": "text/plain",
+        "last-modified": "Wed, 09 Dec 2026 22:33:28 GMT",
+        "cache-control": "max-age=14400",
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "c9fc73600c1886ae982f582d7fc79263c8c7ede1aaf69b5dff472d5149b044d0",
+      "statusAndRedirectMatch": true,
+      "text": "User-agent: *\nAllow: /\n\n# Do not block CSS/JS assets.\nSitemap: https://swordandbannerguide.com/sitemap.xml\n"
+    },
+    {
+      "url": "https://swordandbannerguide.com/sitemap.xml",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:42 GMT",
+        "location": null,
+        "content-type": "text/xml",
+        "last-modified": "Wed, 09 Dec 2026 22:33:28 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "923f719fd277b0def94fe9f33aa3f8a1474b7ebe19feff316a9e25dcc30f2f27",
+      "statusAndRedirectMatch": true,
+      "urlCount": 20,
+      "guidePaths": [
+        "/guides/",
+        "/guides/cohesion-food-desertion/",
+        "/guides/demo-vs-full-game/",
+        "/guides/early-silver-jobs-ransoms/",
+        "/guides/garrison-limits/",
+        "/guides/human-troop-upgrade-routes/",
+        "/guides/mercenary-contracts/",
+        "/guides/recruitment-settlement-specialty/",
+        "/guides/siege-prep-engines-costs/",
+        "/guides/troop-pay-payroll-reserve/",
+        "/guides/wound-healing-field-surgeon/"
+      ]
+    },
+    {
+      "url": "https://swordandbannerguide.com/guides/",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:49 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "baa052c30358373443e91501a7ac9ab7d7bf4b2ee55e5c53f38e3a8728c3e850",
+      "statusAndRedirectMatch": true,
+      "title": "All Sword and Banner Guides: Wages, Warband & Siege [2026]",
+      "canonical": "https://swordandbannerguide.com/guides/",
+      "metaRobots": "index, follow, max-image-preview:large"
+    },
+    {
+      "url": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:50 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "1cf38a23cfc7da0ff2bd4374e53fdf800fd4f8bed6ee2370bb2fcd599eb5984e",
+      "statusAndRedirectMatch": true,
+      "title": "Sword and Banner Troop Pay Reserve [2026]",
+      "canonical": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "metaRobots": "index, follow, max-image-preview:large"
+    },
+    {
+      "url": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:50 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "a318130a2a5b51901131ac4d41b00ed8565ed470aa57b7866aed1c906ab20d91",
+      "statusAndRedirectMatch": true,
+      "title": "Sword and Banner Recruit Guide by Town Type [2026]",
+      "canonical": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/",
+      "metaRobots": "index, follow, max-image-preview:large"
+    },
+    {
+      "url": "https://swordandbannerguide.com/read/",
+      "expectedStatus": 200,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:54 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:26 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "f108f322f90cf7971472b7952255e88d2df98078c6e9daf014a31dd2e1e009dd",
+      "statusAndRedirectMatch": true,
+      "title": "Sword and Banner Guides — Reading Mode [2026]",
+      "canonical": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
+      "metaRobots": "noindex, follow"
+    },
+    {
+      "url": "https://swordandbannerguide.com/library/",
+      "expectedStatus": 301,
+      "expectedLocation": "/",
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:55 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "0bed6fb54f7c3ed11f1271756c8839fda5b3f4042c15564969af99850a4b927e",
+      "statusAndRedirectMatch": false,
+      "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
+      "canonical": "https://swordandbannerguide.com/",
+      "metaRobots": "index, follow, max-image-preview:large",
+      "identicalToHomepage": true
+    },
+    {
+      "url": "https://swordandbannerguide.com/library/guides/demo-vs-full-game/index.html",
+      "expectedStatus": 301,
+      "expectedLocation": "/guides/demo-vs-full-game/",
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:44:54 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "0bed6fb54f7c3ed11f1271756c8839fda5b3f4042c15564969af99850a4b927e",
+      "statusAndRedirectMatch": false,
+      "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
+      "canonical": "https://swordandbannerguide.com/",
+      "metaRobots": "index, follow, max-image-preview:large",
+      "identicalToHomepage": true
+    },
+    {
+      "url": "https://swordandbannerguide.com/library/does-not-exist-20261215/",
+      "expectedStatus": 404,
+      "expectedLocation": null,
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 10:45:01 GMT",
+        "location": null,
+        "content-type": "text/html",
+        "last-modified": "Wed, 09 Dec 2026 22:54:48 GMT",
+        "cache-control": null,
+        "x-robots-tag": null,
+        "strict-transport-security": "max-age=31536000"
+      },
+      "sha256": "0bed6fb54f7c3ed11f1271756c8839fda5b3f4042c15564969af99850a4b927e",
+      "statusAndRedirectMatch": false,
+      "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
+      "canonical": "https://swordandbannerguide.com/",
+      "metaRobots": "index, follow, max-image-preview:large",
+      "identicalToHomepage": true
+    }
+  ]
+}

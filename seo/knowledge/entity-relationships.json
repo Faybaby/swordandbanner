@@ -1,0 +1,22 @@
+[
+  {"id":"demo:demoOf:game","subject":"demo","predicate":"demoOf","object":"game","sourceId":"config"},
+  {"id":"wages:discussedInContextOf:demo","subject":"wages","predicate":"discussedInContextOf","object":"demo","sourceId":"troop-pay-payroll-reserve"},
+  {"id":"silver:discussedInContextOf:demo","subject":"silver","predicate":"discussedInContextOf","object":"demo","sourceId":"troop-pay-payroll-reserve"},
+  {"id":"cohesion:discussedInContextOf:demo","subject":"cohesion","predicate":"discussedInContextOf","object":"demo","sourceId":"cohesion-food-desertion"},
+  {"id":"food:discussedInContextOf:demo","subject":"food","predicate":"discussedInContextOf","object":"demo","sourceId":"cohesion-food-desertion"},
+  {"id":"jobs:discussedInContextOf:demo","subject":"jobs","predicate":"discussedInContextOf","object":"demo","sourceId":"early-silver-jobs-ransoms"},
+  {"id":"prisoners:discussedInContextOf:demo","subject":"prisoners","predicate":"discussedInContextOf","object":"demo","sourceId":"early-silver-jobs-ransoms"},
+  {"id":"settlement-recruits:discussedInContextOf:demo","subject":"settlement-recruits","predicate":"discussedInContextOf","object":"demo","sourceId":"recruitment-settlement-specialty"},
+  {"id":"knight:discussedInContextOf:demo","subject":"knight","predicate":"discussedInContextOf","object":"demo","sourceId":"recruitment-settlement-specialty"},
+  {"id":"catapult:discussedInContextOf:demo","subject":"catapult","predicate":"discussedInContextOf","object":"demo","sourceId":"siege-prep-engines-costs"},
+  {"id":"mantlet:discussedInContextOf:demo","subject":"mantlet","predicate":"discussedInContextOf","object":"demo","sourceId":"siege-prep-engines-costs"},
+  {"id":"garrison:discussedInContextOf:demo","subject":"garrison","predicate":"discussedInContextOf","object":"demo","sourceId":"garrison-limits"},
+  {"id":"barracks:discussedInContextOf:demo","subject":"barracks","predicate":"discussedInContextOf","object":"demo","sourceId":"garrison-limits"},
+  {"id":"peasant:discussedInContextOf:demo","subject":"peasant","predicate":"discussedInContextOf","object":"demo","sourceId":"human-troop-upgrade-routes"},
+  {"id":"archer:discussedInContextOf:demo","subject":"archer","predicate":"discussedInContextOf","object":"demo","sourceId":"human-troop-upgrade-routes"},
+  {"id":"daily-retainer:discussedInContextOf:demo","subject":"daily-retainer","predicate":"discussedInContextOf","object":"demo","sourceId":"mercenary-contracts"},
+  {"id":"steam:discussedInContextOf:demo","subject":"steam","predicate":"discussedInContextOf","object":"demo","sourceId":"demo-vs-full-game"},
+  {"id":"field-surgeon:discussedInContextOf:demo","subject":"field-surgeon","predicate":"discussedInContextOf","object":"demo","sourceId":"wound-healing-field-surgeon"},
+  {"id":"wounds:discussedInContextOf:demo","subject":"wounds","predicate":"discussedInContextOf","object":"demo","sourceId":"wound-healing-field-surgeon"},
+  {"id":"human-tier:discussedInContextOf:demo","subject":"human-tier","predicate":"discussedInContextOf","object":"demo","sourceId":"planner"}
+]
