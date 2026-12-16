@@ -1,0 +1,35 @@
+---
+import { sitePath } from "../lib/config";
+
+// Editorial covers from the guide. No external requests until a viewer follows a link.
+const clips = [
+  { id: "xSYbPoh6yCA", title: "Official trailer", author: "BitrotGames", duration: "0:51", cover: "cover-header.jpg" },
+  { id: "fKeTlLoJf5w", title: "PC demo gameplay", author: "OnGame Tips", duration: "20:42", cover: "catalog/wounds.webp" },
+  { id: "OxG6sH0TXgE", title: "Recruiting, food and wages", author: "eXplorminate", duration: "42:47", cover: "catalog/garrison.webp" },
+];
+---
+<section id="videos" class="home-catalog mt-12" aria-labelledby="video-heading">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="section-heading" id="video-heading"><span class="section-ornament" aria-hidden="true">✦</span>Watch on YouTube</h2>
+    <a class="text-link-arrow" href="https://www.youtube.com/@BitrotGames" target="_blank" rel="noopener noreferrer">BitrotGames channel →</a>
+  </div>
+  <div class="guide-grid mt-4">
+    {clips.map(clip => (
+      <a class="card guide-card guide-card-featured" href={`https://www.youtube.com/watch?v=${clip.id}`}
+        target="_blank" rel="noopener noreferrer">
+        <div class="guide-card-thumb">
+          <img alt="" loading="lazy" decoding="async" src={sitePath("/images/" + clip.cover)}
+            width={clip.cover === "cover-header.jpg" ? 460 : 480} height={clip.cover === "cover-header.jpg" ? 215 : 270} />
+          <span class="video-time flex items-center">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z" /></svg>
+            {clip.duration}
+          </span>
+        </div>
+        <div class="guide-card-body">
+          <h3>{clip.title}</h3>
+          <p class="guide-card-meta">{clip.author} · YouTube →</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

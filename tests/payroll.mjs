@@ -22,12 +22,22 @@ try {
   assert(await map.isHidden());
   await hud.click();
   assert(await map.isVisible());
+  const checkBar = async root => {
+    const bar = root.locator('.map-resources');
+    assert.equal((await bar.innerText()).replace(/\s/g,''), 'Silver524Men15/30Food11dPay16/d');
+    const icons = await bar.locator('[data-art]').evaluateAll(items => items.map(icon =>
+      getComputedStyle(icon).backgroundImage !== 'none' && icon.dataset.art));
+    assert.deepEqual(icons,['silver','company','bread','wages']);
+  };
+  await checkBar(map);
+  assert.equal(await map.locator('img').count(), 0);
   const firstPlan = await storage();
   for (const screen of ['army','map']) {
     const zoom = page.locator(`[data-screen=${screen}] .pay-zoom`);
     await zoom.click();
     const dialog = page.locator('.pay-image[open]');
     await dialog.waitFor();
+    if (screen === 'map') await checkBar(dialog);
     await dialog.evaluate(async el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode())));
     assert(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
     if (screen === 'army') await dialog.locator('button').click();

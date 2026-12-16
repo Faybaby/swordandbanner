@@ -15,6 +15,20 @@ try {
     await page.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
     const one=selector=>page.locator(selector).first();
     await page.goto(base.href);
+    assert(await one('.campaign a[href="#videos"]').isVisible());
+    const videos=page.locator('#videos a[href*="/watch?"]');
+    const links=await videos.evaluateAll(cards=>cards.map(card=>card.href));
+    assert.equal(new Set(links).size,3);
+    assert(links.every(link=>/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(link)));
+    for (const card of await videos.all()) {
+      assert.equal(await card.getAttribute('target'),'_blank');
+      const badge=card.locator('.guide-card-thumb span');
+      assert(await badge.evaluate(el=>{
+        const text=document.createRange();
+        text.selectNodeContents(el.lastChild);
+        return text.getClientRects().length===1 && el.scrollWidth<=el.clientWidth;
+      }));
+    }
     assert.equal(await one('.campaign img').evaluate(el=>el.naturalWidth),width<=540?864:1438);
     assert.equal(await one('.campaign img').evaluate(el=>el.currentSrc.split('/').pop()),width<=540?'hero-field-mobile.webp':'hero-battlefield.webp');
     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/images/hero-')).length),1);

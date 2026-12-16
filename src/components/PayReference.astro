@@ -2,31 +2,39 @@
 import PayArt from "./PayArt.astro";
 import { sitePath } from "../lib/config";
 
-// Crops are measured in source pixels. Keep the original available for context.
-interface Props { screen: "army" | "map" }
+type Props = { screen: "army" } | {
+  screen: "map";
+  example: { current_silver: number; troop_count: number; daily_pay: number };
+};
 const { screen } = Astro.props;
-const { title, file, width, height, x, y, w, h, alt } = {
-  army: {
-    title: "Army → Units", file: "army-warband-wages-panel",
-    width: 1560, height: 878, x: 425, y: 146, w: 602, h: 134,
-    alt: "Army, Units tab. Troops 31/87. Wages 56/day.",
-  },
-  map: {
-    title: "World map · example", file: "hud-pay-food-cohesion-topbar",
-    width: 1920, height: 1080, x: 0, y: 0, w: 648, h: 67,
-    alt: "World map. Silver 524, Men 15/30, Food 11d, Pay 16/d.",
-  },
-}[screen];
+const resources = Astro.props.screen === "map" ? [
+  ["silver", "Silver", Astro.props.example.current_silver, ""],
+  ["company", "Men", Astro.props.example.troop_count, "/30"],
+  ["bread", "Food", 11, "d"],
+  ["wages", "Pay", Astro.props.example.daily_pay, "/d"],
+] as const : null;
+const mapScene = sitePath("/images/guides/hud-pay-food-cohesion-topbar.jpg");
 ---
 
-<div class="pay-ref" data-screen={screen} hidden={screen === "map"}>
-  <button type="button" class="pay-zoom" aria-haspopup="dialog">
-    <span class="planner-panel-head"><strong>{title}</strong><span class="label-line"><PayArt item="search" />Enlarge</span></span>
-    <span class="pay-crop" style={`aspect-ratio:${w}/${h}`}>
-      <img src={sitePath(`/images/guides/${file}.jpg`)} width={width} height={height}
-        loading="lazy" decoding="async" alt={alt}
-        style={`width:${100*width/w}%;left:${-100*x/w}%;top:${-100*y/h}%`} />
+<div class="pay-ref" data-screen={screen} hidden={!!resources}>
+  <button type="button" class="pay-zoom" aria-haspopup="dialog" data-map={resources ? mapScene : undefined}>
+    <span class="planner-panel-head">
+      <strong>{resources ? "World map · example" : "Army → Units"}</strong>
+      <span class="label-line"><PayArt item="search" />Enlarge</span>
     </span>
+    {resources ? (
+      <span class="map-resources">
+        {resources.map(([icon, name, amount, unit]) => (
+          <span><PayArt item={icon} /><span>{name}<b>{amount}{unit && <small>{unit}</small>}</b></span></span>
+        ))}
+      </span>
+    ) : (
+      <span class="pay-crop" style="aspect-ratio:602/134">
+        <img src={sitePath("/images/guides/army-warband-wages-panel.jpg")} width="1560" height="878"
+          loading="lazy" decoding="async" alt="Army, Units tab. Troops 31/87. Wages 56/day."
+          style={`width:${100*1560/602}%;left:${-100*425/602}%;top:${-100*146/134}%`} />
+      </span>
+    )}
   </button>
   {screen === "army" ? (
     <div>
@@ -36,7 +44,7 @@ const { title, file, width, height, x, y, w, h, alt } = {
     </div>
   ) : (
     <>
-      <p><strong>Silver 524</strong> is your balance. Enter <strong>15</strong> from Men 15/30 and <strong>16</strong> from Pay 16/d. Food 11d means days left.</p>
+      <p>Use <strong>15</strong> for Men and <strong>16</strong> for daily pay. Food 11d means 11 days left. Leave food units blank.</p>
       <div class="planner-panel-head">
         <button type="button" class="chip-btn" data-try-map>Try map example</button>
         <span data-trial-note role="status">15-day reserve · no purchases</span>
@@ -46,58 +54,56 @@ const { title, file, width, height, x, y, w, h, alt } = {
 </div>
 
 <script>
-  // Keep the original scene alongside its enlarged numbers. Split the map
-  // between Men and Food, so a phone can show all four values without panning.
   document.querySelectorAll<HTMLButtonElement>(".pay-zoom").forEach(button => {
-    const img = button.querySelector("img")!;
-    function unavailable() {
-      button.hidden = true;
+    const army = button.querySelector("img");
+    const bar = button.querySelector(".map-resources");
+    const source = button.dataset.map || army?.src;
+    if (!source) return;
+    if (army) {
+      if (army.complete && !army.naturalWidth) button.hidden = true;
+      army.addEventListener("error", () => { button.hidden = true; }, { once: true });
     }
-    if (img.complete && !img.naturalWidth) unavailable();
-    img.addEventListener("error", unavailable, { once: true });
     button.onclick = () => {
       if (!window.HTMLDialogElement?.prototype.showModal) {
-        window.open(img.src, "_blank", "noopener");
+        window.open(source, "_blank", "noopener");
         return;
       }
       const popup = document.createElement("dialog");
       popup.className = "field-image pay-image";
-      popup.setAttribute("aria-label", img.alt);
+      popup.setAttribute("aria-label", army?.alt || "World map resource example");
       const close = document.createElement("button");
       close.textContent = "Close image";
       close.onclick = () => popup.close();
-      const strip = document.createElement("div");
-      strip.className = "pay-detail";
-      const width = Number(img.getAttribute("width"));
-      const height = Number(img.getAttribute("height"));
-      function detail(x: number, y: number, w: number, h: number) {
+      popup.append(close);
+
+      // The full screenshot locates the example. Only the Army view needs an image crop.
+      const [width, height, x, y, w, h] = bar ? [1920,1080,0,0,648,67] : [1560,878,568,208,262,72];
+      if (bar) {
+        popup.append(bar.cloneNode(true));
+      } else {
         const crop = document.createElement("span");
         crop.className = "pay-crop";
         crop.style.aspectRatio = `${w}/${h}`;
         crop.style.maxWidth = `${2*w}px`;
         const enlarged = new Image();
-        enlarged.src = img.src;
+        enlarged.src = source;
         enlarged.alt = "";
         enlarged.style.cssText = `width:${100*width/w}%;left:${-100*x/w}%;top:${-100*y/h}%`;
         crop.append(enlarged);
-        strip.append(crop);
+        popup.append(crop);
       }
-      const map = button.closest("[data-screen=map]");
-      const [x,y,w,h] = map ? [0,0,648,67] : [568,208,262,72];
-      if (map) {
-        detail(x, y, 346, h);
-        detail(346, y, w-346, h);
-      } else detail(x, y, w, h);
       const overview = document.createElement("figure");
       overview.style.maxWidth = `${52*width/height}dvh`;
       const scene = new Image();
-      scene.src = img.src;
       scene.alt = "";
+      scene.onerror = () => { overview.textContent = "The original screenshot is unavailable."; };
+      scene.src = source;
       const marker = document.createElement("span");
       marker.style.cssText = `width:${100*w/width}%;height:${100*h/height}%;left:${100*x/width}%;top:${100*y/height}%`;
       overview.append(scene, marker);
-      popup.append(close, strip, overview);
-      document.body.append(popup);
+      popup.append(overview);
+      // Keep the art URLs and tabular numerals inherited from the calculator.
+      button.closest("section")!.append(popup);
       popup.onclose = () => {
         popup.remove();
         button.focus({preventScroll: true});

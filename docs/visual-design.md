@@ -37,6 +37,16 @@
 - 切换到 Map HUD 后，地图顶栏图例可放大，金框标出原图位置。选择 Try map example，以 524 银币和每天 16 银币试算，能发 32 天军饷。若预留 15 天军饷且无另购支出，余下 284 银币。Food 11d 表示天数，不填入食物库存数量。
 - 演示模式下编辑或重置不会覆盖本地方案。用 Restore my plan 恢复。兵种查询区的军队截图来自另一个示例，31 人的总工资为每天 56 银币。
 
+地图示例可从首页 `#map-hud` 直接打开。银币、队伍、面包和钱袋使用计算器的像素图标，按原始像素的整数倍显示。金额和单位用网页文字排版，窄屏自动分行。放大时才加载完整的游戏截图，便于核对原始位置。
+
+## 游戏视频
+
+首屏的 Watch gameplay 跳转到 `#videos`。三张卡片使用站内游戏配图作为封面，显示频道名和视频时长。点击卡片在新标签页打开 YouTube，站内不加载第三方播放器。
+
+- [BitrotGames 官方预告](https://www.youtube.com/watch?v=xSYbPoh6yCA)
+- [OnGame Tips 的 PC 试玩](https://www.youtube.com/watch?v=fKeTlLoJf5w)
+- [eXplorminate 介绍招募、口粮与军饷](https://www.youtube.com/watch?v=OxG6sH0TXgE)
+
 ## 回归检查
 
 - 先选择 Early warband，再选择 Siege prep，检查日薪和可支付天数是否随之变化。切换到 Map HUD 并测试重置。
