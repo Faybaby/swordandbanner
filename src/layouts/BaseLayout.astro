@@ -199,7 +199,12 @@ const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
         document.addEventListener("click", function (event) {
           var btn = event.target.closest && event.target.closest("[data-theme-toggle]");
           if (!btn) return;
-          apply(current() === "light" ? "dark" : "light");
+          const toggle = () => apply(current() === "light" ? "dark" : "light");
+          if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.startViewTransition(toggle);
+          } else {
+            toggle();
+          }
         });
         window.addEventListener("storage", function (event) {
           if (event.key !== "sb-theme") return;

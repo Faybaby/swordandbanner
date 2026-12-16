@@ -74,8 +74,17 @@
 }
 .chip-row { padding: 0; background: none; border: none; margin-top: .4rem }
 .chip-btn { border: var(--rule); padding-inline: .35rem }
-.tool-panel :is(.mode-tab, .chip-btn, .step-btn):hover, .ledger-table tbody tr:hover {
-  background: color-mix(in srgb, var(--ink) 10%, var(--bg-surface));
+@media (hover: hover) {
+  .tool-panel :is(.mode-tab, .chip-btn, .step-btn:where(:not([aria-disabled=true]))):hover,
+  .ledger-table tbody tr:hover, .pay-snapshot:hover { background: var(--hover-paper) }
+  .pay-edit:hover { text-decoration: underline }
+}
+.tier-row:focus-within { background: var(--hover-paper) }
+.stepper:focus-within { border-color: var(--ink) }
+.stepper .step-btn { border-radius: var(--radius-sm) }
+.tool-panel :is(.step-btn, .chip-btn, .mode-tab, .pay-snapshot, .pay-edit, .preset-row button),
+.tier-row, .stepper, .status-block {
+  transition: background-color .18s, border-color .18s, color .18s, transform .15s;
 }
 .tool-panel button[aria-pressed=true], .tool-panel button[aria-pressed=true]:hover {
   background: var(--ink);
@@ -127,7 +136,7 @@
 }
 .step-btn { width: 2.7rem; font-size: 1.22rem; color: var(--ink) }
 .step-btn[aria-disabled=true] { cursor: default; opacity: .45 }
-.step-btn:not([aria-disabled=true]):active { box-shadow: inset 0 0 0 2px var(--ink) }
+.step-btn:not([aria-disabled=true]):active { background: var(--ink); color: var(--on-accent) }
 .tool-panel input { min-width: 0; font-size: 1rem }
 .tool-panel .stepper input {
   flex: 1;
@@ -183,6 +192,13 @@
 }
 .pay-snapshot strong { display: block; font-size: 1rem; color: var(--text-heading); overflow-wrap: anywhere }
 .pay-snapshot span:last-child { font-weight: 700; color: var(--ink) }
+.pay-edit {
+  cursor: pointer;
+  min-height: var(--hit);
+  font-size: .85rem;
+  color: var(--ink);
+  font-weight: 600;
+}
 .pay-snapshot.shortfall [data-brief=spendable], [data-input-rules], .kpi-negative .kpi-value, .status-desertion { color: var(--status-warning) }
 /* Numbers on a ruled spread with the projected wage horizon beneath. */
 #pay-result { scroll-margin-top: calc(var(--head) + 1rem); outline: 0 }
@@ -216,17 +232,42 @@
 .status-block[data-level=warning] { --level: var(--status-warning) }
 .status-block[data-level=idle] { --level: var(--text-muted) }
 .status-pill { color: var(--level); font-size: .86rem; font-weight: 700 }
-.status-track { position: relative; background: var(--border-subtle); height: .5rem; margin: 1.7rem 0 .9rem }
-.status-fill { background: var(--level); height: 100% }
-.status-marker { position: absolute; inset-block: -.25rem; width: 2px; background: var(--text-heading) }
-.status-marker-label {
+.status-pill::before {
+  content: '';
+  display: inline-block;
+  margin-right: .55rem;
+  width: .48rem;
+  height: .48rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.status-track { position: relative; background: var(--border-subtle); height: .5rem; margin: 2rem 0 .9rem }
+.status-fill {
+  background: var(--level);
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .34s cubic-bezier(.2,.7,.3,1), background-color .2s;
+}
+.status-marker { position: absolute; left: 50%; inset-block: -.25rem; width: 2px; background: var(--text-heading) }
+.status-scale {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   position: absolute;
-  bottom: calc(100% + .1rem);
+  inset-inline: 0;
+  bottom: calc(100% + .35rem);
   font-size: .73rem;
   color: var(--text-muted);
-  transform: translateX(-50%);
-  white-space: nowrap;
 }
+.status-scale :last-child { text-align: right }
+@media (prefers-reduced-motion: no-preference) {
+  .hint-caret { transition: transform .2s }
+  #tool :is(.step-btn, .chip-btn, .mode-tab):not([aria-disabled=true]):active { transform: scale(.94) }
+  #tool details[open] > :not(summary), [data-tier-fields], [data-hud-fields] {
+    animation: payroll-enter .22s ease-out;
+  }
+}
+@keyframes payroll-enter { from { opacity: .6; transform: translateY(-4px) } }
 .status-text, .result-secondary { font-size: .87rem }
 .result-secondary > div { background: none; overflow-wrap: anywhere }
 .result-secondary dd { font-size: 1rem; font-weight: 700 }
@@ -243,10 +284,11 @@
   .planner-results .planner-panel-head { min-height: 3rem }
   .tool-grid > .planner-results:last-child { top: calc(var(--head) + 1rem) }
   .tool-panel :is(input,summary,button,a) { scroll-margin-top: calc(var(--head) + 1rem) }
-  .pay-snapshot { display: none }
+  .pay-snapshot, .pay-edit { display: none }
 }
 @media (max-width: 919px) {
   .tool-grid > .tool-panel:last-child { position: static }
+  .result-mode { display: none }
   .mode-tabs { flex: auto }
 }
 @container (max-width: 495px) {
@@ -273,6 +315,12 @@
   .tier-name { font-size: .8rem }
   .tier-icon { display: none }
   .pay-snapshot { font-size: .68rem }
+  .kpi-label { letter-spacing: .025em }
+  .kpi-icon { display: none }
+  .kpi-unit { display: block }
+  .result-secondary dt { align-items: flex-start; line-height: 1.25 }
+}
+@container (max-width: 246px) {
   .kpi-grid, .result-secondary { grid-template-columns: 1fr; gap: .7rem }
 }
 /* Keep all four cells visible without a horizontal swipe. */

@@ -43,13 +43,26 @@ const inputId = large ? "search-page" : "search-header";
     return indexPromise;
   }
 
-  function matches(hit: Hit, query: string): boolean {
-    const haystack = [hit.title, ...hit.keywords].join(" ").toLowerCase();
-    return query
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean)
-      .every((part) => haystack.includes(part));
+  // Rank before limiting the list. Many guides share the same keywords.
+  function results(index: Hit[], query: string) {
+    const phrase = query.toLowerCase();
+    const terms = phrase.split(/\s+/);
+    const scored = index.flatMap(hit => {
+      const title = hit.title.toLowerCase();
+      const text = [title, ...hit.keywords].join(" ").toLowerCase();
+      if (!terms.every(word => text.includes(word))) return [];
+      const score = title.includes(phrase) ? terms.length + 1 : terms.filter(word => title.includes(word)).length;
+      return [{ hit, score }];
+    });
+    return scored.sort((a, b) => b.score - a.score).slice(0, 8).map(row => row.hit);
+  }
+
+  function highlight(title: HTMLElement, text: string, query: string) {
+    const start = text.toLowerCase().indexOf(query.toLowerCase());
+    if (start < 0) return title.append(text);
+    const match = document.createElement("mark");
+    match.textContent = text.slice(start, start + query.length);
+    title.append(text.slice(0, start), match, text.slice(start + query.length));
   }
 
   function mount(root: HTMLElement) {
@@ -76,7 +89,7 @@ const inputId = large ? "search-page" : "search-header";
         link.setAttribute("aria-selected", String(i === active));
         if (i === active) {
           input.setAttribute("aria-activedescendant", link.id);
-          if (scroll) link.scrollIntoView({ block: "nearest" });
+          if (scroll) link.scrollIntoView({ block: "nearest", behavior: "instant" });
         }
       });
     }
@@ -101,14 +114,18 @@ const inputId = large ? "search-page" : "search-header";
         link.id = panel.id + "-" + i;
         link.setAttribute("role", "option");
         link.tabIndex = -1;
+        link.addEventListener("pointermove", event => {
+          if (event.pointerType === "mouse" && active !== i) select(i);
+        });
         const title = document.createElement("strong");
-        title.textContent = hit.title;
+        highlight(title, hit.title, input.value.trim());
         const meta = document.createElement("small");
         meta.textContent = hit.category;
         link.append(title, meta);
         item.append(link);
         panel.append(item);
       }
+      panel.scrollTop = 0;
       select(0);
     }
 
@@ -121,7 +138,7 @@ const inputId = large ? "search-page" : "search-header";
       try {
         const data = await loadIndex();
         if (request !== ticket) return;
-        hits = data.filter(hit => matches(hit, query)).slice(0, 8);
+        hits = results(data, query);
         display(hits.length ? hits.length + " guides shown." : "No matching guides. Try a shorter keyword.");
       } catch {
         if (request === ticket) display("Search couldn't load. Press Enter to try again.");
@@ -129,11 +146,18 @@ const inputId = large ? "search-page" : "search-header";
     }
 
     input.addEventListener("input", run);
+    input.addEventListener("click", () => {
+      if (panel.hidden && input.value) void run();
+    });
     input.addEventListener("focus", () => { if (panel.hidden && input.value) void run(); });
     input.addEventListener("keydown", event => {
       if (event.isComposing) return;
+      if (header && event.key === "Tab") return close();
       if (event.key === "Escape" && !panel.hidden) {
         event.preventDefault();
+        close();
+      } else if (event.key === "Escape" && header && input.value) {
+        input.value = "";
         close();
       } else if (event.key === "Enter") {
         event.preventDefault();

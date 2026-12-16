@@ -74,20 +74,45 @@ function contents() {
   const compact = find("details.toc");
   const rail = find(".toc-sticky");
   if (!compact || !rail) return;
-  const links = all("a", rail);
+  const links = all(".toc a", rail);
+  const progress = find(".guide-progress");
+  const prose = find(".field-guide .prose");
   const headings = links.map(link => id(link.hash.slice(1)));
   const mobileLinks = all("a", compact);
   const summary = find("summary", compact);
   const current = document.createElement("span");
   current.setAttribute("aria-hidden", "true");
   summary.append(current);
+  compact.classList.add("toc-menu");
+  function reveal(active, panel) {
+    if (!panel.clientHeight) return;
+    if (!active) {
+      panel.scrollTop = 0;
+      return;
+    }
+    const target = active.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+    if (target.top < box.top || target.bottom > box.bottom)
+      panel.scrollTop += target.top - box.top - box.height / 2;
+  }
+  compact.addEventListener("toggle", () => {
+    if (!compact.open) return;
+    const panel = find("ol", compact);
+    panel.scrollIntoView({block: "nearest"});
+    reveal(mobileLinks[index], panel);
+  });
+  function dismiss(event) {
+    if (compact.open && !compact.contains(event.target)) compact.open = false;
+  }
+  document.addEventListener("pointerdown", dismiss);
+  document.addEventListener("focusin", dismiss);
   compact.addEventListener("click", event => {
     if (event.target.closest("a")) compact.open = false;
   });
   compact.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && compact.open) {
       compact.open = false;
-      summary.focus();
+      summary.focus({preventScroll: true});
     }
   });
   let index, scheduled = false;
@@ -96,6 +121,9 @@ function contents() {
     scheduled = false;
     const offset = (header?.offsetHeight || 0) + summary.offsetHeight + 32;
     const next = headings.findLastIndex(h => h && !h.hidden && h.getBoundingClientRect().top <= offset);
+    const extent = prose.getBoundingClientRect().bottom + scrollY - innerHeight;
+    const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, extent)));
+    progress.style.transform = `scaleX(${fraction})`;
     if (next === index) return;
     index = next;
     current.textContent = links[index]?.textContent || "";
@@ -105,19 +133,14 @@ function contents() {
         else link.removeAttribute("aria-current");
       });
     }
-    const active = links[index];
-    if (active && rail.offsetHeight && !rail.matches(":focus-within")) {
-      const target = active.getBoundingClientRect();
-      const box = rail.getBoundingClientRect();
-      if (target.top < box.top || target.bottom > box.bottom)
-        rail.scrollTop += target.top - box.top - box.height / 2;
-    }
+    if (!rail.matches(":focus-within")) reveal(links[index], rail);
   }
   function schedule() {
     if (!scheduled) requestAnimationFrame(update);
     scheduled = true;
   }
   window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
   new ResizeObserver(schedule).observe(find(".field-guide"));
   update();
 }

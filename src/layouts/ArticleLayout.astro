@@ -2,6 +2,7 @@
 import BaseLayout from "./BaseLayout.astro";
 import GuideCard from "../components/GuideCard.astro";
 import AdSlot from "../components/AdSlot.astro";
+import "../styles/article-nav.css";
 import { siteConfig, sitePath } from "../lib/config";
 import {
   categoryOf,
@@ -83,6 +84,7 @@ const jsonLd = articleGraph({
   articleTimes={{ published, modified: guideDate(guide) }}
 >
   <article class="field-guide mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
+    <div class="guide-progress" aria-hidden="true"></div>
     <nav class="crumbs mb-5 text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href={sitePath("/")}>Home</a></li>

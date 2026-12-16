@@ -180,3 +180,28 @@ button,summary,.btn { touch-action:manipulation }
   .site-header-inner { min-height:3rem }
   .site-header .search-panel { max-height:calc(100dvh - var(--header-height) - 5.5rem) }
 }
+
+.site-header .search-panel a[aria-selected=true] { box-shadow: inset 3px 0 var(--accent-primary); }
+.site-header :is(.nav-mobile[open] summary, .find-toggle[aria-expanded=true]) {
+  color: var(--accent-primary);
+  background: var(--hover-paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-mobile-toggle path { transition: d .2s; }
+  .nav-mobile[open] .nav-mobile-toggle path { d: path("M5 5L19 19M12 12L12 12M5 19L19 5"); }
+  .find-toggle[aria-expanded=true] + .site-header-search,
+  .beginner-routes[open] ol { animation: arrive .18s ease-out; }
+  .campaign h1 span::after {
+    transform-origin: left;
+    animation: gild .65s .15s ease-out backwards;
+  }
+  @keyframes gild { from { transform: scaleX(0); } }
+  .campaign-actions .btn { transition: transform .18s, filter .18s; }
+  .guide-card-top::after { transition: translate .18s; }
+  .guide-card:is(:hover, :focus-within) .guide-card-top::after { translate: .25rem 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .campaign-actions .btn:hover:not(:active) { transform: translateY(-2px); }
+  .site-brand .brand-mark { transform-origin: top; transition: rotate .25s ease-out; }
+  .site-brand:hover .brand-mark { rotate: -7deg; }
+}

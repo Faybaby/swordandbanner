@@ -34,7 +34,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">Troop Pay and Payroll Reserve Calculator</h2>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-        Pick your Human tier counts and the site adds up the daily payroll from verified Demo wages, then shows how long your Silver lasts and what is left after the payroll reserve.
+        Enter your Human tier counts or daily HUD pay to see how long your Silver lasts and how much you can spend after reserves.
       </p>
       <details class="hint-inline">
         <summary>Verified Demo Math <span class="hint-caret" aria-hidden="true">▾</span></summary>
@@ -192,9 +192,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div class="planner-panel-head">
         <p class="planner-panel-title">Live result</p>
         <span class="result-mode text-xs text-[var(--text-muted)]" data-result-mode>From Human tier counts</span>
+        <button class="pay-edit" type="button">Edit inputs ↑</button>
       </div>
 
-      <div class="kpi-grid" data-output aria-live="polite">
+      <p class="sr-only" role="status" data-pay-summary></p>
+      <div class="kpi-grid" data-output>
         <div class="kpi">
           <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.coins} />Daily payroll</p>
           <p class="kpi-value"><span data-kpi="daily">0</span> <span class="kpi-unit">silver/day</span></p>
@@ -203,7 +205,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <div class="kpi">
           <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.hourglass} />Days affordable</p>
           <p class="kpi-value"><span data-kpi="days">0</span> <span class="kpi-unit">days</span></p>
-          <p class="kpi-note">floor(current Silver ÷ daily payroll)</p>
+          <p class="kpi-note">full days at current pay</p>
         </div>
         <div class="kpi">
           <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.pouch} />Spendable Silver</p>
@@ -223,8 +225,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           <span class="status-pill" data-status-pill>Safe</span>
         </div>
         <div class="status-track" role="img" aria-label="Days affordable compared with the 15-day wage warning band" data-status-track>
-          <div class="status-fill" data-status-fill style="width:0%"></div>
-          <div class="status-marker" style="left:50%"><span class="status-marker-label">15-day warning</span></div>
+          <div class="status-scale" aria-hidden="true">
+            <span>0</span><span>{formulas.wage_warning_days}-day warning</span><span>{formulas.wage_warning_days * 2}+ days</span>
+          </div>
+          <div class="status-fill" data-status-fill></div>
+          <div class="status-marker"></div>
         </div>
         <p class="status-text" data-status-text></p>
         <p class="status-text status-desertion" data-desertion hidden></p>
@@ -472,9 +477,21 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       return { mode, dailyPay, troopCount, currentSilver, reserveDays, planned, payrollReserve, spendable, daysAffordable, foodDays, counts, subs, rosterBase, rosterCount, mult, buff };
     }
 
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let ready = false;
+    let announcement;
     function setText(sel, text) {
       const el = q(sel);
-      if (el && el.textContent !== text) el.textContent = text;
+      if (!el || el.textContent === text) return;
+      el.textContent = text;
+      // Keep the actual totals instantaneous, even during rapid stepper clicks.
+      if (ready && !reducedMotion.matches && el.animate && el.matches("[data-kpi], [data-brief], [data-tier-sub], [data-status-pill]")) {
+        el.getAnimations().filter(a => a.id === "tally").forEach(a => a.cancel());
+        el.animate(
+          { backgroundColor: ["color-mix(in srgb, currentColor 18%, transparent)", "transparent"] },
+          { id: "tally", duration: 360, easing: "ease-out" },
+        );
+      }
     }
 
     function render() {
@@ -487,8 +504,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       setText('[data-kpi="food"]', r.foodDays == null ? "n/a" : `${r.foodDays} days`);
       setText('[data-kpi="troops"]', String(r.troopCount));
 
-      for (const item of root.querySelectorAll("[data-brief]")) {
-        item.textContent = q(`[data-kpi="${item.dataset.brief}"]`).textContent;
+      for (const name of ["daily", "days", "spendable"]) {
+        setText(`[data-brief="${name}"]`, q(`[data-kpi="${name}"]`).textContent);
       }
       let dailyNote = "";
       if (r.mode === "hud_daily_pay") {
@@ -522,18 +539,18 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       } else if (r.daysAffordable < warnDays) {
         level = "warning";
         pill = "Warning";
-        text = `Under-${warnDays}-days wages warning: about ${r.daysAffordable} day(s) of wages on hand. The demo warns with a coin jingle below ${warnDays} days.`;
+        text = `Your Silver covers ${r.daysAffordable} full ${r.daysAffordable === 1 ? "day" : "days"} of wages. The demo sounds a coin jingle below ${warnDays} days.`;
       } else if (r.daysAffordable < scaleDays) {
         level = "caution";
         pill = "Caution";
-        text = `About ${r.daysAffordable} days of wages on hand, above the ${warnDays}-day warning band but under ${scaleDays} days. Keep the payroll reserve topped up.`;
+        text = `Your Silver covers ${r.daysAffordable} days of wages. Keep at least ${warnDays} days on hand to avoid a warning.`;
       } else {
         level = "safe";
         pill = "Safe";
-        text = `About ${r.daysAffordable} days of wages on hand, well above the ${warnDays}-day warning band.`;
+        text = `Your Silver covers ${r.daysAffordable} days of wages, well above the ${warnDays}-day warning.`;
       }
       if (r.spendable < 0) {
-        text += ` Spendable Silver is negative: the reserve plus planned costs exceed current Silver by ${fmt(Math.abs(r.spendable))}.`;
+        text += ` You need ${fmt(-r.spendable)} more Silver to cover your reserve and planned costs.`;
       }
       if (status) status.setAttribute("data-level", level);
       q(".pay-snapshot").classList.toggle("shortfall", r.spendable < 0);
@@ -541,8 +558,10 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       setText("[data-status-text]", text);
       const fill = q("[data-status-fill]");
       if (fill) {
-        const pct = r.daysAffordable == null ? 0 : Math.max(0, Math.min(100, (r.daysAffordable / scaleDays) * 100));
-        fill.style.width = `${pct}%`;
+        const fraction = Math.min(1, (r.daysAffordable ?? 0) / scaleDays);
+        fill.style.transform = `scaleX(${fraction})`;
+        q("[data-status-track]").setAttribute("aria-label", r.daysAffordable == null ? pill :
+          `${r.daysAffordable} days affordable. Warning below ${warnDays} days.`);
       }
 
       const desertion = q("[data-desertion]");
@@ -554,6 +573,16 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       root.querySelectorAll("[data-reserve-preset]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-reserve-preset")) === r.reserveDays));
       });
+
+      // Announce one labeled result after typing or a burst of stepper presses.
+      if (ready) {
+        clearTimeout(announcement);
+        announcement = setTimeout(() => {
+          const days = r.daysAffordable == null ? "" : ` ${r.daysAffordable} days affordable.`;
+          const risk = els.lateWages.checked ? " Desertion risk." : "";
+          setText("[data-pay-summary]", `${pill}. ${fmt(r.dailyPay)} Silver per day.${days} ${fmt(r.spendable)} Silver spendable.${risk}`);
+        }, 350);
+      }
 
       if (!persistEnabled) return;
       try {
@@ -603,16 +632,17 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       persistEnabled = false;
     }
 
-    q(".pay-snapshot").addEventListener("click", () => {
-      const panel = q("#pay-result");
-      panel.focus({preventScroll: true});
-      panel.scrollIntoView();
-    });
+    function jumpTo(target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+    q(".pay-snapshot").addEventListener("click", () => jumpTo(q("#pay-result")));
+    q(".pay-edit").addEventListener("click", () => jumpTo(q('[data-mode-tab][aria-pressed="true"]')));
     root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         modeEl.value = btn.getAttribute("data-mode-tab");
         syncMode();
-        render();
+        editAndRender();
       });
     });
     root.querySelectorAll("[data-step]").forEach((btn) => {
@@ -694,6 +724,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
     syncMode();
     render();
+    ready = true;
 
     const filter = document.querySelector("[data-ledger-filter]");
     const empty = document.querySelector(".ledger-empty");
