@@ -10,5 +10,5 @@
   {"id":"demo-vs-full-game","name":"demo release window","clusterId":"Reference","page":"/guides/demo-vs-full-game/","entityIds":["game","demo","steam"]},
   {"id":"wound-healing-field-surgeon","name":"wound healing","clusterId":"Warband","page":"/guides/wound-healing-field-surgeon/","entityIds":["game","demo","field-surgeon","wounds"]},
   {"id":"tool","name":"wage calculator","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","wages"]},
-  {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","silver"]}
+  {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/guides/troop-pay-payroll-reserve/","entityIds":["game","demo","human-tier","silver"]}
 ]

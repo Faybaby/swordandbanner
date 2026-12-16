@@ -87,6 +87,7 @@ function initPayroll() {
     q('[data-screen="map"]').hidden = tier && !originalPlan;
     hudFields.hidden = tier;
     tierFields.hidden = !tier;
+    q('.advanced-box').hidden = !tier;
     root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-mode-tab") === activeMode));
     });
@@ -475,23 +476,6 @@ function initPayroll() {
   syncMode();
   render(linkedMap);
   ready = true;
-
-  const filter = document.querySelector("[data-ledger-filter]");
-  const empty = document.querySelector(".ledger-empty");
-  const rows = Array.from(document.querySelectorAll("[data-ledger-row]"), row => ({
-    row, text: Array.from(row.cells, cell => cell.textContent).join(" ").toLowerCase(),
-  }));
-  function filterLedger() {
-    const query = filter.value.trim().toLowerCase();
-    for (const {row, text} of rows) row.hidden = !text.includes(query);
-    empty.hidden = rows.some(item => !item.row.hidden);
-  }
-  filter.addEventListener("input", filterLedger);
-  empty.querySelector("button").addEventListener("click", () => {
-    filter.value = "";
-    filterLedger();
-    filter.focus();
-  });
 }
 
 initPayroll();

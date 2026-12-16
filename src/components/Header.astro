@@ -1,4 +1,5 @@
 ---
+import { ledgerUrl } from "../lib/pay-urls";
 import SearchBox from "./SearchBox.astro";
 import ReadingModeLink from "./ReadingModeLink.astro";
 import ReadingEntryScript from "./ReadingEntryScript.astro";
@@ -67,7 +68,7 @@ const toolLinks = shouldShowToolNav();
                   ))}
                 </div>
               </details>
-              <a class="nav-link" href={sitePath("/#ledger")}>Troop Ledger</a>
+              <a class="nav-link" href={ledgerUrl}>Troop Ledger</a>
               <a class="nav-link" href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             </>
           ) : (
@@ -123,7 +124,7 @@ const toolLinks = shouldShowToolNav();
               <span class="theme-when-dark">Day mode</span>
               <span class="theme-when-light">Night mode</span>
             </button>
-            <a href={sitePath("/#ledger")}>Troop Ledger</a>
+            <a href={ledgerUrl}>Troop Ledger</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             <p class="nav-mobile-kicker">Categories</p>
             {categories.map(({ category }) => (

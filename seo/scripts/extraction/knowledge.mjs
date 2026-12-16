@@ -10,6 +10,7 @@ const read = path => fs.readFileSync(path, 'utf8');
 const cfg = JSON.parse(read('site.config.json'));
 const data = JSON.parse(read('data.json'));
 const origin = 'https://' + cfg.domain;
+const ledgerPage = '/guides/troop-pay-payroll-reserve/';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const norm = value => value.normalize('NFKC').toLowerCase().replace(/&/g, ' and ').replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim();
 const unique = rows => [...new Set(rows)];
@@ -51,7 +52,9 @@ K('sources',{id:'config',file:'site.config.json',url:cfg.steamUrl,scope:'Project
 rel('demo','demoOf','game','config');
 K('sources',{id:'planner',file:'data.json',template:'src/components/MixedTool.astro',url:origin+'/#tool',
   scope:'Published planner and historical Demo inputs. User-entered estimates are not measured game constants.'});
-K('datasets',{id:'wage-ledger',sourceId:'planner',version:data.version.label,
+K('sources',{id:'ledger',file:'data.json',template:'src/components/TroopLedger.astro',url:origin+ledgerPage+'#ledger',
+  scope:'Published wage and cost rows for the historical Demo.'});
+K('datasets',{id:'wage-ledger',sourceId:'ledger',version:data.version.label,
   ledger:data.ledger.map(({name,value,source})=>({name,value,source})),parameters:data.formulas,formulas:data.calculator.formulas,
   verificationStatus:'site_snapshot_only', digest:hash(read('data.json'))});
 K('synonyms',{id:'brand',terms:[cfg.gameName,'Sword & Banner'],scope:'brand spelling'});
@@ -83,7 +86,7 @@ function addEntity(name) {
     K('entities', {id,name, type:'GuideTerm', context:'Sword and Banner Demo'});
   return id;
 }
-function makeTopic(id, category, keyword, page, sourceId) {
+function makeTopic(id, category, keyword, page, sourceId, keywordOrigin='editorial_hypothesis') {
   assert(plans[id], 'Add an editorial query plan for ' + id);
   const [intentId,query,root,...terms] = plans[id];
   const entityIds = unique(['game', 'demo',...terms.map(addEntity)]);
@@ -92,7 +95,7 @@ function makeTopic(id, category, keyword, page, sourceId) {
       rel(entity,'discussedInContextOf','demo',sourceId);
   }
   K('keyword-roots',{id,root,language:'en',origin:'editorial_hypothesis'});
-  K('keywords',{id,keyword,rootId:id,language:'en',origin:page==='/'?'editorial_hypothesis':'guide_frontmatter'});
+  K('keywords',{id,keyword,rootId:id,language:'en',origin:keywordOrigin});
   K('topics',{id,name:root,clusterId:category,page,entityIds});
   K('concepts',{id,name:root,entityIds,context:category});
   return {topicId:id,keywordId:id,entityIds,sourceId,page,intentId,query};
@@ -105,7 +108,7 @@ function bindQuery(ctx, componentId, answerId, status, source='editorial_hypothe
   const id='q-'+hash(normalized).slice(0,12);
   const links={id,topicId,keywordId,entityIds,intentId,page,componentId,answerId,status};
   K('queries',{...links,query,normalized,origin:source,language:'en',searchObserved:false,
-    priority:status==='gap'?'review':page==='/'?'P0':'P1'});
+    priority:status==='gap'?'review':ctx.featureId?'P0':'P1'});
   M('query',links);
   K('use-cases',{id,need:query,context:topicId,featureId:ctx.featureId??null});
   return id;
@@ -125,7 +128,7 @@ function mapAnswer(ctx,key,name,selector,directAnswer,kind='quick') {
   M('answer',{id,...links});
   M('component',{id:componentId,name,kind,page,selector,topicId,keywordId,entityIds,intentId,queryId,
     answerId:id,sourceId,featureId,purpose:ctx.query,coverage:status,lastUpdated:updated,
-    indexability:'parent_in_build_sitemap',renderability:page==='/'?'static_help_dynamic_interaction':'static_html',
+    indexability:'parent_in_build_sitemap',renderability:featureId?'static_help_dynamic_interaction':'static_html',
     citationPotential:'untested'});
   M('passage',{id:passageId,title:name,page,selector,componentId,intentId,entityIds,queryId,answerId:id,
     digest:hash(directAnswer)});
@@ -152,7 +155,7 @@ for (const file of guides) {
   const refs=unique(all(body,tag('a')).map(n=>attr(n,'href')).filter(url=>/^https?:/.test(url)));
   K('sources',{id:slug,file:'content/'+file,url:origin+page,digest:hash(raw),outboundReferences:refs,
     scope:'Page-level links only. Claim-level verification pending.'});
-  const ctx={...makeTopic(slug,fm.category,fm.target_keyword,page,slug),updated:(fm.updated_at instanceof Date?fm.updated_at.toISOString():String(fm.updated_at)).slice(0,10),version:fm.game_version};
+  const ctx={...makeTopic(slug,fm.category,fm.target_keyword,page,slug,'guide_frontmatter'),updated:(fm.updated_at instanceof Date?fm.updated_at.toISOString():String(fm.updated_at)).slice(0,10),version:fm.game_version};
   const quick=one(dom,hasClass('quick-answer'),'quick answer');
   const answer=one(quick,n=>tag('p')(n)&&!hasClass('kicker')(n),'direct answer');
   mapAnswer(ctx,slug,fm.title,'article .quick-answer p:not(.kicker)',plain(answer));
@@ -172,7 +175,6 @@ for (const file of guides) {
 }
 const home=loadPage('/');
 const tool=one(home,byId('tool'),'planner');
-const ledger=one(home,byId('ledger'),'ledger');
 const toolCtx={...makeTopic('tool','Economy',cfg.gameName+' wage calculator','/','planner'),updated:null,version:data.version.label};
 for (const mode of data.calculator.modes) {
   one(tool,n=>attr(n,'data-mode-tab')===mode.id,mode.id);
@@ -187,10 +189,11 @@ const formulas=all(one(tool,hasClass('tool-notice'),'planner notice'),tag('p')).
 assert(plain(formulas).includes('Payroll reserve ='));
 K('features',{id:'reserve',name:'Payroll reserve and spendable silver',page:'/',selector:'#tool',sourceId:'planner'});
 mapAnswer({...toolCtx,featureId:'reserve',query:'How much can I spend after reserving wages and planned costs?'},'reserve','Reserve and surplus formulas','#tool .tool-notice p:last-of-type',plain(formulas),'formula');
-const ledgerCtx={...makeTopic('ledger','Economy',cfg.gameName+' Human tier wages','/','planner'),updated:null,version:data.version.label,featureId:'ledger'};
-K('features',{id:'ledger',name:'Filter Demo costs',page:'/',selector:'#ledger',sourceId:'planner'});
+const ledger=one(loadPage(ledgerPage),byId('ledger'),'guide ledger');
+const ledgerCtx={...makeTopic('ledger','Economy',cfg.gameName+' Human tier wages',ledgerPage,'ledger'),updated:null,version:data.version.label,featureId:'ledger'};
+K('features',{id:'ledger',name:'Filter Demo costs',page:ledgerPage,selector:'#ledger',sourceId:'ledger'});
 one(ledger,n=>attr(n,'data-ledger-filter')!==undefined,'ledger filter');
-const rows=all(ledger,n=>attr(n,'data-ledger-row')!==undefined);
+const rows=all(one(ledger,hasClass('ledger-table'),'ledger table'),n=>attr(n,'data-ledger-row')!==undefined);
 assert.equal(rows.length,data.ledger.length);
 const values=rows.map((row,i)=>{
   const cells=all(row,tag('td')).map(plain);
@@ -200,7 +203,7 @@ const values=rows.map((row,i)=>{
 });
 for (const [i,wage] of data.formulas.human_tier_wages.entries()) {
   assert.equal(data.ledger[i].value,wage+' silver/day');
-  K('entity-attributes',{id:'tier-'+(i+1),entityId:'human-tier',tier:i+1,attribute:'daily wage',value:wage,unit:'silver/day',sourceId:'planner',version:data.version.label});
+  K('entity-attributes',{id:'tier-'+(i+1),entityId:'human-tier',tier:i+1,attribute:'daily wage',value:wage,unit:'silver/day',sourceId:'ledger',version:data.version.label});
 }
 mapAnswer(ledgerCtx,'ledger','Human tier wage rows','#ledger tbody tr:nth-child(-n+5)',values.slice(0,5).join(' | '),'table');
 

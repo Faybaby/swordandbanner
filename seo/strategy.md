@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 按当前军队日薪规划开销 | /#tool | HUD Pay/d 与预留天数 | 检查输入、刷新、重置和支出结果 |
 | 招人前估算工资 | /#tool | 人类分阶人数、倍率未验证提示 | 用固定编制回归，避免把估算当成游戏实测 |
-| 查看分阶数据 | /#ledger | 历史 Demo 数据版本 | 核对显示值、数据文件及版本依据 |
+| 查看分阶数据 | /guides/troop-pay-payroll-reserve/#ledger | 历史 Demo 数据版本 | 核对显示值、数据文件及版本依据 |
 | 学习工资储备 | /guides/troop-pay-payroll-reserve/ | 详细步骤与时机 | 将指南流量与工具入口分别观测 |
 | 查 Demo 及正式版差别 | /guides/demo-vs-full-game/ | Steam 更新与商店 | 每次公告先区分宣布版本与测试版本 |
 | 查看招募条件 | /guides/recruitment-settlement-specialty/ | 补丁说明、游戏内提示 | 保留已有地址，核对实机花名册 |

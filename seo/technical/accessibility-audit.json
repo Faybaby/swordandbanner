@@ -101,9 +101,9 @@
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
-      "headings": "122333333223332223333",
+      "headings": "1223333332233322223333",
       "images": 4,
-      "ariaReferences": 3
+      "ariaReferences": 5
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
@@ -113,9 +113,9 @@
     },
     {
       "page": "/",
-      "headings": "1222333333333",
-      "images": 10,
-      "ariaReferences": 12
+      "headings": "12222223333333332333",
+      "images": 16,
+      "ariaReferences": 15
     },
     {
       "page": "/privacy/",

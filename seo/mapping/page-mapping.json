@@ -9,7 +9,7 @@
     "modified": null,
     "depth": null,
     "incomingPages": 0,
-    "outgoingPages": 15
+    "outgoingPages": 16
   },
   {
     "page": "/about/",
@@ -21,7 +21,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   },
   {
     "page": "/category/economy/",
@@ -45,7 +45,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   },
   {
     "page": "/category/siege/",
@@ -57,7 +57,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 13
+    "outgoingPages": 14
   },
   {
     "page": "/category/warband/",
@@ -69,7 +69,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 16
+    "outgoingPages": 17
   },
   {
     "page": "/contact/",
@@ -81,7 +81,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   },
   {
     "page": "/guides/cohesion-food-desertion/",
@@ -200,7 +200,7 @@
     "lang": "en",
     "modified": "2026-12-09",
     "depth": 1,
-    "incomingPages": 12,
+    "incomingPages": 22,
     "outgoingPages": 17
   },
   {
@@ -211,9 +211,9 @@
     "candidate": true,
     "lang": "en",
     "modified": "2026-12-09",
-    "depth": 2,
-    "incomingPages": 7,
-    "outgoingPages": 17
+    "depth": 1,
+    "incomingPages": 8,
+    "outgoingPages": 18
   },
   {
     "page": "/",
@@ -225,7 +225,7 @@
     "modified": null,
     "depth": 0,
     "incomingPages": 22,
-    "outgoingPages": 20
+    "outgoingPages": 21
   },
   {
     "page": "/privacy/",
@@ -237,7 +237,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   },
   {
     "page": "/read/",
@@ -261,7 +261,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   },
   {
     "page": "/terms/",
@@ -273,6 +273,6 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 21,
-    "outgoingPages": 12
+    "outgoingPages": 13
   }
 ]

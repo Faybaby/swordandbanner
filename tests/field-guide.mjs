@@ -7,7 +7,7 @@ const base=new URL(process.argv[2] || 'http://127.0.0.1:4321/');
 assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
 try {
-  for (const [width,height] of [[320,650],[390,844],[690,845],[844,390],[1080,780],[1440,900]]) {
+  for (const [width,height] of [[320,650],[390,844],[690,845],[844,390],[920,768],[1080,780],[1280,720],[1440,900]]) {
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
     page.setDefaultTimeout(4500);
     const errors=[];
@@ -15,6 +15,35 @@ try {
     await page.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
     const one=selector=>page.locator(selector).first();
     await page.goto(base.href);
+    assert.equal(await page.locator('#start li a').count(),3);
+    const questions=page.locator('#faq summary');
+    assert.equal(await questions.count(),5);
+    assert.equal(await page.locator('#updates a[href^="https://store.steampowered.com/news/app/4574370/view/"]').count(),3);
+    await page.evaluate(()=>document.fonts.ready);
+    if(width>=920) {
+      for (const selector of ['#start section','.tool-panel']) {
+        const rects=await page.locator(selector).evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+        assert.equal(rects.length,2);
+        const [left,right]=rects;
+        for (const key of ['top','bottom','width']) assert(Math.abs(left[key]-right[key])<1,selector+' '+key);
+        if (selector==='.tool-panel') {
+          const roster=await one('.tier-table').boundingBox();
+          const totals=await one('.lead-tally').boundingBox();
+          assert(Math.abs(roster.y-totals.y)<1);
+        }
+        if (width===1280 && selector==='.tool-panel') {
+          await one('.campaign-actions a').click();
+          assert((await one('.planner-results').boundingBox()).y+right.height<=height);
+        }
+      }
+    }
+    await questions.first().click();
+    assert(await one('#faq p').isVisible());
+    await questions.nth(1).click();
+    assert(await one('#faq p').isHidden());
+    assert.equal(await page.locator('#faq details[open]').count(),1);
+    await questions.nth(1).click();
+    await page.evaluate(()=>scrollTo(0,0));
     assert(await one('.campaign a[href="#videos"]').isVisible());
     const videos=page.locator('#videos a[href*="/watch?"]');
     const links=await videos.evaluateAll(cards=>cards.map(card=>card.href));

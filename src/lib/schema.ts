@@ -56,7 +56,7 @@ export function websiteSchema(featured: Array<{ name: string; path: string }>): 
           "@id": absoluteUrl("/#tool"),
           url: absoluteUrl("/#tool"),
           name: calculatorTitle,
-          featureList: ["Human tier counts", "Use HUD Pay/d"],
+          featureList: ["By tier", "Map HUD"],
           inLanguage: "en",
           about: { "@id": `${siteUrl}/#game` },
           isPartOf: { "@id": `${siteUrl}/#website` },

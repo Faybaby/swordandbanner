@@ -277,8 +277,14 @@ if (home && !toolMode) {
     if (!home.includes("Transparent Data Notice")) fail("mixed home missing Transparent Data Notice");
     const homeNoScript = home.replace(/<script\b[\s\S]*?<\/script>/gi, "");
     const ledgerCount = (homeNoScript.match(/\sdata-ledger-row\b/g) || []).length;
-    if (ledgerCount === 0) fail("mixed home ledger missing data-ledger-row");
-    if (ledgerCount > 10) fail(`mixed home ledger shows ${ledgerCount} rows`);
+    if (homeNoScript.includes("data-payroll-calculator")) {
+      const guide = "guides/troop-pay-payroll-reserve/";
+      if (ledgerCount || !homeNoScript.includes(guide + "#ledger")) fail("homepage must link to the wage ledger without expanding it");
+      const page = read(guide + "index.html").replace(/<script\b[\s\S]*?<\/script>/gi, "");
+      if (!page.includes('id="ledger"') || (page.match(/\sdata-ledger-row\b/g) || []).length !== 10) {
+        fail("payroll guide must contain all 10 wage and cost records");
+      }
+    } else if (!ledgerCount || ledgerCount > 10) fail(`mixed home ledger shows ${ledgerCount} rows`);
   }
 }
 if (home && toolMode) {

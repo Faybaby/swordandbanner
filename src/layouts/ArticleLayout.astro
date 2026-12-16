@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TroopLedger from "../components/TroopLedger.astro";
+import { payrollGuide } from "../lib/pay-urls";
 import GuideCard from "../components/GuideCard.astro";
 import AdSlot from "../components/AdSlot.astro";
 import "../styles/article-nav.css";
@@ -46,6 +48,8 @@ const markdown = guideMarkdown(guide);
 const published = guidePublishedDate(guide);
 const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
 const toc = extractToc(markdown);
+const showLedger = siteConfig.isMixed && path === payrollGuide;
+if (showLedger) toc.push({ id: "ledger", text: "Troop wages & costs", depth: 2 });
 const steps = extractSteps(markdown).map((step) => ({
   ...step,
   id: toc.find((item) => item.text === step.heading)?.id,
@@ -157,6 +161,8 @@ const jsonLd = articleGraph({
               (Steam App ID {siteConfig.steamAppId}).
             </p>
         </div>
+
+        {showLedger && <TroopLedger />}
 
         {
           siteConfig.isMixed && (

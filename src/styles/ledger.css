@@ -5,12 +5,12 @@
   --line: color-mix(in srgb, var(--border-subtle) 65%, transparent);
   --leaf: var(--bg-inset);
   --head: var(--header-height, 5.5rem);
-  scroll-margin-top: calc(var(--head) + 1rem);
+  scroll-margin-top:var(--offset,calc(var(--head) + .5rem));
   font-variant-numeric: tabular-nums;
   overflow-wrap:anywhere;
 }
 .tool-head-main, .ledger-filter { position: relative }
-#tool-heading { font-size: clamp(1.42rem, 3vw, 2rem) }
+#tool-heading { font-size:clamp(1.35rem,2.4vw,1.8rem); line-height:1.45 }
 .hint-inline summary, .advanced-box summary, .mode-tab, .chip-btn, .step-btn, .ledger-empty button {
   min-height: var(--hit);
   font-size: .86rem;
@@ -42,14 +42,15 @@
 }
 .tool-grid { grid-template-columns: minmax(0,1fr) }
 .tool-panel {
-  --pad: clamp(.75rem, 1.5vw, 1.25rem);
+  --pad:clamp(.65rem,1.6vh,1rem);
   display: grid;
-  gap: 1rem;
+  gap:clamp(.4rem,1.1vh,.8rem);
   padding: var(--pad);
   grid-template-columns: minmax(0,1fr);
   border-top: 2px solid var(--border-accent);
   container-type: inline-size;
 }
+.planner-body { display:grid; gap:inherit; grid-template-columns:minmax(0,1fr); align-content:space-between }
 .planner-panel-title {
   display: flex;
   align-items: center;
@@ -102,7 +103,8 @@
   border-radius: var(--radius-sm);
   padding-inline: .6rem;
 }
-.chip-row { padding: 0; background: none; border: none; margin-top: .4rem }
+.chip-row { padding:0; background:none; border:none; align-items:center; font-size:.85rem }
+.chip-row button { min-width:var(--hit) }
 .chip-btn { border: var(--rule); padding-inline: .35rem }
 @media (hover: hover) {
   .tool-panel :is(.mode-tab, .chip-btn):hover,
@@ -135,7 +137,8 @@
   grid-template-columns: minmax(0,1fr) max(8.8rem,132px) minmax(0,.6fr);
   align-items: center;
   gap: .3rem;
-  padding: .7rem .95rem;
+  padding:0 .75rem;
+  min-height:clamp(46px,6.2vh,60px);
   font-size: .87rem;
 }
 .tier-row + .tier-row { border-top: 1px solid var(--line) }
@@ -143,6 +146,7 @@
 @media (hover:hover) {
   .tier-row:has(.stepper):hover { background: var(--hover-paper) }
 }
+.tier-row:is(.tier-head,.tier-total) { min-height:2rem }
 .tier-total { font-weight: 700 }
 .tier-total .tier-stepper-head { color: var(--text-muted); font-weight: 600 }
 .tier-head, .kpi-label, .status-title, .ledger-table th {
@@ -159,13 +163,12 @@
   align-items: center;
 }
 .tier-name { gap: .8rem; font-size: 1rem; line-height: 1.3 }
-.tier-icon { width: 48px; transform-origin: 50% 85%; filter: drop-shadow(0 2px 0 #63270728) }
-.tier-wage { display: block; font-size: .8rem; margin-top: .2rem }
+.tier-icon { width: 40px; transform-origin: 50% 85%; filter: drop-shadow(0 2px 0 #63270728) }
+.tier-wage { display: block; font-size: .8rem; color: var(--text-muted) }
 .tier-sub { font-size: 1.05rem; display: flex; align-items: center; justify-content: end; gap: .45rem }
 .tier-sub .pay-art { width: 22px }
 .tier-sub > :first-child { min-width: 0 }
 .tier-stepper-head { text-align: center }
-.tier-wage { color: var(--text-muted) }
 .tier-sub, .tier-sub-head, .ledger-table .num { text-align: right }
 .tier-sub, .ledger-value {
   color: var(--ink);
@@ -214,9 +217,9 @@
   font-size: 1rem;
   text-align: center;
 }
-.advanced-box { margin-top: .75rem; padding-inline: .75rem }
-.advanced-box summary { padding-block: .55rem }
-.advanced-box[open] { padding-bottom: .75rem }
+.advanced-box { padding-inline: .55rem }
+.advanced-box summary { line-height:var(--hit) }
+.advanced-box[open], .tool-notice[open] { flex-basis:100%; padding-bottom:.75rem }
 .advanced-box summary:focus-visible { outline-offset: -2px }
 .unverified-tag { margin-left: .25em; color: var(--status-warning); font-size: .78rem }
 .field-grid, .kpi-grid, .result-secondary {
@@ -234,7 +237,9 @@
 .field-hint, .kpi-note { font-size: .8rem; color: var(--text-muted); font-weight: 400 }
 .tool-panel .check-row { min-height: 44px; display:flex; align-items: center; gap: .6rem; cursor: pointer }
 .tool-panel .check-row input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--ink) }
-.tool-guide-link { color: var(--text-muted); font-size: .84rem }
+.shared-fields { grid-template-columns:1fr 1.28fr .9fr 1.1fr;gap:.6rem }
+.shared-fields .pay-art {width:20px}
+.shared-fields input {padding:.4rem .5rem;line-height:1.5}
 .preset-row { justify-content: flex-start; font-size: .85rem; color:var(--text-muted) }
 .preset-row .btn { flex: auto; min-height: 2.75rem; border: var(--rule); background: var(--leaf); font-size: .82rem }
 .preset-row .btn:hover { border-color: var(--ink) }
@@ -273,11 +278,11 @@
 #pay-result:focus-visible .planner-panel-title { text-decoration: underline }
 .kpi-grid {
   border-bottom: var(--rule);
-  padding-bottom: .9rem;
+  padding-bottom: .5rem;
   gap: 1.25rem .75rem;
   overflow-wrap: anywhere;
 }
-.kpi { background: transparent }
+.kpi { line-height:1.4; background:transparent }
 @supports (grid-template-rows: subgrid) {
   .kpi { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0 }
 }
@@ -294,7 +299,7 @@
   --level: var(--status-safe);
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--level) 8%, var(--bg-surface));
-  padding: .9rem;
+  padding:.65rem;
 }
 .status-block[data-level=caution] { --level: var(--status-caution) }
 .status-block[data-level=warning] { --level: var(--status-warning) }
@@ -304,7 +309,7 @@
 [data-level=safe] [data-art=safe],
 [data-level=caution] [data-art=caution],
 [data-level=warning] [data-art=warning] { display: block; width: 20px }
-.status-track { position: relative; background: var(--border-subtle); height: .5rem; margin: 2rem 0 .9rem }
+.status-track { position: relative; background: var(--border-subtle); height: .5rem; margin:1.7rem 0 .5rem }
 .status-fill {
   background: var(--level);
   height: 100%;
@@ -331,7 +336,7 @@
   }
 }
 @keyframes payroll-enter { from { opacity: .6; transform: translateY(-4px) } }
-.status-text, .result-secondary { font-size: .87rem }
+.status-text, .result-secondary { font-size:.87rem;line-height:1.45 }
 .result-secondary > div { background: none; overflow-wrap: anywhere }
 .result-secondary dd { font-size: 1rem; font-weight: 700 }
 .tool-notice {
@@ -343,20 +348,22 @@
 .tool-notice strong { color: var(--text-main) }
 @media (min-width: 57.5em) {
   .hint-inline summary { position: absolute; right: 0; top: 0 }
-  .tool-grid { grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 1.3rem }
-  .planner-results .planner-panel-head { min-height: calc(var(--hit) + .3rem + 2px) }
-  .tool-grid > .planner-results:last-child { top: calc(var(--head) + 1rem) }
+  .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch }
+  .tool-panel { grid-template-rows:auto 1fr }
+  .planner-results > .planner-panel-head { min-height: calc(var(--hit) + .3rem + 2px) }
   .tool-panel :is(input,summary,button,a) { scroll-margin-top: calc(var(--head) + 1rem) }
   .pay-snapshot, .pay-edit { display: none }
 }
 @media (width < 57.5em) {
-  .tool-grid > .tool-panel:last-child { position: static }
   .result-mode { display: none }
   .mode-tabs { flex: auto }
 }
 @container (max-width: 27rem) {
-  .mode-tabs { width: 100% }
-  .tier-row { grid-template-columns: minmax(0,1fr) max(132px,8rem) minmax(0,.56fr); padding: .6rem .4rem; gap: .1rem }
+  .mode-tab { padding-inline:.3rem }
+  .shared-fields .label-line { gap:.2rem; font-size:.8rem }
+  .planner-panel-title { font-size:1rem }
+  .chip-row:has(+.advanced-box:not([hidden])) span { display:none }
+  .tier-row { grid-template-columns: minmax(0,1fr) max(132px,8rem) minmax(0,.56fr); padding: .12rem .4rem; gap: .1rem }
   .tier-icon { width: 40px }
   .tier-name { gap: .45rem; font-size: .95rem }
   .tier-wage { font-size: .75rem }
@@ -368,9 +375,13 @@
   .preset-row span { display:none }
   .preset-row .btn { padding-inline:.35rem }
   .preset-row { gap:.35rem }
-  .field-grid { grid-template-columns: 1fr }
   .kpi-label .pay-art { width: 24px }
   .kpi-label { letter-spacing: .025em }
+}
+@container (width < 24.5rem) {
+  .shared-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode-tabs { width:100% }
+  .field-grid:not(.shared-fields) { grid-template-columns:1fr }
 }
 @container (max-width: 20rem) {
   .mode-tab { font-size: .8rem; padding-inline: .28rem }
@@ -387,10 +398,11 @@
   .result-secondary dt { align-items: flex-start; line-height: 1.25 }
 }
 @container (max-width: 16rem) {
-  .kpi-grid, .result-secondary { grid-template-columns: 1fr; gap: .7rem }
+  .kpi-grid, .result-secondary, .shared-fields { grid-template-columns: 1fr; gap: .7rem }
   .tier-row { grid-template-columns: minmax(0,1fr); gap:.35rem; justify-items:center }
   .tier-total > :first-child,.tier-name { grid-row: auto }
   .mode-tabs { flex-direction:column }
+  .chip-row { flex-wrap:wrap }
   .pay-snapshot { flex-wrap:wrap }
   .lead-tally .kpi:last-child { border-left:0; padding-left:0 }
 }
@@ -412,14 +424,15 @@
   border: var(--rule);
   border-radius: var(--radius-md);
 }
-.ledger-table td, .ledger-table th { padding: .75rem 1rem }
+.ledger-table td, .ledger-table th { padding: .6rem .7rem }
 .ledger-table td { border-top: var(--rule); vertical-align: top }
 .ledger-table .muted { color: var(--text-muted) }
-.ledger-table .num { white-space: nowrap }
+.ledger-table .num { white-space:nowrap }
+.ledger-filter {max-width:100%}
 .ledger-empty { text-align: center; padding: 1rem }
 .ledger-empty button { color: var(--ink); text-decoration: underline }
-@media (max-width: 735px) {
-  .ledger-filter { width: 100% }
+.ledger-frame { container-type:inline-size }
+@container (max-width:42rem) {
   .ledger-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow:hidden }
   .ledger-table, .ledger-table tbody { display: block }
   .ledger-table tbody tr:not([hidden]) {
@@ -453,7 +466,6 @@
 .pay-snapshot:hover { background: #362c20 }
 
 .tool-notice summary { cursor: pointer; min-height: var(--hit); line-height: var(--hit); color:var(--text-main); font-weight:600 }
-.tool-notice[open] { padding-bottom:.8rem }
 @media (max-width: 540px) {
   .tool-grid { margin-top:.5rem }
   #tool-heading { font-size:clamp(1.3rem,6vw,1.7rem) }
@@ -482,7 +494,6 @@
   gap:1rem;
   align-items:center;
 }
-#ledger:has(input:not(:placeholder-shown)) .pay-ref { display:none }
 #ledger .chip-btn:hover { background:var(--hover-paper) }
 @media (min-width:48em) {
   #ledger .pay-ref { grid-template-columns:1fr 1fr; gap:2rem }

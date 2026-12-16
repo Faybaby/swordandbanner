@@ -42,5 +42,5 @@
   {"id":"a-tiers","page":"/","componentId":"c-tiers","passageId":"p-tiers","topicId":"tool","entityIds":["game","demo","human-tier","wages"],"keywordId":"tool","intentId":"functional","queryId":"q-e40b9ee8b325","featureId":"tier_estimate","sourceId":"planner"},
   {"id":"a-hud","page":"/","componentId":"c-hud","passageId":"p-hud","topicId":"tool","entityIds":["game","demo","human-tier","wages"],"keywordId":"tool","intentId":"functional","queryId":"q-2ff0927d5c65","featureId":"hud_daily_pay","sourceId":"planner"},
   {"id":"a-reserve","page":"/","componentId":"c-reserve","passageId":"p-reserve","topicId":"tool","entityIds":["game","demo","human-tier","wages"],"keywordId":"tool","intentId":"functional","queryId":"q-22155a16314d","featureId":"reserve","sourceId":"planner"},
-  {"id":"a-ledger","page":"/","componentId":"c-ledger","passageId":"p-ledger","topicId":"ledger","entityIds":["game","demo","human-tier","silver"],"keywordId":"ledger","intentId":"functional","queryId":"q-ea1f4fc73016","featureId":"ledger","sourceId":"planner"}
+  {"id":"a-ledger","page":"/guides/troop-pay-payroll-reserve/","componentId":"c-ledger","passageId":"p-ledger","topicId":"ledger","entityIds":["game","demo","human-tier","silver"],"keywordId":"ledger","intentId":"functional","queryId":"q-ea1f4fc73016","featureId":"ledger","sourceId":"ledger"}
 ]

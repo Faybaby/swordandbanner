@@ -11,12 +11,12 @@
     }
   },
   "bytes": {
-    "home": 77408,
-    "largestPage": 89234,
-    "totalHtml": 789239,
-    "css": 91782,
+    "home": 64484,
+    "largestPage": 88315,
+    "totalHtml": 766714,
+    "css": 99495,
     "hero": 99796,
-    "executableJs": 98328
+    "executableJs": 77057
   },
   "scope": "Local file bytes. JS counts repeated inline code across pages, excluding JSON-LD. Browser lab timings recorded separately.",
   "field": {

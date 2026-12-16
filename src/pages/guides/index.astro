@@ -1,4 +1,5 @@
 ---
+import { ledgerUrl } from "../../lib/pay-urls";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../../components/GuideCard.astro";
 import ReadingModeLink from "../../components/ReadingModeLink.astro";
@@ -33,7 +34,7 @@ const jsonLd = collectionPageSchema({
         <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
           {guides.length} guides on troop pay, cohesion and food, early silver, recruitment, upgrades, garrisons, siege prep,
           mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
-          <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
+          <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={ledgerUrl}>verified troop ledger</a>.
         </p>
       </div>
       <details class="beginner-routes" open>

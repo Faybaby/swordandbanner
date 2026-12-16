@@ -13,14 +13,12 @@
   {
     "page": "/404.html",
     "target": "/",
-    "count": 8,
+    "count": 5,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
@@ -67,6 +65,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -157,14 +166,12 @@
   {
     "page": "/about/",
     "target": "/",
-    "count": 9,
+    "count": 6,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Troops Pay and Payroll Reserve Calculator"
     ]
@@ -213,6 +220,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -280,14 +298,12 @@
   {
     "page": "/category/economy/",
     "target": "/",
-    "count": 9,
+    "count": 6,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -330,6 +346,18 @@
   },
   {
     "page": "/category/economy/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/category/economy/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -366,14 +394,6 @@
     "count": 1,
     "anchors": [
       "Mercenary Contracts: 60-Day Retainer"
-    ]
-  },
-  {
-    "page": "/category/economy/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -432,14 +452,12 @@
   {
     "page": "/category/reference/",
     "target": "/",
-    "count": 9,
+    "count": 6,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -478,6 +496,17 @@
     "anchors": [
       "Siege 1",
       "Siege"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -553,14 +582,12 @@
   {
     "page": "/category/siege/",
     "target": "/",
-    "count": 9,
+    "count": 6,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -599,6 +626,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -681,14 +719,12 @@
   {
     "page": "/category/warband/",
     "target": "/",
-    "count": 9,
+    "count": 6,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -727,6 +763,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -832,14 +879,12 @@
   {
     "page": "/contact/",
     "target": "/",
-    "count": 8,
+    "count": 5,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
@@ -886,6 +931,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -979,14 +1035,12 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -1040,6 +1094,19 @@
   },
   {
     "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -1052,15 +1119,6 @@
     "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/cohesion-food-desertion/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1175,14 +1233,12 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/",
-    "count": 10,
+    "count": 7,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Troop Pay calculator"
@@ -1235,19 +1291,23 @@
   },
   {
     "page": "/guides/demo-vs-full-game/",
-    "target": "/read/",
-    "count": 3,
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger"
+    ],
     "anchors": [
-      "Reading mode"
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
     "page": "/guides/demo-vs-full-game/",
-    "target": "/guides/troop-pay-payroll-reserve/",
+    "target": "/read/",
     "count": 3,
     "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
+      "Reading mode"
     ]
   },
   {
@@ -1362,14 +1422,12 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -1423,6 +1481,20 @@
   },
   {
     "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "payroll reserve guide",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/guides/demo-vs-full-game/",
     "count": 4,
     "anchors": [
@@ -1436,16 +1508,6 @@
     "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/early-silver-jobs-ransoms/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 3,
-    "anchors": [
-      "payroll reserve guide",
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1544,14 +1606,12 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/",
-    "count": 10,
+    "count": 7,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Troop Pay calculator"
@@ -1604,6 +1664,18 @@
   },
   {
     "page": "/guides/garrison-limits/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -1625,14 +1697,6 @@
     "anchors": [
       "Sword and Banner Recruitment: How to Check Available Troops",
       "Recruitment: How to Check Available Troops"
-    ]
-  },
-  {
-    "page": "/guides/garrison-limits/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1737,14 +1801,12 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -1798,6 +1860,18 @@
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -1819,14 +1893,6 @@
     "anchors": [
       "Sword and Banner Recruitment: How to Check Available Troops",
       "Recruitment: How to Check Available Troops"
-    ]
-  },
-  {
-    "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1917,18 +1983,15 @@
   {
     "page": "/guides/",
     "target": "/",
-    "count": 11,
+    "count": 7,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
-      "wage planner",
-      "verified troop ledger"
+      "wage planner"
     ]
   },
   {
@@ -1973,6 +2036,20 @@
   },
   {
     "page": "/guides/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "verified troop ledger",
+      "Troop pay and payroll reserve",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/",
     "target": "/guides/demo-vs-full-game/",
     "count": 4,
     "anchors": [
@@ -1987,15 +2064,6 @@
     "anchors": [
       "Reading mode",
       "Open in reading mode →"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Troop pay and payroll reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2144,14 +2212,12 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -2205,6 +2271,19 @@
   },
   {
     "page": "/guides/mercenary-contracts/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -2226,15 +2305,6 @@
     "anchors": [
       "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
       "Early Silver Loop: Jobs, Prisoners, and Ransoms"
-    ]
-  },
-  {
-    "page": "/guides/mercenary-contracts/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2331,14 +2401,12 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -2392,6 +2460,18 @@
   },
   {
     "page": "/guides/recruitment-settlement-specialty/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -2424,14 +2504,6 @@
       "garrison limits guide",
       "Sword and Banner Garrison Limits by Settlement Size",
       "Garrison Limits by Settlement Size"
-    ]
-  },
-  {
-    "page": "/guides/recruitment-settlement-specialty/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2530,14 +2602,12 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -2591,6 +2661,19 @@
   },
   {
     "page": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
     "target": "/guides/demo-vs-full-game/",
     "count": 3,
     "anchors": [
@@ -2603,15 +2686,6 @@
     "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/siege-prep-engines-costs/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2682,9 +2756,10 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 29,
+    "count": 34,
     "fragments": [
       "main",
+      "ledger",
       "getting-started",
       "step-by-step-guide",
       "step-1-read-pay-after-every-roster-change",
@@ -2702,6 +2777,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Troop Ledger",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Read Pay after every roster change",
@@ -2715,20 +2791,19 @@
       "What are current Human daily wages by tier?",
       "When do troops start deserting from bad pay?",
       "What does the under-15-days wages warning mean?",
-      "Related Guides"
+      "Related Guides",
+      "Troop wages & costs"
     ]
   },
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -2908,14 +2983,12 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/",
-    "count": 10,
+    "count": 7,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Troop Pay calculator"
@@ -2964,6 +3037,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -3059,18 +3143,18 @@
   {
     "page": "/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
       "main",
-      "ledger",
-      "tool"
+      "tool",
+      "videos"
     ],
     "anchors": [
       "Skip to content",
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
-      "Open the wage planner"
+      "Calculate troop pay",
+      "Watch gameplay"
     ]
   },
   {
@@ -3079,7 +3163,7 @@
     "count": 6,
     "anchors": [
       "All guides (10)",
-      "Browse all 10 guides",
+      "All 10 guides →",
       "View all 10 guides →",
       "All 10 Guides"
     ]
@@ -3126,6 +3210,21 @@
   },
   {
     "page": "/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 8,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Read guide →",
+      "View all 10 rates & costs →",
+      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
+      "Troop Pay and Payroll Reserve"
+    ]
+  },
+  {
+    "page": "/",
     "target": "/guides/demo-vs-full-game/",
     "count": 4,
     "anchors": [
@@ -3143,37 +3242,10 @@
   },
   {
     "page": "/",
-    "target": "/guides/cohesion-food-desertion/",
+    "target": "/guides/early-silver-jobs-ransoms/",
     "count": 3,
     "anchors": [
-      "food, cohesion, and desertion",
-      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
-      "Cohesion Food Rations and Desertion"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/siege-prep-engines-costs/",
-    "count": 2,
-    "anchors": [
-      "siege prep and engine costs",
-      "Siege Prep: Engines and Silver Costs"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
-      "Troop Pay and Payroll Reserve"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/early-silver-jobs-ransoms/",
-    "count": 2,
-    "anchors": [
+      "Earn your first silver",
       "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners",
       "Early Silver Loop: Jobs, Prisoners, and Ransoms"
     ]
@@ -3181,9 +3253,40 @@
   {
     "page": "/",
     "target": "/guides/recruitment-settlement-specialty/",
+    "count": 3,
+    "anchors": [
+      "Hire your first troops",
+      "Read guide →",
+      "Recruitment: How to Check Available Troops"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 5,
+    "anchors": [
+      "Keep your warband together",
+      "Read guide →",
+      "food and cohesion",
+      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
+      "Cohesion Food Rations and Desertion"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/wound-healing-field-surgeon/",
     "count": 1,
     "anchors": [
-      "Recruitment: How to Check Available Troops"
+      "Read guide →"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 2,
+    "anchors": [
+      "siege costs",
+      "Siege Prep: Engines and Silver Costs"
     ]
   },
   {
@@ -3265,14 +3368,12 @@
   {
     "page": "/privacy/",
     "target": "/",
-    "count": 8,
+    "count": 5,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
@@ -3319,6 +3420,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -3527,14 +3639,12 @@
   {
     "page": "/search/",
     "target": "/",
-    "count": 8,
+    "count": 5,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
@@ -3581,6 +3691,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -3646,14 +3767,12 @@
   {
     "page": "/terms/",
     "target": "/",
-    "count": 8,
+    "count": 5,
     "fragments": [
-      "ledger",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
@@ -3700,6 +3819,17 @@
     "anchors": [
       "Reference 1",
       "Reference"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {

@@ -2,6 +2,8 @@
 import AdSlot from "../components/AdSlot.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideCard from "../components/GuideCard.astro";
+import FirstSteps from "../components/FirstSteps.astro";
+import GameUpdates from "../components/GameUpdates.astro";
 import GameplayVideos from "../components/GameplayVideos.astro";
 import MixedTool from "../components/MixedTool.astro";
 import ToolHome from "../components/ToolHome.astro";
@@ -64,7 +66,7 @@ const catIcons: Record<string, string> = {
           <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
         </picture>
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <p class="campaign-version">{siteConfig.patchLabel} · Dec 2026</p>
+          <p class="campaign-version">Guide for {siteConfig.patchLabel} · Dec 2026</p>
           <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
           <p class="campaign-deck">
             Calculate daily wages, see how long your Silver lasts, and plan your next siege.
@@ -86,14 +88,16 @@ const catIcons: Record<string, string> = {
       </section>
 
       <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <FirstSteps />
         <MixedTool />
+        <GameUpdates />
       </div>
 
       <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
         <section class="home-catalog" aria-labelledby="guides-heading">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="guides-heading" class="section-heading text-2xl font-semibold tracking-tight"><span class="section-ornament" aria-hidden="true">✦</span>Starter Guides</h2>
+              <h2 id="guides-heading" class="section-heading text-2xl font-semibold tracking-tight"><span class="section-ornament" aria-hidden="true">✦</span>Guide library</h2>
               <p class="mt-1 text-sm text-[var(--text-muted)]">Troop pay, cohesion and food, early silver, recruitment, upgrades, and siege prep.</p>
             </div>
             <a class="text-link-arrow" href={sitePath("/guides/")}>View all {guides.length} guides →</a>

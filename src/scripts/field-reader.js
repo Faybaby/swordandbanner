@@ -18,6 +18,7 @@ function enhanceAnswers(prose) {
     // Do not replace the heading or break the #question + p relation.
     const button = document.createElement("button");
     button.type = "button";
+    button.className = "faq-trigger";
     button.append(...h.childNodes);
     h.append(button);
     h.classList.add("field-question");

@@ -1,10 +1,11 @@
 ---
+import { ledgerUrl } from "../lib/pay-urls";
 import { siteConfig, sitePath } from "../lib/config";
 
 const year = new Date().getUTCFullYear();
 const guideLinks = [
   { href: "/#tool", label: "Wage Planner" },
-  { href: "/#ledger", label: "Troop Ledger" },
+  { href: ledgerUrl, label: "Troop Ledger" },
   { href: "/guides/", label: "All 10 Guides" },
   { href: "/guides/demo-vs-full-game/", label: "Demo vs Full Game" },
   { href: "/read/", label: "Reading mode" },

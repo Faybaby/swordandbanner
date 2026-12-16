@@ -20,6 +20,18 @@ try {
   const tier = page.locator('[data-mode-tab=tier_estimate]');
   const map = page.locator('[data-screen=map]');
   assert(await map.isHidden());
+  const checkTotals = async (reserve, spendable) => {
+    for (const [key, expected] of Object.entries({daily:66, troops:42, days:53, reserve, spendable})) {
+      assert.equal(await page.locator(`[data-kpi="${key}"]`).innerText(), String(expected));
+    }
+    assert.equal(await page.locator('[data-brief=spendable]').innerText(), String(spendable));
+  };
+  await checkTotals('990', '260');
+  await page.locator('[data-reserve-preset="20"]').click();
+  await checkTotals('1,320', '-70');
+  await page.locator('[data-reserve-preset="15"]').click();
+  await checkTotals('990', '260');
+  console.log('Reserve 15 → 20 → 15 days updates live totals and mobile summary');
   await hud.click();
   assert(await map.isVisible());
   const checkBar = async root => {
@@ -75,11 +87,7 @@ try {
   await tier.click();
   assert(await map.isHidden());
   assert.equal(Number(await daily()), baseline);
-  const filter = page.locator('[data-ledger-filter]');
-  await filter.fill('tier 3');
-  assert.equal(await page.locator('[data-ledger-row]:visible').count(), 1);
-  assert(await page.locator('[data-screen=army]').isHidden());
-  await filter.fill('');
+  assert.equal(await page.locator('[data-ledger-filter],[data-ledger-row]').count(), 0);
   assert(await page.locator('[data-screen=army]').isVisible());
   console.log('Verified map example, food days vs units, image zoom and keyboard focus');
   await mult.locator('xpath=ancestor::details/summary').click();
@@ -131,8 +139,6 @@ try {
   assert.equal(art.length, 5);
   assert.equal(new Set(art.map(r => r.offset)).size, 5);
   assert(art.every(r => r.width >= 32));
-  assert.deepEqual(await page.locator('.ledger-table .tier-icon').evaluateAll(icons =>
-    icons.map(el => el.dataset.art)), art.map(r => r.name));
   const images = await page.locator('.pay-art').evaluateAll(async icons => {
     const urls = new Set(icons.map(el => getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/)?.[1]));
     return Promise.all([...urls].map(async url => {
@@ -158,6 +164,23 @@ try {
     assert.equal(Number(await daily()), baseline);
   }
   console.log('Verified rank portraits, resource strips, stepper wages and warning badges');
+
+  await page.locator('#ledger a').click();
+  await page.waitForURL('**/guides/troop-pay-payroll-reserve/#ledger');
+  const filter = page.locator('[data-ledger-filter]');
+  await filter.waitFor();
+  const rates = page.locator('[data-ledger-row]:visible');
+  assert.equal(await rates.count(), 10);
+  assert.deepEqual(await page.locator('.ledger-table .tier-icon').evaluateAll(icons =>
+    icons.map(el => el.dataset.art)), art.map(r => r.name));
+  await filter.fill('tier 3');
+  assert.equal(await rates.count(), 1);
+  await filter.fill('no-such-troop');
+  assert.equal(await rates.count(), 0);
+  await page.locator('.ledger-empty button').click();
+  assert.equal(await rates.count(), 10);
+  assert(await focused(filter));
+  console.log('Verified ledger link, tier icons, filtering and clear on guide page');
 } finally {
   await browser.close();
 }

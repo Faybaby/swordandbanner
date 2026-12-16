@@ -1,0 +1,77 @@
+---
+import PayArt from "./PayArt.astro";
+import { payArtStyle } from "../lib/pay-urls";
+import { ledger } from "../../profiles/sword-banner-mixed/data.json";
+
+const ledgerIcons = {
+  "Men fed per 1 food per day": "bread",
+  "Night desertion threshold": "night",
+  "Low wages warning threshold": "bell",
+} as const;
+---
+
+<section id="ledger" style={payArtStyle} class="max-w-3xl mt-12" aria-labelledby="ledger-heading">
+  <div class="ledger-head">
+    <div>
+      <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop wages &amp; costs</h2>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">Human wages, food, warnings and workshop prices in Demo 0.4.x.</p>
+    </div>
+    <div class="ledger-filter">
+      <label class="sr-only" for="ledger-filter">Filter the verified data ledger</label>
+      <span class="ledger-filter-icon"><PayArt item="search" /></span>
+      <input id="ledger-filter" type="search" data-ledger-filter placeholder="Filter by tier, food or cost" autocomplete="off" />
+    </div>
+  </div>
+  <div class="ledger-frame mt-4">
+    <div class="overflow-x-auto">
+      <table class="ledger-table min-w-full text-left text-sm" aria-labelledby="ledger-heading">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Kind</th>
+            <th scope="col" class="num">Value</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ledger.map((row) => (
+              <tr data-ledger-row>
+                <td><span class="label-line">
+                  {row.name.startsWith("Human Tier ")
+                    ? <PayArt rank={Number(row.name.split(" ")[2])} />
+                    : <PayArt item={ledgerIcons[row.name as keyof typeof ledgerIcons] ?? "shop"} />}
+                  {row.name}
+                </span></td>
+                <td class="muted">{row.kind}</td>
+                <td class="num ledger-value">{row.value}</td>
+                <td class="muted">{row.source}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="ledger-empty" role="status" hidden>No records match. <button type="button">Clear filter</button></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>("[data-ledger-filter]")!;
+  const empty = document.querySelector<HTMLElement>(".ledger-empty")!;
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-ledger-row]"), row => ({
+    row, text: Array.from(row.cells, cell => cell.textContent).join(" ").toLowerCase(),
+  }));
+  function filterLedger() {
+    const query = filter.value.trim().toLowerCase();
+    for (const {row, text} of rows) row.hidden = !text.includes(query);
+    empty.hidden = rows.some(item => !item.row.hidden);
+  }
+  filter.addEventListener("input", filterLedger);
+  empty.querySelector("button")!.addEventListener("click", () => {
+    filter.value = "";
+    filterLedger();
+    filter.focus();
+  });
+  filterLedger();
+</script>

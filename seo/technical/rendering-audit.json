@@ -89,8 +89,8 @@
     },
     {
       "page": "/guides/",
-      "mainTextLength": 3011,
-      "mainTextSHA256": "1a28101e2796e4daedbdc89a491970217d08b685a3bfb5627baa57908d1c450e",
+      "mainTextLength": 2996,
+      "mainTextSHA256": "c269e5e2a7fbd4422688e45b8b3c59a571109c9c7583ef3e4e23daa1bb2f57b0",
       "ledgerRows": 0,
       "scripts": 8
     },
@@ -117,10 +117,10 @@
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
-      "mainTextLength": 6187,
-      "mainTextSHA256": "c471c4962b9fc41263ad07f1ecbaaafbdb231ad644a0d7ab42f59c3bfe22fe96",
-      "ledgerRows": 0,
-      "scripts": 7
+      "mainTextLength": 7283,
+      "mainTextSHA256": "2d826c7795e96b68388eb54f448fbe59fdb90c67b82424ee82e0fbf4db03240d",
+      "ledgerRows": 10,
+      "scripts": 8
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
@@ -131,10 +131,10 @@
     },
     {
       "page": "/",
-      "mainTextLength": 6519,
-      "mainTextSHA256": "4264c5016af48e2072564c438f781383685bae144e0ca06c698d3462089fd307",
-      "ledgerRows": 10,
-      "scripts": 7
+      "mainTextLength": 7113,
+      "mainTextSHA256": "836517e59ac0b0cb2dccfaf0e770e3ea9bfb3626d02c453c2b44390531a8413b",
+      "ledgerRows": 0,
+      "scripts": 8
     },
     {
       "page": "/privacy/",
