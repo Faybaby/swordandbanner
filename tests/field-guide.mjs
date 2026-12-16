@@ -7,7 +7,7 @@ const base=new URL(process.argv[2] || 'http://127.0.0.1:4321/');
 assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
 try {
-  for (const [width,height] of [[320,650],[390,844],[690,845],[844,390],[920,768],[1080,780],[1280,720],[1440,900]]) {
+  for (const [width,height] of [[320,650],[390,844],[667,840],[690,845],[844,390],[920,768],[1080,780],[1280,720],[1440,900]]) {
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
     page.setDefaultTimeout(4500);
     const errors=[];
@@ -47,8 +47,22 @@ try {
     await questions.nth(1).click();
     await page.evaluate(()=>scrollTo(0,0));
     assert(await one('.campaign a[href="#start"]').isVisible());
-    const sections=await page.locator('#videos,#tool,#start,#ledger').evaluateAll(nodes=>nodes.map(n=>n.id));
-    assert.deepEqual(sections,['videos','tool','start','ledger']);
+    const sections=await page.locator('#videos,#tool,#start,#library,#ledger,#updates').evaluateAll(nodes=>nodes.map(n=>n.id));
+    assert.deepEqual(sections,['videos','tool','start','library','ledger','updates']);
+    const headings=await page.locator('main h2').evaluateAll(nodes=>nodes.map(el=>{
+      const css=getComputedStyle(el);
+      return [css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.letterSpacing];
+    }));
+    assert.equal(headings.length,7);
+    for (const heading of headings) assert.deepEqual(heading,headings[0]);
+    const cards=page.locator('#library .guide-card');
+    assert.equal(await cards.count(),3);
+    if(width>=690) assert.equal(new Set(await cards.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y))).size,1);
+    else assert((await one('#library .guide-card-thumb').boundingBox()).width < width/2);
+    assert(await cards.locator('.guide-card-excerpt').evaluateAll(nodes=>nodes.every(n=>n.scrollHeight<=n.clientHeight)));
+    const more=page.locator('#library .text-link-arrow');
+    assert.equal(await more.evaluate(a=>a.href),new URL('guides/',base).href);
+    assert.match(await more.innerText(),/More guides/);
     if (height>=720 && width>=390) {
       const gallery=await one('#videos .guide-grid').boundingBox();
       assert(gallery.y+gallery.height <= height+1,'Gameplay cards should be visible at first load');
@@ -88,6 +102,7 @@ try {
     await box.press('Enter');
     await page.waitForURL('**/guides/recruitment-settlement-specialty/');
     await page.goto(new URL('guides/',base).href);
+    assert.equal(await page.locator('.catalog .guide-card').count(),10);
     const filter=one('#catalog-query');
     await filter.fill('garrison');
     const results=page.locator('.catalog .guide-card:visible');

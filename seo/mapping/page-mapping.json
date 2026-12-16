@@ -127,8 +127,8 @@
     "candidate": true,
     "lang": "en",
     "modified": "2026-12-09",
-    "depth": 1,
-    "incomingPages": 8,
+    "depth": 2,
+    "incomingPages": 7,
     "outgoingPages": 18
   },
   {
@@ -139,8 +139,8 @@
     "candidate": true,
     "lang": "en",
     "modified": "2026-12-09",
-    "depth": 1,
-    "incomingPages": 7,
+    "depth": 2,
+    "incomingPages": 6,
     "outgoingPages": 18
   },
   {
@@ -163,8 +163,8 @@
     "candidate": true,
     "lang": "en",
     "modified": "2026-12-09",
-    "depth": 1,
-    "incomingPages": 8,
+    "depth": 2,
+    "incomingPages": 7,
     "outgoingPages": 17
   },
   {
@@ -225,7 +225,7 @@
     "modified": null,
     "depth": 0,
     "incomingPages": 22,
-    "outgoingPages": 21
+    "outgoingPages": 18
   },
   {
     "page": "/privacy/",

@@ -798,7 +798,9 @@ html[data-theme="light"] {
 }
 
 .section-heading {
-  display: inline-flex;
+  display: flex;
+  font: 700 clamp(1.125rem, .9rem + 1.1vw, 1.75rem)/1.25 var(--font-display);
+  letter-spacing: -.015em;
   align-items: center;
   gap: 0.45rem;
 }

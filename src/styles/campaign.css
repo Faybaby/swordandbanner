@@ -190,8 +190,7 @@ html[data-theme="light"] body { background-color:#eee6d5 }
   .campaign-actions { gap:.75rem }
   .campaign-actions .btn { font-size:.82rem }
 }
-.home-catalog a:is(.cat-chip,.text-link-arrow),.footer-col a { display:inline-flex; min-height:var(--hit); align-items:center }
-.home-catalog h2 {font-size:clamp(1.5rem,3.5vw,2.15rem)}
+.home-catalog .text-link-arrow,.footer-col a { display:inline-flex; min-height:var(--hit); align-items:center }
 .site-footer { background:color-mix(in srgb,var(--bg-surface) 65%,transparent); margin-top:2rem }
 .site-footer .footer-col a { color:var(--text-main) }
 
@@ -276,10 +275,16 @@ button,summary,.btn { touch-action:manipulation }
   }
 }
 
-#videos, #start, #faq, #updates { scroll-margin-top:calc(var(--header-height) + 1rem) }
-:is(#videos,#updates) .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#videos, #start, #faq, #library, #updates { scroll-margin-top:calc(var(--header-height) + 1rem) }
+:is(#videos,#library,#updates) .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
 @container (width < 40rem) {
-  :is(#videos,#updates) .guide-grid { grid-template-columns:1fr }
+  :is(#videos,#library,#updates) .guide-grid { grid-template-columns:1fr }
+}
+@supports (grid-template-rows:subgrid) {
+  @container (min-width:40rem) {
+    #library .guide-card, #library .guide-card-body { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0 }
+    #library .guide-card-body { grid-row:span 4 }
+  }
 }
 #videos { padding-block:clamp(1.3rem,7svh - 1.8rem,2.75rem) }
 #videos .guide-card { display:flex; padding:0; gap:0 }
@@ -302,7 +307,6 @@ button,summary,.btn { touch-action:manipulation }
 #videos .guide-card-meta { padding-top:.25rem }
 @container (width < 40rem) {
   #videos .guide-grid { gap:.55rem }
-  #videos h2 { font-size:clamp(1rem,5cqi,1.18rem) }
   #videos .text-link-arrow { font-size:.78rem }
   #videos .section-ornament { display:none }
   #videos .guide-card-body { padding:.55rem .75rem; justify-content:center }
@@ -319,7 +323,7 @@ button,summary,.btn { touch-action:manipulation }
 /* Let either side grow with the active answer. */
 #start { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap:1rem; margin-block:1.5rem 2rem }
 #start section { padding:1rem; border-top:2px solid var(--border-accent) }
-#start h2 { font-size:1.4rem; margin-bottom:.5rem }
+#start h2 { margin-bottom:.5rem }
 #start ol { margin-top:0 }
 #start li { padding-block:.65rem }
 #start li img { width:21%; aspect-ratio:1.6; object-fit:cover; border-radius:var(--radius-md) }

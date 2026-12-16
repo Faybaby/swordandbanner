@@ -36,7 +36,7 @@ try {
     const frame = selector => {
       const el = document.querySelector(selector);
       const css = getComputedStyle(el);
-      return [css.backgroundImage, css.color, css.borderColor, css.outlineColor];
+      return [css.backgroundImage, css.color, css.borderColor, css.outlineColor, css.backgroundColor];
     };
     return {
       map:frame(".map-resources"),army:frame(".army-panel"),tally:frame(".lead-tally"),
@@ -53,14 +53,22 @@ try {
   for(let i=0;i<2;i++){
     const current=await theme();
     const colors=themes[current]=await palette();
-    assert.deepEqual(colors.map, colors.army);
+    if (current === "light") {
+      const paper = await find("#start .card").first().evaluate(el=>getComputedStyle(el).backgroundColor);
+      assert.equal(colors.army[0], "none");
+      assert.equal(colors.army[4], paper);
+      assert.equal(await find(".army-stats").evaluate(el=>getComputedStyle(el).backgroundColor), paper);
+    } else {
+      assert.deepEqual(colors.map, colors.army);
+    }
     assert.deepEqual(colors.map, colors.tally);
     assert.deepEqual(colors.map.slice(0,2), colors.summary);
     for (const type of ["army","map"]) {
       await find('[data-screen='+type+'] .pay-zoom').click();
       const large = find("dialog[open] .pay-frame");
       await large.waitFor();
-      assert.equal(await large.evaluate(el=>getComputedStyle(el).backgroundImage), colors.map[0]);
+      assert.equal(await large.evaluate(el=>getComputedStyle(el).backgroundImage), colors[type][0]);
+      assert.equal(await large.evaluate(el=>getComputedStyle(el).backgroundColor), colors[type][4]);
       await page.keyboard.press("Escape");
       await large.waitFor({state:"detached"});
     }

@@ -11,10 +11,10 @@
     }
   },
   "bytes": {
-    "home": 64326,
+    "home": 54361,
     "largestPage": 88315,
-    "totalHtml": 766556,
-    "css": 99110,
+    "totalHtml": 756591,
+    "css": 99515,
     "hero": 99796,
     "executableJs": 78144
   },

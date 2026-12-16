@@ -3160,52 +3160,48 @@
   {
     "page": "/",
     "target": "/guides/",
-    "count": 6,
+    "count": 5,
     "anchors": [
       "All guides (10)",
       "All 10 guides →",
-      "View all 10 guides →",
+      "More guides →",
       "All 10 Guides"
     ]
   },
   {
     "page": "/",
     "target": "/category/economy/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Economy 4",
-      "Economy",
-      "Economy · 4"
+      "Economy"
     ]
   },
   {
     "page": "/",
     "target": "/category/warband/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Warband 4",
-      "Warband",
-      "Warband · 4"
+      "Warband"
     ]
   },
   {
     "page": "/",
     "target": "/category/siege/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Siege 1",
-      "Siege",
-      "Siege · 1"
+      "Siege"
     ]
   },
   {
     "page": "/",
     "target": "/category/reference/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reference 1",
-      "Reference",
-      "Reference · 1"
+      "Reference"
     ]
   },
   {
@@ -3218,18 +3214,17 @@
     "anchors": [
       "Troop Ledger",
       "Read guide →",
-      "View all 10 rates & costs →",
       "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
-      "Troop Pay and Payroll Reserve"
+      "Troop Pay and Payroll Reserve",
+      "View all 10 rates & costs →"
     ]
   },
   {
     "page": "/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 4,
+    "count": 3,
     "anchors": [
-      "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "Demo vs Full Game"
     ]
   },
   {
@@ -3255,10 +3250,9 @@
   {
     "page": "/",
     "target": "/guides/siege-prep-engines-costs/",
-    "count": 2,
+    "count": 1,
     "anchors": [
-      "siege costs",
-      "Siege Prep: Engines and Silver Costs"
+      "siege costs"
     ]
   },
   {
@@ -3274,11 +3268,10 @@
   {
     "page": "/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Hire your first troops",
-      "Read guide →",
-      "Recruitment: How to Check Available Troops"
+      "Read guide →"
     ]
   },
   {
@@ -3287,30 +3280,6 @@
     "count": 1,
     "anchors": [
       "Read guide →"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/garrison-limits/",
-    "count": 1,
-    "anchors": [
-      "Garrison Limits by Settlement Size"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/human-troop-upgrade-routes/",
-    "count": 1,
-    "anchors": [
-      "Human Troop Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/mercenary-contracts/",
-    "count": 1,
-    "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
     ]
   },
   {

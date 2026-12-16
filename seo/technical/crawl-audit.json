@@ -178,8 +178,8 @@
     "https": null,
     "botAccess": null
   },
-  "maxCandidateDepth": 1,
-  "internalAnchors": 1215,
+  "maxCandidateDepth": 2,
+  "internalAnchors": 1204,
   "status": "pass",
   "summary": {
     "pages": 23,
