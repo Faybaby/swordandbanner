@@ -1,5 +1,6 @@
 ---
 import { calculatorTitle } from "../lib/schema";
+import PayReference from "./PayReference.astro";
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
 import { sitePath } from "../lib/config";
@@ -34,7 +35,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">{calculatorTitle}</h2>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-        Adjust troop counts or enter your HUD pay. Your totals update instantly.
+        For a live warband, use HUD Pay/d. Use Human tiers to estimate a new roster.
       </p>
       <details class="hint-inline">
         <summary>How it works <span class="hint-caret" aria-hidden="true">▾</span></summary>
@@ -71,12 +72,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </select>
       </div>
 
-      <div class="preset-row" role="group" aria-label="Load an example warband">
-        <span>Examples</span>
-        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Early warband</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Siege prep</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-reset>Reset</button>
-      </div>
+      <PayReference screen="map" />
       <div data-tier-fields>
         <div class="tier-table" role="group" aria-label="Human tier counts">
           <div class="tier-row tier-head" aria-hidden="true">
@@ -134,15 +130,14 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div data-hud-fields hidden>
         <div class="field-grid">
           <label>
-            HUD Pay / day (top-bar Pay: X/d)
+            HUD Pay/d · daily payroll
             <input name="daily_pay" type="number" min={fieldRules.daily_pay.min} step={fieldRules.daily_pay.step} value="18" data-daily-pay />
           </label>
           <label>
-            Troop count (for food days)
+            Men · current troop count
             <input name="troop_count" type="number" min={fieldRules.troop_count.min} step={fieldRules.troop_count.step} value="15" data-troop-count />
           </label>
         </div>
-        <p class="mt-2 text-xs text-[var(--text-muted)]">Use the live top-bar <strong>Pay: X/d</strong> for a warband already on the map.</p>
       </div>
 
       <div class="field-grid shared-fields">
@@ -175,6 +170,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </label>
       </div>
 
+      <div class="preset-row" role="group" aria-label="Load an example warband">
+        <span>Examples</span>
+        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Early warband</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Siege prep</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-reset>Reset</button>
+      </div>
       <label class="check-row">
         <input type="checkbox" data-late-wages />
         <span>Late wages or cohesion already at risk (show desertion warning)</span>
@@ -262,8 +263,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 <section id="ledger" class="scroll-mt-24 mt-12" aria-labelledby="ledger-heading">
   <div class="ledger-head">
     <div>
-      <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop Wages &amp; Costs Ledger</h2>
-      <p class="mt-1 text-sm text-[var(--text-muted)]">Verified Demo 0.4.x figures used by the wage planner: Human tier wages, food, cohesion, and siege workshop prices.</p>
+      <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop wages &amp; costs</h2>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">Look up a Human tier, food, cohesion or workshop price in Demo 0.4.x.</p>
     </div>
     <div class="ledger-filter">
       <label class="sr-only" for="ledger-filter">Filter the verified data ledger</label>
@@ -271,6 +272,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <input id="ledger-filter" type="search" data-ledger-filter placeholder="Filter ledger (e.g. tier, food)" autocomplete="off" />
     </div>
   </div>
+  <PayReference screen="army" />
   <div class="ledger-frame mt-4">
     <div class="overflow-x-auto">
       <table class="ledger-table min-w-full text-left text-sm" aria-labelledby="ledger-heading">
@@ -334,6 +336,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     let reserveBlankFallback = Number(defaultPreset?.values?.reserve_days) || 15;
     let lastValidMult = Number(fieldRules.pay_level_mult.blank) || 1;
     let persistEnabled = true;
+    let originalPlan;
 
     function presetReserve(id) {
       const preset = byId[id] || defaultPreset;
@@ -386,7 +389,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-mode-tab") === modeEl.value));
       });
       const label = q("[data-result-mode]");
-      if (label) label.textContent = tier ? "From Human tier counts" : "From HUD Pay/d";
+      if (label) label.textContent = tier ? "Human tier estimate" : "From HUD Pay/d";
     }
 
     function applyValues(values, mode) {
@@ -475,7 +478,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       const payrollReserve = dailyPay * reserveDays;
       const spendable = currentSilver - payrollReserve - planned;
       const daysAffordable = dailyPay > 0 ? Math.floor(currentSilver / dailyPay) : null;
-      const foodDays = troopCount > 0 ? Math.floor((foodUnits * menFed) / troopCount) : null;
+      const foodDays = troopCount > 0 && !isBlank(els.foodUnits) ? Math.floor((foodUnits * menFed) / troopCount) : null;
       setRulesHint(hints);
       return { mode, dailyPay, troopCount, currentSilver, reserveDays, planned, payrollReserve, spendable, daysAffordable, foodDays, counts, subs, rosterBase, rosterCount, mult, buff };
     }
@@ -497,7 +500,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       }
     }
 
-    function render() {
+    function render(skipSaving = false) {
       const r = compute();
       setText('[data-kpi="daily"]', fmt(r.dailyPay));
       setText('[data-kpi="days"]', r.daysAffordable == null ? "n/a" : String(r.daysAffordable));
@@ -512,7 +515,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       }
       let dailyNote = "";
       if (r.mode === "hud_daily_pay") {
-        dailyNote = "typed from top-bar Pay: X/d";
+        dailyNote = "from the map’s Pay/d";
       } else {
         const parts = r.counts.map((c, i) => (c > 0 ? `${c}×${wages[i]}` : "")).filter(Boolean);
         dailyNote = parts.length ? parts.join(" + ") : "set tier counts";
@@ -587,31 +590,58 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         }, 350);
       }
 
-      if (!persistEnabled) return;
+      if (skipSaving || !persistEnabled || originalPlan) return;
       try {
-        localStorage.setItem(
-          key,
-          JSON.stringify({
-            preset_id: currentPresetId,
-            mode: modeEl.value,
-            current_silver: els.currentSilver.value,
-            daily_pay: els.dailyPay.value,
-            troop_count: els.troopCount.value,
-            tier1_count: els.tiers[0].value,
-            tier2_count: els.tiers[1].value,
-            tier3_count: els.tiers[2].value,
-            tier4_count: els.tiers[3].value,
-            tier5_count: els.tiers[4].value,
-            pay_level_mult: storedPayMult(),
-            wage_buff_percent: els.wageBuff.value,
-            reserve_days: els.reserveDays.value,
-            planned_one_time_costs: els.plannedCosts.value,
-            food_units: els.foodUnits.value,
-            late_wages: els.lateWages.checked,
-          }),
-        );
+        localStorage.setItem(key, JSON.stringify({ ...readPlan(), pay_level_mult: storedPayMult() }));
       } catch (_) {}
     }
+
+    function readPlan() {
+      return {
+        preset_id: currentPresetId,
+        mode: modeEl.value,
+        current_silver: els.currentSilver.value,
+        daily_pay: els.dailyPay.value,
+        troop_count: els.troopCount.value,
+        tier1_count: els.tiers[0].value,
+        tier2_count: els.tiers[1].value,
+        tier3_count: els.tiers[2].value,
+        tier4_count: els.tiers[3].value,
+        tier5_count: els.tiers[4].value,
+        pay_level_mult: els.payMult.value,
+        wage_buff_percent: els.wageBuff.value,
+        reserve_days: els.reserveDays.value,
+        planned_one_time_costs: els.plannedCosts.value,
+        food_units: els.foodUnits.value,
+        late_wages: els.lateWages.checked,
+      };
+    }
+
+    // Preview is ephemeral. Even edits and Reset leave the saved plan untouched.
+    const trial = q("[data-try-map]");
+    const trialNote = q("[data-trial-note]");
+    const tip = trialNote.textContent;
+    trial.onclick = () => {
+      if (originalPlan) {
+        const { values, mult, persist } = originalPlan;
+        setCurrentPreset(values.preset_id);
+        lastValidMult = mult;
+        persistEnabled = persist;
+        applyValues(values, values.mode);
+        originalPlan = null;
+      } else {
+        originalPlan = { values: readPlan(), mult: lastValidMult, persist: persistEnabled };
+        setCurrentPreset(defaultPreset.id);
+        applyValues({
+          ...defaultPreset.values,
+          current_silver: 524, daily_pay: 16, troop_count: 15,
+          reserve_days: 15, planned_one_time_costs: 0, food_units: "",
+        }, "hud_daily_pay");
+      }
+      trial.textContent = originalPlan ? "Restore my plan" : "Try map example";
+      trialNote.textContent = originalPlan ? "Preview · changes won’t be saved" : tip;
+      render(true);
+    };
 
     let restored = false;
     try {
@@ -641,6 +671,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     }
     q(".pay-snapshot").addEventListener("click", () => jumpTo(q("#pay-result")));
     q(".pay-edit").addEventListener("click", () => jumpTo(q('[data-mode-tab][aria-pressed="true"]')));
+    document.querySelector("[data-open-hud]").onclick = () => {
+      if (originalPlan) trial.click();
+      q("[data-mode-tab=hud_daily_pay]").click();
+      jumpTo(els.dailyPay);
+    };
     root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         modeEl.value = btn.getAttribute("data-mode-tab");
@@ -678,7 +713,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     });
     q("[data-reset]")?.addEventListener("click", () => {
       try {
-        localStorage.removeItem(key);
+        if (!originalPlan) localStorage.removeItem(key);
       } catch (_) {}
       persistEnabled = false;
       setCurrentPreset(defaultPreset?.id);

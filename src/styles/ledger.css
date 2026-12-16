@@ -406,3 +406,50 @@
   #tool-heading { font-size: min(1.3rem, 11vw) }
   .pay-snapshot { position:static }
 }
+
+/* In-game figures, always separate from the user's own editable values. */
+.pay-ref {
+  font-size: .85rem;
+  line-height: 1.55;
+  border-block: var(--rule);
+  padding-block: .6rem;
+}
+.pay-ref strong { color: var(--text-heading) }
+.pay-ref p { margin: .45rem 0 .6rem }
+#ledger .pay-ref {
+  margin-top:1rem;
+  display:grid;
+  gap:1rem;
+  align-items:center;
+}
+#ledger:has(input:not(:placeholder-shown)) .pay-ref { display:none }
+#ledger .chip-btn:hover { background:var(--hover-paper) }
+@media (min-width:48em) {
+  #ledger .pay-ref { grid-template-columns:1fr 1fr; gap:2rem }
+}
+.pay-ref [role=status] { color: var(--text-muted); font-size: .8rem }
+.pay-ref .chip-btn { background: var(--leaf); color: var(--ink); flex: 0 1 auto; padding-inline: .75rem }
+.pay-zoom { width:100%; cursor: zoom-in; color: var(--ink) }
+.pay-zoom .planner-panel-head { margin-bottom:.4rem }
+.pay-zoom:is(:hover,:focus-visible) .pay-crop { box-shadow:0 0 0 2px var(--ink) }
+.pay-crop {
+  display:block;
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius-sm);
+  background:#221610;
+}
+.pay-crop img { position:absolute; height:auto; max-width:none }
+.pay-detail .pay-crop img { max-height:none }
+.pay-image { width:min(96vw,64rem); border:var(--rule-thin); border-radius:var(--radius-lg) }
+.pay-detail { display:grid; background:#221610 }
+.pay-detail .pay-crop { width:100%; margin:auto }
+.pay-image figure { position:relative; margin:.5rem auto 0 }
+.pay-image figure span { position:absolute; outline:2px solid #ffca48; box-shadow:0 0 0 3px #21140c }
+@media (min-width:750px) {
+  .pay-detail:has(:nth-child(2)) { grid-template-columns:346fr 302fr }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pay-image[open] { animation:payroll-enter .2s ease-out }
+  .pay-zoom .pay-crop { transition:box-shadow .18s }
+}
