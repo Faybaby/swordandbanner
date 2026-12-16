@@ -486,22 +486,16 @@
   --ink:#45362f;
   --text-muted:#554c46;
   --status-warning:#94231b;
-  --divider:#bcb1a6;
-  --stats:#faf8f5;
+  --divider:var(--border-subtle);
+  --stats:var(--bg-surface);
   --selected:#ebdad4;
   --outline:#ab756a;
   --stat-text:#45362f;
-  background:linear-gradient(120deg,#eae6df,#f5f3ef 60%,#ebe7e1);
-  border-color:#ad9e90;
-  outline-color:#89756340;
-}
-[data-theme=light] .army-panel {
-  --ink:#792f2b;
-  --divider:var(--border-subtle);
-  --stats:var(--bg-surface);
   background:var(--bg-surface);
   border-color:var(--divider);
+  outline-color:#89756340;
 }
+[data-theme=light] .army-panel { --ink:#792f2b }
 .lead-tally { padding: var(--pad) }
 .lead-tally, .pay-frame { border-radius: var(--radius-md); border: 1px solid #936c38; outline: 1px solid #ddb46359; outline-offset: -5px }
 .lead-tally .kpi-value { font-size: clamp(2rem, 9cqi, 2.65rem) }
