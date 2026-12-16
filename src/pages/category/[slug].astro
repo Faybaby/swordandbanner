@@ -33,18 +33,18 @@ const jsonLd = collectionPageSchema({
 ---
 
 <BaseLayout title={`${title} | ${siteConfig.siteName}`} description={description} path={path} jsonLd={jsonLd}>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="catalog mx-auto max-w-6xl px-4 py-8 sm:px-6" data-cat={category.slug}>
     <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
       <a href={sitePath("/")}>Home</a>
       <span aria-hidden="true"> / </span>
       <span class="text-[var(--text-main)]" aria-current="page">{category.name}</span>
     </nav>
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <h1 class="catalog-title mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
     <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
       {description} Each article is written for {siteConfig.gameName} version notes listed on the card.
     </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-2">
-      {entry.guides.map((guide) => <GuideCard guide={guide} headingLevel="h2" />)}
+    <div class="mt-8 guide-grid">
+      {entry.guides.map((guide) => <GuideCard catalog guide={guide} headingLevel="h2" />)}
     </div>
   </div>
 </BaseLayout>

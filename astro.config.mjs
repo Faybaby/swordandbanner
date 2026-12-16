@@ -23,6 +23,8 @@ export default defineConfig({
   trailingSlash: "always",
   compressHTML: false,
   vite: {
+    // Reuse the search and navigation bundles instead of repeating them in each page.
+    build: { assetsInlineLimit: 1024 },
     plugins: [tailwindcss()],
   },
   integrations: [

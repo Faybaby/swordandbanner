@@ -7,121 +7,121 @@
       "page": "/404.html",
       "headings": "12333",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 3
     },
     {
       "page": "/about/",
       "headings": "12222",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 2
     },
     {
       "page": "/category/economy/",
       "headings": "12222",
-      "images": 0,
-      "ariaReferences": 0
+      "images": 4,
+      "ariaReferences": 2
     },
     {
       "page": "/category/reference/",
       "headings": "12",
-      "images": 0,
-      "ariaReferences": 0
+      "images": 1,
+      "ariaReferences": 2
     },
     {
       "page": "/category/siege/",
       "headings": "12",
-      "images": 0,
-      "ariaReferences": 0
+      "images": 1,
+      "ariaReferences": 2
     },
     {
       "page": "/category/warband/",
       "headings": "12222",
-      "images": 0,
-      "ariaReferences": 0
+      "images": 4,
+      "ariaReferences": 2
     },
     {
       "page": "/contact/",
       "headings": "12222",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 2
     },
     {
       "page": "/guides/cohesion-food-desertion/",
       "headings": "122333333223332223333",
       "images": 3,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/demo-vs-full-game/",
       "headings": "1223333223332223333",
       "images": 1,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
       "headings": "12233333223332223333",
       "images": 3,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/garrison-limits/",
       "headings": "1223333223332223333",
       "images": 1,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/human-troop-upgrade-routes/",
       "headings": "1223333223332223333",
       "images": 3,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/",
       "headings": "1223333233332323",
-      "images": 0,
-      "ariaReferences": 5
+      "images": 10,
+      "ariaReferences": 6
     },
     {
       "page": "/guides/mercenary-contracts/",
       "headings": "12233333223332223333",
       "images": 2,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/recruitment-settlement-specialty/",
       "headings": "1223333223332223333",
       "images": 3,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/siege-prep-engines-costs/",
       "headings": "12233333223332223333",
       "images": 1,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
       "headings": "122333333223332223333",
       "images": 4,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
       "headings": "1223333223332223333",
       "images": 1,
-      "ariaReferences": 1
+      "ariaReferences": 3
     },
     {
       "page": "/",
       "headings": "1222333333333",
-      "images": 4,
-      "ariaReferences": 8
+      "images": 10,
+      "ariaReferences": 12
     },
     {
       "page": "/privacy/",
       "headings": "1222222222",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 2
     },
     {
       "page": "/read/",
@@ -133,13 +133,13 @@
       "page": "/search/",
       "headings": "1",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 3
     },
     {
       "page": "/terms/",
       "headings": "1222222222",
       "images": 0,
-      "ariaReferences": 0
+      "ariaReferences": 2
     }
   ],
   "note": "Static checks only. Keyboard, screen reader and contrast testing remain separate.",

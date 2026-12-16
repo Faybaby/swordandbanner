@@ -1,0 +1,71 @@
+// Smoke tests for the live controls. Serve dist locally, then run:
+// CHROME_PATH=/path/to/chrome node tests/field-guide.mjs http://127.0.0.1:4321/
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+
+const base=new URL(process.argv[2] || 'http://127.0.0.1:4321/');
+assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname));
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
+try {
+  for (const [width,height] of [[320,650],[390,844],[690,845],[844,390],[1080,780],[1440,900]]) {
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    page.setDefaultTimeout(4500);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
+    const one=selector=>page.locator(selector).first();
+    await page.goto(base.href);
+    assert.equal(await one('.campaign img').evaluate(el=>el.naturalWidth),width<=540?864:1438);
+    assert.equal(await one('.campaign img').evaluate(el=>el.currentSrc.split('/').pop()),width<=540?'hero-field-mobile.webp':'hero-battlefield.webp');
+    assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/images/hero-')).length),1);
+    assert(await one('[data-late-wages]').evaluate(el=>el.offsetHeight>=24 && el.closest('label').offsetHeight>=44));
+    const menu=one(width<1080?'.nav-mobile':'.nav-dropdown');
+    await menu.locator('summary').click();
+    assert(await menu.locator('a').first().isVisible());
+    await page.keyboard.press('Escape');
+    assert(!await menu.locator('a').first().isVisible());
+    if(width<690)await one('.find-toggle').click();
+    else await page.keyboard.press('/');
+    const box=one('.site-header input[type=search]');
+    assert(await box.evaluate(el=>document.activeElement===el));
+    await box.fill('qzxjy');
+    await one('.site-header .search-panel').getByText('No matching',{exact:false}).waitFor();
+    await box.press('Escape');
+    assert.equal(await box.getAttribute('aria-expanded'),'false');
+    await box.fill('recruit');
+    await one('.site-header .search-panel a').waitFor();
+    await box.press('Enter');
+    await page.waitForURL('**/guides/recruitment-settlement-specialty/');
+    await page.goto(new URL('guides/',base).href);
+    const filter=one('#catalog-query');
+    await filter.fill('garrison');
+    assert(await page.locator('.catalog .guide-card:visible').count()>=1);
+    await filter.fill('not-a-real-topic');
+    assert.equal(await page.locator('.catalog .guide-card:visible').count(),0);
+    await filter.press('Escape');
+    assert.equal(await page.locator('.catalog .guide-card:visible').count(),10);
+    await page.goto(new URL('guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier',base).href);
+    const question=one('#what-are-current-human-daily-wages-by-tier button');
+    await question.waitFor();
+    assert.equal(await question.getAttribute('aria-expanded'),'true');
+    await question.click();
+    assert.equal(await question.getAttribute('aria-expanded'),'false');
+    await question.click();
+    const zoom=one('.field-zoom');
+    await zoom.click();
+    await one('dialog[open]').waitFor();
+    await page.keyboard.press('Escape');
+    assert(await zoom.evaluate(el=>document.activeElement===el));
+    await page.goto(new URL('search/',base).href);
+    for(const button of await page.locator('[data-suggestions] button').all()){
+      await button.click();
+      await one('main [data-search-panel] a').waitFor();
+      await one('main input[type=search]').fill('');
+    }
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log(width+'×'+height+' campaign, menu, keyboard, search, filters, FAQ, zoom and focus passed');
+  }
+} finally {
+  await browser.close();
+}

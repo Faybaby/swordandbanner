@@ -20,39 +20,55 @@ const jsonLd = collectionPageSchema({
 ---
 
 <BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
-      <a href={sitePath("/")}>Home</a>
-      <span aria-hidden="true"> / </span>
-      <span class="text-[var(--text-main)]" aria-current="page">All guides</span>
-    </nav>
-    <p class="version-bar mt-4">Updated for {siteConfig.patchLabel} · Dec 2026</p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">All {siteConfig.gameName} Guides</h1>
-    <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
-      {guides.length} guides on troop pay, cohesion and food, early silver, recruitment, upgrades, garrisons, siege prep,
-      mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
-      <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
-    </p>
-    <section class="beginner-routes mt-6" aria-labelledby="beginner-routes-heading">
-      <h2 id="beginner-routes-heading" class="text-lg font-semibold tracking-tight">Beginner reading routes</h2>
-      <p class="mt-1 text-sm text-[var(--text-muted)]">Three short paths through the existing guides. The full list stays below.</p>
-      <ol class="beginner-route-list mt-3">
-        <li>
-          <span class="beginner-route-label">Wage planning</span>
-          <a class="inline-link" href={sitePath("/guides/troop-pay-payroll-reserve/")}>Troop pay and payroll reserve</a>
-        </li>
-        <li>
-          <span class="beginner-route-label">Recruitment &amp; garrison</span>
-          <a class="inline-link" href={sitePath("/guides/recruitment-settlement-specialty/")}>Recruitment and settlement specialty</a>
-        </li>
-        <li>
-          <span class="beginner-route-label">Siege preparation</span>
-          <a class="inline-link" href={sitePath("/guides/siege-prep-engines-costs/")}>Siege prep and engine costs</a>
-        </li>
-      </ol>
-    </section>
-    <div class="guides-filter-row mt-4">
-      <div class="flex flex-wrap gap-2">
+  <div class="catalog mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="catalog-intro">
+      <div>
+        <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
+          <a href={sitePath("/")}>Home</a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-[var(--text-main)]" aria-current="page">All guides</span>
+        </nav>
+        <p class="version-bar mt-4">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">All {siteConfig.gameName} Guides</h1>
+        <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
+          {guides.length} guides on troop pay, cohesion and food, early silver, recruitment, upgrades, garrisons, siege prep,
+          mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
+          <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
+        </p>
+      </div>
+      <details class="beginner-routes" open>
+        <summary><h2 id="beginner-routes-heading" class="text-lg font-semibold tracking-tight">Beginner reading routes</h2></summary>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">Three short paths through the existing guides. The full list stays below.</p>
+        <ol class="beginner-route-list mt-3">
+          <li>
+            <span class="beginner-route-label">Wage planning</span>
+            <a class="inline-link" href={sitePath("/guides/troop-pay-payroll-reserve/")}>Troop pay and payroll reserve</a>
+          </li>
+          <li>
+            <span class="beginner-route-label">Recruitment &amp; garrison</span>
+            <a class="inline-link" href={sitePath("/guides/recruitment-settlement-specialty/")}>Recruitment and settlement specialty</a>
+          </li>
+          <li>
+            <span class="beginner-route-label">Siege preparation</span>
+            <a class="inline-link" href={sitePath("/guides/siege-prep-engines-costs/")}>Siege prep and engine costs</a>
+          </li>
+        </ol>
+      </details>
+      <script is:inline>
+        if (matchMedia("(max-width: 55.99rem)").matches) document.querySelector(".beginner-routes").open = false;
+      </script>
+    </div>
+    <div class="guides-filter-row mt-6" id="catalog-filters">
+      <div class="catalog-query" hidden>
+        <label for="catalog-query">
+          <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.8" /><path d="m12 12 6 6" />
+          </svg>
+          <input type="search" id="catalog-query" aria-label="Filter this list of guides" placeholder="Filter guides by topic" autocomplete="off" />
+        </label>
+        <button type="button" id="catalog-clear">Clear</button>
+      </div>
+      <div class="catalog-topics flex flex-wrap gap-2">
         {categories.map(({ category, guides: items }) => (
           <a class="cat-chip" data-cat={category.slug} href={`#group-${category.slug}`}>{category.name} · {items.length}</a>
         ))}
@@ -60,21 +76,77 @@ const jsonLd = collectionPageSchema({
       {!siteConfig.isTool && <ReadingModeLink variant="guides" />}
     </div>
 
+    <p id="catalog-status" role="status" aria-atomic="true"></p>
+
     {
       categories.map(({ category, guides: items }) => (
-        <section class="mt-10 scroll-mt-24" id={`group-${category.slug}`} aria-labelledby={`group-${category.slug}-heading`}>
+        <section class="catalog-group mt-6" id={`group-${category.slug}`} aria-labelledby={`group-${category.slug}-heading`}>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 id={`group-${category.slug}-heading`} class="flex items-center gap-3 text-2xl font-semibold tracking-tight">
-              <span class="cat-chip" data-cat={category.slug}>{category.name}</span>
+              <span class="catalog-crest" aria-hidden="true" data-cat={category.slug}>{category.name[0]}<span class="sr-only">{category.name.slice(1)}</span></span>
               {category.name} guides
             </h2>
             <a class="text-link-arrow" href={sitePath(`/category/${category.slug}/`)}>{category.name} category page →</a>
           </div>
           <div class="guide-grid mt-5">
-            {items.map((guide) => <GuideCard guide={guide} />)}
+            {items.map((guide) => <GuideCard catalog guide={guide} />)}
           </div>
         </section>
       ))
     }
   </div>
 </BaseLayout>
+
+
+<script>
+  const controls = document.querySelector<HTMLElement>("#catalog-filters")!;
+  const input = controls.querySelector<HTMLInputElement>("#catalog-query")!;
+  const clear = controls.querySelector<HTMLButtonElement>("#catalog-clear")!;
+  const status = document.querySelector("#catalog-status")!;
+  const categories = Array.from(controls.querySelectorAll<HTMLAnchorElement>("a.cat-chip"));
+  const groups = document.querySelectorAll<HTMLElement>(".catalog-group");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".catalog .guide-card"),
+    card => ({ card, text: [card.textContent, card.dataset.terms].join(" ").toLowerCase() }));
+  const current = () => categories.find(link => link.hash === location.hash);
+
+  function update(topic = current()) {
+    const words = input.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const { card, text } of cards) {
+      card.hidden = (!!topic && topic.dataset.cat !== card.dataset.cat) || !words.every(word => text.includes(word));
+      if (!card.hidden) count++;
+    }
+    groups.forEach(group => group.hidden = !group.querySelector(".guide-card:not([hidden])"));
+    for (const link of categories) {
+      if (link === topic) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    clear.disabled = !topic && !input.value;
+    status.textContent = clear.disabled ? "" :
+      count ? `${count} of ${cards.length} guides` : "No guides found. Try another topic or clear the filters.";
+  }
+
+  function reset() {
+    input.value = "";
+    if (current()) location.hash = "catalog-filters";
+    update();
+    input.focus({ preventScroll: true });
+  }
+
+  // Existing category hrefs still jump to their sections even without JavaScript.
+  categories.forEach(link => link.addEventListener("click", event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) update(link);
+  }));
+  window.addEventListener("hashchange", () => update());
+  window.addEventListener("pageshow", () => update());
+  input.addEventListener("input", () => update());
+  clear.addEventListener("click", reset);
+  controls.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !clear.disabled) {
+      event.preventDefault();
+      reset();
+    }
+  });
+  controls.querySelector<HTMLElement>(".catalog-query")!.hidden = false;
+  update();
+</script>

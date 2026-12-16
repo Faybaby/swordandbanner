@@ -37,7 +37,7 @@ const toolLinks = shouldShowToolNav();
 
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="site-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="site-header-inner mx-auto px-4 sm:px-6">
     <a href={home} class="site-brand">
       <span class="brand-mark" aria-hidden="true" title={initials}>
         <svg class="brand-mark-icon" viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -103,17 +103,17 @@ const toolLinks = shouldShowToolNav();
         <span class="theme-when-light">Night</span>
       </button>
     )}
-    <div class="site-header-search">
+    <button type="button" class="find-toggle" aria-label="Search guides" aria-expanded="false" aria-controls="quick-search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    </button>
+    <div class="site-header-search" id="quick-search">
       <SearchBox />
     </div>
     <details class="nav-mobile" data-nav-dropdown>
       <summary class="nav-mobile-toggle" aria-label="Menu">
-        <span aria-hidden="true">☰</span> Menu
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
       </summary>
       <div class="nav-mobile-panel">
-        <div class="nav-mobile-search">
-          <SearchBox />
-        </div>
         {!siteConfig.isTool && siteConfig.isMixed && (
           <>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
@@ -136,25 +136,57 @@ const toolLinks = shouldShowToolNav();
   </div>
 </header>
 
-<script is:inline>
-  (function () {
-    var drops = Array.prototype.slice.call(document.querySelectorAll("[data-nav-dropdown]"));
-    document.addEventListener("click", function (event) {
-      drops.forEach(function (d) {
-        if (d.open && !d.contains(event.target)) d.open = false;
-      });
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape") return;
-      drops.forEach(function (d) {
-        if (d.open) {
-          d.open = false;
-          var s = d.querySelector("summary");
-          if (s) s.focus();
-        }
-      });
-    });
-  })();
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const menus = [...header.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")];
+  const find = header.querySelector<HTMLButtonElement>(".find-toggle")!;
+  const input = header.querySelector<HTMLInputElement>("[data-search-input]")!;
+  function measure() {
+    document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+  }
+  measure();
+  new ResizeObserver(measure).observe(header);
+  for (const a of header.querySelectorAll("nav a, .nav-mobile-panel a")) {
+    const url = new URL(a.getAttribute("href")!, location.href);
+    if (url.pathname === location.pathname && !url.hash) a.setAttribute("aria-current", "page");
+  }
+  function search(open: boolean) {
+    find.setAttribute("aria-expanded", String(open));
+    if (open) {
+      menus.forEach(menu => menu.open = false);
+      input.focus();
+    }
+  }
+  function outside(target: Node) {
+    for (const menu of menus) if (!menu.contains(target)) menu.open = false;
+    if (!find.contains(target) && !input.closest(".site-header-search")!.contains(target)) search(false);
+  }
+  find.addEventListener("click", () => search(find.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", e => {
+    const target = e.target as Element;
+    if (target.closest("[data-nav-dropdown] a")) menus.forEach(menu => menu.open = false);
+    outside(target);
+  });
+  document.addEventListener("focusin", e => outside(e.target as Node));
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.key === "/" && !(e.ctrlKey || e.altKey || e.metaKey) && !(e.target as Element).closest("input,textarea,select,[contenteditable]")) {
+      e.preventDefault();
+      search(true);
+    }
+    if (e.key !== "Escape") return;
+    for (const menu of menus) {
+      if (menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    }
+    if (find.getAttribute("aria-expanded") === "true") {
+      search(false);
+      if (find.offsetWidth) find.focus();
+      else input.blur();
+    }
+  });
 </script>
 
 {!siteConfig.isTool && <ReadingEntryScript />}

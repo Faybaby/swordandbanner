@@ -13,6 +13,7 @@ const label = variant === "guides" ? "Open in reading mode →" : "Reading mode"
 <a
   class:list={["reading-entry", `reading-entry-${variant}`, className]}
   href={sitePath("/read/")}
+  aria-label={label}
   data-reading-entry
 >
   {

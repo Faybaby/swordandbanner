@@ -3,7 +3,7 @@
 // path) and, on a guide article, deep-links straight to that guide inside /read/.
 // Uses a capturing click listener so links rendered later in the page (footer) are covered.
 ---
-<script is:inline>
+<script>
   (function () {
     var m = /^(.*\/guides\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(location.pathname);
     var leaf = m ? m[2] : "";
@@ -33,7 +33,7 @@
         if (!link) return;
         rewrite(link);
         try {
-          sessionStorage.setItem("sb-reading-from", location.pathname + location.search);
+          sessionStorage.setItem("sb-reading-from", location.pathname + location.search + location.hash);
         } catch (e) {}
       },
       true

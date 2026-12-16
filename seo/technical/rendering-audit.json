@@ -57,82 +57,82 @@
       "mainTextLength": 6157,
       "mainTextSHA256": "2db4200f7e24e0e918b0f448f9688d6fdf8daa4088461bd7520c6acd96aae7ab",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/demo-vs-full-game/",
       "mainTextLength": 5643,
       "mainTextSHA256": "c713d8e439381b31d78a111592f2232767c3ed0e410cee8217384d0f3cec25ca",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
       "mainTextLength": 6009,
       "mainTextSHA256": "6574d19d4cf0b329530c3e2d540242244ed823ae07623d1fc10de13a95ae01d7",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/garrison-limits/",
       "mainTextLength": 5306,
       "mainTextSHA256": "2458f2bbadca07d6f8ced34e71333104b6023e472e9c5705a5393ee6c8c3352b",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/human-troop-upgrade-routes/",
       "mainTextLength": 5590,
       "mainTextSHA256": "2c981ebd5684b9a2f9b810abaaf952f3b3a67417020e1497f503311bc9521535",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/",
-      "mainTextLength": 3001,
-      "mainTextSHA256": "4b50fac6f199b2330e44bcfe9ed1d9e3d66ddbc35ff4677a5d26d7d711c9a552",
+      "mainTextLength": 3011,
+      "mainTextSHA256": "1a28101e2796e4daedbdc89a491970217d08b685a3bfb5627baa57908d1c450e",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 8
     },
     {
       "page": "/guides/mercenary-contracts/",
       "mainTextLength": 5670,
       "mainTextSHA256": "b5f96f35504e9721b602fbfcd7cb62fad81a0e9eb959be264df9008de640965c",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/recruitment-settlement-specialty/",
       "mainTextLength": 5416,
       "mainTextSHA256": "2ff5220b3f891869d1991d1738a71e9e852452bee2b88d9678e98bcb1742b822",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/siege-prep-engines-costs/",
       "mainTextLength": 5970,
       "mainTextSHA256": "807140ec61e6a717ba8ee1ee07a62fe379dfe59af242db4c8e3070ede0ac6b7e",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
       "mainTextLength": 6187,
       "mainTextSHA256": "c471c4962b9fc41263ad07f1ecbaaafbdb231ad644a0d7ab42f59c3bfe22fe96",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
       "mainTextLength": 4970,
       "mainTextSHA256": "481a6d6fbf96c405f28be9a759bf2e3f9620e565ed9d54d26aae9e1b4c636072",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/",
-      "mainTextLength": 6450,
-      "mainTextSHA256": "4b33d504d7b378c77638934f86528927e6d36a1aeb4d5bfb2cb1711f0fd3724e",
+      "mainTextLength": 6519,
+      "mainTextSHA256": "4264c5016af48e2072564c438f781383685bae144e0ca06c698d3462089fd307",
       "ledgerRows": 10,
       "scripts": 7
     },
@@ -152,8 +152,8 @@
     },
     {
       "page": "/search/",
-      "mainTextLength": 140,
-      "mainTextSHA256": "0fcd770b58a2745732fb2957a624a33b1d792e97357e1599c651f713348d1bda",
+      "mainTextLength": 179,
+      "mainTextSHA256": "9274b88c282a588bda3b1411367a6297e9144356837f9ce28221218bad2f4c4c",
       "ledgerRows": 0,
       "scripts": 6
     },

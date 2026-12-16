@@ -1,5 +1,9 @@
 ---
 import "../styles/global.css";
+import "../styles/campaign.css";
+import "../styles/ledger.css";
+import "../styles/catalog.css";
+import "../styles/field-reading.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { absoluteUrl, siteConfig, sitePath, siteUrl, themeCss } from "../lib/config";
@@ -16,6 +20,7 @@ interface Props {
   robots?: string;
   preloadImage?: boolean;
   preloadSrc?: string;
+  mobilePreload?: string;
   articleTimes?: { published?: string; modified?: string };
   chrome?: "site" | "reading";
   /** Override the canonical URL path (reading mode points at the guide being shown). */
@@ -32,6 +37,7 @@ const {
   robots = "index, follow, max-image-preview:large",
   preloadImage = false,
   preloadSrc,
+  mobilePreload,
   articleTimes,
   chrome = "site",
   canonicalPath,
@@ -100,7 +106,8 @@ const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    {preloadImage && <link rel="preload" as="image" href={preloadSrc ? (preloadSrc.startsWith("http") ? preloadSrc : `${import.meta.env.BASE_URL}${preloadSrc.replace(/^\//, "")}`) : publicImage} fetchpriority="high" />}
+    {preloadImage && mobilePreload && <link rel="preload" as="image" type="image/webp" media="(max-width: 540px)" href={mobilePreload} fetchpriority="high" />}
+    {preloadImage && <link rel="preload" as="image" media={mobilePreload ? "(width > 540px)" : undefined} href={preloadSrc ? (preloadSrc.startsWith("http") ? preloadSrc : `${import.meta.env.BASE_URL}${preloadSrc.replace(/^\//, "")}`) : publicImage} fetchpriority="high" />}
     {showRss && <link rel="alternate" type="application/rss+xml" title={`${siteConfig.siteName} RSS`} href={absoluteUrl("/feed.xml")} />}
     <style is:inline set:html={tokenCss}></style>
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
@@ -164,7 +171,7 @@ const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
       <slot />
     </main>
     {!isReading && <Footer />}
-      <script is:inline>
+    <script>
       (function () {
         var root = document.documentElement;
         function current() {

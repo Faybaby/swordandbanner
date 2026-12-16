@@ -2,13 +2,21 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import { parse } from 'parse5';
 const size = p=>fs.statSync(p).size;
 const sum = a=>a.reduce((x,y)=>x+y,0);
 function measure(root) {
   const files=fs.readdirSync(root,{recursive:true}).map(p=>join(root,p));
   const html=files.filter(p=>p.endsWith('.html'));
+  // Charge the actual high-priority asset even when comparing a previous release.
+  const doc=parse(fs.readFileSync(join(root,'index.html'),'utf8'));
+  const head=doc.childNodes.find(n=>n.tagName==='html').childNodes.find(n=>n.tagName==='head');
+  const preloads=head.childNodes.filter(n=>n.tagName==='link')
+    .map(n=>Object.fromEntries(n.attrs.map(a=>[a.name,a.value])))
+    .filter(link=>link.rel==='preload' && link.as==='image').map(link=>link.href);
+  assert(preloads.length && preloads.every(p=>p.startsWith('/images/')), 'Expected a local homepage image preload');
   return {home:size(join(root,'index.html')), largestPage:Math.max(...html.map(size)), totalHtml:sum(html.map(size)),
-    css:sum(files.filter(p=>p.endsWith('.css')).map(size)), hero:size(join(root,'images/keyart-capsule.jpg')),
+    css:sum(files.filter(p=>p.endsWith('.css')).map(size)), hero:Math.max(...preloads.map(p=>size(join(root,p)))),
     executableJs:sum(files.filter(p=>p.endsWith('.js')).map(size))+
       sum(html.map(p=>sum([...fs.readFileSync(p,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
         .filter(m=>!m[1].includes('application/ld+json')).map(m=>Buffer.byteLength(m[2])))))};

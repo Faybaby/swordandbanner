@@ -32,27 +32,33 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <p class="eyebrow">Wage planner</p>
       <div class="tool-title-row">
         <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">Troop Pay and Payroll Reserve Calculator</h2>
-        <details class="hint-inline">
-          <summary>Verified Demo Math <span class="hint-caret" aria-hidden="true">▾</span></summary>
-          <div class="hint-body">
-            <p>Set how many soldiers you have in each <strong>Human tier</strong>. The planner multiplies each count by the verified Demo tier wage and adds them up to get your daily payroll.</p>
-            <ul>
-              <li>Human tiers pay <strong>0.75 / 1.5 / 2.25 / 4.5 / 7.5</strong> silver a day (Demo 0.4.0).</li>
-              <li>Under <strong>15 days of wages</strong>, the demo warns with a coin jingle.</li>
-              <li>Below <strong>-10 cohesion</strong>, men start deserting at night.</li>
-              <li>Already have a live warband? Switch to <strong>Use HUD Pay/d</strong> and type the top-bar <strong>Pay: X/d</strong>.</li>
-            </ul>
-          </div>
-        </details>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
         Pick your Human tier counts and the site adds up the daily payroll from verified Demo wages, then shows how long your Silver lasts and what is left after the payroll reserve.
       </p>
+      <details class="hint-inline">
+        <summary>Verified Demo Math <span class="hint-caret" aria-hidden="true">▾</span></summary>
+        <div class="hint-body">
+          <p>Set how many soldiers you have in each <strong>Human tier</strong>. The planner multiplies each count by the verified Demo tier wage and adds them up to get your daily payroll.</p>
+          <ul>
+            <li>Human tiers pay <strong>0.75 / 1.5 / 2.25 / 4.5 / 7.5</strong> silver a day (Demo 0.4.0).</li>
+            <li>Under <strong>15 days of wages</strong>, the demo warns with a coin jingle.</li>
+            <li>Below <strong>-10 cohesion</strong>, men start deserting at night.</li>
+            <li>Already have a live warband? Switch to <strong>Use HUD Pay/d</strong> and type the top-bar <strong>Pay: X/d</strong>.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 
   <div class="tool-grid mt-5" data-payroll-calculator>
     <div class="card tool-panel planner-inputs">
+      <button class="pay-snapshot" type="button" aria-controls="pay-result">
+        <span>Silver/day <strong data-brief="daily"></strong></span>
+        <span>Days left <strong data-brief="days"></strong></span>
+        <span>Spendable <strong data-brief="spendable"></strong></span>
+        <span>Result ↓</span>
+      </button>
       <div class="planner-panel-head">
         <p class="planner-panel-title">Your warband</p>
         <div class="mode-tabs" role="group" aria-label="Daily payroll source">
@@ -143,7 +149,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
             Reserve days
             <input name="reserve_days" type="number" min={fieldRules.reserve_days.min} step={fieldRules.reserve_days.step} value={Number(roster.reserve_days ?? 5)} data-reserve-days />
           </label>
-          <div class="chip-row" data-reserve-presets>
+          <div class="chip-row" role="group" aria-label="Set reserve days" data-reserve-presets>
             {
               formulas.reserve_presets.map((days) => (
                 <button class="chip-btn" type="button" data-reserve-preset={days} aria-pressed="false">{days}d</button>
@@ -153,8 +159,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </div>
         <label>
           Planned one-time costs
-          <span class="field-hint">recruits, food, engines</span>
           <input name="planned_costs" type="number" min={fieldRules.planned_one_time_costs.min} step={fieldRules.planned_one_time_costs.step} value={Number(roster.planned_one_time_costs ?? 0)} data-planned-costs />
+          <span class="field-hint">recruits, food, engines</span>
         </label>
         <label>
           <span class="label-line"><span class="field-icon" set:html={resIcons.wheat} />Food units in stock</span>
@@ -171,7 +177,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         Related guide: <a class="inline-link" href={sitePath("/guides/cohesion-food-desertion/")}>food, cohesion, and desertion</a>
       </p>
 
-      <p class="field-hint" data-input-rules hidden></p>
+      <p class="field-hint" role="status" data-input-rules hidden></p>
       <div class="preset-row">
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Preset: {presets[0].label}</button>
         <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Preset: {presets[1].label}</button>
@@ -182,7 +188,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       </p>
     </div>
 
-    <div class="card tool-panel planner-results">
+    <div class="card tool-panel planner-results" id="pay-result" role="region" aria-label="Live result" tabindex="-1">
       <div class="planner-panel-head">
         <p class="planner-panel-title">Live result</p>
         <span class="result-mode text-xs text-[var(--text-muted)]" data-result-mode>From Human tier counts</span>
@@ -259,7 +265,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
   </div>
   <div class="ledger-frame mt-4">
     <div class="overflow-x-auto">
-      <table class="ledger-table min-w-full text-left text-sm">
+      <table class="ledger-table min-w-full text-left text-sm" aria-labelledby="ledger-heading">
         <thead>
           <tr>
             <th scope="col">Name</th>
@@ -271,7 +277,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <tbody>
           {
             ledger.map((row) => (
-              <tr data-ledger-row data-search={`${row.name} ${row.kind} ${row.value} ${row.source}`.toLowerCase()}>
+              <tr data-ledger-row>
                 <td>{row.name}</td>
                 <td class="muted">{row.kind}</td>
                 <td class="num ledger-value">{row.value}</td>
@@ -281,6 +287,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           }
         </tbody>
       </table>
+      <p class="ledger-empty" role="status" hidden>No records match. <button type="button">Clear filter</button></p>
     </div>
   </div>
 </section>
@@ -290,9 +297,10 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     const root = document.querySelector("[data-payroll-calculator]");
     if (!root) return;
     const key = "sword-banner-payroll-calc-v2";
-    const modeEl = root.querySelector("[data-mode]");
-    const hudFields = root.querySelector("[data-hud-fields]");
-    const tierFields = root.querySelector("[data-tier-fields]");
+    const q = (sel) => root.querySelector(sel);
+    const modeEl = q("[data-mode]");
+    const hudFields = q("[data-hud-fields]");
+    const tierFields = q("[data-tier-fields]");
     const wages = formulas.human_tier_wages || [0.75, 1.5, 2.25, 4.5, 7.5];
     const menFed = formulas.men_fed_per_food || 15;
     const warnDays = formulas.wage_warning_days || 15;
@@ -301,18 +309,17 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     const defaultPreset = presets.find((p) => p.mode === defaultMode) || presets[0];
 
     const els = {
-      currentSilver: root.querySelector("[data-current-silver]"),
-      dailyPay: root.querySelector("[data-daily-pay]"),
-      troopCount: root.querySelector("[data-troop-count]"),
-      tiers: [1, 2, 3, 4, 5].map((t) => root.querySelector(`[data-tier="${t}"]`)),
-      payMult: root.querySelector("[data-pay-mult]"),
-      wageBuff: root.querySelector("[data-wage-buff]"),
-      reserveDays: root.querySelector("[data-reserve-days]"),
-      plannedCosts: root.querySelector("[data-planned-costs]"),
-      foodUnits: root.querySelector("[data-food-units]"),
-      lateWages: root.querySelector("[data-late-wages]"),
+      currentSilver: q("[data-current-silver]"),
+      dailyPay: q("[data-daily-pay]"),
+      troopCount: q("[data-troop-count]"),
+      tiers: [1, 2, 3, 4, 5].map((t) => q(`[data-tier="${t}"]`)),
+      payMult: q("[data-pay-mult]"),
+      wageBuff: q("[data-wage-buff]"),
+      reserveDays: q("[data-reserve-days]"),
+      plannedCosts: q("[data-planned-costs]"),
+      foodUnits: q("[data-food-units]"),
+      lateWages: q("[data-late-wages]"),
     };
-    const q = (sel) => root.querySelector(sel);
 
     // Blank reserve days restore the current preset's default (siege 15; early warband 5).
     let currentPresetId = defaultPreset?.id || "siege-prep";
@@ -467,7 +474,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
     function setText(sel, text) {
       const el = q(sel);
-      if (el) el.textContent = text;
+      if (el && el.textContent !== text) el.textContent = text;
     }
 
     function render() {
@@ -480,6 +487,9 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       setText('[data-kpi="food"]', r.foodDays == null ? "n/a" : `${r.foodDays} days`);
       setText('[data-kpi="troops"]', String(r.troopCount));
 
+      for (const item of root.querySelectorAll("[data-brief]")) {
+        item.textContent = q(`[data-kpi="${item.dataset.brief}"]`).textContent;
+      }
       let dailyNote = "";
       if (r.mode === "hud_daily_pay") {
         dailyNote = "typed from top-bar Pay: X/d";
@@ -490,7 +500,10 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       }
       setText('[data-kpi-note="daily"]', dailyNote);
 
-      r.subs.forEach((sub, i) => setText(`[data-tier-sub="${i + 1}"]`, fmt(sub)));
+      r.subs.forEach((sub, i) => {
+        setText(`[data-tier-sub="${i + 1}"]`, fmt(sub));
+        q(`[data-step="-1"][data-step-for="tier${i + 1}"]`).setAttribute("aria-disabled", String(!num(els.tiers[i])));
+      });
       setText("[data-roster-count]", String(r.rosterCount));
       setText("[data-roster-base]", fmt(r.rosterBase));
 
@@ -523,6 +536,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         text += ` Spendable Silver is negative: the reserve plus planned costs exceed current Silver by ${fmt(Math.abs(r.spendable))}.`;
       }
       if (status) status.setAttribute("data-level", level);
+      q(".pay-snapshot").classList.toggle("shortfall", r.spendable < 0);
       setText("[data-status-pill]", pill);
       setText("[data-status-text]", text);
       const fill = q("[data-status-fill]");
@@ -589,6 +603,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       persistEnabled = false;
     }
 
+    q(".pay-snapshot").addEventListener("click", () => {
+      const panel = q("#pay-result");
+      panel.focus({preventScroll: true});
+      panel.scrollIntoView();
+    });
     root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         modeEl.value = btn.getAttribute("data-mode-tab");
@@ -598,7 +617,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     });
     root.querySelectorAll("[data-step]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const input = root.querySelector(`[data-tier="${btn.getAttribute("data-step-for").replace("tier", "")}"]`);
+        if (btn.getAttribute("aria-disabled") === "true") return;
+        const input = q(`[data-tier="${btn.getAttribute("data-step-for").replace("tier", "")}"]`);
         if (!input) return;
         const next = Math.max(0, Math.floor(num(input)) + Number(btn.getAttribute("data-step")));
         input.value = String(next);
@@ -623,7 +643,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         render();
       });
     });
-    root.querySelector("[data-reset]")?.addEventListener("click", () => {
+    q("[data-reset]")?.addEventListener("click", () => {
       try {
         localStorage.removeItem(key);
       } catch (_) {}
@@ -676,12 +696,20 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     render();
 
     const filter = document.querySelector("[data-ledger-filter]");
-    filter?.addEventListener("input", () => {
+    const empty = document.querySelector(".ledger-empty");
+    const rows = Array.from(document.querySelectorAll("[data-ledger-row]"), row => ({
+      row, text: Array.from(row.cells, cell => cell.textContent).join(" ").toLowerCase(),
+    }));
+    function filterLedger() {
       const query = filter.value.trim().toLowerCase();
-      document.querySelectorAll("[data-ledger-row]").forEach((row) => {
-        const hay = row.getAttribute("data-search") || "";
-        row.hidden = Boolean(query) && !hay.includes(query);
-      });
+      for (const {row, text} of rows) row.hidden = !text.includes(query);
+      empty.hidden = rows.some(item => !item.row.hidden);
+    }
+    filter.addEventListener("input", filterLedger);
+    empty.querySelector("button").addEventListener("click", () => {
+      filter.value = "";
+      filterLedger();
+      filter.focus();
     });
   })();
 </script>

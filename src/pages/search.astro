@@ -16,13 +16,17 @@ const path = sitePath("/search/");
   robots="noindex, follow"
   jsonLd={pageSchema({ title, description, path })}
 >
-  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  <div class="finder-page mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-semibold tracking-tight">{title}</h1>
     <p class="mt-3 text-[var(--text-muted)]">
       Search runs in your browser against the local index. Try a keyword from the homepage or a guide title.
     </p>
     <div class="mt-6">
       <SearchBox large label={`Search ${siteConfig.gameName}`} />
+    </div>
+    <div class="suggestions" data-suggestions hidden>
+      <span>Try</span>
+      {["Troop pay", "Siege", "Recruitment", "Silver"].map(term => <button type="button">{term}</button>)}
     </div>
   </div>
 </BaseLayout>

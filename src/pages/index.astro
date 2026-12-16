@@ -15,7 +15,7 @@ const categories = categoriesWithGuides(guides);
 const featuredCount = 9;
 const homepageGuides = guides.slice(0, featuredCount);
 const featured = siteConfig.isMixed ? homepageGuides : guides;
-// Homepage first row only: in-game 16:9 thumbnails (other cards stay text-only).
+// Preserve the three authored cover captions. GuideCard resolves the remaining covers.
 const featuredThumbs: Array<{ src: string; alt: string } | undefined> = [
   { src: "/images/guides/card-troop-pay.jpg", alt: "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee" },
   { src: "/images/guides/card-cohesion-food.jpg", alt: "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields" },
@@ -27,7 +27,8 @@ const description = siteConfig.isMixed
 const title = siteConfig.isMixed
   ? `Sword and Banner Guide: Troop Wages, Siege & Silver [2026]`
   : `${siteConfig.gameName} Guide 2026`;
-const heroKeyArt = `${import.meta.env.BASE_URL}images/keyart-capsule.jpg`;
+const mobileArt = `${import.meta.env.BASE_URL}images/hero-field-mobile.webp`;
+const heroKeyArt = `${import.meta.env.BASE_URL}images/hero-battlefield.jpg`;
 const catIcons: Record<string, string> = {
   economy:
     '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M8 4.6v6.8M6.2 6.3c.5-.7 1.1-1 1.8-1s1.4.4 1.4 1.2c0 1.5-3.2 1.1-3.2 2.9 0 .8.7 1.3 1.8 1.3.8 0 1.4-.3 1.8-.8"/></svg>',
@@ -49,43 +50,31 @@ const catIcons: Record<string, string> = {
   path="/"
   image="/images/hero.png"
   preloadImage={true}
-  preloadSrc="/images/keyart-capsule.jpg"
+  preloadSrc="/images/hero-battlefield.webp"
+  mobilePreload={mobileArt}
   jsonLd={websiteSchema(featured.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })))}
 >
   {siteConfig.isMixed ? (
     <>
-      <section class="hero-split text-[var(--text-main)]">
-        <div class="hero-split-inner mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 sm:py-9 lg:grid-cols-[1fr_1.02fr] lg:gap-10">
-          <div class="hero-split-copy">
-            <p class="version-bar">Updated for {siteConfig.patchLabel} · Dec 2026</p>
-            <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.6rem]">
-              Sword and Banner Guide
-            </h1>
-            <p class="mt-3 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-              Troop wages, payroll planning, siege prep, and silver guides for the Steam demo, plus a wage planner that uses the verified Human tier wages.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-3">
-              <a class="btn" href={sitePath("/#tool")}>Open the wage planner</a>
-              <a class="btn btn-secondary" href={sitePath("/guides/")}>Browse all {guides.length} guides</a>
-            </div>
+      <section class="campaign">
+        <picture>
+          <source media="(max-width: 540px)" type="image/webp" srcset={mobileArt} />
+          <source type="image/webp" srcset={heroKeyArt.replace(/\.jpg$/, ".webp")} />
+          <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
+        </picture>
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <p class="campaign-version">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+          <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
+          <p class="campaign-deck">
+            Troop wages, payroll planning, siege prep, and silver guides for the Steam demo, plus a wage planner that uses the verified Human tier wages.
+          </p>
+          <div class="campaign-actions">
+            <a class="btn" href={sitePath("/#tool")}>
+              <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
+              Open the wage planner
+            </a>
+            <a class="btn btn-secondary" href={sitePath("/guides/")}>Browse all {guides.length} guides</a>
           </div>
-          <figure class="hero-keyart-frame">
-            <img
-              class="hero-keyart-img"
-              src={heroKeyArt}
-              width="616"
-              height="353"
-              alt="Official Sword and Banner key art: gold SWORD &amp; BANNER logo with a sword between a blue army and a red-and-white army"
-              fetchpriority="high"
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
-        </div>
-        <div class="hero-divider" aria-hidden="true">
-          <span class="hero-divider-line hero-divider-line-start"></span>
-          <span class="hero-divider-ornament">✦</span>
-          <span class="hero-divider-line hero-divider-line-end"></span>
         </div>
       </section>
 
@@ -94,7 +83,7 @@ const catIcons: Record<string, string> = {
       </div>
 
       <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-        <section aria-labelledby="guides-heading">
+        <section class="home-catalog" aria-labelledby="guides-heading">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="guides-heading" class="section-heading text-2xl font-semibold tracking-tight"><span class="section-ornament" aria-hidden="true">✦</span>Starter Guides</h2>
@@ -136,7 +125,7 @@ const catIcons: Record<string, string> = {
             <p class="mt-4 max-w-xl text-lg leading-relaxed text-[var(--text-muted)]">{description}</p>
           </div>
           <div class="hero-shell">
-            <img src={heroSrc} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" decoding="async" />
+            <img src={heroSrc} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" decoding="async" decoding="async" />
           </div>
         </div>
       </section>
