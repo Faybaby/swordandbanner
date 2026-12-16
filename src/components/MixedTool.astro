@@ -1,13 +1,20 @@
 ---
 import { calculatorTitle } from "../lib/schema";
+import PayArt from "./PayArt.astro";
 import PayReference from "./PayReference.astro";
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
 import { sitePath } from "../lib/config";
 
+const artStyle = `--items:url(${sitePath("/images/pay-items.png")});--ranks:url(${sitePath("/images/pay-ranks.png")})`;
 const presets = mixedData.presets;
 const ledger = mixedData.ledger.slice(0, 10);
 const formulas = mixedData.formulas;
+const ledgerIcons = {
+  "Men fed per 1 food per day": "bread",
+  "Night desertion threshold": "night",
+  "Low wages warning threshold": "bell",
+} as const;
 const notice = mixedData.notice;
 const wages = formulas.human_tier_wages;
 const rosterPreset = presets.find((p) => p.mode === "tier_estimate") ?? presets[0];
@@ -23,19 +30,17 @@ const fieldRules = {
   planned_one_time_costs: { min: 0, step: 1, integer: true, blank: 0 },
   food_units: { min: 0, step: 1, integer: true, blank: 0 },
 };
-const tierIcons = ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5 14.5 5.2v4.2c0 3.2-2.2 5.4-5.5 6.6-3.3-1.2-5.5-3.4-5.5-6.6V5.2Z\"/><path d=\"M15.5 21 21 15.5\"/><path d=\"M14.3 17.6l2.6 2.6\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21 17 7\"/><path d=\"M16.2 2.6c3 .6 4.8 2.6 5.2 5.6l-5 .9-1.6-1.6Z\"/><path d=\"M7.4 15.8l2.4 2.2\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4.5h9v6c0 3.4-1.8 5.8-4.5 7.3C4.8 16.3 3 13.9 3 10.5Z\"/><path d=\"M21 3v13\"/><path d=\"M18.2 13.2h5.6\"/><path d=\"M21 16v4.5\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 4h9.5v6.6c0 3.6-1.9 6.2-4.75 7.8C4.4 16.8 2.5 14.2 2.5 10.6Z\"/><path d=\"M7.25 4v14.4\"/><path d=\"M18.5 3v18.5\"/><path d=\"M18.5 5.2c2.8.2 4.4 1.6 4.8 4-1.3 1.2-3 1.7-4.8 1.5\"/><path d=\"M18.5 5.2c-1.6.2-2.6 1-3.2 2.4 1 1 2 1.5 3.2 1.6\"/></svg>", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 1.8c2.4.2 4.2 1.4 5 3.6\"/><path d=\"M5.5 10.2C5.5 6.4 8.3 4.2 12 4.2s6.5 2.2 6.5 6v5c0 3.4-2.6 6-6.5 7.1-3.9-1.1-6.5-3.7-6.5-7.1Z\"/><path d=\"M5.8 11.6h12.4\"/><path d=\"M12 11.6v5.4\"/><path d=\"M8.4 14.6h1.6M14 14.6h1.6\"/></svg>"];
-const resIcons = {"coin": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.2\"/><circle cx=\"12\" cy=\"12\" r=\"5.4\" stroke-width=\"1.2\"/><path d=\"M12 8.4v7.2M10.3 10c.4-.6 1-1 1.7-1 1 0 1.7.6 1.7 1.4 0 1.7-3.4 1.2-3.4 3 0 .9.8 1.5 1.7 1.5.8 0 1.4-.3 1.8-.9\"/></svg>", "wheat": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21V8\"/><path d=\"M12 8c0-2.5.8-4.4 2.2-5.5C15.3 4 15.6 6.3 14.2 8.6\"/><path d=\"M12 8c0-2.5-.8-4.4-2.2-5.5C8.7 4 8.4 6.3 9.8 8.6\"/><path d=\"M12 13c2.4-.2 4-1.3 4.8-3.2-2.4-.6-4.2.4-4.8 3.2Z\"/><path d=\"M12 13c-2.4-.2-4-1.3-4.8-3.2 2.4-.6 4.2.4 4.8 3.2Z\"/><path d=\"M12 17.6c2.4-.2 4-1.3 4.8-3.2-2.4-.6-4.2.4-4.8 3.2Z\"/><path d=\"M12 17.6c-2.4-.2-4-1.3-4.8-3.2 2.4-.6 4.2.4 4.8 3.2Z\"/></svg>", "banner": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 21V3.5\"/><path d=\"M6 4.5h12.5l-2.6 4 2.6 4H6\"/></svg>", "coins": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6.5\" rx=\"7\" ry=\"3\"/><path d=\"M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"/><path d=\"M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"/></svg>", "hourglass": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 3.5h11M6.5 20.5h11\"/><path d=\"M8 3.5v3.2c0 2 4 3.6 4 5.3 0-1.7 4-3.3 4-5.3V3.5\"/><path d=\"M8 20.5v-3.2c0-2 4-3.6 4-5.3 0 1.7 4 3.3 4 5.3v3.2\"/></svg>", "pouch": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5h6l-1 3h-4Z\"/><path d=\"M10 6.5c-3.5 2-5.5 5.4-5.5 8.8 0 3.2 3.2 5.2 7.5 5.2s7.5-2 7.5-5.2c0-3.4-2-6.8-5.5-8.8\"/><path d=\"M10.2 14.2h3.6\"/></svg>", "chest": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10.5C3.5 7.2 7.3 5 12 5s8.5 2.2 8.5 5.5V19h-17Z\"/><path d=\"M3.5 11.5h17\"/><path d=\"M10.5 11.5v3h3v-3\"/></svg>"};
 const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] ?? 0));
 ---
 
-<section id="tool" class="scroll-mt-24" aria-labelledby="tool-heading">
+<section id="tool" style={artStyle} class="scroll-mt-24" aria-labelledby="tool-heading">
   <div class="tool-head">
     <div class="tool-head-main">
       <div class="tool-title-row">
         <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">{calculatorTitle}</h2>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-        For a live warband, use HUD Pay/d. Use Human tiers to estimate a new roster.
+        Plan your roster by tier or enter the daily pay shown on your map.
       </p>
       <details class="hint-inline">
         <summary>How it works <span class="hint-caret" aria-hidden="true">▾</span></summary>
@@ -61,10 +66,10 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <span>Result ↓</span>
       </button>
       <div class="planner-panel-head">
-        <p class="planner-panel-title"><span set:html={resIcons.banner} />Your warband</p>
+        <p class="planner-panel-title"><PayArt item="standard" />Your warband</p>
         <div class="mode-tabs" role="group" aria-label="Daily payroll source">
-          <button type="button" class="mode-tab" data-mode-tab="tier_estimate" aria-pressed="true">Human tier counts</button>
-          <button type="button" class="mode-tab" data-mode-tab="hud_daily_pay" aria-pressed="false">Use HUD Pay/d</button>
+          <button type="button" class="mode-tab" data-mode-tab="tier_estimate" aria-pressed="true"><PayArt item="company" />By tier</button>
+          <button type="button" class="mode-tab" data-mode-tab="hud_daily_pay" aria-pressed="false"><PayArt item="map" />Map HUD</button>
         </div>
         <select name="mode" data-mode hidden aria-hidden="true" tabindex="-1">
           <option value="tier_estimate" selected>Human tier counts</option>
@@ -76,16 +81,20 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div data-tier-fields>
         <div class="tier-table" role="group" aria-label="Human tier counts">
           <div class="tier-row tier-head" aria-hidden="true">
-            <span>Tier</span>
-            <span class="tier-wage">Daily wage</span>
+            <span>Human tier</span>
             <span class="tier-stepper-head">Soldiers</span>
-            <span class="tier-sub-head">Silver/day</span>
+            <span class="tier-sub-head">Daily cost</span>
           </div>
           {
             wages.map((wage, i) => (
               <div class="tier-row">
-                <span class="tier-name" id={`tier-${i + 1}-label`}><span class="tier-icon" set:html={tierIcons[i]} />Human Tier {i + 1}</span>
-                <span class="tier-wage">{wage} silver/day</span>
+                <div class="tier-name">
+                  <PayArt rank={i + 1} />
+                  <span>
+                    <strong id={`tier-${i + 1}-label`}><span class="sr-only">Human </span>Tier {i + 1}</strong>
+                    <span class="tier-wage">{wage}<span> silver</span>/day</span>
+                  </span>
+                </div>
                 <div class="stepper">
                   <button type="button" class="step-btn" data-step="-1" data-step-for={`tier${i + 1}`} aria-label={`Remove one Human Tier ${i + 1} soldier`}>−</button>
                   <input
@@ -99,20 +108,19 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
                   />
                   <button type="button" class="step-btn" data-step="1" data-step-for={`tier${i + 1}`} aria-label={`Add one Human Tier ${i + 1} soldier`}>+</button>
                 </div>
-                <span class="tier-sub" data-tier-sub={i + 1}>0</span>
+                <span class="tier-sub"><span data-tier-sub={i + 1}>0</span><PayArt item="silver" /></span>
               </div>
             ))
           }
           <div class="tier-row tier-total">
-            <span class="tier-name">Roster total</span>
-            <span class="tier-wage"><span data-roster-count>0</span> soldiers</span>
-            <span class="tier-stepper-head"></span>
-            <span class="tier-sub" data-roster-base>0</span>
+            <span>Roster total</span>
+            <span class="tier-stepper-head"><span data-roster-count>0</span> soldiers</span>
+            <span class="tier-sub"><span data-roster-base>0</span><PayArt item="wages" /></span>
           </div>
         </div>
 
         <details class="advanced-box">
-          <summary>Pay-level and wage-buff estimates <span class="unverified-tag">unverified</span></summary>
+          <summary>Pay modifiers <span class="unverified-tag">unverified</span></summary>
           <div class="field-grid mt-2">
             <label>
               Pay-level multiplier (default 1.0)
@@ -130,11 +138,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       <div data-hud-fields hidden>
         <div class="field-grid">
           <label>
-            HUD Pay/d · daily payroll
+            <span class="label-line"><PayArt item="wages" />HUD Pay/d · daily payroll</span>
             <input name="daily_pay" type="number" min={fieldRules.daily_pay.min} step={fieldRules.daily_pay.step} value="18" data-daily-pay />
           </label>
           <label>
-            Men · current troop count
+            <span class="label-line"><PayArt item="company" />Men · current troop count</span>
             <input name="troop_count" type="number" min={fieldRules.troop_count.min} step={fieldRules.troop_count.step} value="15" data-troop-count />
           </label>
         </div>
@@ -142,12 +150,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
       <div class="field-grid shared-fields">
         <label>
-          <span class="label-line"><span class="field-icon" set:html={resIcons.coin} />Current Silver</span>
+          <span class="label-line"><PayArt item="silver" />Current Silver</span>
           <input name="current_silver" type="number" min={fieldRules.current_silver.min} step={fieldRules.current_silver.step} value={Number(roster.current_silver ?? 0)} data-current-silver />
         </label>
         <div class="field-block">
           <label>
-            Reserve days
+            <span class="label-line"><PayArt item="calendar" />Reserve days</span>
             <input name="reserve_days" type="number" min={fieldRules.reserve_days.min} step={fieldRules.reserve_days.step} value={Number(roster.reserve_days ?? 5)} data-reserve-days />
           </label>
           <div class="chip-row" role="group" aria-label="Set reserve days" data-reserve-presets>
@@ -159,12 +167,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           </div>
         </div>
         <label>
-          Planned one-time costs
+          <span class="label-line"><PayArt item="costs" />Planned one-time costs</span>
           <input name="planned_costs" type="number" min={fieldRules.planned_one_time_costs.min} step={fieldRules.planned_one_time_costs.step} value={Number(roster.planned_one_time_costs ?? 0)} data-planned-costs />
           <span class="field-hint">recruits, food, engines</span>
         </label>
         <label>
-          <span class="label-line"><span class="field-icon" set:html={resIcons.wheat} />Food units in stock</span>
+          <span class="label-line"><PayArt item="bread" />Food units in stock</span>
           <input name="food_units" type="number" min={fieldRules.food_units.min} step={fieldRules.food_units.step} value={Number(roster.food_units ?? 0)} data-food-units />
           <span class="field-hint">Use food units, not item counts. In Demo 0.4.11 grain feeds fewer troops than bread. Food days use the older estimate until the conversion is verified.</span>
         </label>
@@ -192,32 +200,32 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
     <div class="card tool-panel planner-results" id="pay-result" role="region" aria-label="Live result" tabindex="-1">
       <div class="planner-panel-head">
-        <p class="planner-panel-title"><span set:html={resIcons.coins} />Live payroll</p>
-        <span class="result-mode text-xs text-[var(--text-muted)]" data-result-mode>From Human tier counts</span>
+        <p class="planner-panel-title"><PayArt item="ledger" />Live payroll</p>
+        <span class="result-mode text-xs text-[var(--text-muted)]" data-result-mode>Human tier estimate</span>
         <button class="pay-edit" type="button">Edit inputs ↑</button>
       </div>
 
       <p class="sr-only" role="status" data-pay-summary></p>
       <div class="kpi-grid lead-tally" data-output>
         <div class="kpi">
-          <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.coins} />Daily payroll</p>
+          <p class="kpi-label"><PayArt item="wages" />Daily payroll</p>
           <p class="kpi-value"><span data-kpi="daily">0</span> <span class="kpi-unit">silver/day</span></p>
           <p class="kpi-note" data-kpi-note="daily"></p>
         </div>
         <div class="kpi">
-          <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.hourglass} />Days affordable</p>
+          <p class="kpi-label"><PayArt item="glass" />Days covered</p>
           <p class="kpi-value"><span data-kpi="days">0</span> <span class="kpi-unit">days</span></p>
-          <p class="kpi-note">full days at current pay</p>
+          <p class="kpi-note">at current pay</p>
         </div>
       </div>
       <div class="kpi-grid">
         <div class="kpi">
-          <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.pouch} />Spendable Silver</p>
+          <p class="kpi-label"><PayArt item="purse" />Spendable</p>
           <p class="kpi-value"><span data-kpi="spendable">0</span> <span class="kpi-unit">silver</span></p>
-          <p class="kpi-note">after reserve and planned costs</p>
+          <p class="kpi-note">after reserve and costs</p>
         </div>
         <div class="kpi">
-          <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.chest} />Payroll reserve <span data-kpi="reserveDays">(15d)</span></p>
+          <p class="kpi-label"><PayArt item="chest" />Reserve <span data-kpi="reserveDays">(15d)</span></p>
           <p class="kpi-value"><span data-kpi="reserve">0</span> <span class="kpi-unit">silver</span></p>
           <p class="kpi-note">daily payroll × reserve days</p>
         </div>
@@ -225,8 +233,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
       <div class="status-block" data-status data-level="safe">
         <div class="status-head">
-          <span class="status-title">Wage runway</span>
-          <span class="status-pill" data-status-pill>Safe</span>
+          <span class="status-title label-line"><PayArt item="bell" />Wage runway</span>
+          <span class="status-pill label-line">
+            <PayArt item="safe" /><PayArt item="caution" /><PayArt item="warning" />
+            <span data-status-pill>Safe</span>
+          </span>
         </div>
         <div class="status-track" role="img" aria-label="Days affordable compared with the 15-day wage warning band" data-status-track>
           <div class="status-scale" aria-hidden="true">
@@ -241,17 +252,18 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
       <dl class="result-secondary">
         <div>
-          <dt><span class="field-icon" set:html={resIcons.wheat} />Food days estimate</dt>
+          <dt><PayArt item="bread" />Food days estimate</dt>
           <dd><span data-kpi="food">n/a</span></dd>
         </div>
         <div>
-          <dt><span class="field-icon" set:html={resIcons.banner} />Troops counted</dt>
+          <dt><PayArt item="company" />Troops counted</dt>
           <dd><span data-kpi="troops">0</span></dd>
         </div>
       </dl>
 
       <details class="tool-notice">
         <summary>Transparent Data Notice</summary>
+        <p data-breakdown class="mt-2"></p>
         <p class="mt-1">{notice}</p>
         <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Estimated food days (Demo 0.4.0) = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
       </details>
@@ -260,7 +272,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
   </div>
 </section>
 
-<section id="ledger" class="scroll-mt-24 mt-12" aria-labelledby="ledger-heading">
+<section id="ledger" style={artStyle} class="scroll-mt-24 mt-12" aria-labelledby="ledger-heading">
   <div class="ledger-head">
     <div>
       <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop wages &amp; costs</h2>
@@ -268,7 +280,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
     </div>
     <div class="ledger-filter">
       <label class="sr-only" for="ledger-filter">Filter the verified data ledger</label>
-      <svg class="ledger-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span class="ledger-filter-icon"><PayArt item="search" /></span>
       <input id="ledger-filter" type="search" data-ledger-filter placeholder="Filter ledger (e.g. tier, food)" autocomplete="off" />
     </div>
   </div>
@@ -288,7 +300,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           {
             ledger.map((row) => (
               <tr data-ledger-row>
-                <td>{row.name}</td>
+                <td><span class="label-line">
+                  {row.name.startsWith("Human Tier ")
+                    ? <PayArt rank={Number(row.name.split(" ")[2])} />
+                    : <PayArt item={ledgerIcons[row.name as keyof typeof ledgerIcons] ?? "shop"} />}
+                  {row.name}
+                </span></td>
                 <td class="muted">{row.kind}</td>
                 <td class="num ledger-value">{row.value}</td>
                 <td class="muted">{row.source}</td>
@@ -383,6 +400,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
     function syncMode() {
       const tier = modeEl.value === "tier_estimate";
+      // Restore stays reachable after previewing a different preset or tier.
+      q('[data-screen="map"]').hidden = tier && !originalPlan;
       hudFields.hidden = tier;
       tierFields.hidden = !tier;
       root.querySelectorAll("[data-mode-tab]").forEach((btn) => {
@@ -517,11 +536,13 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       if (r.mode === "hud_daily_pay") {
         dailyNote = "from the map’s Pay/d";
       } else {
-        const parts = r.counts.map((c, i) => (c > 0 ? `${c}×${wages[i]}` : "")).filter(Boolean);
-        dailyNote = parts.length ? parts.join(" + ") : "set tier counts";
+        dailyNote = r.rosterCount ? `for ${fmt(r.rosterCount)} ${r.rosterCount === 1 ? "soldier" : "soldiers"}` : "Set tier counts";
         if (r.mult !== 1 || r.buff !== 0) dailyNote += ` · ×${fmt(r.mult)} pay level · −${fmt(r.buff * 100, 0)}% buff`;
       }
       setText('[data-kpi-note="daily"]', dailyNote);
+      setText("[data-breakdown]", r.mode === "tier_estimate" && r.rosterCount
+        ? "Base wages · " + r.counts.map((c, i) => c ? `${c} × ${wages[i]}` : "").filter(Boolean).join(" + ") + ` = ${fmt(r.rosterBase)} silver/day`
+        : "");
 
       r.subs.forEach((sub, i) => {
         setText(`[data-tier-sub="${i + 1}"]`, fmt(sub));
@@ -627,8 +648,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         setCurrentPreset(values.preset_id);
         lastValidMult = mult;
         persistEnabled = persist;
-        applyValues(values, values.mode);
         originalPlan = null;
+        applyValues(values, values.mode);
       } else {
         originalPlan = { values: readPlan(), mult: lastValidMult, persist: persistEnabled };
         setCurrentPreset(defaultPreset.id);
@@ -690,6 +711,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         if (!input) return;
         const next = Math.max(0, Math.floor(num(input)) + Number(btn.getAttribute("data-step")));
         input.value = String(next);
+        if (!reducedMotion.matches && btn.animate) {
+          const icon = btn.closest(".tier-row").querySelector(".tier-icon");
+          icon.getAnimations().filter(a => a.id === "muster").forEach(a => a.cancel());
+          icon.animate({ translate: ["0 0", "0 -5px", "0 0"] }, { id:"muster", duration:280 });
+        }
         persistEnabled = true;
         render();
       });

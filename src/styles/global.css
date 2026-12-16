@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../");
 @source "../../content";
+/* Exclude words found only in scripts and prose, not Tailwind class names. */
+@source not inline("transform shadow blur filter ease-out");
 @plugin "@tailwindcss/typography";
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";

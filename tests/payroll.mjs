@@ -17,6 +17,12 @@ try {
   const pay = page.locator('[data-daily-pay]');
   const troops = page.locator('[data-troop-count]');
   const focused = locator => locator.evaluate(el => document.activeElement === el);
+  const tier = page.locator('[data-mode-tab=tier_estimate]');
+  const map = page.locator('[data-screen=map]');
+  assert(await map.isHidden());
+  await hud.click();
+  assert(await map.isVisible());
+  const firstPlan = await storage();
   for (const screen of ['army','map']) {
     const zoom = page.locator(`[data-screen=${screen}] .pay-zoom`);
     await zoom.click();
@@ -39,8 +45,13 @@ try {
   for (const [key, expected] of Object.entries({daily:16, troops:15, days:32, reserve:240, spendable:284, food:'n/a'})) {
     assert.equal(await page.locator(`[data-kpi="${key}"]`).innerText(), String(expected));
   }
+  await tier.click();
+  assert(await trial.isVisible());
   await trial.click();
-  assert.equal(await storage(), null);
+  assert.deepEqual(await storage(), firstPlan);
+  assert.equal(await hud.getAttribute('aria-pressed'), 'true');
+  await tier.click();
+  assert(await map.isHidden());
   assert.equal(Number(await daily()), baseline);
   const filter = page.locator('[data-ledger-filter]');
   await filter.fill('tier 3');
@@ -89,6 +100,42 @@ try {
   assert.equal(await pay.inputValue(), '18');
   assert.equal(await troops.inputValue(), '15');
   console.log('Reset cleared storage and restored HUD defaults');
+
+  await tier.click();
+  const portraits = page.locator('.tier-table .tier-icon');
+  const art = await portraits.evaluateAll(icons => icons.map(el => ({
+    name: el.dataset.art, offset: getComputedStyle(el).backgroundPositionX, width: el.offsetWidth,
+  })));
+  assert.equal(art.length, 5);
+  assert.equal(new Set(art.map(r => r.offset)).size, 5);
+  assert(art.every(r => r.width >= 32));
+  assert.deepEqual(await page.locator('.ledger-table .tier-icon').evaluateAll(icons =>
+    icons.map(el => el.dataset.art)), art.map(r => r.name));
+  const images = await page.locator('.pay-art').evaluateAll(async icons => {
+    const urls = new Set(icons.map(el => getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/)?.[1]));
+    return Promise.all([...urls].map(async url => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return image.naturalWidth / image.naturalHeight;
+    }));
+  });
+  assert.deepEqual(images.sort((a,b) => a-b), [5, 19]);
+  const silver = page.locator('[data-current-silver]');
+  for (const [amount, state] of [[66 * 14, 'warning'], [66 * 15, 'caution'], [66 * 30, 'safe']]) {
+    await silver.fill(String(amount));
+    assert.equal(await page.locator('[data-status]').getAttribute('data-level'), state);
+    assert.equal(await page.locator('.status-pill .pay-art:visible').getAttribute('data-art'), state);
+  }
+  for (let n=1; n<=5; n++) {
+    const increase = page.locator(`[data-step-for=tier${n}][data-step="1"]`);
+    const decrease = page.locator(`[data-step-for=tier${n}][data-step="-1"]`);
+    await increase.press('Enter');
+    assert.equal(Number(await daily()), baseline + [0.75,1.5,2.25,4.5,7.5][n-1]);
+    await decrease.click();
+    assert.equal(Number(await daily()), baseline);
+  }
+  console.log('Verified rank portraits, resource strips, stepper wages and warning badges');
 } finally {
   await browser.close();
 }

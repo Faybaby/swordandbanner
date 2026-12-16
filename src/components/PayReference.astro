@@ -1,4 +1,5 @@
 ---
+import PayArt from "./PayArt.astro";
 import { sitePath } from "../lib/config";
 
 // Crops are measured in source pixels. Keep the original available for context.
@@ -18,9 +19,9 @@ const { title, file, width, height, x, y, w, h, alt } = {
 }[screen];
 ---
 
-<div class="pay-ref" data-screen={screen}>
+<div class="pay-ref" data-screen={screen} hidden={screen === "map"}>
   <button type="button" class="pay-zoom" aria-haspopup="dialog">
-    <span class="planner-panel-head"><strong>{title}</strong>Enlarge +</span>
+    <span class="planner-panel-head"><strong>{title}</strong><span class="label-line"><PayArt item="search" />Enlarge</span></span>
     <span class="pay-crop" style={`aspect-ratio:${w}/${h}`}>
       <img src={sitePath(`/images/guides/${file}.jpg`)} width={width} height={height}
         loading="lazy" decoding="async" alt={alt}

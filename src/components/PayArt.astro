@@ -1,0 +1,11 @@
+---
+import { items, ranks } from "../lib/pay-art";
+
+type Props = { item: keyof typeof items } | { rank: number };
+const portrait = "rank" in Astro.props;
+const names = Object.keys(portrait ? ranks : items);
+const index = "rank" in Astro.props ? Astro.props.rank - 1 : names.indexOf(Astro.props.item);
+const position = (100 * index / (names.length - 1)).toFixed(4);
+---
+<span aria-hidden="true" data-art={names[index]} class:list={["pay-art", {"tier-icon": portrait}]}
+  style={`--pos:${position}%`}></span>
