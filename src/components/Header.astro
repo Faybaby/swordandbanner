@@ -47,13 +47,14 @@ const toolLinks = shouldShowToolNav();
           <path d="M14.6 21.3h2.8"></path>
         </svg>
       </span>
-      <span>{siteConfig.siteName}</span>
+      <span>{siteConfig.gameName} <small>Guide</small></span>
     </a>
     {
       !siteConfig.isTool && (
         <nav class="site-nav" aria-label="Primary">
           {siteConfig.isMixed ? (
             <>
+              <a class="nav-link" href={sitePath("/#tool")}>Wage Planner</a>
               <details class="nav-dropdown" data-nav-dropdown>
                 <summary class="nav-link">Guides <span class="nav-caret" aria-hidden="true">▾</span></summary>
                 <div class="nav-menu">
@@ -67,7 +68,6 @@ const toolLinks = shouldShowToolNav();
                 </div>
               </details>
               <a class="nav-link" href={sitePath("/#ledger")}>Troop Ledger</a>
-              <a class="nav-link" href={sitePath("/#tool")}>Wage Planner</a>
               <a class="nav-link" href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             </>
           ) : (
@@ -116,6 +116,7 @@ const toolLinks = shouldShowToolNav();
       <div class="nav-mobile-panel">
         {!siteConfig.isTool && siteConfig.isMixed && (
           <>
+            <a href={sitePath("/#tool")}>Wage Planner</a>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
             <ReadingModeLink variant="mobile" />
             <button type="button" class="theme-toggle theme-toggle-mobile" data-theme-toggle aria-label="Switch theme">
@@ -123,7 +124,6 @@ const toolLinks = shouldShowToolNav();
               <span class="theme-when-light">Night mode</span>
             </button>
             <a href={sitePath("/#ledger")}>Troop Ledger</a>
-            <a href={sitePath("/#tool")}>Wage Planner</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             <p class="nav-mobile-kicker">Categories</p>
             {categories.map(({ category }) => (

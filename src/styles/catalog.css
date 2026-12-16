@@ -101,3 +101,18 @@
 @media(prefers-reduced-motion:reduce) {
   .guide-card-featured:hover .guide-card-thumb img { transform:none }
 }
+
+/* Keep enlarged text and link targets usable when the grid is narrower than one card. */
+.catalog, .home-catalog { container-type:inline-size; overflow-wrap:anywhere }
+.catalog-intro > *, .guide-card, .guide-card-title, .catalog-query { min-width:0 }
+.guide-card, .text-link-arrow, .reading-entry { overflow-wrap:anywhere; white-space:normal }
+.text-link-arrow { min-height:var(--hit); display:inline-flex; align-items:center }
+@container (width < 18rem) {
+  .catalog-topics, .guide-card-featured, .catalog .guide-card-featured { grid-template-columns:minmax(0,1fr) }
+  .guide-card-thumb, .catalog .guide-card-thumb { grid-row:auto; aspect-ratio:16/9 }
+  .catalog .guide-card, .home-catalog .guide-card { padding:.5rem }
+  .catalog-topics .cat-chip { padding-inline:.3rem }
+  .catalog-query { flex-wrap:wrap }
+  .catalog-query label { flex-basis:100% }
+  .version-bar { flex-wrap:wrap }
+}

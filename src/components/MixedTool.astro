@@ -1,4 +1,5 @@
 ---
+import { calculatorTitle } from "../lib/schema";
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
 import { sitePath } from "../lib/config";
@@ -29,15 +30,14 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 <section id="tool" class="scroll-mt-24" aria-labelledby="tool-heading">
   <div class="tool-head">
     <div class="tool-head-main">
-      <p class="eyebrow">Wage planner</p>
       <div class="tool-title-row">
-        <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">Troop Pay and Payroll Reserve Calculator</h2>
+        <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">{calculatorTitle}</h2>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-        Enter your Human tier counts or daily HUD pay to see how long your Silver lasts and how much you can spend after reserves.
+        Adjust troop counts or enter your HUD pay. Your totals update instantly.
       </p>
       <details class="hint-inline">
-        <summary>Verified Demo Math <span class="hint-caret" aria-hidden="true">▾</span></summary>
+        <summary>How it works <span class="hint-caret" aria-hidden="true">▾</span></summary>
         <div class="hint-body">
           <p>Set how many soldiers you have in each <strong>Human tier</strong>. The planner multiplies each count by the verified Demo tier wage and adds them up to get your daily payroll.</p>
           <ul>
@@ -60,7 +60,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <span>Result ↓</span>
       </button>
       <div class="planner-panel-head">
-        <p class="planner-panel-title">Your warband</p>
+        <p class="planner-panel-title"><span set:html={resIcons.banner} />Your warband</p>
         <div class="mode-tabs" role="group" aria-label="Daily payroll source">
           <button type="button" class="mode-tab" data-mode-tab="tier_estimate" aria-pressed="true">Human tier counts</button>
           <button type="button" class="mode-tab" data-mode-tab="hud_daily_pay" aria-pressed="false">Use HUD Pay/d</button>
@@ -71,6 +71,12 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </select>
       </div>
 
+      <div class="preset-row" role="group" aria-label="Load an example warband">
+        <span>Examples</span>
+        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Early warband</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Siege prep</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-reset>Reset</button>
+      </div>
       <div data-tier-fields>
         <div class="tier-table" role="group" aria-label="Human tier counts">
           <div class="tier-row tier-head" aria-hidden="true">
@@ -178,11 +184,6 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       </p>
 
       <p class="field-hint" role="status" data-input-rules hidden></p>
-      <div class="preset-row">
-        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[0].id}>Preset: {presets[0].label}</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-preset={presets[1].id}>Preset: {presets[1].label}</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-reset>Reset</button>
-      </div>
       <p class="tool-guide-link">
         Related guide: <a class="inline-link" href={sitePath("/guides/siege-prep-engines-costs/")}>siege prep and engine costs</a>
       </p>
@@ -190,13 +191,13 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
 
     <div class="card tool-panel planner-results" id="pay-result" role="region" aria-label="Live result" tabindex="-1">
       <div class="planner-panel-head">
-        <p class="planner-panel-title">Live result</p>
+        <p class="planner-panel-title"><span set:html={resIcons.coins} />Live payroll</p>
         <span class="result-mode text-xs text-[var(--text-muted)]" data-result-mode>From Human tier counts</span>
         <button class="pay-edit" type="button">Edit inputs ↑</button>
       </div>
 
       <p class="sr-only" role="status" data-pay-summary></p>
-      <div class="kpi-grid" data-output>
+      <div class="kpi-grid lead-tally" data-output>
         <div class="kpi">
           <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.coins} />Daily payroll</p>
           <p class="kpi-value"><span data-kpi="daily">0</span> <span class="kpi-unit">silver/day</span></p>
@@ -207,6 +208,8 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
           <p class="kpi-value"><span data-kpi="days">0</span> <span class="kpi-unit">days</span></p>
           <p class="kpi-note">full days at current pay</p>
         </div>
+      </div>
+      <div class="kpi-grid">
         <div class="kpi">
           <p class="kpi-label"><span class="kpi-icon" set:html={resIcons.pouch} />Spendable Silver</p>
           <p class="kpi-value"><span data-kpi="spendable">0</span> <span class="kpi-unit">silver</span></p>
@@ -246,11 +249,11 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </div>
       </dl>
 
-      <div class="tool-notice">
-        <p class="kicker">Transparent Data Notice</p>
+      <details class="tool-notice">
+        <summary>Transparent Data Notice</summary>
         <p class="mt-1">{notice}</p>
         <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Estimated food days (Demo 0.4.0) = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
-      </div>
+      </details>
       <AdSlot name="home-after-tool" />
     </div>
   </div>

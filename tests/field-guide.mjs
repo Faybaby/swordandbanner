@@ -39,7 +39,17 @@ try {
     await page.goto(new URL('guides/',base).href);
     const filter=one('#catalog-query');
     await filter.fill('garrison');
-    assert(await page.locator('.catalog .guide-card:visible').count()>=1);
+    const results=page.locator('.catalog .guide-card:visible');
+    const filtered=await results.count();
+    assert(filtered>=1);
+    const selected=results.first().locator('.guide-card-title a');
+    const url=await selected.evaluate(a=>a.href);
+    await selected.click();
+    await page.waitForURL(url);
+    await page.goBack();
+    assert.equal(await filter.inputValue(),'garrison');
+    assert.equal(await results.count(),filtered);
+    assert.equal(await selected.evaluate(a=>a.href),url);
     await filter.fill('not-a-real-topic');
     assert.equal(await page.locator('.catalog .guide-card:visible').count(),0);
     await filter.press('Escape');

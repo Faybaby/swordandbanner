@@ -1,6 +1,8 @@
 import { absoluteUrl, siteConfig, siteUrl } from "./config";
 import type { GuideSection } from "./markdown";
 
+export const calculatorTitle = "Troop Pay Calculator";
+
 function json(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
@@ -53,7 +55,7 @@ export function websiteSchema(featured: Array<{ name: string; path: string }>): 
           "@type": "WebApplication",
           "@id": absoluteUrl("/#tool"),
           url: absoluteUrl("/#tool"),
-          name: "Troop Pay and Payroll Reserve Calculator",
+          name: calculatorTitle,
           featureList: ["Human tier counts", "Use HUD Pay/d"],
           inLanguage: "en",
           about: { "@id": `${siteUrl}/#game` },

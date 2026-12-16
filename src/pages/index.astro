@@ -63,17 +63,17 @@ const catIcons: Record<string, string> = {
           <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
         </picture>
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <p class="campaign-version">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+          <p class="campaign-version">{siteConfig.patchLabel} · Dec 2026</p>
           <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
           <p class="campaign-deck">
-            Troop wages, payroll planning, siege prep, and silver guides for the Steam demo, plus a wage planner that uses the verified Human tier wages.
+            Calculate daily wages, see how long your Silver lasts, and plan your next siege.
           </p>
           <div class="campaign-actions">
             <a class="btn" href={sitePath("/#tool")}>
               <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
-              Open the wage planner
+              Calculate troop pay
             </a>
-            <a class="btn btn-secondary" href={sitePath("/guides/")}>Browse all {guides.length} guides</a>
+            <a class="campaign-link" href={sitePath("/guides/")}>All {guides.length} guides <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

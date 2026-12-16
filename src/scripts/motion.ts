@@ -47,7 +47,10 @@ export function initMotion() {
       items.forEach(item => incoming.unobserve(item));
       reveal(items);
     });
-    document.querySelectorAll(".guide-card").forEach(card => incoming.observe(card));
+    document.querySelectorAll(".guide-card").forEach(card => {
+      const box = card.getBoundingClientRect();
+      if (box.top >= innerHeight || box.bottom < 0 || box.left >= innerWidth) incoming.observe(card);
+    });
   }
 
   // Clip the ink to the control, never the focus outline. No layout changes on press.

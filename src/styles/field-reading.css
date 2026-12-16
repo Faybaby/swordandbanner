@@ -1,6 +1,7 @@
 /* Field guide and handbook. Keep the published headings as link destinations. */
 .field-guide {
   --offset: calc(var(--header-height, 4.5rem) + 1rem);
+  overflow-wrap:anywhere;
 }
 .field-byline {
   display:flex;
@@ -70,7 +71,7 @@ article .quick-answer .kicker {
 .field-guide summary span:not(:empty) {margin-left:1em;color:var(--text-muted);font-weight:400}
 .field-guide summary:focus-visible {outline-offset:-3px}
 .field-guide .prose :is(h2,h3) {scroll-margin-top:var(--offset)}
-@media(max-width:1023px) {
+@media(width < 64rem) {
   .field-guide {--offset:calc(var(--header-height,4.5rem) + 4rem)}
   .field-guide .toc a {min-height:44px}
   .field-guide .toc ol {padding:0 .8rem .8rem;margin-top:0}
@@ -147,7 +148,7 @@ article.prose h1, .prose h2 {
   color:var(--on-accent);
 }
 .prose .field-question + p {margin-top:0}
-.reading-mode .reading-pill, .reading-mode .reading-drawer-close {min-height:42px;min-width:42px}
+.reading-mode .reading-pill, .reading-mode .reading-drawer-close {min-height:44px;min-width:44px}
 .reading-topbar-inner > span {font-family:var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reading-topbar::after {
   content:"";

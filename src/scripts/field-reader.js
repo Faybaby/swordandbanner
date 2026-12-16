@@ -183,7 +183,8 @@ function contents() {
   const header = find(".site-header");
   function update() {
     scheduled = false;
-    const offset = (header?.offsetHeight || 0) + summary.offsetHeight + 32;
+    const margin = headings[0] && parseFloat(getComputedStyle(headings[0]).scrollMarginTop);
+    const offset = Math.max((header?.offsetHeight || 0) + summary.offsetHeight + 24, (margin || 0) + 4);
     const next = headings.findLastIndex(h => h && !h.hidden && h.getBoundingClientRect().top <= offset);
     const extent = prose.getBoundingClientRect().bottom + scrollY - innerHeight;
     const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, extent)));
