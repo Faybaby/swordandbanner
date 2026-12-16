@@ -29,15 +29,27 @@ try {
       getComputedStyle(icon).backgroundImage !== 'none' && icon.dataset.art));
     assert.deepEqual(icons,['silver','company','bread','wages']);
   };
-  await checkBar(map);
-  assert.equal(await map.locator('img').count(), 0);
+  const checkArmy = async root => {
+    const panel = root.locator('.army-panel');
+    const tabs = panel.locator('[data-art]');
+    assert.deepEqual(await tabs.evaluateAll(nodes => nodes.map(node => node.dataset.art)),
+      ['helm','coffer','pennant','charter','cup','tome']);
+    assert.equal(new Set(await tabs.evaluateAll(nodes =>
+      nodes.map(node => getComputedStyle(node).backgroundPositionX))).size, 6);
+    const stats = await panel.locator('.army-stats').innerText();
+    assert.equal(stats.replace(/\s/g,''), 'Troops31/87Wages56/dayLoadLight(48%)');
+  };
   const firstPlan = await storage();
   for (const screen of ['army','map']) {
     const zoom = page.locator(`[data-screen=${screen}] .pay-zoom`);
+    const checkPanel = screen === 'army' ? checkArmy : checkBar;
+    await checkPanel(zoom);
+    assert.equal(await zoom.locator('img').count(), 0);
     await zoom.click();
     const dialog = page.locator('.pay-image[open]');
     await dialog.waitFor();
-    if (screen === 'map') await checkBar(dialog);
+    await checkPanel(dialog);
+    assert.equal(await dialog.locator('img').count(), 1);
     await dialog.evaluate(async el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode())));
     assert(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
     if (screen === 'army') await dialog.locator('button').click();
@@ -130,7 +142,7 @@ try {
       return image.naturalWidth / image.naturalHeight;
     }));
   });
-  assert.deepEqual(images.sort((a,b) => a-b), [5, 19]);
+  assert.deepEqual(images.sort((a,b) => a-b), [5, 25]);
   const silver = page.locator('[data-current-silver]');
   for (const [amount, state] of [[66 * 14, 'warning'], [66 * 15, 'caution'], [66 * 30, 'safe']]) {
     await silver.fill(String(amount));

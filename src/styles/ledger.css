@@ -438,7 +438,7 @@
 }
 
 /* The compact summary shares the same high-contrast balance strip as the full result. */
-.lead-tally, .pay-snapshot, .map-resources {
+.lead-tally, .pay-snapshot, .pay-frame {
   --text-muted: #e3d5bc;
   --ink: #ffda87;
   --text-heading: #ffda87;
@@ -447,7 +447,7 @@
   color: var(--text-muted);
 }
 .lead-tally { padding: var(--pad) }
-.lead-tally, .map-resources { border-radius: var(--radius-md); border: 1px solid #936c38; outline: 1px solid #ddb46359; outline-offset: -5px }
+.lead-tally, .pay-frame { border-radius: var(--radius-md); border: 1px solid #936c38; outline: 1px solid #ddb46359; outline-offset: -5px }
 .lead-tally .kpi-value { font-size: clamp(2rem, 9cqi, 2.65rem) }
 .lead-tally .kpi + .kpi { border-left: 1px solid #715f40; padding-left: var(--pad) }
 .pay-snapshot:hover { background: #362c20 }
@@ -477,6 +477,7 @@
 .pay-ref p { margin: .45rem 0 .6rem }
 #ledger .pay-ref {
   margin-top:1rem;
+  scroll-margin-top:calc(var(--head) + 1rem);
   display:grid;
   gap:1rem;
   align-items:center;
@@ -488,46 +489,37 @@
 }
 .pay-ref [role=status] { color: var(--text-muted); font-size: .8rem }
 .pay-ref .chip-btn { background: var(--leaf); color: var(--ink); flex: 0 1 auto; padding-inline: .75rem }
-.pay-zoom { width:100%; cursor: zoom-in; color: var(--ink) }
+.pay-zoom { width:100%; cursor: zoom-in; color: var(--ink); container-type:inline-size }
 .pay-zoom .planner-panel-head { margin-bottom:.4rem }
-.pay-zoom:is(:hover,:focus-visible) :is(.pay-crop,.map-resources) { box-shadow:0 0 0 2px var(--ink) }
-.pay-crop {
-  display:block;
-  position:relative;
-  overflow:hidden;
-  border-radius:var(--radius-sm);
-  background:#221610;
-}
-.pay-crop img { position:absolute; height:auto; max-width:none }
-.pay-image .pay-crop img { max-height:none }
+.pay-zoom:is(:hover,:focus-visible) .pay-frame { box-shadow:0 0 0 2px var(--ink) }
 .pay-image { width:min(96vw,64rem); border:var(--rule-thin); border-radius:var(--radius-lg); container-type:inline-size }
-.pay-image .pay-crop { width:100%; margin:auto }
+.pay-image header { flex-wrap:nowrap; margin:0 0 .4rem .5rem; position:sticky; top:-.5rem; background:var(--bg-surface); z-index:1 }
+.pay-image button { min-width:44px; font-size:1.5rem; border-radius:var(--radius-md); line-height:1 }
+.pay-image button:hover { background:var(--hover-paper) }
 .pay-image figure { position:relative; margin:.5rem auto 0 }
 .pay-image figure span { position:absolute; outline:2px solid #ffca48; box-shadow:0 0 0 3px #21140c }
 
 /* Live text and whole-pixel sprites stay sharp in both the panel and the dialog. */
-.map-resources {
+.pay-frame {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:.9em .5em;
   line-height:1.25;
-  text-align:left;
   font-weight:600;
   white-space:nowrap;
 }
+.map-resources { grid-template-columns:repeat(4,1fr); padding:.9em .5em; text-align:left }
 .map-resources > span {
   display:flex;
   align-items:center;
   justify-content:center;
   gap:.55em;
 }
-.map-resources > span + span { border-left:1px solid #715f40 }
-.map-resources .pay-art { width:32px }
-.map-resources b { display:block; color:var(--ink); font-size:1.4em }
-.map-resources small { color:var(--text-muted); font-size:.75em }
-.pay-image .map-resources { font-size:clamp(1rem,2.2vw,1.4rem) }
+.map-resources > span + span, .army-stats > span + span { border-left:1px solid #715f40 }
+.pay-frame .pay-art { width:32px }
+.map-resources b, .army-stats b { display:block; color:var(--ink); font-size:1.4em }
+.pay-frame small { color:var(--text-muted); font-size:.75em }
+.pay-image .pay-frame { font-size:clamp(1rem,2.2cqi,1.4rem) }
 @container (min-width:36rem) {
-  .pay-image .map-resources .pay-art { width:48px }
+  .pay-image .pay-frame .pay-art { width:48px }
 }
 @container (width < 29rem) {
   .map-resources { grid-template-columns:1fr 1fr; row-gap:.8em }
@@ -538,7 +530,45 @@
   .map-resources > span:nth-child(even) { border:0 }
   .map-resources > span { justify-content:start; padding-left:.4em }
 }
+/* The Warband reference is one zoom target, including the illustrated tabs. */
+.army-panel { padding:.7em; text-align:center }
+.army-tabs, .army-sections, .army-stats { display:flex; justify-content:center }
+.army-tabs > span, .army-stats > span { flex:1 }
+.army-tabs > span { display:grid; place-items:center; gap:.2em; padding:.35em 0 }
+.army-tabs > :first-child, .army-stats > :nth-child(2) {
+  color:var(--ink);
+  background:#ffbf431a;
+}
+.army-tabs > :first-child { box-shadow:inset 0 0 0 1px #dba34d; border-radius:var(--radius-sm) }
+.army-sections { gap:1.4em; border-top:1px solid #715f40; padding-top:.7em }
+.army-sections b { color:var(--ink); border-bottom:2px solid; padding-bottom:.45em }
+.army-stats { background:#150e0ca6 }
+.army-stats > span { padding:.55em 0 }
+.army-stats b { margin-top:.12em; color:#fff5e3 }
+.army-stats > :nth-child(2) b { color:var(--ink) }
+.army-stats > :last-child b { font-size:1.15em; line-height:1.52 }
+@container (width < 31rem) {
+  .pay-zoom .army-tabs > :not(:first-child) > :last-child { display:none }
+  .pay-image .army-tabs { display:grid; grid-template-columns:repeat(3,1fr) }
+  .army-sections { gap:.85em }
+}
+@container (width < 22rem) {
+  .army-sections { justify-content:space-evenly; gap:0 }
+}
+@container (width < 20rem) {
+  .army-sections span { display:none }
+  .army-stats > :last-child small { display:block }
+}
+@container (width < 16rem) {
+  .pay-image header strong { display:none }
+  .pay-image header { justify-content:end }
+  .pay-image .army-tabs { grid-template-columns:1fr }
+  .army-tabs > span:not(:first-child) { display:none }
+  .army-tabs > :first-child { display:flex; justify-content:center; gap:.5em }
+  .army-stats { flex-direction:column }
+  .army-stats > span + span { border:0 }
+}
 @media (prefers-reduced-motion:no-preference) {
   .pay-image[open] { animation:payroll-enter .2s ease-out }
-  .pay-zoom :is(.pay-crop,.map-resources) { transition:box-shadow .18s }
+  .pay-zoom .pay-frame { transition:box-shadow .18s }
 }
