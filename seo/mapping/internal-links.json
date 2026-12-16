@@ -3147,14 +3147,14 @@
     "fragments": [
       "main",
       "tool",
-      "videos"
+      "start"
     ],
     "anchors": [
       "Skip to content",
       "Sword and Banner Guide",
       "Wage Planner",
       "Calculate troop pay",
-      "Watch gameplay"
+      "First steps ↓"
     ]
   },
   {
@@ -3242,6 +3242,27 @@
   },
   {
     "page": "/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 5,
+    "anchors": [
+      "food and cohesion",
+      "Keep your warband together",
+      "Read guide →",
+      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
+      "Cohesion Food Rations and Desertion"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 2,
+    "anchors": [
+      "siege costs",
+      "Siege Prep: Engines and Silver Costs"
+    ]
+  },
+  {
+    "page": "/",
     "target": "/guides/early-silver-jobs-ransoms/",
     "count": 3,
     "anchors": [
@@ -3262,31 +3283,10 @@
   },
   {
     "page": "/",
-    "target": "/guides/cohesion-food-desertion/",
-    "count": 5,
-    "anchors": [
-      "Keep your warband together",
-      "Read guide →",
-      "food and cohesion",
-      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
-      "Cohesion Food Rations and Desertion"
-    ]
-  },
-  {
-    "page": "/",
     "target": "/guides/wound-healing-field-surgeon/",
     "count": 1,
     "anchors": [
       "Read guide →"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/siege-prep-engines-costs/",
-    "count": 2,
-    "anchors": [
-      "siege costs",
-      "Siege Prep: Engines and Silver Costs"
     ]
   },
   {

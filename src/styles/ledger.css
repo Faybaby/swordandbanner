@@ -9,6 +9,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap:anywhere;
 }
+#tool { container:desk / inline-size }
 .tool-head-main, .ledger-filter { position: relative }
 #tool-heading { font-size:clamp(1.35rem,2.4vw,1.8rem); line-height:1.45 }
 .hint-inline summary, .advanced-box summary, .mode-tab, .chip-btn, .step-btn, .ledger-empty button {
@@ -108,7 +109,7 @@
 .chip-btn { border: var(--rule); padding-inline: .35rem }
 @media (hover: hover) {
   .tool-panel :is(.mode-tab, .chip-btn):hover,
-  .ledger-table tbody tr:hover, .pay-snapshot:hover { background: var(--hover-paper) }
+  .ledger-table tbody tr:hover { background: var(--hover-paper) }
   .pay-edit:hover { text-decoration: underline }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -256,9 +257,7 @@
   margin-bottom: 0;
   padding: .5rem var(--pad);
   cursor: pointer;
-  background: var(--bg-surface-alt);
   border-bottom: var(--rule);
-  color: var(--text-muted);
   font-size: .75rem;
   text-align: left;
   align-items: center;
@@ -347,22 +346,39 @@
 }
 .tool-notice strong { color: var(--text-main) }
 @media (min-width: 57.5em) {
+  /* Share the height below the header. Open details grow the screen naturally. */
+  #tool {
+    --offset:var(--head);
+    display:grid;
+    grid-template-rows:auto 1fr;
+    min-height:calc(100dvh - var(--head));
+    padding-block:clamp(10px,6vh - 32px,36px);
+  }
+}
+@container desk (min-width:54.5rem) {
   .hint-inline summary { position: absolute; right: 0; top: 0 }
-  .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch }
+  .tool-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    margin-top:clamp(.5rem,3vh - 13px,1.25rem);
+  }
   .tool-panel { grid-template-rows:auto 1fr }
+  .tier-row { min-height:clamp(46px,12vh - 39px,5rem) }
   .planner-results > .planner-panel-head { min-height: calc(var(--hit) + .3rem + 2px) }
   .tool-panel :is(input,summary,button,a) { scroll-margin-top: calc(var(--head) + 1rem) }
   .pay-snapshot, .pay-edit { display: none }
 }
-@media (width < 57.5em) {
+@container desk (width < 54.5rem) {
   .result-mode { display: none }
   .mode-tabs { flex: auto }
+}
+@container (width < 28rem) {
+  .chip-row:has(+.advanced-box:not([hidden])) span { display:none }
 }
 @container (max-width: 27rem) {
   .mode-tab { padding-inline:.3rem }
   .shared-fields .label-line { gap:.2rem; font-size:.8rem }
   .planner-panel-title { font-size:1rem }
-  .chip-row:has(+.advanced-box:not([hidden])) span { display:none }
   .tier-row { grid-template-columns: minmax(0,1fr) max(132px,8rem) minmax(0,.56fr); padding: .12rem .4rem; gap: .1rem }
   .tier-icon { width: 40px }
   .tier-name { gap: .45rem; font-size: .95rem }
@@ -454,16 +470,34 @@
 .lead-tally, .pay-snapshot, .pay-frame {
   --text-muted: #e3d5bc;
   --ink: #ffda87;
-  --text-heading: #ffda87;
+  --text-heading: var(--ink);
+  --divider:#715f40;
+  --stats:#150e0ca6;
+  --selected:#ffbf431a;
+  --outline:#dba34d;
+  --stat-text:#fff5e3;
   --status-warning: #ff9b91;
   background: linear-gradient(120deg, #432921, #251d1d 65%, #302221);
   color: var(--text-muted);
 }
+[data-theme=light] :is(.lead-tally, .pay-frame, .pay-snapshot) {
+  --ink:#633308;
+  --text-muted:#544025;
+  --status-warning:#94231b;
+  --divider:#bc9459;
+  --stats:#fff8e3;
+  --selected:#f6d18c;
+  --outline:#9c6017;
+  --stat-text:#3f2b18;
+  background:linear-gradient(120deg,#ffe6b0,#fff2d1 60%,#f4dfb1);
+  border-color:#b27a30;
+  outline-color:#b6793059;
+}
 .lead-tally { padding: var(--pad) }
 .lead-tally, .pay-frame { border-radius: var(--radius-md); border: 1px solid #936c38; outline: 1px solid #ddb46359; outline-offset: -5px }
 .lead-tally .kpi-value { font-size: clamp(2rem, 9cqi, 2.65rem) }
-.lead-tally .kpi + .kpi { border-left: 1px solid #715f40; padding-left: var(--pad) }
-.pay-snapshot:hover { background: #362c20 }
+.lead-tally .kpi + .kpi { border-left: 1px solid var(--divider); padding-left: var(--pad) }
+.pay-snapshot:hover { filter:brightness(1.04) }
 
 .tool-notice summary { cursor: pointer; min-height: var(--hit); line-height: var(--hit); color:var(--text-main); font-weight:600 }
 @media (max-width: 540px) {
@@ -524,7 +558,7 @@
   justify-content:center;
   gap:.55em;
 }
-.map-resources > span + span, .army-stats > span + span { border-left:1px solid #715f40 }
+.map-resources > span + span, .army-stats > span + span { border-left:1px solid var(--divider) }
 .pay-frame .pay-art { width:32px }
 .map-resources b, .army-stats b { display:block; color:var(--ink); font-size:1.4em }
 .pay-frame small { color:var(--text-muted); font-size:.75em }
@@ -532,7 +566,8 @@
 @container (min-width:36rem) {
   .pay-image .pay-frame .pay-art { width:48px }
 }
-@container (width < 29rem) {
+/* The inline HUD uses smaller type than the same four labels in the dialog. */
+@container (width < 29em) {
   .map-resources { grid-template-columns:1fr 1fr; row-gap:.8em }
   .map-resources > span:nth-child(odd) { border:0 }
 }
@@ -548,14 +583,14 @@
 .army-tabs > span { display:grid; place-items:center; gap:.2em; padding:.35em 0 }
 .army-tabs > :first-child, .army-stats > :nth-child(2) {
   color:var(--ink);
-  background:#ffbf431a;
+  background:var(--selected);
 }
-.army-tabs > :first-child { box-shadow:inset 0 0 0 1px #dba34d; border-radius:var(--radius-sm) }
-.army-sections { gap:1.4em; border-top:1px solid #715f40; padding-top:.7em }
+.army-tabs > :first-child { box-shadow:inset 0 0 0 1px var(--outline); border-radius:var(--radius-sm) }
+.army-sections { gap:1.4em; border-top:1px solid var(--divider); padding-top:.7em }
 .army-sections b { color:var(--ink); border-bottom:2px solid; padding-bottom:.45em }
-.army-stats { background:#150e0ca6 }
+.army-stats { background:var(--stats) }
 .army-stats > span { padding:.55em 0 }
-.army-stats b { margin-top:.12em; color:#fff5e3 }
+.army-stats b { margin-top:.12em; color:var(--stat-text) }
 .army-stats > :nth-child(2) b { color:var(--ink) }
 .army-stats > :last-child b { font-size:1.15em; line-height:1.52 }
 @container (width < 31rem) {

@@ -158,7 +158,6 @@ a:hover {
 
 .btn:hover {
   filter: brightness(1.05);
-  text-decoration: none;
 }
 
 .btn-secondary {
@@ -238,7 +237,8 @@ a:hover {
 
 .kicker,
 .quick-answer .kicker,
-.image-todo-kicker {
+.image-todo-kicker,
+.reading-rail .rail-kicker {
   margin-bottom: 0.35rem;
   color: var(--text-muted);
   font-size: 0.78rem;
@@ -248,7 +248,7 @@ a:hover {
 }
 
 .image-todo {
-  background: color-mix(in srgb, var(--bg-surface) 88%, var(--accent-primary));
+  background: var(--bg-surface);
 }
 
 .prose {
@@ -360,16 +360,15 @@ a:hover {
   text-decoration: none;
 }
 
-.search-panel a:hover,
-.search-panel a[aria-selected="true"] {
-  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+.search-panel a:is(:hover, [aria-selected="true"]) {
+  background: var(--bg-inset);
 }
 
 .hero-frame {
   padding-block: 2rem;
 }
 .hero-shell {
-  border: var(--border-width) solid color-mix(in srgb, var(--border-accent) 35%, transparent);
+  border: var(--border-width) solid var(--border-accent);
   overflow: hidden;
 }
 
@@ -403,33 +402,23 @@ html[data-theme] .prose-theme {
 }
 
 .reading-topbar {
+  padding: 0;
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+  background: var(--bg-canvas);
   backdrop-filter: blur(10px);
   border-bottom: var(--rule-base);
 }
 
 .reading-rail {
   border: var(--rule-base);
-  background: color-mix(in srgb, var(--bg-surface) 70%, #e5e7eb 30%);
+  background: var(--bg-surface);
   border-radius: var(--radius-lg);
   padding: 1rem 0.9rem;
 }
 
-html[data-theme="dark"] .reading-rail {
-  background: var(--bg-surface);
-}
-
-.reading-rail .rail-kicker {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+.reading-rail .rail-kicker { margin: 0; }
 
 .reading-rail ol {
   list-style: none;
@@ -445,9 +434,8 @@ html[data-theme="dark"] .reading-rail {
   text-decoration: none;
 }
 
-.reading-rail a:hover,
-.reading-rail a[aria-current="true"] {
-  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+.reading-rail a:is(:hover, [aria-current="true"]) {
+  background: var(--bg-inset);
   color: var(--text-main);
 }
 
@@ -522,10 +510,7 @@ select {
   margin: 0;
 }
 
-.tool-panel select:focus,
-.tool-panel select:focus-visible,
-.tool-panel input:focus,
-.tool-panel input:focus-visible {
+.tool-panel :is(input, select):focus {
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: none;
@@ -547,8 +532,8 @@ select {
   align-items: center;
   gap: 0.4rem;
   margin: 0;
-  border: var(--border-width) solid color-mix(in srgb, var(--accent-primary) 45%, var(--border-subtle));
-  background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-surface));
+  border: var(--border-width) solid var(--accent-primary);
+  background: var(--bg-inset);
   padding: 0.2rem 0.7rem;
   color: var(--accent-primary);
   font-size: 0.8rem;
@@ -666,9 +651,8 @@ select {
   border-radius: var(--radius-md);
 }
 
-.nav-menu a:hover,
-.nav-mobile-panel a:hover {
-  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+:is(.nav-menu, .nav-mobile-panel) a:hover {
+  background: var(--bg-inset);
   color: var(--accent-primary);
 }
 
@@ -701,7 +685,6 @@ select {
 
 a.cat-chip:hover {
   border-color: var(--cat-color);
-  text-decoration: none;
 }
 
 /* Guide cards */
@@ -873,7 +856,7 @@ html[data-theme="light"] {
   --cat-ink: #C9A87A;
 }
 
-html[data-theme="light"] [data-cat="economy"] {
+html[data-theme="light"] :is([data-cat="economy"], [data-cat="reference"]) {
   --cat-color: #9A6B26;
   --cat-accent: #9A6B26;
   --cat-ink: #6B4714;
@@ -888,16 +871,10 @@ html[data-theme="light"] [data-cat="siege"] {
   --cat-accent: #8C2318;
   --cat-ink: #8C2318;
 }
-html[data-theme="light"] [data-cat="reference"] {
-  --cat-color: #9A6B26;
-  --cat-accent: #9A6B26;
-  --cat-ink: #6B4714;
-}
-html[data-theme="light"] .guide-card:hover,
-html[data-theme="light"] .guide-card:focus-within {
+html[data-theme="light"] .guide-card:is(:hover, :focus-within) {
   box-shadow:
     0 10px 28px rgba(48, 34, 18, 0.16),
-    0 0 0 1px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+    0 0 0 1px var(--accent-primary);
 }
 html[data-theme="light"] .tool-panel select,
 html[data-theme="light"] select {
@@ -905,9 +882,9 @@ html[data-theme="light"] select {
 }
 
 .cat-chip {
-  border-color: color-mix(in srgb, var(--cat-accent, var(--cat-color)) 70%, transparent);
-  background: color-mix(in srgb, var(--cat-accent, var(--cat-color)) 14%, var(--bg-surface));
-  color: var(--cat-ink, var(--cat-color));
+  border-color: var(--cat-accent);
+  background: var(--bg-inset);
+  color: var(--cat-ink);
 }
 
 .cat-icon {
@@ -924,39 +901,37 @@ html[data-theme="light"] select {
 }
 
 .cat-dot {
-  background: var(--cat-accent, var(--cat-color));
+  background: var(--cat-accent);
 }
 
 /* Guide cards: category top border + hover lift */
 .guide-card {
   position: relative;
-  border-top: 2px solid var(--cat-accent, var(--accent-primary));
+  border-top: 2px solid var(--cat-accent);
   transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.guide-card:hover,
-.guide-card:focus-within {
-  border-color: color-mix(in srgb, var(--accent-primary) 70%, var(--border-subtle));
-  border-top-color: var(--cat-accent, var(--accent-primary));
+.guide-card:is(:hover, :focus-within) {
+  border-color: var(--accent-primary);
+  border-top-color: var(--cat-accent);
   transform: translateY(-4px);
   box-shadow:
     0 10px 28px rgb(0 0 0 / 0.35),
-    0 0 0 1px color-mix(in srgb, var(--accent-primary) 35%, transparent),
-    0 0 18px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+    0 0 0 1px var(--accent-primary),
+    0 0 18px var(--accent-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .guide-card {
     transition: none;
   }
-  .guide-card:hover,
-  .guide-card:focus-within {
+  .guide-card:is(:hover, :focus-within) {
     transform: none;
   }
 }
 
 .btn-secondary:hover {
-  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--banner-crimson));
+  border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
 
@@ -999,7 +974,7 @@ html[data-theme="light"] select {
 
 /* Tarnished-gold secondary button border override: crimson banner edge */
 .btn-secondary {
-  border-color: color-mix(in srgb, #B91C1C 75%, var(--border-subtle));
+  border-color: #B91C1C;
   background: color-mix(in srgb, #991B1B 8%, transparent);
 }
 
@@ -1034,9 +1009,6 @@ html[data-theme="light"] select {
   color: var(--accent-primary);
 }
 /* Top bar */
-.reading-topbar {
-  padding: 0;
-}
 .reading-topbar-inner {
   display: flex;
   align-items: center;
@@ -1073,7 +1045,6 @@ html[data-theme="light"] select {
 }
 .reading-pill:hover {
   border-color: var(--border-accent);
-  text-decoration: none;
 }
 .reading-contents-toggle {
   display: none;
@@ -1199,7 +1170,7 @@ html.reading-js .reading-article.is-active {
   padding-top: 0.08rem;
 }
 .reading-mode .reading-rail a[aria-current="true"] {
-  border-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  border-color: var(--accent-primary);
   color: var(--text-heading);
 }
 .reading-mode .reading-rail a[aria-current="true"] .num {
@@ -1227,13 +1198,12 @@ html.reading-js .reading-article.is-active {
   padding: 0.85rem 1rem;
   border: var(--rule-base);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  background: var(--bg-surface);
   color: var(--text-main);
   text-decoration: none;
 }
 .reading-pager-link:hover {
   border-color: var(--border-accent);
-  text-decoration: none;
 }
 .reading-pager-next {
   text-align: right;
@@ -1337,6 +1307,57 @@ html.reading-js .reading-article.is-active {
 @media (prefers-reduced-motion: reduce) {
   .reading-mode .reading-rail {
     transition: none;
+  }
+}
+
+/* Keep the solid colors above as fallbacks. One feature query avoids a separate fallback block for each mix. */
+@supports (color: color-mix(in lab, red, red)) {
+  .image-todo {
+    background: color-mix(in srgb, var(--bg-surface) 88%, var(--accent-primary));
+  }
+  .search-panel a:is(:hover, [aria-selected="true"]),
+  .reading-rail a:is(:hover, [aria-current="true"]) {
+    background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  }
+  .hero-shell {
+    border: var(--border-width) solid color-mix(in srgb, var(--border-accent) 35%, transparent);
+  }
+  .reading-topbar {
+    background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+  }
+  .version-bar {
+    border: var(--border-width) solid color-mix(in srgb, var(--accent-primary) 45%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-surface));
+  }
+  :is(.nav-menu, .nav-mobile-panel) a:hover {
+    background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  }
+  html[data-theme="light"] .guide-card:is(:hover, :focus-within) {
+    box-shadow: 0 10px 28px rgba(48, 34, 18, 0.16),
+    0 0 0 1px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+  }
+  .cat-chip {
+    border-color: color-mix(in srgb, var(--cat-accent) 70%, transparent);
+    background: color-mix(in srgb, var(--cat-accent) 14%, var(--bg-surface));
+  }
+  .guide-card:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--accent-primary) 70%, var(--border-subtle));
+    border-top-color: var(--cat-accent);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.35),
+    0 0 0 1px color-mix(in srgb, var(--accent-primary) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  }
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--banner-crimson));
+  }
+  .btn-secondary {
+    border-color: color-mix(in srgb, #B91C1C 75%, var(--border-subtle));
+  }
+  .reading-mode .reading-rail a[aria-current="true"] {
+    border-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  }
+  .reading-pager-link {
+    background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
   }
 }
 
@@ -1477,23 +1498,11 @@ html[data-theme="light"] .reading-pager-link {
 }
 
 /* Content links: color and weight mark them; no underline, including hover. */
-.prose :where(a),
-.prose :where(a):hover,
-.prose :where(a):focus,
-.inline-link,
-.inline-link:hover,
-.inline-link:focus {
+.prose :where(a), .inline-link {
   text-decoration: none;
 }
 
-.text-link-arrow:hover,
-.reading-entry-guides:hover {
-  text-decoration: none;
-}
-
-.prose :where(a),
-.prose :where(code),
-.prose :where(p, li, td, th, dd),
+.prose :where(a, code, p, li, td, th, dd),
 .inline-link {
   overflow-wrap: break-word;
   word-break: normal;
@@ -1526,7 +1535,6 @@ html[data-theme="light"] .reading-pager-link {
   inset: auto 0 0;
   height: 2px;
   border-radius: var(--radius-md);
-  background: var(--accent-primary);
   transform: scaleX(0);
 }
 .site-nav .nav-link:is(:hover, :focus-visible, [aria-current])::before { transform: scaleX(1); }

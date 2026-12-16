@@ -6,7 +6,7 @@ import PayReference from "./PayReference.astro";
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
 import { sitePath } from "../lib/config";
-import { ledgerUrl, payArtStyle } from "../lib/pay-urls";
+import { payArtStyle } from "../lib/pay-urls";
 
 const presets = mixedData.presets;
 const formulas = mixedData.formulas;
@@ -247,14 +247,6 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
       </div>
     </div>
   </div>
-</section>
-
-<section id="ledger" style={payArtStyle} class="mt-6" aria-labelledby="ledger-heading">
-  <div class="ledger-head">
-    <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop wages &amp; costs</h2>
-    <a class="text-link-arrow" href={ledgerUrl}>View all {mixedData.ledger.length} rates &amp; costs →</a>
-  </div>
-  <PayReference screen="army" />
 </section>
 
 <script src="../scripts/payroll.js"></script>

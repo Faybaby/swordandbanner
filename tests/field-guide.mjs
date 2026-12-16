@@ -37,6 +37,8 @@ try {
         }
       }
     }
+    await one('.campaign a[href="#start"]').click();
+    assert((await one('#start').boundingBox()).y >= (await one('.site-header').boundingBox()).height - 1);
     await questions.first().click();
     assert(await one('#faq p').isVisible());
     await questions.nth(1).click();
@@ -44,7 +46,13 @@ try {
     assert.equal(await page.locator('#faq details[open]').count(),1);
     await questions.nth(1).click();
     await page.evaluate(()=>scrollTo(0,0));
-    assert(await one('.campaign a[href="#videos"]').isVisible());
+    assert(await one('.campaign a[href="#start"]').isVisible());
+    const sections=await page.locator('#videos,#tool,#start,#ledger').evaluateAll(nodes=>nodes.map(n=>n.id));
+    assert.deepEqual(sections,['videos','tool','start','ledger']);
+    if (height>=720 && width>=390) {
+      const gallery=await one('#videos .guide-grid').boundingBox();
+      assert(gallery.y+gallery.height <= height+1,'Gameplay cards should be visible at first load');
+    }
     const videos=page.locator('#videos a[href*="/watch?"]');
     const links=await videos.evaluateAll(cards=>cards.map(card=>card.href));
     assert.equal(new Set(links).size,3);

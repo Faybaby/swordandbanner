@@ -3,9 +3,55 @@ import { fieldRules, mapExample } from "../lib/payroll";
 
 const defaultMode = "tier_estimate";
 
+// Only settle an approach to the planner. Never consume a scroll or pull
+// someone back into a panel they just left, even on a small trackpad gesture.
+function alignPlanner(section) {
+  const desktop = matchMedia("(min-width: 57.5em) and (prefers-reduced-motion: no-preference)");
+  // Asynchronous scrolling can move the viewport before a passive wheel event.
+  let previousY = window.scrollY;
+  let origin = null;
+  let timer;
+  function start() {
+    if (desktop.matches) origin ??= previousY;
+  }
+  function cancel() {
+    clearTimeout(timer);
+    origin = null;
+  }
+  function settle() {
+    const from = origin;
+    cancel();
+    if (from == null || !desktop.matches || document.querySelector("dialog[open], #tool details[open]")) return;
+    const {top, height} = section.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(section).scrollMarginTop);
+    const gap = top - inset;
+    const distance = Math.abs(gap);
+    if (height + inset > innerHeight + 1 || distance < 2 || distance > Math.min(180, innerHeight * .23)) return;
+    if (distance < Math.abs(scrollY + gap - from)) {
+      section.scrollIntoView({behavior: "smooth", block: "start"});
+    }
+  }
+  window.addEventListener("wheel", event => {
+    if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) start();
+  }, {passive:true});
+  window.addEventListener("touchstart", start, {passive:true});
+  window.addEventListener("keydown", event => {
+    cancel();
+    if (["PageUp", "PageDown", " "].includes(event.key) && event.target === document.body) start();
+  });
+  for (const type of ["pointerdown", "click", "resize", "focusin", "hashchange"]) window.addEventListener(type, cancel);
+  window.addEventListener("scroll", () => {
+    previousY = window.scrollY;
+    if (origin == null) return;
+    clearTimeout(timer);
+    timer = setTimeout(settle, 140);
+  }, {passive:true});
+}
+
 function initPayroll() {
   const root = document.querySelector("[data-payroll-calculator]");
   if (!root) return;
+  alignPlanner(root.closest("#tool"));
   const key = "sword-banner-payroll-calc-v2";
   const q = (sel) => root.querySelector(sel);
   let activeMode = defaultMode;
