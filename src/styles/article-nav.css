@@ -31,7 +31,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .field-guide .toc a {
-    transition: color .15s, border-color .15s, background-color .15s;
+    transition: translate .2s, color .15s, border-color .15s, background-color .15s;
   }
   .field-guide details[open] ol,
   .field-image[open] {

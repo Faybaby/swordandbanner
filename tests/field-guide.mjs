@@ -51,6 +51,18 @@ try {
     await question.click();
     assert.equal(await question.getAttribute('aria-expanded'),'false');
     await question.click();
+    const faqSearch=one('.field-filter input');
+    await faqSearch.fill('daily wages');
+    await faqSearch.press('Enter');
+    const active=one('.field-question:visible button');
+    assert(await active.evaluate(el=>el===document.activeElement));
+    await active.press('Escape');
+    assert.equal(await active.getAttribute('aria-expanded'),'false');
+    await faqSearch.press('Escape');
+    assert.equal(await faqSearch.inputValue(),'');
+    await faqSearch.press('ArrowDown');
+    await page.keyboard.press('End');
+    assert(await page.locator('.field-question:visible button').last().evaluate(el=>el===document.activeElement));
     const zoom=one('.field-zoom');
     await zoom.click();
     await one('dialog[open]').waitFor();

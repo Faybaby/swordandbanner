@@ -27,7 +27,6 @@
   color:var(--banner-crimson-text);
 }
 .beginner-route-list a::after { content:""; position:absolute; inset:0 }
-.beginner-route-list a:hover { text-decoration:underline }
 .catalog .beginner-route-label { display:block; min-width:0 }
 @media(min-width:56rem) {
   .catalog-intro { grid-template-columns:1.45fr 1fr; gap:3rem }

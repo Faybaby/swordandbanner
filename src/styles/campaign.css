@@ -162,7 +162,7 @@ html[data-theme="light"] body { background-color:#eee6d5 }
 .home-catalog h2 {font-size:clamp(1.5rem,3.5vw,2.15rem)}
 .site-footer { background:color-mix(in srgb,var(--bg-surface) 65%,transparent); margin-top:2rem }
 .site-footer .footer-col a { color:var(--text-main) }
-.site-footer a:hover { text-decoration:underline }
+
 .site-footer .footer-col ul { gap:.15rem }
 @media(max-width:767px) {
   .footer-grid { grid-template-columns:1fr 1fr; gap:1.5rem 1rem }
@@ -204,4 +204,41 @@ button,summary,.btn { touch-action:manipulation }
   .campaign-actions .btn:hover:not(:active) { transform: translateY(-2px); }
   .site-brand .brand-mark { transform-origin: top; transition: rotate .25s ease-out; }
   .site-brand:hover .brand-mark { rotate: -7deg; }
+}
+
+/* Raised parchment for expandable questions and linked reading routes. */
+:is(.field-question button, .beginner-route-list li, .reading-pager-link):is(:hover, :focus-visible, :has(:focus-visible), :active) {
+  color: var(--accent-primary);
+  background: var(--hover-paper);
+  box-shadow: -3px 0 var(--accent-primary), 0 6px 15px #24140026;
+}
+:is(.prose a, .inline-link, .footer-col a, .crumbs a) {
+  background: linear-gradient(currentColor 0 0) left bottom / 0 2px no-repeat;
+  transition: background-size .22s;
+}
+:is(.prose a, .inline-link, .footer-col a, .crumbs a):is(:hover, :focus-visible, :active) {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.field-question button, .beginner-route-list li, .reading-pager-link, .nav-menu a, .nav-mobile-panel a, .search-panel a, .reading-rail a, .text-link-arrow, .reading-pill, a.cat-chip), .field-zoom::after {
+    transition: translate .2s, background-color .2s, color .2s, box-shadow .2s, scale .14s;
+  }
+  :is(.field-question button, .beginner-route-list li, .reading-pager-link, .reading-pill, a.cat-chip, .text-link-arrow):active {
+    scale: .975;
+  }
+  .guide-card:active { transform: scale(.985); }
+  .guide-card-title a { transition: color .2s; }
+  .guide-card:is(:hover, :focus-within) .guide-card-title a { color: var(--cat-ink); }
+  .beginner-route-list li::before { transition: translate .2s; }
+  .beginner-route-list li:is(:hover, :focus-within)::before { translate: .4rem; }
+  @media (hover: hover) {
+    :is(.field-question button, .beginner-route-list li, .reading-pager-link):is(:hover, :focus-visible, :has(:focus-visible)):not(:active) {
+      translate: 4px -2px;
+    }
+    :is(.nav-menu a, .nav-mobile-panel a, .search-panel a, .reading-rail a, .field-guide .toc a, .text-link-arrow):is(:hover, :focus-visible, [aria-selected=true]):not(:active) {
+      translate: 4px;
+    }
+    :is(.reading-pill, a.cat-chip):is(:hover, :focus-visible):not(:active) { translate: 0 -3px; }
+    .field-zoom:is(:hover, :focus-visible)::after { translate: -4px -4px; }
+  }
 }

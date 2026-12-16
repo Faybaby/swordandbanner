@@ -23,19 +23,49 @@ function enhanceAnswers(prose) {
     h.classList.add("field-question");
     answer.id ||= h.id + "-answer";
     button.setAttribute("aria-controls", answer.id);
-    const show = open => {
-      answer.hidden = !open;
+    let motion;
+    const show = (open, animate = false) => {
       button.setAttribute("aria-expanded", String(open));
+      answer.inert = !open;
+      // Filtering and jumps to headings always resolve immediately.
+      if (!animate || !answer.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        motion?.cancel();
+        motion = null;
+        answer.hidden = !open;
+        return;
+      }
+      if (motion) {
+        motion.reverse();
+        return;
+      }
+      answer.hidden = false;
+      const { height, marginBottom } = getComputedStyle(answer);
+      motion = answer.animate([
+        { height: "0px", marginBottom: "0px", opacity: 0, overflow: "clip" },
+        { height, marginBottom, opacity: 1, overflow: "clip" },
+      ], {
+        duration: 230,
+        fill: "both",
+        easing: "cubic-bezier(.25,.7,.25,1)",
+        direction: open ? "normal" : "reverse",
+      });
+      motion.onfinish = event => {
+        if (motion !== event.target) return;
+        answer.hidden = answer.inert;
+        motion.cancel();
+        motion = null;
+      };
     };
     show(true);
-    button.onclick = () => show(answer.hidden);
-    rows.push({h, answer, show, text: (h.textContent + " " + answer.textContent).toLowerCase()});
+    button.onclick = () => show(button.getAttribute("aria-expanded") !== "true", true);
+    rows.push({h, button, answer, show, text: (h.textContent + " " + answer.textContent).toLowerCase()});
   }
   if (!rows.length) return;
   const bar = document.createElement("div");
   bar.className = "field-filter";
   const field = document.createElement("input");
   field.type = "search";
+  field.enterKeyHint = "go";
   field.placeholder = "Search this FAQ";
   field.setAttribute("aria-label", "Search this guide’s questions and answers");
   const count = document.createElement("output");
@@ -53,6 +83,40 @@ function enhanceAnswers(prose) {
     count.textContent = found ? found + " / " + rows.length : "No matches";
   }
   field.oninput = filter;
+  field.onkeydown = event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape" && field.value) {
+      event.preventDefault();
+      field.value = "";
+      filter();
+    } else if (event.key === "Enter" || event.key === "ArrowDown") {
+      event.preventDefault();
+      const first = rows.find(row => !row.h.hidden);
+      if (!first) return;
+      first.show(true);
+      first.button.focus({preventScroll: true});
+      first.h.scrollIntoView({block: "start"});
+    }
+  };
+  for (const row of rows) {
+    row.button.onkeydown = event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === "Escape" && row.button.getAttribute("aria-expanded") === "true") {
+        event.preventDefault();
+        row.show(false, true);
+        return;
+      }
+      if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const matches = rows.filter(item => !item.h.hidden);
+      const position = matches.indexOf(row);
+      const target = {
+        ArrowUp: Math.max(0, position - 1), ArrowDown: Math.min(matches.length - 1, position + 1),
+        Home: 0, End: matches.length - 1,
+      }[event.key];
+      matches[target].button.focus();
+    };
+  }
   filter();
   function reveal(target) {
     const row = rows.find(({h, answer}) => target === h || target === answer);
