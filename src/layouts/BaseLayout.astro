@@ -32,7 +32,7 @@ const {
   description,
   path,
   ogType = "website",
-  image = "/images/hero.png",
+  image = "/images/hero-keyart.jpg",
   jsonLd,
   robots = "index, follow, max-image-preview:large",
   preloadImage = false,
@@ -50,7 +50,7 @@ const ga4 = siteConfig.ga4Id.trim();
 const gsc = siteConfig.gscVerification.trim();
 const tokenCss = themeCss();
 const publicImage = image.startsWith("http") ? image : `${import.meta.env.BASE_URL}${image.replace(/^\//, "")}`;
-const faviconHref = `${import.meta.env.BASE_URL}favicon.svg`;
+
 const showRss = !siteConfig.isTool;
 const defaultTheme = siteConfig.themeMode === "light" ? "light" : "dark";
 const isReading = chrome === "reading";
@@ -88,7 +88,9 @@ const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    <link rel="icon" href={sitePath("/favicon.ico")} sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" sizes="any" />
+    <link rel="icon" href={sitePath("/favicon-96x96.png")} type="image/png" sizes="96x96" />
     <meta name="theme-color" content={defaultTheme === "light" ? "#E7DEC8" : siteConfig.themeTokens.canvas} />
     {gsc && <meta name="google-site-verification" content={gsc} />}
     <meta property="og:site_name" content={siteConfig.siteName} />

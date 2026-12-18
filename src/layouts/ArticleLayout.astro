@@ -51,7 +51,7 @@ const steps = extractSteps(markdown).map((step) => ({
 }));
 const faqs = extractFaqs(markdown);
 const related = relatedGuides(guide, guides);
-const image = guide.data.featured_image || "/images/hero.png";
+const image = guide.data.featured_image || "/images/hero-keyart.jpg";
 const featuredAlreadyInBody = Boolean(
   guide.data.featured_image && markdown.includes(guide.data.featured_image),
 );

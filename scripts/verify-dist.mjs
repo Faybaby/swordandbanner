@@ -100,6 +100,26 @@ const required = toolMode
 
 for (const rel of required) read(rel);
 
+for (const [rel, size] of [["favicon-96x96.png", 96], ["site-logo-192.png", 192]]) {
+  const file = path.join(dist, rel);
+  const bytes = fs.existsSync(file) ? fs.readFileSync(file) : Buffer.alloc(0);
+  if (bytes.length < 24 || bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
+      bytes.readUInt32BE(16) !== size || bytes.readUInt32BE(20) !== size) fail(`invalid ${size}×${size} PNG: ${rel}`);
+}
+const icoPath = path.join(dist, "favicon.ico");
+const ico = fs.existsSync(icoPath) ? fs.readFileSync(icoPath) : Buffer.alloc(0);
+if (ico.length < 54 || ico.readUInt16LE(2) !== 1 || ico.readUInt16LE(4) !== 3 ||
+    ![16,32,48].every((size, i) => ico[6 + 16 * i] === size && ico[7 + 16 * i] === size)) {
+  fail("favicon.ico must include square 16/32/48px ICO frames");
+}
+const homeSearchHead = read("index.html").split("</head>")[0];
+if (!homeSearchHead.includes("favicon-96x96.png") || !homeSearchHead.includes("max-image-preview:large")) {
+  fail("homepage must advertise the PNG favicon and large image preview");
+}
+if (mixedMode && !homeSearchHead.includes("/images/hero-keyart.jpg")) {
+  fail("mixed homepage must use the correctly typed JPEG share image");
+}
+
 const indexJson = read("search-index.json");
 if (indexJson) {
   const records = JSON.parse(indexJson);
