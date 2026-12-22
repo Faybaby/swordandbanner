@@ -21,19 +21,30 @@
 .field-links,.wiki-grid,.related-wiki > div:last-child { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem }
 .field-links { margin-block:2rem 3rem }
 .field-links a {
-  display:grid; grid-template-columns:34% 1fr auto; align-items:center; gap:.85rem;
-  min-height:7rem; padding-right:.9rem; overflow:hidden;
-  background:var(--bg-surface); color:var(--text-heading);
-  border-radius:var(--radius-lg); border:var(--rule-thin); box-shadow:0 3px 8px #301e111a;
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  min-height:7rem; padding:1rem 1.15rem;
+  background:#151516; color:#fff3d8;
+  border-radius:var(--radius-lg); border:1px solid #826336; box-shadow:0 3px 8px #301e111a;
 }
-.field-links img {
-  width:100%; height:100%; min-width:0; object-fit:cover;
-  border-right:1px solid var(--border-subtle);
+.field-links img,.field-links a::before {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
 }
-.field-links svg { color:var(--accent-primary) }
-.field-links span { padding-block:1rem }
-.field-links strong { display:block; font:700 clamp(1.05rem,1.5vw,1.3rem)/1.25 var(--font-display) }
-.field-links small { display:block; margin-top:.35rem; max-width:18ch; font-size:.86rem; line-height:1.45; color:var(--text-muted); text-wrap:balance }
+.field-links img { z-index:-2; object-fit:cover }
+/* Shade the copy in both themes while keeping the right side of the scene visible. */
+.field-links a::before {
+  content:""; z-index:-1;
+  background:
+    linear-gradient(95deg, #101116ed, #101116ab 46%, #10111614),
+    linear-gradient(0deg, #10111678, transparent 90%);
+}
+.field-links svg {
+  flex:none; width:2rem; height:2rem; padding:.38rem;
+  color:#ffcf79; background:#101116c9; border:1px solid #ffcf7961; border-radius:50%;
+}
+.field-links span { min-width:0; text-shadow:0 1px 3px #080603,0 1px 5px #08060399 }
+.field-links strong { display:block; font:700 clamp(1.15rem,1.5vw,1.3rem)/1.25 var(--font-display) }
+.field-links small { display:block; margin-top:.35rem; font-size:.875rem; line-height:1.45; color:#f9f3e9; text-wrap:balance }
 .field-notes { margin-block:3rem }
 .more-guides summary { cursor:pointer; padding:.9rem 1rem; color:var(--accent-primary); border:var(--rule-thin); border-radius:var(--radius-md); font-weight:600 }
 .more-guides summary:hover { background:var(--hover-paper) }
@@ -99,9 +110,10 @@
 .directory [hidden] { display:none }
 @media (hover:hover) {
   .wiki-entry:hover,.related-wiki a:hover,.directory button:not(:disabled):hover { border-color:var(--accent-primary) }
-  .field-links a:hover { border-color:var(--border-accent); box-shadow:0 4px 12px #281b1136 }
-  .field-links a:hover img { filter:brightness(1.1) }
+  .field-links a:hover { border-color:#efbc65; box-shadow:0 4px 12px #281b1136 }
+  .field-links a:hover img { filter:brightness(1.08) }
 }
+.field-links a:is(:hover,:focus-visible,:active) svg { border-color:currentColor; background:#101116ed }
 @media (prefers-reduced-motion:no-preference) {
   .field-links img,.field-links a,.wiki-entry,.related-wiki a { transition:transform .24s ease,filter .22s,border-color .18s,box-shadow .18s }
   .field-links a:active { transform:translateY(1px) }
@@ -110,10 +122,9 @@
   .wiki-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (761px <= width <= 990px) {
-  .field-links a { grid-template-columns:1fr auto; grid-template-rows:7.5rem 1fr; gap:0 .5rem; padding:0 }
-  .field-links img { grid-column:1/-1; height:7.5rem; border:none }
-  .field-links span { padding-left:1rem; align-self:start }
-  .field-links svg { margin-right:1rem }
+  .field-links a { gap:.5rem; padding:1rem .8rem }
+  .field-links strong { font-size:1rem }
+  .field-links small { max-width:18ch }
 }
 @media (max-width:760px) {
   .answer-search { margin-top:2.15rem; margin-bottom:1rem }
@@ -122,7 +133,7 @@
   .answer-search .book-link { font-size:.82rem }
   .wiki-grid,.field-links,.relationships ul,.related-wiki > div:last-child { grid-template-columns:minmax(0,1fr) }
   .field-links { margin-bottom:2.5rem }
-  .field-links a { min-height:6.5rem; grid-template-columns:min(34%,10rem) 1fr auto }
+  .field-links a { min-height:6.5rem }
   .related-wiki > div:last-child a { display:flex; align-items:center }
   .related-wiki img { width:35%; height:4.4rem }
   .directory button { padding-inline:.7rem; font-size:.875rem }
@@ -134,8 +145,8 @@
 @media(max-width:374px) {
   .book-link svg,.book-ribbon { display:none }
   .book-head h2 { font-size:1.1rem }
-  .field-links a { gap:.65rem; padding-right:.65rem }
-  .field-links strong { font-size:.94rem }
+  .field-links a { gap:.65rem; padding-inline:.9rem }
+  .field-links strong { font-size:1.05rem }
 }
 
 /* Shared access points */

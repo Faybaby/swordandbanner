@@ -60,10 +60,16 @@ try {
         const search = box("#search-page");
         const clear = box("#answers .finder-form").bottom <= innerHeight && [.1,.5,.9].every(f=>document.elementFromPoint(search.x+search.width*f,search.y+search.height/2)===get("#search-page"));
         const links = [...document.querySelectorAll(".field-links a")];
-        const photos = links.every(link=>{
+        const photos = links.length===3 && links.every(link=>{
           const image = link.querySelector("img").getBoundingClientRect();
           const text = link.querySelector("span").getBoundingClientRect();
-          return image.width >= 85 && image.height >= 82 && (image.right <= text.left || image.bottom <= text.top);
+          const arrow = link.querySelector("svg").getBoundingClientRect();
+          const shade = getComputedStyle(link,"::before");
+          return Math.abs(image.width-link.clientWidth)<1 && Math.abs(image.height-link.clientHeight)<1 &&
+            shade.backgroundImage.includes("linear-gradient") && Math.abs(parseFloat(shade.width)-image.width)<1 &&
+            Math.abs(parseFloat(shade.height)-image.height)<1 && text.left>=image.left && text.right<arrow.left &&
+            arrow.right<=image.right && text.top>=image.top && text.bottom<=image.bottom &&
+            link.scrollWidth<=link.clientWidth;
         });
         const chips = [...document.querySelectorAll("#answers [data-query]")];
         const rows = chips.every(chip=>{
