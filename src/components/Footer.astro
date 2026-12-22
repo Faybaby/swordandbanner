@@ -1,14 +1,18 @@
 ---
+import { ledgerUrl } from "../lib/pay-urls";
 import { siteConfig, sitePath } from "../lib/config";
 
 const year = new Date().getUTCFullYear();
 const guideLinks = [
   { href: "/#wage-planner", label: "Wage Planner" },
+  { href: ledgerUrl, label: "Troop Ledger" },
   { href: "/wiki/", label: "Sword and Banner Wiki" },
+  { href: "/guides/", label: "All Guides" },
   { href: "/guides/recruitment-settlement-specialty/", label: "Recruitment" },
   { href: "/guides/garrison-limits/", label: "Garrison Limits" },
   { href: "/guides/human-troop-upgrade-routes/", label: "Upgrade Routes" },
   { href: "/guides/demo-vs-full-game/", label: "Demo vs Full Game" },
+  { href: "/read/", label: "Reading mode" },
 ];
 const siteLinks = siteConfig.emitLegalPages
   ? [
@@ -48,7 +52,7 @@ const friends = siteConfig.friendLinks ?? [];
           <ul>
             {guideLinks.map((link) => (
               <li>
-                <a href={sitePath(link.href)}>{link.label}</a>
+                <a href={sitePath(link.href)} data-reading-entry={link.href === "/read/" || undefined}>{link.label}</a>
               </li>
             ))}
           </ul>

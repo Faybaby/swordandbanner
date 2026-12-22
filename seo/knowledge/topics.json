@@ -14,5 +14,5 @@
   {"id":"controls-hotkeys","name":"battle controls","clusterId":"Reference","page":"/guides/controls-hotkeys/","entityIds":["game","demo","formations","hotkeys"]},
   {"id":"demo-crash-fixes","name":"demo troubleshooting","clusterId":"Reference","page":"/guides/demo-crash-fixes/","entityIds":["game","demo","crash","logs"]},
   {"id":"tool","name":"wage calculator","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","wages"]},
-  {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","silver"]}
+  {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/guides/troop-pay-payroll-reserve/","entityIds":["game","demo","human-tier","silver"]}
 ]

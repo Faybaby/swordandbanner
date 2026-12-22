@@ -2,5 +2,5 @@
   {"id":"hud_daily_pay","name":"Use HUD Pay/d","inputs":["current_silver","daily_pay","reserve_days","planned_one_time_costs","troop_count","food_units"],"page":"/","selector":"#tool","sourceId":"planner"},
   {"id":"tier_estimate","name":"Estimate from Human tier counts","inputs":["tier1_count","tier2_count","tier3_count","tier4_count","tier5_count","pay_level","wage_buff_percent","current_silver","reserve_days","planned_one_time_costs","food_units"],"page":"/","selector":"#tool","sourceId":"planner"},
   {"id":"reserve","name":"Payroll reserve and spendable silver","page":"/","selector":"#tool","sourceId":"planner"},
-  {"id":"ledger","name":"Filter Demo costs","page":"/","selector":"#ledger","sourceId":"planner"}
+  {"id":"ledger","name":"Filter Demo costs","page":"/guides/troop-pay-payroll-reserve/","selector":"#ledger","sourceId":"ledger"}
 ]

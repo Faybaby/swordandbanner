@@ -47,7 +47,7 @@ export function writeBuildAudit(root, options = {}) {
   for (const schema of schemas) if (!schema.ok) errors.push(schema.detail);
   for (const page of pageSchemas) if (!page.ok) errors.push(page.detail);
   for (const title of titles) if (!title.ok) errors.push(`${title.file} title failed CTR check: ${title.reason} (${title.text})`);
-  if (ledgerRows > 10) errors.push(`homepage shows ${ledgerRows} ledger rows (maximum 10)`);
+  if (ledgerRows > 10) errors.push(`largest ledger shows ${ledgerRows} rows (maximum 10 per page)`);
   if (!headersOk) errors.push("dist/_headers missing");
   if (!feedOk) errors.push(toolMode ? "tool mode should not keep feed.xml" : "Mode A missing feed.xml");
   for (const issue of imgCheck.issues) errors.push(issue);
@@ -124,7 +124,7 @@ export function writeBuildAudit(root, options = {}) {
     },
     {
       id: 7,
-      name: "Homepage dilution (ledger <=10, word count)",
+      name: "Largest ledger and homepage word count",
       pass: ledgerRows <= 10 && homeWords >= 40,
       detail: `ledgerRows=${ledgerRows}, homepageWords≈${homeWords}${guideWords ? `, toolGuideWords=${guideWords.total}` : ""}`,
     },
@@ -490,20 +490,20 @@ function collectMetaLengths(dist) {
 }
 
 function countLedgerRows(dist) {
-  // The mixed-site checklist tool (with its Known facts ledger) lives on the
-  // Tools checklist article, not the homepage. Count whichever page hosts it.
+  // The homepage and payroll guide share one set of rates. Check the per-page limit.
   const candidates = [
     path.join(dist, "index.html"),
+    path.join(dist, "guides", "troop-pay-payroll-reserve", "index.html"),
     path.join(dist, "tools", "upgrade-machine-unlock-checklist", "index.html"),
   ];
-  let total = 0;
+  let largest = 0;
   for (const file of candidates) {
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, "utf8");
     const withoutScripts = html.replace(/<script[\s\S]*?<\/script>/g, " ");
-    total += (withoutScripts.match(/\sdata-ledger-row\b/g) || []).length;
+    largest = Math.max(largest, (withoutScripts.match(/\sdata-ledger-row\b/g) || []).length);
   }
-  return total;
+  return largest;
 }
 
 function countHomeWords(dist) {
@@ -728,7 +728,7 @@ ${metaLines}
 
 ## Homepage dilution
 
-- Ledger rows (\`data-ledger-row\`): **${report.ledgerRows}** (max 10)
+- Largest ledger (\`data-ledger-row\`): **${report.ledgerRows}** (max 10 per page)
 - Homepage word estimate: **${report.homeWords}**
 ${report.guideWords ? `- Tool guide words (homepage + helpers, form removed): **${report.guideWords.total}**\n` : ""}
 

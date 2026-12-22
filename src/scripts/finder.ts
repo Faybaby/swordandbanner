@@ -10,6 +10,14 @@ const groups = {
 };
 const group = ({kind}: Hit) => groups[kind || "guide"];
 
+function highlight(title: HTMLElement, text: string, query: string) {
+  const start = text.toLowerCase().indexOf(query.toLowerCase());
+  if (!query || start < 0) return title.append(text);
+  const match = document.createElement("mark");
+  match.textContent = text.slice(start, start + query.length);
+  title.append(text.slice(0, start), match, text.slice(start + query.length));
+}
+
 let indexPromise: Promise<Hit[]> | undefined;
 function loadIndex() {
   indexPromise ??= fetch(base + "search-index.json").then(response => {
@@ -65,13 +73,13 @@ export function mount(root: HTMLElement) {
     if (fullPage && location.search) history.replaceState(history.state, "", location.pathname);
   }
 
-  function select(index: number) {
+  function select(index: number, scroll = true) {
     if (active >= 0) links[active]?.setAttribute("aria-selected", "false");
     active = index;
     const link = links[index];
     link.setAttribute("aria-selected", "true");
     input.setAttribute("aria-activedescendant", link.id);
-    link.scrollIntoView({ block: "nearest" });
+    if (scroll) link.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
 
   function report() {
@@ -100,8 +108,12 @@ export function mount(root: HTMLElement) {
     const type = hit.kind || "guide";
     item.dataset.kind = type;
     link.href = hit.url;
-    link.id = list.id + "-" + links.length;
+    const index = links.length;
+    link.id = list.id + "-" + index;
     link.setAttribute("aria-selected", "false");
+    link.addEventListener("pointermove", event => {
+      if (event.pointerType === "mouse" && active !== index) select(index, false);
+    });
     const art = link.querySelector<HTMLElement>(".finder-art")!;
     if (type === "relation") art.remove();
     else if (type !== "tool") {
@@ -120,7 +132,7 @@ export function mount(root: HTMLElement) {
     const labelType = promotion ? "Upgrade route" : type;
     link.querySelector("small")!.textContent = category === type || category === group(hit).toLowerCase()
       ? labelType : labelType + " · " + hit.category;
-    link.querySelector("strong")!.textContent = promotion ? promotion.join(" → ") : hit.title;
+    highlight(link.querySelector("strong")!, promotion ? promotion.join(" → ") : hit.title, input.value.trim());
     const answer = link.querySelector(".finder-answer")!;
     if (promotion) answer.remove();
     else answer.textContent = hit.description;
@@ -158,6 +170,8 @@ export function mount(root: HTMLElement) {
     if (append) {
       input.focus({ preventScroll: true });
       select(start);
+    } else if (header && links.length) {
+      select(0, false);
     }
   }
 
@@ -249,7 +263,11 @@ export function mount(root: HTMLElement) {
   });
   root.addEventListener("keydown", event => {
     if (event.isComposing) return;
-    if (event.key === "Escape" && !panel.hidden) {
+    if (event.key === "Escape" && header && !panel.hidden) {
+      event.preventDefault();
+      input.focus({preventScroll:true});
+      close();
+    } else if (event.key === "Escape" && (!panel.hidden || input.value)) {
       event.preventDefault();
       reset();
     } else if (event.target === input && links.length) {

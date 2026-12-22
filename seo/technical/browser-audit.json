@@ -1,7 +1,7 @@
 {
   "scope": "Offline Chromium on loopback, third-party traffic blocked. No production, CDN or field measurements.",
   "compared": false,
-  "pagesPerViewport": 23,
+  "pagesPerViewport": 29,
   "method": "Visible body text and first viewport PNGs after fonts, local visible images and paint. No baseline means no visual comparison.",
   "tolerance": "At most 100 color channels per viewport with no channel differing by more than 2/255. Non-identical PNGs are logged separately.",
   "lab": "Single unthrottled home navigation per viewport. FCP and latest observed LCP candidate at capture, not final Core Web Vitals.",
@@ -11,19 +11,19 @@
         "width": 390,
         "height": 844
       },
-      "rendered": 23,
+      "rendered": 29,
       "sameTextAndMeta": 0,
       "sameScreenshot": 0,
       "pixelNoise": [],
       "interactions": [
         "payroll, invalid multiplier, reload, reset",
-        "guide search and navigation",
+        "guide search and answer navigation",
         "reading contents navigation"
       ],
       "homeLabMs": {
-        "ttfb": 23,
-        "fcp": 252,
-        "lcpCandidate": 252
+        "ttfb": 341,
+        "fcp": 8136,
+        "lcpCandidate": 8136
       }
     },
     {
@@ -31,23 +31,23 @@
         "width": 1440,
         "height": 900
       },
-      "rendered": 23,
+      "rendered": 29,
       "sameTextAndMeta": 0,
       "sameScreenshot": 0,
       "pixelNoise": [],
       "interactions": [
         "payroll, invalid multiplier, reload, reset",
-        "guide search and navigation",
+        "guide search and answer navigation",
         "reading contents navigation"
       ],
       "homeLabMs": {
-        "ttfb": 6,
-        "fcp": 272,
-        "lcpCandidate": 272
+        "ttfb": 52,
+        "fcp": 6684,
+        "lcpCandidate": 6684
       }
     }
   ],
   "failures": [],
-  "chromium": "158.0.8127.0",
+  "chromium": "156.0.8078.79",
   "status": "passed"
 }

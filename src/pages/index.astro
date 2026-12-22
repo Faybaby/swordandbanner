@@ -8,24 +8,39 @@ import mixedData from "../../profiles/sword-banner-mixed/data.json";
 import AdSlot from "../components/AdSlot.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideCard from "../components/GuideCard.astro";
+import FirstSteps from "../components/FirstSteps.astro";
+import GameUpdates from "../components/GameUpdates.astro";
+import GameplayVideos from "../components/GameplayVideos.astro";
+import PayArt from "../components/PayArt.astro";
+import PayReference from "../components/PayReference.astro";
+import { ledgerUrl, payArtStyle } from "../lib/pay-urls";
+import TroopLedger from "../components/TroopLedger.astro";
 import MixedTool from "../components/MixedTool.astro";
 import ToolHome from "../components/ToolHome.astro";
 import { siteConfig, sitePath } from "../lib/config";
-import { cardTitle, categoriesWithGuides, guidePath, guidesInContentOrder } from "../lib/guides";
+import { cardTitle, guidePath, guidesInContentOrder } from "../lib/guides";
 import { websiteSchema } from "../lib/schema";
 
 const isTool = siteConfig.isTool;
 const guides = isTool ? [] : await guidesInContentOrder();
-const categories = categoriesWithGuides(guides);
-const homepageGuides = guides;
 const rates = mixedData.formulas.human_tier_wages;
 const version = siteConfig.currentDemoVersion?.replace("Steam ", "");
-// Preserve the three authored cover captions. GuideCard resolves the remaining covers.
-const featuredThumbs: Array<{ src: string; alt: string } | undefined> = [
-  { src: "/images/guides/card-troop-pay.jpg", alt: "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee" },
-  { src: "/images/guides/card-cohesion-food.jpg", alt: "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields" },
-  { src: "/images/guides/card-early-silver.jpg", alt: "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners" },
-];
+const homepageGuides = guides.slice(0, 3);
+const otherGuides = guides.slice(homepageGuides.length);
+const previews: Record<string, { thumbnail: { src: string; alt: string }; summary: string }> = {
+  "/guides/troop-pay-payroll-reserve/": {
+    thumbnail: { src: "/images/guides/card-troop-pay.jpg", alt: "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee" },
+    summary: "Set aside 15 days of troop pay.",
+  },
+  "/guides/cohesion-food-desertion/": {
+    thumbnail: { src: "/images/guides/card-cohesion-food.jpg", alt: "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields" },
+    summary: "Use rations to keep cohesion up.",
+  },
+  "/guides/early-silver-jobs-ransoms/": {
+    thumbnail: { src: "/images/guides/card-early-silver.jpg", alt: "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners" },
+    summary: "Pair patrol jobs with ransoms.",
+  },
+};
 const description = siteConfig.isMixed
   ? `Check Human tier wages of ${rates[0]}–${rates.at(-1)} Silver/day in Sword and Banner. Use the Wage Planner and Troop Wiki for recruitment, garrisons and ${version}.`
   : `Unofficial ${siteConfig.primaryKeyword} covering beginner routes, settings, and progression for ${siteConfig.gameName}.`;
@@ -35,16 +50,6 @@ const title = siteConfig.isMixed
 const heroSrc = `${import.meta.env.BASE_URL}images/hero-keyart.jpg`;
 const mobileArt = `${import.meta.env.BASE_URL}images/hero-field-mobile.webp`;
 const heroKeyArt = `${import.meta.env.BASE_URL}images/hero-battlefield.jpg`;
-const catIcons: Record<string, string> = {
-  economy:
-    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M8 4.6v6.8M6.2 6.3c.5-.7 1.1-1 1.8-1s1.4.4 1.4 1.2c0 1.5-3.2 1.1-3.2 2.9 0 .8.7 1.3 1.8 1.3.8 0 1.4-.3 1.8-.8"/></svg>',
-  warband:
-    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.7 13.2 3.5v4c0 3.3-2.2 5.6-5.2 6.8C5 13.1 2.8 10.8 2.8 7.5v-4Z"/><path d="M8 5v5.2M6.5 7.2h3"/></svg>',
-  siege:
-    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.2h11"/><path d="M3.5 13.2V7.2l1.3-1.2h1.4V4.6h1.6v1.4h1.4V4.6h1.6v1.4h1.4L13 7.2v6"/><path d="M8 8.4c.9-1.6 1.7-1.6 2.4 0 .5 1.1-.1 2.1-1.1 2.6-.4.2-.9.2-1.3 0-1-.5-1.6-1.5-1.1-2.6.2-.4.6-.7 1.1-.8z"/></svg>',
-  reference:
-    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.6h6.2c1 0 1.8.8 1.8 1.8v8.2c0 .4-.3.6-.7.5l-1.5-.4c-.2 0-.4 0-.6.1l-1.2.5c-.2.1-.5.1-.7 0l-1.2-.5c-.2-.1-.4-.1-.6-.1l-1.5.4c-.4.1-.7-.1-.7-.5V4.4c0-1 .8-1.8 1.7-1.8z"/><path d="M5.5 5.6h5M5.5 8h5M5.5 10.4h3.2"/></svg>',
-};
 ---
 
 {isTool ? (
@@ -62,35 +67,37 @@ const catIcons: Record<string, string> = {
 >
   {siteConfig.isMixed ? (
     <>
-      <section class="campaign">
-        <picture>
-          <source media="(max-width: 540px)" type="image/webp" srcset={mobileArt} />
-          <source type="image/webp" srcset={heroKeyArt.replace(/\.jpg$/, ".webp")} />
-          <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
-        </picture>
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <p class="campaign-version">{siteConfig.currentDemoVersion} · Checked {siteConfig.lastSiteAuditDate}</p>
-          <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
-          <p class="campaign-deck">
-            Recruit troops, plan sieges and budget daily wages.
-          </p>
-          <div class="campaign-actions">
-            <a class="btn" href={sitePath("/#wage-planner")}>
-              <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
-              Open the wage planner
-            </a>
-            <a class="btn btn-secondary" href={sitePath("/guides/")}>Browse all {guides.length} guides</a>
+      <div class="opening">
+        <section class="campaign">
+          <picture>
+            <source media="(max-width: 540px)" type="image/webp" srcset={mobileArt} />
+            <source type="image/webp" srcset={heroKeyArt.replace(/\.jpg$/, ".webp")} />
+            <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
+          </picture>
+          <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+            <p class="campaign-version">Guide for {siteConfig.currentDemoVersion} · {siteConfig.lastSiteAuditDate}</p>
+            <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
+            <p class="campaign-deck">
+              Calculate daily wages, see how long your Silver lasts, and plan your next siege.
+            </p>
+            <div class="campaign-actions">
+              <a class="btn" href={sitePath("/#tool")}>
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
+                Calculate troop pay
+              </a>
+              <a class="campaign-link" href="#start">First steps <span aria-hidden="true">↓</span></a>
+              <a class="campaign-link" href={sitePath("/guides/")}>All {guides.length} guides <span aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <GameplayVideos />
+      </div>
 
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pb-12">
         <AnswerSearch />
         <FieldLinks />
         <MixedTool />
-      </div>
-
-      <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <FirstSteps />
         <section class="browse-wiki">
           <div class="book-head"><h2>Browse Wiki by Category</h2><a class="book-link" href={sitePath("/wiki/")}>All entries →</a></div>
           <div>{wikiCategories.map(([id,name,scope,art]) =>
@@ -100,28 +107,34 @@ const catIcons: Record<string, string> = {
             </a>
           )}</div>
         </section>
-        <section class="home-catalog" aria-labelledby="guides-heading">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="guides-heading" class="section-heading text-2xl font-semibold tracking-tight"><span class="section-ornament" aria-hidden="true">✦</span>All Player Guides</h2>
-              <p class="mt-1 text-sm text-[var(--text-muted)]">Choose a question to see the steps and sources.</p>
-            </div>
-            <a class="text-link-arrow" href={sitePath("/guides/")}>View all {guides.length} guides →</a>
+        <section id="library" class="home-catalog" aria-labelledby="guides-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="guides-heading" class="section-heading"><span class="section-ornament" aria-hidden="true">✦</span>Guide library</h2>
+            <a class="text-link-arrow" href={sitePath("/guides/")}>More guides →</a>
           </div>
-          <div class="mt-4 flex flex-wrap gap-2" aria-label="Guide categories">
-            {categories.map(({ category, guides: items }) => (
-              <a class="cat-chip" data-cat={category.slug} href={sitePath(`/category/${category.slug}/`)}>
-                <span class="cat-icon" set:html={catIcons[category.slug] || catIcons.economy} />
-                {category.name} · {items.length}
-              </a>
-            ))}
+          <div class="guide-grid mt-4">
+            {homepageGuides.map(guide => <GuideCard guide={guide} catalog {...previews[guide.data.slug]} />)}
           </div>
-          <div class="guide-grid mt-6">
-            {homepageGuides.map((guide, index) => <GuideCard guide={guide} catalog thumbnail={featuredThumbs[index]} />)}
-          </div>
+          {otherGuides.length > 0 && (
+            <details class="more-guides mt-4">
+              <summary>Explore {otherGuides.length} more player guides</summary>
+              <div class="guide-grid mt-4">
+                {otherGuides.map(guide => <GuideCard guide={guide} catalog />)}
+              </div>
+            </details>
+          )}
         </section>
         <AdSlot name="home-after-starter-guides" />
+        <section id="ledger" class="mt-10" style={payArtStyle} aria-labelledby="ledger-heading">
+          <div class="ledger-head">
+            <h2 id="ledger-heading" class="section-heading"><PayArt item="tome" />Troop wages &amp; costs</h2>
+            <a class="text-link-arrow" href={ledgerUrl}>View all {mixedData.ledger.length} rates &amp; costs →</a>
+          </div>
+          <PayReference screen="army" />
+          <TroopLedger embedded />
+        </section>
         <FieldNotes questions={featuredFaqs} />
+        <GameUpdates />
         <section class="about-game">
           <h2>About Sword and Banner</h2>
           <p>In Bitrot Games’ medieval strategy RPG, you lead a warband across a fantasy world and command battles in real time. The Steam demo includes a sandbox island with two rival factions. This independent guide covers the demo and tracks the <a class="inline-link" href={sitePath("/guides/demo-vs-full-game/")}>full game release window</a>.</p>

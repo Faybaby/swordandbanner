@@ -593,7 +593,7 @@
       "prompt": "In the Steam game Sword & Banner by Bitrot Games, where can I look up the five Human wage tiers?",
       "topic": "ledger",
       "origin": "editorial_hypothesis",
-      "reference": "https://swordandbannerguide.com/#ledger",
+      "reference": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#ledger",
       "answerId": "a-ledger",
       "evaluation": "Review against the stated Demo build and primary evidence."
     },

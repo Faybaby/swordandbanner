@@ -1,6 +1,7 @@
 /* Field guide and handbook. Keep the published headings as link destinations. */
 .field-guide {
   --offset: calc(var(--header-height, 4.5rem) + 1rem);
+  overflow-wrap:anywhere;
 }
 .field-byline {
   display:flex;
@@ -70,7 +71,7 @@ article .quick-answer .kicker {
 .field-guide summary span:not(:empty) {margin-left:1em;color:var(--text-muted);font-weight:400}
 .field-guide summary:focus-visible {outline-offset:-3px}
 .field-guide .prose :is(h2,h3) {scroll-margin-top:var(--offset)}
-@media(max-width:1023px) {
+@media(width < 64rem) {
   .field-guide {--offset:calc(var(--header-height,4.5rem) + 4rem)}
   .field-guide .toc a {min-height:44px}
   .field-guide .toc ol {padding:0 .8rem .8rem;margin-top:0}
@@ -115,25 +116,39 @@ article.prose h1, .prose h2 {
   border-top:1px solid var(--border-subtle);
   font-size:1.05rem;
 }
-.field-question button {
+.faq-trigger {
   display:flex;
   align-items:center;
   width:100%;
   gap:1rem;
   justify-content:space-between;
   text-align:left;
-  padding:1rem 0;
+  padding:.7rem .65rem;
+  margin:.3rem 0;
+  border-radius:var(--radius-md);
   cursor:pointer;
 }
-.field-question button::after {
+.faq-trigger::after {
   content:"+";
   color:var(--accent-primary);
   font-size:1.3rem;
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:1.65rem;
+  height:1.65rem;
+  line-height:1;
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius-sm);
+  transition:rotate .22s,background-color .18s,color .18s;
 }
-.field-question button[aria-expanded=true]::after {content:"−"}
-.field-question button:hover {color:var(--accent-primary)}
+[open] > .faq-trigger::after, .faq-trigger[aria-expanded=true]::after {content:"−";rotate:180deg}
+.faq-trigger:is(:hover,:focus-visible,:active)::after {
+  background:var(--accent-primary);
+  color:var(--on-accent);
+}
 .prose .field-question + p {margin-top:0}
-.reading-mode .reading-pill, .reading-mode .reading-drawer-close {min-height:42px;min-width:42px}
+.reading-mode .reading-pill, .reading-mode .reading-drawer-close {min-height:44px;min-width:44px}
 .reading-topbar-inner > span {font-family:var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reading-topbar::after {
   content:"";

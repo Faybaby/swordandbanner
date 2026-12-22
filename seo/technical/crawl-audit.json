@@ -191,6 +191,14 @@
     {
       "page": "/",
       "externalReferences": [
+        "https://www.youtube.com/@BitrotGames",
+        "https://www.youtube.com/watch?v=xSYbPoh6yCA",
+        "https://www.youtube.com/watch?v=fKeTlLoJf5w",
+        "https://www.youtube.com/watch?v=OxG6sH0TXgE",
+        "https://store.steampowered.com/news/app/4574370/",
+        "https://store.steampowered.com/news/app/4574370/view/678517573151623246",
+        "https://store.steampowered.com/news/app/4574370/view/685272339021040989",
+        "https://store.steampowered.com/news/app/4574370/view/685272339021039161",
         "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247",
         "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990",
         "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162",
@@ -299,7 +307,7 @@
     "botAccess": null
   },
   "maxCandidateDepth": 1,
-  "internalAnchors": 2370,
+  "internalAnchors": 2472,
   "status": "pass",
   "summary": {
     "pages": 29,

@@ -1,0 +1,47 @@
+.guide-progress {
+  position: fixed;
+  inset: var(--header-height, 4.5rem) 0 auto;
+  height: 3px;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--accent-primary);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Let the list scroll independently without shifting the article on open. */
+.field-guide details.toc:not(.toc-menu) { position: static; }
+.field-guide details.toc-menu[open] {
+  max-height: none;
+  overflow: visible;
+}
+.field-guide details.toc-menu ol {
+  position: absolute;
+  inset: 100% -1px auto;
+  max-height: min(50dvh, 100dvh - var(--offset));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-surface);
+  padding: .8rem;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.field-guide .toc a:focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .field-guide .toc a {
+    transition: translate .2s, color .15s, border-color .15s, background-color .15s;
+  }
+  .field-guide details[open] ol,
+  .field-image[open] {
+    animation: field-open .18s ease-out;
+  }
+  .field-guide .prose :is(h2, h3):target { animation: field-focus 1.2s ease-out; }
+}
+@keyframes field-open {
+  from { opacity: .45; transform: translateY(-4px); }
+}
+@keyframes field-focus {
+  0%, 55% { color: var(--accent-primary); }
+}

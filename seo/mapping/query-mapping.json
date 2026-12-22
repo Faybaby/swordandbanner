@@ -63,7 +63,7 @@
   {"id":"q-e40b9ee8b325","topicId":"tool","keywordId":"tool","entityIds":["game","demo","human-tier","wages"],"intentId":"functional","page":"/","componentId":"c-tiers","answerId":"a-tiers","status":"present"},
   {"id":"q-2ff0927d5c65","topicId":"tool","keywordId":"tool","entityIds":["game","demo","human-tier","wages"],"intentId":"functional","page":"/","componentId":"c-hud","answerId":"a-hud","status":"present"},
   {"id":"q-22155a16314d","topicId":"tool","keywordId":"tool","entityIds":["game","demo","human-tier","wages"],"intentId":"functional","page":"/","componentId":"c-reserve","answerId":"a-reserve","status":"freshness_review"},
-  {"id":"q-ea1f4fc73016","topicId":"ledger","keywordId":"ledger","entityIds":["game","demo","human-tier","silver"],"intentId":"functional","page":"/","componentId":"c-ledger","answerId":"a-ledger","status":"present"},
+  {"id":"q-ea1f4fc73016","topicId":"ledger","keywordId":"ledger","entityIds":["game","demo","human-tier","silver"],"intentId":"functional","page":"/guides/troop-pay-payroll-reserve/","componentId":"c-ledger","answerId":"a-ledger","status":"present"},
   {"id":"q-71a9069e6831","topicId":"tool","keywordId":"tool","entityIds":["game","demo","human-tier","wages"],"intentId":"temporal","page":null,"componentId":null,"answerId":null,"status":"gap"},
   {"id":"q-4f56175c8e92","topicId":"tool","keywordId":"tool","entityIds":["game","demo","human-tier","wages"],"intentId":"temporal","page":null,"componentId":null,"answerId":null,"status":"gap"},
   {"id":"q-3de3de575b34","topicId":"recruitment-settlement-specialty","keywordId":"recruitment-settlement-specialty","entityIds":["game","demo","settlement-recruits","knight"],"intentId":"temporal","page":null,"componentId":null,"answerId":null,"status":"gap"},

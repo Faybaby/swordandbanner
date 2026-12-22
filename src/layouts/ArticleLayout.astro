@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TroopLedger from "../components/TroopLedger.astro";
+import { payrollGuide } from "../lib/pay-urls";
 import GuideCard from "../components/GuideCard.astro";
 import AdSlot from "../components/AdSlot.astro";
+import "../styles/article-nav.css";
 import { siteConfig, sitePath } from "../lib/config";
 import {
   categoryOf,
@@ -68,6 +71,8 @@ const markdown = guideMarkdown(guide);
 const published = guidePublishedDate(guide);
 const quickAnswer = topic?.main.description ?? (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
 const toc = extractToc(markdown);
+const showLedger = siteConfig.isMixed && path === payrollGuide;
+if (showLedger) toc.push({ id: "ledger", text: "Troop wages & costs", depth: 2 });
 const steps = extractSteps(markdown).map((step) => ({
   ...step,
   id: toc.find((item) => item.text === step.heading)?.id,
@@ -106,6 +111,7 @@ const jsonLd = articleGraph({
   articleTimes={{ published, modified: guideDate(guide) }}
 >
   <article class="field-guide mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
+    <div class="guide-progress" aria-hidden="true"></div>
     <nav class="crumbs mb-5 text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href={sitePath("/")}>Home</a></li>
@@ -189,6 +195,8 @@ const jsonLd = articleGraph({
           <div class="book-head"><h2>In the Wiki</h2><a class="book-link" href={sitePath("/wiki/")}>Browse all →</a></div>
           <div>{entries.map(e => <a href={e.url}><img src={e.image} width="480" height="270" loading="lazy" decoding="async" alt="" /><strong>{e.title}</strong></a>)}</div>
         </section>}
+
+        {showLedger && <TroopLedger />}
 
         {
           siteConfig.isMixed && (

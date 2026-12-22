@@ -1,7 +1,7 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-22T17:02:13.443Z
+- **Built at (UTC)**: 2026-12-22T17:38:36.381Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
@@ -48,14 +48,14 @@
 
 | # | Check | Result | Detail |
 | --- | --- | --- | --- |
-| 1 | Dead links (anchors + assets) | PASS | 2169 checked, 0 broken |
+| 1 | Dead links (anchors + assets) | PASS | 2376 checked, 0 broken |
 | 2 | Orphan pages | PASS | every published HTML page has >=1 inbound link |
 | 3 | Trailing slash consistency | PASS | canonical, sitemap, and internal links use trailing slash |
 | 4 | Blank categories / empty tool modules | PASS | categories ok; ledger rows=10 |
 | 5 | Schema parse + WebApplication free offers | PASS | pages=29, article schemas=14 |
 | 6 | 404/search noindex and sitemap exclusion | PASS | ok |
-| 7 | Homepage dilution (ledger <=10, word count) | PASS | ledgerRows=10, homepageWords≈1749 |
-| 8 | Mobile/perf (img attrs, _headers) | PASS | _headers=true; 230 images checked, 0 issues |
+| 7 | Largest ledger and homepage word count | PASS | ledgerRows=10, homepageWords≈2047 |
+| 8 | Mobile/perf (img attrs, _headers) | PASS | _headers=true; 236 images checked, 0 issues |
 | 9 | Visual themeTokens consistency | PASS | token vars present; 0 hardcoded radius class hits |
 
 ## Parsed Markdown / JSON inventory
@@ -135,8 +135,8 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 
 ## Homepage dilution
 
-- Ledger rows (`data-ledger-row`): **10** (max 10)
-- Homepage word estimate: **1749**
+- Largest ledger (`data-ledger-row`): **10** (max 10 per page)
+- Homepage word estimate: **2047**
 
 
 ## IMAGE_TODO
@@ -150,7 +150,7 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 ## Internal links
 
 - HTML files: 29
-- Root-relative links checked: 2169
+- Root-relative links checked: 2376
 - Broken: 0
 
 ## Problems

@@ -12,6 +12,7 @@ const { values: { dist, out } } = parseArgs({ options: {
 } });
 const site = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const origin = 'https://' + site.domain;
+const ledgerPage = '/guides/troop-pay-payroll-reserve/';
 const excluded = new Set(['/read/', '/search/', '/404.html']);
 const read = file => readFileSync(join(dist, file), 'utf8');
 const save = (group, name, data) => {
@@ -67,7 +68,7 @@ for (const file of files) {
   if (idSet.size !== ids.length) issue('accessibility', page, 'duplicate-id', unique(ids.filter((id,i) => ids.indexOf(id) !== i)));
   pages.set(page, { file, nodes, tags, idSet });
 }
-for (const page of ['/', '/guides/', ...excluded]) {
+for (const page of ['/', '/guides/', '/wiki/', '/faq/', ledgerPage, ...excluded]) {
   if (!pages.has(page)) issue('indexing', page, 'missing-core-page', page);
 }
 
@@ -262,6 +263,8 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
   reports.schema.pages.push({ page, types, faqCount, stepCount });
 }
 
+const expectedRates = JSON.parse(readFileSync('data.json', 'utf8')).ledger;
+const rateLinks = new Map();
 for (const [page, { nodes, tags, idSet, file }] of pages) {
   const candidate = !excluded.has(page);
   const head = [...elements(tags('head')[0])];
@@ -306,7 +309,41 @@ for (const [page, { nodes, tags, idSet, file }] of pages) {
   if (tags('main').length !== 1 || !main || (candidate && main === h1[0])) issue('rendering', page, 'raw-main-content', main.length);
   if (!value('viewport')?.includes('width=device-width')) issue('rendering', page, 'mobile-viewport', value('viewport'));
   const ledgerRows = nodes.filter(n => attr(n, 'data-ledger-row') !== undefined).length;
-  if (page === '/' && (!ledgerRows || !idSet.has('tool'))) issue('rendering', page, 'missing-static-tool-data', ledgerRows);
+  if (page === '/' || page === ledgerPage) {
+    const section = nodes.find(n => attr(n, 'id') === 'ledger');
+    const ledger = section ? [...elements(section)] : [];
+    const isTable = n => n.tagName === 'table' && attr(n, 'class')?.split(/\s+/).includes('ledger-table');
+    const isFilter = n => attr(n, 'data-ledger-filter') !== undefined;
+    if (page === '/') {
+      if (!idSet.has('tool') || !ledger.some(n => attr(n, 'data-screen') === 'army'))
+        issue('rendering', page, 'missing-static-tool-data', 'Expected planner and Army reference');
+      const videos = nodes.find(n => attr(n, 'id') === 'videos');
+      const links = videos ? [...elements(videos)].filter(n => n.tagName === 'a').map(n => attr(n, 'href')) : [];
+      for (const target of ['@BitrotGames', 'watch?v=xSYbPoh6yCA', 'watch?v=fKeTlLoJf5w', 'watch?v=OxG6sH0TXgE']) {
+        if (!links.includes('https://www.youtube.com/' + target)) issue('crawl', page, 'missing-video-link', target);
+      }
+      if (!ledger.some(n => n.tagName === 'a' && internal(attr(n, 'href'), page)?.href === origin + ledgerPage + '#ledger'))
+        issue('crawl', page, 'missing-ledger-link', ledgerPage + '#ledger');
+    }
+    const table = ledger.find(isTable);
+    const rows = table ? [...elements(table)].filter(n => n.tagName === 'tr' && attr(n, 'data-ledger-row') !== undefined) : [];
+    const filters = ledger.filter(isFilter).length;
+    if (rows.length !== expectedRates.length || ledgerRows !== rows.length || filters !== 1)
+      issue('rendering', page, 'missing-static-ledger-data', { rows: rows.length, ledgerRows, filters });
+    for (const [i, row] of rows.entries()) {
+      const children = [...elements(row)];
+      const cells = children.filter(n => n.tagName === 'td').map(text);
+      const rate = expectedRates[i];
+      if (cells[0] !== rate?.name || cells[2] !== rate?.value)
+        issue('rendering', page, 'ledger-data-mismatch', cells);
+      const link = children.find(n => n.tagName === 'a');
+      const source = internal(attr(link, 'href'), page);
+      if (!source?.pathname.startsWith('/guides/') || !source.hash ||
+          (rateLinks.has(i) && rateLinks.get(i) !== source.href))
+        issue('crawl', page, 'ledger-source-mismatch', { row: i + 1, link: attr(link, 'href') });
+      rateLinks.set(i, source?.href);
+    }
+  }
   reports.rendering.pages.push({ page, mainTextLength: main.length, mainTextSHA256: digest, ledgerRows, scripts: tags('script').length });
   const headings = nodes.filter(n => /^h[1-6]$/.test(n.tagName));
   if (!h1.length || !h1.every(Boolean) || (page !== '/read/' && h1.length !== 1))

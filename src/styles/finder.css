@@ -47,6 +47,13 @@
 }
 .finder-page [data-search].search .search-panel { max-height:none; overflow:visible }
 .site-header .search .finder-form input[data-search-input] { font-size:.81rem; padding-inline:.53rem }
+/* The masthead keeps its dark palette in both reading themes. */
+@container (width >= 43.125rem) {
+  .site-header .search .finder-form { background:#302b25; border-color:#68563f }
+  .site-header .finder-form :is(.finder-lens,.finder-clear) { color:#dbc9ae }
+  .site-header .search .finder-form:is(:focus-within,:hover) { border-color:var(--gilt) }
+  .site-header .finder-form .finder-clear:is(:hover,:focus-visible) { color:var(--gilt); background:#382d20 }
+}
 .finder-toolbar,.finder-help {
   display:flex; align-items:center; justify-content:space-between;
   padding:.5rem; gap:.6rem; flex-wrap:wrap;

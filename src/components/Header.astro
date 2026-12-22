@@ -1,4 +1,5 @@
 ---
+import { ledgerUrl } from "../lib/pay-urls";
 import SearchBox from "./SearchBox.astro";
 import ReadingModeLink from "./ReadingModeLink.astro";
 import ReadingEntryScript from "./ReadingEntryScript.astro";
@@ -47,18 +48,19 @@ const toolLinks = shouldShowToolNav();
           <path d="M14.6 21.3h2.8"></path>
         </svg>
       </span>
-      <span>{siteConfig.siteName}</span>
+      <span>{siteConfig.gameName} <small>Guide</small></span>
     </a>
     {
       !siteConfig.isTool && (
         <nav class="site-nav" aria-label="Primary">
           {siteConfig.isMixed ? (
             <>
+              <a class="nav-link" href={sitePath("/#wage-planner")}>Wage Planner</a>
               <details class="nav-dropdown" data-nav-dropdown>
                 <summary class="nav-link">Guides <span class="nav-caret" aria-hidden="true">▾</span></summary>
                 <div class="nav-menu">
                   <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
-                  <a href={sitePath("/#ledger")}>Troop Ledger</a>
+                  <a href={ledgerUrl}>Troop Ledger</a>
                   {categories.map(({ category, guides: items }) => (
                     <a href={sitePath(`/category/${category.slug}/`)}>
                       <span class="cat-dot" data-cat={category.slug} aria-hidden="true"></span>
@@ -68,7 +70,6 @@ const toolLinks = shouldShowToolNav();
                 </div>
               </details>
               <a class="nav-link" href={sitePath("/wiki/")}>Wiki</a>
-              <a class="nav-link" href={sitePath("/#wage-planner")}>Wage Planner</a>
               <a class="nav-link" href={sitePath("/faq/")}>FAQ</a>
               <a class="nav-link" href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             </>
@@ -113,11 +114,12 @@ const toolLinks = shouldShowToolNav();
     </div>
     <details class="nav-mobile" data-nav-dropdown>
       <summary class="nav-mobile-toggle" aria-label="Menu">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5L21 5M3 12L21 12M3 19L21 19"/></svg>
       </summary>
       <div class="nav-mobile-panel">
         {!siteConfig.isTool && siteConfig.isMixed && (
           <>
+            <a href={sitePath("/#wage-planner")}>Wage Planner</a>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
             <a href={sitePath("/wiki/")}>Wiki</a>
             <a href={sitePath("/faq/")}>FAQ</a>
@@ -126,8 +128,7 @@ const toolLinks = shouldShowToolNav();
               <span class="theme-when-dark">Day mode</span>
               <span class="theme-when-light">Night mode</span>
             </button>
-            <a href={sitePath("/#ledger")}>Troop Ledger</a>
-            <a href={sitePath("/#wage-planner")}>Wage Planner</a>
+            <a href={ledgerUrl}>Troop Ledger</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             <p class="nav-mobile-kicker">Categories</p>
             {categories.map(({ category }) => (
@@ -141,6 +142,9 @@ const toolLinks = shouldShowToolNav();
 </header>
 
 <script>
+  import { initMotion } from "../scripts/motion";
+  initMotion();
+
   const header = document.querySelector<HTMLElement>(".site-header")!;
   const menus = [...header.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")];
   const find = header.querySelector<HTMLButtonElement>(".find-toggle")!;
@@ -150,10 +154,17 @@ const toolLinks = shouldShowToolNav();
   }
   measure();
   new ResizeObserver(measure).observe(header);
-  for (const a of header.querySelectorAll("nav a, .nav-mobile-panel a")) {
-    const url = new URL(a.getAttribute("href")!, location.href);
-    if (url.pathname === location.pathname && !url.hash) a.setAttribute("aria-current", "page");
+  function markCurrent() {
+    const hash = location.hash === "#tool" ? "#wage-planner" : location.hash;
+    for (const link of header.querySelectorAll<HTMLAnchorElement>(".site-nav a, .nav-mobile-panel a")) {
+      const here = link.pathname === location.pathname;
+      if (here && !link.hash) link.setAttribute("aria-current", "page");
+      else if (here && link.hash === hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
   }
+  markCurrent();
+  window.addEventListener("hashchange", markCurrent);
   function search(open: boolean) {
     find.setAttribute("aria-expanded", String(open));
     if (open) {

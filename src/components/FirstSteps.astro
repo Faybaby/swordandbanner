@@ -1,0 +1,42 @@
+---
+import PayArt from "./PayArt.astro";
+import { sitePath } from "../lib/config";
+import { payArtStyle } from "../lib/pay-urls";
+
+const steps = [
+  ["silver", "Earn your first silver", "Pick nearby town jobs along one road.", "early-silver-jobs-ransoms"],
+  ["recruit", "Hire your first troops", "Check local recruits and their daily wages.", "recruitment-settlement-specialty"],
+  ["food", "Keep your warband together", "Stock up on food and pay your troops on time.", "cohesion-food-desertion"],
+];
+const questions = [
+  ["Where can I see my daily pay?", "Read Pay on the world map or open Army → Units and look for Wages. Both show the daily total for your troops.", "troop-pay-payroll-reserve"],
+  ["How much silver should I set aside?", "Keep 15 days of wages in reserve. At 66 silver a day, that’s 990 silver before you shop or recruit.", "troop-pay-payroll-reserve"],
+  ["Why are troops leaving at night?", "Below −10 cohesion, troops can desert. Check food and overdue wages, then rest in town to help morale recover.", "cohesion-food-desertion"],
+  ["Where can I recruit knights?", "Check the local Recruit list for Knights. If you have Light Cavalry, also check their upgrade options under Units.", "recruitment-settlement-specialty"],
+  ["How long do wounds take to heal?", "A wound normally takes eight days to heal. Resting in town doubles the recovery rate.", "wound-healing-field-surgeon"],
+];
+---
+<div id="start" class="catalog" style={payArtStyle}>
+  <section class="card" aria-labelledby="first-steps">
+    <h2 class="section-heading" id="first-steps"><PayArt item="standard" />Your first warband</h2>
+    <ol class="beginner-route-list">
+      {steps.map(([image, title, description, slug]) => (
+        <li class="flex items-center gap-3">
+          <img alt="" src={sitePath("/images/catalog/" + image + ".webp")} width="480" height="270" loading="lazy" decoding="async" />
+          <span><a href={sitePath("/guides/" + slug + "/")}><strong>{title}</strong></a>
+            <span class="beginner-route-label">{description}</span></span>
+          <span aria-hidden="true" class="text-link-arrow">→</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="card" id="faq" aria-labelledby="faq-heading">
+    <h2 class="section-heading" id="faq-heading"><PayArt item="ledger" />Quick answers</h2>
+    {questions.map(([question, answer, slug]) => (
+      <details name="quick" class="field-question">
+        <summary class="faq-trigger">{question}</summary>
+        <p>{answer} <a class="inline-link" href={sitePath("/guides/" + slug + "/")}>Read guide →</a></p>
+      </details>
+    ))}
+  </section>
+</div>

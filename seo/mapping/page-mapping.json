@@ -9,7 +9,7 @@
     "modified": null,
     "depth": null,
     "incomingPages": 0,
-    "outgoingPages": 21
+    "outgoingPages": 22
   },
   {
     "page": "/about/",
@@ -21,7 +21,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 17
+    "outgoingPages": 18
   },
   {
     "page": "/category/economy/",
@@ -45,7 +45,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 20
+    "outgoingPages": 21
   },
   {
     "page": "/category/siege/",
@@ -57,7 +57,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 20
+    "outgoingPages": 21
   },
   {
     "page": "/category/warband/",
@@ -69,7 +69,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 21
+    "outgoingPages": 22
   },
   {
     "page": "/contact/",
@@ -81,7 +81,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 17
+    "outgoingPages": 18
   },
   {
     "page": "/faq/",
@@ -117,7 +117,7 @@
     "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 9,
-    "outgoingPages": 22
+    "outgoingPages": 23
   },
   {
     "page": "/guides/demo-crash-fixes/",
@@ -129,7 +129,7 @@
     "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 8,
-    "outgoingPages": 21
+    "outgoingPages": 22
   },
   {
     "page": "/guides/demo-vs-full-game/",
@@ -165,7 +165,7 @@
     "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 15,
-    "outgoingPages": 21
+    "outgoingPages": 22
   },
   {
     "page": "/guides/garrison-limits/",
@@ -213,7 +213,7 @@
     "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 13,
-    "outgoingPages": 20
+    "outgoingPages": 21
   },
   {
     "page": "/guides/mercenary-contracts/",
@@ -260,7 +260,7 @@
     "lang": "en",
     "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 14,
+    "incomingPages": 28,
     "outgoingPages": 22
   },
   {
@@ -273,7 +273,7 @@
     "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 9,
-    "outgoingPages": 21
+    "outgoingPages": 22
   },
   {
     "page": "/",
@@ -297,7 +297,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 17
+    "outgoingPages": 18
   },
   {
     "page": "/read/",
@@ -321,7 +321,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 17
+    "outgoingPages": 18
   },
   {
     "page": "/terms/",
@@ -333,7 +333,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 27,
-    "outgoingPages": 17
+    "outgoingPages": 18
   },
   {
     "page": "/wiki/",

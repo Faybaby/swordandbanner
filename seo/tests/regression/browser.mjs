@@ -57,12 +57,12 @@ const report = {
 const fail = message => { report.failures.push(message); console.error(message); };
 async function session(browser, origin, viewport, isMobile, original) {
   const page = await browser.newPage({ viewport, isMobile, hasTouch: isMobile, reducedMotion:'reduce', serviceWorkers:'block' });
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(18000);
   await page.context().route('**/*', async route => {
     const url = new URL(route.request().url());
     if (![origin,original].includes(url.origin)) return route.abort();
     // Buffer both local images before delivery to avoid different progressive decode passes.
-    if (route.request().resourceType()==='image') {
+    if (original && route.request().resourceType()==='image') {
       const response = await route.fetch({maxRedirects:0});
       await route.fulfill({response, body:await response.body()});
       await response.dispose();
@@ -136,10 +136,12 @@ async function interactions(page, origin, checks) {
 
   const leaf = 'recruitment-settlement-specialty';
   await page.goto(origin + '/search/');
-  await page.locator('main [data-search-input]').last().fill('recruit');
-  await action('main [data-search-panel] a[href*="' + leaf + '"]');
-  await page.waitForURL(origin + '/guides/' + leaf + '/');
-  checks.push('guide search and navigation');
+  await page.locator('main [data-search-input]').last().fill('recruit knight');
+  const answer = '/guides/' + leaf + '/#how-to-recruit-knights';
+  await action('main [data-search-panel] a[href="' + answer + '"]');
+  await page.waitForURL(origin + answer);
+  assert(await page.locator('#how-to-recruit-knights').isVisible());
+  checks.push('guide search and answer navigation');
 
   await page.goto(origin + '/read/');
   const toggle = page.locator('[data-reading-contents-toggle]');

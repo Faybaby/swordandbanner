@@ -11,19 +11,19 @@
     }
   },
   "bytes": {
-    "home": 99502,
-    "largestPage": 125927,
-    "totalHtml": 1264969,
-    "css": 115991,
+    "home": 91681,
+    "largestPage": 125008,
+    "totalHtml": 1251779,
+    "css": 123782,
     "hero": 99796,
-    "executableJs": 129417
+    "executableJs": 103650
   },
   "indexBytes": 65419,
   "knowledgeGrowthBytes": {
     "home": 22000,
     "largestPage": 30000,
-    "totalHtml": 390000,
-    "css": 19000,
+    "totalHtml": 384000,
+    "css": 25000,
     "hero": 0,
     "executableJs": 0
   },

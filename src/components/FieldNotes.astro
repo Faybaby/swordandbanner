@@ -1,32 +1,17 @@
 ---
-import { sitePath, siteConfig } from "../lib/config";
+import { sitePath } from "../lib/config";
 import type { featuredFaqs } from "../lib/knowledge";
 interface Props { questions: typeof featuredFaqs }
 const { questions } = Astro.props;
-const highlights = ["what-is-the-garrison-limit-for-each-settlement-size", "what-can-a-peasant-upgrade-into", "how-much-does-a-catapult-cost-in-sword-and-banner", "where-do-i-recruit-knights", "how-fast-do-garrisons-refill", "what-are-current-human-daily-wages-by-tier", "what-do-i-need-to-build-a-barracks", "when-did-the-demo-launch"]
+const highlights = ["what-is-the-garrison-limit-for-each-settlement-size", "what-can-a-peasant-upgrade-into", "how-much-does-a-catapult-cost-in-sword-and-banner", "how-do-light-cavalry-upgrades-split", "how-fast-do-garrisons-refill", "what-are-current-human-daily-wages-by-tier", "what-do-i-need-to-build-a-barracks", "when-did-the-demo-launch"]
   .map(id => questions.find(q => q.anchor === id)).filter(Boolean);
-const updates = [
-  ["0.4.11","Dec 14","678517573151623247","Settlement Recruits now explains where soldiers come from. Hiring no longer removes workers."],
-  ["0.4.10","Dec 8","685272339021040990","Battle speed controls are available. Bandit raids now target specific settlement cells."],
-  ["0.4.9","Dec 5","685272339021039162","The victory screen now shows Cohesion above the Share Loot slider."],
-];
 ---
-<div class="field-notes">
-  <section>
-    <div class="book-head"><h2>Top Player Questions</h2><a class="book-link" href={sitePath("/faq/")}>All {questions.length} questions →</a></div>
+<section class="field-notes">
+  <div class="book-head"><h2>Top Player Questions</h2><a class="book-link" href={sitePath("/faq/")}>All {questions.length} questions →</a></div>
+  <div class="grid items-start md:grid-cols-2 md:gap-x-10">
     {highlights.map(q => q && <details class="answer-row">
       <summary>{q.title}</summary>
-      <p>{q.description} <a class="inline-link" href={q.page + "#step-by-step-guide"}>Read full steps →</a></p>
+      <p>{q.description} <a class="inline-link" href={sitePath(q.url)}>Read full steps →</a></p>
     </details>)}
-  </section>
-  <section>
-    <div class="book-head"><h2>Demo updates</h2><a class="book-link" href={sitePath("/guides/demo-vs-full-game/")}>Full game status →</a></div>
-    {updates.map(([version,date,id,text]) =>
-      <div class="patch-note">
-        <a href={"https://steamcommunity.com/games/" + siteConfig.steamAppId + "/announcements/detail/" + id}>Demo {version} ↗</a>
-        <span>{date}, 2026</span>
-        <p>{text}</p>
-      </div>
-    )}
-  </section>
-</div>
+  </div>
+</section>

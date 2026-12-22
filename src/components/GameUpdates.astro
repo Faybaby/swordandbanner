@@ -1,0 +1,36 @@
+---
+import { siteConfig, sitePath } from "../lib/config";
+import PayArt from "./PayArt.astro";
+import { payArtStyle } from "../lib/pay-urls";
+
+const news = `https://store.steampowered.com/news/app/${siteConfig.steamAppId}/`;
+const updates = [
+  ["0.4.11", "14", "Mercenary pay and food", "Contracts now cover wages plus 5 silver per soldier. Grain feeds fewer troops than bread. The Recruit panel explains troop origins, and hiring no longer removes workers.", "678517573151623246", "678517573151623247"],
+  ["0.4.10", "8", "Economy charts and routes", "Review up to 30 days of finances and see a clearer route to your destination on the world map. Adjust battle speed and watch for raids on individual settlement cells.", "685272339021040989", "685272339021040990"],
+  ["0.4.9", "5", "Cohesion after battle", "Check cohesion just above the Share Loot slider before dividing the spoils.", "685272339021039161", "685272339021039162"],
+];
+---
+<section id="updates" class="mt-10" style={payArtStyle} aria-labelledby="updates-heading">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="section-heading" id="updates-heading"><PayArt item="calendar" />Game updates</h2>
+    <a class="text-link-arrow" href={news} target="_blank" rel="noopener noreferrer">Steam news →</a>
+  </div>
+  <div class="guide-grid mt-4">
+    {updates.map(([version, day, title, text, id]) => (
+      <a class="card guide-card text-sm" href={news + "view/" + id} target="_blank" rel="noopener noreferrer">
+        <span class="guide-card-top">
+          <span class="cat-chip">Demo {version}</span>
+          <time datetime={"2026-12-" + day.padStart(2, "0")}>Dec {day}, 2026</time>
+        </span>
+        <strong class="text-base mt-2">{title}</strong>
+        <span class="mt-1 text-[var(--text-muted)]">{text}</span>
+      </a>
+    ))}
+  </div>
+  <nav class="jump-topics" aria-label="More about game updates">
+    <a href={sitePath("/guides/demo-vs-full-game/")}>Full game status →</a>
+    {updates.map(([version,,,,,announcement]) =>
+      <a href={`https://steamcommunity.com/games/${siteConfig.steamAppId}/announcements/detail/${announcement}`} target="_blank" rel="noopener noreferrer">{version} discussion ↗</a>
+    )}
+  </nav>
+</section>

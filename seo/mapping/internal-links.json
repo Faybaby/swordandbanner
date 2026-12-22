@@ -13,24 +13,34 @@
   {
     "page": "/404.html",
     "target": "/",
-    "count": 7,
+    "count": 5,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
   {
     "page": "/404.html",
     "target": "/guides/",
-    "count": 4,
+    "count": 5,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -97,7 +107,7 @@
   {
     "page": "/404.html",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -205,14 +215,12 @@
   {
     "page": "/about/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Troops Pay and Payroll Reserve Calculator"
     ]
@@ -220,12 +228,23 @@
   {
     "page": "/about/",
     "target": "/guides/",
-    "count": 5,
+    "count": 6,
     "anchors": [
       "All guides (14)",
       "Browse guides →",
       "All Guides",
       "Economy / Warband / Siege / Reference guides"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -298,7 +317,7 @@
   {
     "page": "/about/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -382,14 +401,13 @@
   {
     "page": "/category/economy/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
-      "wage-planner"
+      "wage-planner",
+      "ledger"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Estimate your payroll reserve →",
@@ -399,10 +417,25 @@
   {
     "page": "/category/economy/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger",
+      "what-does-the-under-15-days-wages-warning-mean"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "How much Silver should I keep for wages?",
+      "Read the guide →"
     ]
   },
   {
@@ -460,21 +493,9 @@
   {
     "page": "/category/economy/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/category/economy/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "fragments": [
-      "what-does-the-under-15-days-wages-warning-mean"
-    ],
-    "anchors": [
-      "How much Silver should I keep for wages?",
-      "Read the guide →"
     ]
   },
   {
@@ -595,14 +616,12 @@
   {
     "page": "/category/reference/",
     "target": "/",
-    "count": 8,
+    "count": 6,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -610,10 +629,22 @@
   {
     "page": "/category/reference/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -676,7 +707,7 @@
   {
     "page": "/category/reference/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -806,14 +837,12 @@
   {
     "page": "/category/siege/",
     "target": "/",
-    "count": 8,
+    "count": 6,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -821,10 +850,22 @@
   {
     "page": "/category/siege/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -882,7 +923,7 @@
   {
     "page": "/category/siege/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -1012,14 +1053,12 @@
   {
     "page": "/category/warband/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Budget wages for the new roster →"
@@ -1028,10 +1067,22 @@
   {
     "page": "/category/warband/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -1089,7 +1140,7 @@
   {
     "page": "/category/warband/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -1223,24 +1274,34 @@
   {
     "page": "/contact/",
     "target": "/",
-    "count": 7,
+    "count": 5,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
   {
     "page": "/contact/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -1307,7 +1368,7 @@
   {
     "page": "/contact/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -1394,14 +1455,12 @@
   {
     "page": "/faq/",
     "target": "/",
-    "count": 8,
+    "count": 6,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -1409,11 +1468,27 @@
   {
     "page": "/faq/",
     "target": "/guides/",
-    "count": 4,
+    "count": 5,
     "anchors": [
       "All guides (14)",
       "Browse guides →",
-      "Browse all guides"
+      "Browse all guides",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 7,
+    "fragments": [
+      "ledger",
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
     ]
   },
   {
@@ -1479,7 +1554,7 @@
   {
     "page": "/faq/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -1510,19 +1585,6 @@
       "Read full steps →",
       "Steam Demo 0.4.11 · Sources →",
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/faq/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 4,
-    "fragments": [
-      "step-by-step-guide",
-      "sources"
-    ],
-    "anchors": [
-      "Read full steps →",
-      "Steam Demo 0.4.11 · Sources →"
     ]
   },
   {
@@ -1688,15 +1750,13 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "wage planner",
@@ -1706,10 +1766,24 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1793,7 +1867,7 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -1805,15 +1879,6 @@
     "anchors": [
       "wound healing",
       "Sword and Banner Wound Healing and Field Surgeon"
-    ]
-  },
-  {
-    "page": "/guides/cohesion-food-desertion/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -1942,14 +2007,12 @@
   {
     "page": "/guides/controls-hotkeys/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Wage Planner"
@@ -1958,10 +2021,22 @@
   {
     "page": "/guides/controls-hotkeys/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -2038,7 +2113,7 @@
   {
     "page": "/guides/controls-hotkeys/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -2188,14 +2263,12 @@
   {
     "page": "/guides/demo-crash-fixes/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Wage Planner"
@@ -2204,10 +2277,22 @@
   {
     "page": "/guides/demo-crash-fixes/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -2289,7 +2374,7 @@
   {
     "page": "/guides/demo-crash-fixes/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -2435,14 +2520,12 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Wage Planner"
@@ -2451,10 +2534,26 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger",
+      "getting-started"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Human wage table",
+      "Troop pay and payroll reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2529,22 +2628,9 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/demo-vs-full-game/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 3,
-    "fragments": [
-      "getting-started"
-    ],
-    "anchors": [
-      "Human wage table",
-      "Troop pay and payroll reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2698,15 +2784,13 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -2716,10 +2800,25 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "payroll reserve guide",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -2798,19 +2897,9 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/read/",
-    "count": 2,
-    "anchors": [
-      "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/early-silver-jobs-ransoms/",
-    "target": "/guides/troop-pay-payroll-reserve/",
     "count": 3,
     "anchors": [
-      "payroll reserve guide",
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
+      "Reading mode"
     ]
   },
   {
@@ -2935,14 +3024,12 @@
   {
     "page": "/guides/found-a-settlement/",
     "target": "/",
-    "count": 11,
+    "count": 9,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "wage calculator",
@@ -2953,10 +3040,22 @@
   {
     "page": "/guides/found-a-settlement/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -3036,7 +3135,7 @@
   {
     "page": "/guides/found-a-settlement/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -3187,15 +3286,13 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "payroll calculator",
@@ -3205,10 +3302,23 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Reserve wages for your traveling troops"
     ]
   },
   {
@@ -3292,7 +3402,7 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -3315,14 +3425,6 @@
       "Compare Human troop upgrades",
       "Human Troop Upgrade Routes",
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/garrison-limits/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Reserve wages for your traveling troops"
     ]
   },
   {
@@ -3439,15 +3541,13 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "payroll calculator",
@@ -3457,10 +3557,24 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "payroll reserve",
+      "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -3552,18 +3666,9 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "payroll reserve",
-      "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -3658,7 +3763,7 @@
   {
     "page": "/guides/",
     "target": "/guides/",
-    "count": 9,
+    "count": 10,
     "fragments": [
       "main",
       "group-economy",
@@ -3673,25 +3778,37 @@
       "Economy · 4",
       "Warband · 6",
       "Siege · 1",
-      "Reference · 3"
+      "Reference · 3",
+      "All Guides"
     ]
   },
   {
     "page": "/guides/",
     "target": "/",
-    "count": 11,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "wage planner",
-      "verified troop ledger",
       "Human troop daily wages"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 6,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "verified troop ledger",
+      "Troop pay and payroll reserve",
+      "How much Silver should I keep for wages?"
     ]
   },
   {
@@ -3768,19 +3885,10 @@
   {
     "page": "/guides/",
     "target": "/read/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Reading mode",
       "Open in reading mode →"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Troop pay and payroll reserve",
-      "How much Silver should I keep for wages?"
     ]
   },
   {
@@ -3979,14 +4087,12 @@
   {
     "page": "/guides/lieutenants-promotion/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Wage Planner"
@@ -3995,10 +4101,22 @@
   {
     "page": "/guides/lieutenants-promotion/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -4080,7 +4198,7 @@
   {
     "page": "/guides/lieutenants-promotion/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -4219,15 +4337,13 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "payroll calculator",
@@ -4237,10 +4353,24 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Troop pay and payroll reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -4316,7 +4446,7 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -4328,15 +4458,6 @@
     "anchors": [
       "Early Silver from jobs, prisoners and ransoms",
       "Early Silver Loop: Jobs, Prisoners, and Ransoms"
-    ]
-  },
-  {
-    "page": "/guides/mercenary-contracts/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Troop pay and payroll reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -4469,15 +4590,13 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/",
-    "count": 11,
+    "count": 9,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "payroll calculator",
@@ -4487,10 +4606,23 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Troop pay and payroll reserve"
     ]
   },
   {
@@ -4590,7 +4722,7 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -4626,14 +4758,6 @@
       "Garrison limits by settlement size",
       "Garrison Limits by Settlement Size",
       "Garrison Limits"
-    ]
-  },
-  {
-    "page": "/guides/recruitment-settlement-specialty/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
-    "anchors": [
-      "Troop pay and payroll reserve"
     ]
   },
   {
@@ -4733,15 +4857,13 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/",
-    "count": 10,
+    "count": 8,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Try our interactive tool",
@@ -4751,10 +4873,24 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -4838,18 +4974,9 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
-    ]
-  },
-  {
-    "page": "/guides/siege-prep-engines-costs/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
-      "Troop Pay and Payroll Reserve"
     ]
   },
   {
@@ -4944,9 +5071,10 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 30,
+    "count": 41,
     "fragments": [
       "main",
+      "ledger",
       "step-by-step-guide",
       "getting-started",
       "step-1-read-pay-after-every-roster-change",
@@ -4964,6 +5092,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Troop Ledger",
       "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
@@ -4978,21 +5107,26 @@
       "What are current Human daily wages by tier?",
       "When do troops start deserting from bad pay?",
       "What does the under-15-days wages warning mean?",
-      "Related Guides"
+      "Related Guides",
+      "Troop wages & costs",
+      "Guide for Human Tier 1 daily wage",
+      "Guide for Human Tier 2 daily wage",
+      "Guide for Human Tier 3 daily wage",
+      "Guide for Human Tier 4 daily wage",
+      "Guide for Human Tier 5 daily wage",
+      "Guide for Low wages warning threshold"
     ]
   },
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/",
-    "count": 11,
+    "count": 9,
     "fragments": [
-      "ledger",
       "wage-planner",
       "tool"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "wage planner",
@@ -5003,10 +5137,11 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
     ]
   },
   {
@@ -5086,7 +5221,7 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -5106,9 +5241,15 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/cohesion-food-desertion/",
-    "count": 2,
+    "count": 4,
+    "fragments": [
+      "does-one-food-still-feed-only-ten-men",
+      "what-should-i-do-when-cohesion-nears--10"
+    ],
     "anchors": [
       "Sword and Banner Cohesion Food Rations and Desertion",
+      "Guide for Men fed per 1 food per day",
+      "Guide for Night desertion threshold",
       "Cohesion Food Rations and Desertion"
     ]
   },
@@ -5124,8 +5265,13 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/siege-prep-engines-costs/",
-    "count": 1,
+    "count": 3,
+    "fragments": [
+      "how-much-does-a-catapult-cost-in-sword-and-banner"
+    ],
     "anchors": [
+      "Guide for Catapult workshop price",
+      "Guide for Mantlet workshop price",
       "Siege Prep: Engines and Silver Costs"
     ]
   },
@@ -5232,14 +5378,12 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Open Wage Planner"
@@ -5248,10 +5392,22 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -5333,7 +5489,7 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -5436,18 +5592,19 @@
   {
     "page": "/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "main",
-      "ledger",
-      "wage-planner"
+      "wage-planner",
+      "tool",
+      "start"
     ],
     "anchors": [
       "Skip to content",
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
-      "Open the wage planner",
+      "Calculate troop pay",
+      "First steps ↓",
       "Human troop daily wages",
       "Wage Planner Calculate your daily payroll →"
     ]
@@ -5455,53 +5612,75 @@
   {
     "page": "/",
     "target": "/guides/",
-    "count": 7,
+    "count": 8,
     "anchors": [
       "All guides (14)",
       "Browse guides →",
-      "Browse all 14 guides",
+      "All 14 guides →",
       "Guides Recruitment, wages & siege →",
-      "View all 14 guides →"
+      "More guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 16,
+    "fragments": [
+      "ledger",
+      "what-are-current-human-daily-wages-by-tier",
+      "what-does-the-under-15-days-wages-warning-mean"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "How the reserve works →",
+      "Read guide →",
+      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
+      "How much Silver should I keep for wages?",
+      "View all 10 rates & costs →",
+      "Guide for Human Tier 1 daily wage",
+      "Guide for Human Tier 2 daily wage",
+      "Guide for Human Tier 3 daily wage",
+      "Guide for Human Tier 4 daily wage",
+      "Guide for Human Tier 5 daily wage",
+      "Guide for Low wages warning threshold",
+      "Read full steps →"
     ]
   },
   {
     "page": "/",
     "target": "/category/economy/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Economy 4",
-      "Economy",
-      "Economy · 4"
+      "Economy"
     ]
   },
   {
     "page": "/",
     "target": "/category/warband/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Warband 6",
-      "Warband",
-      "Warband · 6"
+      "Warband"
     ]
   },
   {
     "page": "/",
     "target": "/category/siege/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Siege 1",
-      "Siege",
-      "Siege · 1"
+      "Siege"
     ]
   },
   {
     "page": "/",
     "target": "/category/reference/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reference 3",
-      "Reference",
-      "Reference · 3"
+      "Reference"
     ]
   },
   {
@@ -5545,7 +5724,7 @@
     "count": 8,
     "fragments": [
       "quick-answer",
-      "step-by-step-guide"
+      "when-did-the-demo-launch"
     ],
     "anchors": [
       "Demo vs Full Game",
@@ -5559,7 +5738,7 @@
   {
     "page": "/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -5567,17 +5746,17 @@
   {
     "page": "/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 5,
+    "count": 6,
     "fragments": [
       "how-to-recruit-knights",
-      "garrison-and-wages-check",
-      "step-by-step-guide"
+      "garrison-and-wages-check"
     ],
     "anchors": [
       "Where to recruit knights",
       "Recruit costs →",
+      "Hire your first troops",
+      "Read guide →",
       "Where can I recruit troops?",
-      "Read full steps →",
       "Recruitment"
     ]
   },
@@ -5587,7 +5766,9 @@
     "count": 6,
     "fragments": [
       "quick-answer",
-      "step-by-step-guide"
+      "what-is-the-garrison-limit-for-each-settlement-size",
+      "how-fast-do-garrisons-refill",
+      "what-do-i-need-to-build-a-barracks"
     ],
     "anchors": [
       "Garrison limit by town size",
@@ -5599,10 +5780,11 @@
   {
     "page": "/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 4,
+    "count": 5,
     "fragments": [
       "quick-answer",
-      "step-by-step-guide"
+      "what-can-a-peasant-upgrade-into",
+      "how-do-light-cavalry-upgrades-split"
     ],
     "anchors": [
       "Peasant upgrade tree",
@@ -5626,16 +5808,21 @@
   {
     "page": "/",
     "target": "/guides/cohesion-food-desertion/",
-    "count": 6,
+    "count": 8,
     "fragments": [
-      "getting-started"
+      "getting-started",
+      "does-one-food-still-feed-only-ten-men",
+      "what-should-i-do-when-cohesion-nears--10"
     ],
     "anchors": [
-      "food, cohesion, and desertion",
+      "food and cohesion",
       "Food & Cohesion →",
-      "Guide →",
+      "Keep your warband together",
+      "Read guide →",
       "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
-      "How can I stop desertions?"
+      "How can I stop desertions?",
+      "Guide for Men fed per 1 food per day",
+      "Guide for Night desertion threshold"
     ]
   },
   {
@@ -5644,41 +5831,35 @@
     "count": 6,
     "fragments": [
       "getting-started",
-      "step-by-step-guide"
+      "how-much-does-a-catapult-cost-in-sword-and-banner"
     ],
     "anchors": [
-      "siege prep and engine costs",
+      "siege costs",
       "Siege budget →",
-      "Guide →",
       "How much do siege engines cost?",
-      "Read full steps →"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 10,
-    "fragments": [
-      "what-are-current-human-daily-wages-by-tier",
-      "what-does-the-under-15-days-wages-warning-mean",
-      "step-by-step-guide"
-    ],
-    "anchors": [
-      "How the reserve works",
-      "Guide →",
-      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
-      "How much Silver should I keep for wages?",
+      "Guide for Catapult workshop price",
+      "Guide for Mantlet workshop price",
       "Read full steps →"
     ]
   },
   {
     "page": "/",
     "target": "/guides/early-silver-jobs-ransoms/",
-    "count": 3,
+    "count": 4,
     "anchors": [
-      "Earn more Silver",
+      "Earn more Silver →",
+      "Earn your first silver",
       "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners",
       "Where can I earn Silver early?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 2,
+    "anchors": [
+      "Read guide →",
+      "How do I heal wounded troops faster?"
     ]
   },
   {
@@ -5687,14 +5868,6 @@
     "count": 1,
     "anchors": [
       "Will a mercenary contract cover my wages?"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/wound-healing-field-surgeon/",
-    "count": 1,
-    "anchors": [
-      "How do I heal wounded troops faster?"
     ]
   },
   {
@@ -5776,24 +5949,34 @@
   {
     "page": "/privacy/",
     "target": "/",
-    "count": 7,
+    "count": 5,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
   {
     "page": "/privacy/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -5860,7 +6043,7 @@
   {
     "page": "/privacy/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -6261,14 +6444,12 @@
   {
     "page": "/search/",
     "target": "/",
-    "count": 8,
+    "count": 6,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home"
     ]
@@ -6276,10 +6457,22 @@
   {
     "page": "/search/",
     "target": "/guides/",
-    "count": 4,
+    "count": 5,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -6346,7 +6539,7 @@
   {
     "page": "/search/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -6422,24 +6615,34 @@
   {
     "page": "/terms/",
     "target": "/",
-    "count": 7,
+    "count": 5,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner"
     ]
   },
   {
     "page": "/terms/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 3,
+    "fragments": [
+      "ledger"
+    ],
+    "anchors": [
+      "Troop Ledger"
     ]
   },
   {
@@ -6506,7 +6709,7 @@
   {
     "page": "/terms/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -6696,14 +6899,12 @@
   {
     "page": "/wiki/",
     "target": "/",
-    "count": 9,
+    "count": 7,
     "fragments": [
-      "ledger",
       "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
-      "Troop Ledger",
       "Wage Planner",
       "Home",
       "Wage Planner →"
@@ -6712,10 +6913,25 @@
   {
     "page": "/wiki/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →"
+      "Browse guides →",
+      "All Guides"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 5,
+    "fragments": [
+      "ledger",
+      "quick-answer"
+    ],
+    "anchors": [
+      "Troop Ledger",
+      "View guide →",
+      "Wages cost Silver · Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5."
     ]
   },
   {
@@ -6780,7 +6996,7 @@
   {
     "page": "/wiki/",
     "target": "/read/",
-    "count": 2,
+    "count": 3,
     "anchors": [
       "Reading mode"
     ]
@@ -6895,18 +7111,6 @@
       "View guide →",
       "Wounds affect Food · Wounded soldiers eat too. Include them in your food budget.",
       "Food affects Cohesion · Keep food and wages covered. Below -10 cohesion, men start deserting at night."
-    ]
-  },
-  {
-    "page": "/wiki/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "fragments": [
-      "quick-answer"
-    ],
-    "anchors": [
-      "View guide →",
-      "Wages cost Silver · Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5."
     ]
   },
   {

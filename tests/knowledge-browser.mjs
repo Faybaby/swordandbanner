@@ -28,7 +28,7 @@ try {
     }
     if(!javaScriptEnabled) {
       for(const [path,selector,count] of [
-        ["/",".home-catalog .guide-card",14],["/","[data-ledger-row] a",10],["/wiki/",".wiki-entry",30],
+        ["/","#library .guide-card",14],["/","#videos a[href*='watch?v=']",3],["/","#updates .guide-card",3],["/","[data-ledger-row] a",10],["/wiki/",".wiki-entry",30],
         ["/faq/",".answer-row p",22],["/category/reference/",".guide-card",3],
         ["/guides/recruitment-settlement-specialty/","#how-to-recruit-knights",1],
         ["/guides/garrison-limits/",".capacity-strip dd",5],["/guides/demo-vs-full-game/","#quick-answer",1],

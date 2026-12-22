@@ -1,0 +1,116 @@
+---
+import PayArt from "./PayArt.astro";
+import { sitePath } from "../lib/config";
+
+type Props = { screen: "army" } | {
+  screen: "map";
+  example: { current_silver: number; troop_count: number; daily_pay: number };
+};
+const { screen } = Astro.props;
+const resources = Astro.props.screen === "map" ? [
+  ["silver", "Silver", Astro.props.example.current_silver, ""],
+  ["company", "Men", Astro.props.example.troop_count, "/30"],
+  ["bread", "Food", 11, "d"],
+  ["wages", "Pay", Astro.props.example.daily_pay, "/d"],
+] as const : null;
+const tabs = [
+  ["helm", "Army"], ["coffer", "Inventory"], ["pennant", "Factions"],
+  ["charter", "Realm"], ["cup", "Quests"], ["tome", "Skills"],
+] as const;
+const scene = sitePath(resources ? "/images/guides/hud-pay-food-cohesion-topbar.jpg"
+  : "/images/guides/army-warband-wages-panel.jpg");
+---
+
+<div class="pay-ref" data-screen={screen} hidden={!!resources} id={resources ? undefined : "army-units"}>
+  <button type="button" class="pay-zoom" aria-haspopup="dialog" data-scene={scene}>
+    <span class="planner-panel-head">
+      <strong>{resources ? "World map · example" : "Army → Units"}</strong>
+      <span class="label-line"><PayArt item="search" />Enlarge</span>
+    </span>
+    {resources ? (
+      <span class="pay-frame map-resources">
+        {resources.map(([icon, name, amount, unit]) => (
+          <span><PayArt item={icon} /><span>{name}<b>{amount}{unit && <small>{unit}</small>}</b></span></span>
+        ))}
+      </span>
+    ) : (
+      <span class="pay-frame army-panel">
+        <span class="army-tabs" aria-hidden="true">
+          {tabs.map(([icon, name]) => (
+            <span><PayArt item={icon} /><span>{name}</span></span>
+          ))}
+        </span>
+        <span class="army-sections" aria-hidden="true">
+          <b>Units</b><span>Cohesion</span><span>Prisoners</span><span>Lieutenants</span>
+        </span>
+        <span class="army-stats">
+          <span>Troops<b>31<small>/87</small></b></span>
+          <span>Wages<b>56<small>/day</small></b></span>
+          <span>Load<b>Light <small>(48%)</small></b></span>
+        </span>
+      </span>
+    )}
+  </button>
+  {screen === "army" ? (
+    <div>
+      <strong>Which number should I use?</strong>
+      <p>In this example, <strong>Wages 56/day</strong> covers all 31 troops. Open Army → Units in your game and enter the daily total shown under Wages.</p>
+      <button class="chip-btn" type="button" data-open-hud>Enter my daily pay ↑</button>
+    </div>
+  ) : (
+    <>
+      <p>Use <strong>15</strong> for Men and <strong>16</strong> for daily pay. Food 11d means 11 days left. Leave food units blank.</p>
+      <div class="planner-panel-head">
+        <button type="button" class="chip-btn" data-try-map>Try map example</button>
+        <span data-trial-note role="status">15-day reserve · no purchases</span>
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".pay-zoom").forEach(button => {
+    const bar = button.querySelector(".pay-frame");
+    const source = button.dataset.scene;
+    if (!source || !bar) return;
+    const army = bar.classList.contains("army-panel");
+    button.onclick = () => {
+      if (!window.HTMLDialogElement?.prototype.showModal) {
+        window.open(source, "_blank", "noopener");
+        return;
+      }
+      const popup = document.createElement("dialog");
+      popup.className = "field-image pay-image";
+      popup.setAttribute("aria-label", army ? "Army, Units tab" : "World map resource example");
+      const header = document.createElement("header");
+      header.className = "planner-panel-head";
+      const close = document.createElement("button");
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close image");
+      close.onclick = () => popup.close();
+      header.append(button.querySelector("strong")!.cloneNode(true), close);
+      popup.append(header, bar.cloneNode(true));
+
+      // Outline the reference area on the original screenshot without enlarging its pixels.
+      const [width, height, x, y, w, h] = army ? [1560,878,425,146,706,134] : [1920,1080,0,0,648,67];
+      const overview = document.createElement("figure");
+      overview.style.maxWidth = `${52*width/height}dvh`;
+      const scene = new Image();
+      scene.alt = "";
+      scene.onerror = () => { overview.textContent = "The original screenshot is unavailable."; };
+      scene.src = source;
+      const marker = document.createElement("span");
+      marker.style.cssText = `width:${100*w/width}%;height:${100*h/height}%;left:${100*x/width}%;top:${100*y/height}%`;
+      overview.append(scene, marker);
+      popup.append(overview);
+      // Keep the art URLs and tabular numerals inherited from the calculator.
+      button.closest("section")!.append(popup);
+      popup.onclose = () => {
+        popup.remove();
+        button.focus({preventScroll: true});
+      };
+      popup.onclick = event => { if (event.target === popup) popup.close(); };
+      popup.showModal();
+    };
+  });
+</script>

@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-22 · 合并首页视频、工资工具、搜索与知识库
+
+- 合并前的主分支为 `fa9fd2b`。引入 `codex/ui-motion` 至 `7116a74`，保留 14 篇攻略、Wiki、FAQ 和答案搜索。原有 URL、Canonical 与站点地图收录范围不变。
+- 将工资账簿的主入口指向 `/guides/troop-pay-payroll-reserve/#ledger`。首页折叠表与攻略内的完整表共用同一组件和数据。静态检查验证两处各 10 行、筛选器、每行价格及来源链接，并核对首页保留 BitrotGames 频道、3 条视频和 Army 示例。
+- 相比合并前主分支，首次合并构建的 CSS 增加 7,791 字节，HTML 总量减少 13,190 字节，脚本减少 25,767 字节。账簿、游戏界面与窄屏控件增加样式开销。从 HTML 总量的增量预算移出 6,000 字节给 CSS，保留原基线和总预算。实际发布构建的字节数见 [体积审计](technical/performance-audit.json)。
+- 复查时执行 `node seo/run.mjs ci` 与 `CHROME_PATH=/usr/bin/chromium node seo/run.mjs browser`。如需回滚，保留搜索分支历史，反向提交合并中相对第一父提交的差异，重新构建验收。
+
 ## 2026-12-16 · Sword and Banner 攻略站 V14
 
 - 全站使用纹章导航、可收起的窄屏搜索、可见键盘焦点和原有的两套主题。首页使用现有战场图的两档 WebP，浏览器按屏宽预载，保留 JPEG 回退。首页保留原来的两个主操作及工具锚点。
