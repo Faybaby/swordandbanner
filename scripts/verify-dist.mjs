@@ -345,7 +345,7 @@ if (!subdir && site.emitLegalPages) {
   }
   if (about && !about.includes("Data verification")) fail("about page must describe data verification");
   if (about && !toolMode) {
-    if (!about.includes('/#tool') || !about.includes("/guides/")) {
+    if (!about.includes('/#wage-planner') || !about.includes("/guides/")) {
       fail("about page must link the wage planner and the guides directory");
     }
   }
@@ -374,12 +374,12 @@ if (!subdir && site.emitLegalPages) {
 
 const redirects = read("_redirects");
 if (!subdir && redirects) {
-  const hasLibrarySlash = /(?:^|\n)\/library\/\s+\/\s+301(?:\s|$)/.test(redirects);
-  const hasLibraryBare = /(?:^|\n)\/library\s+\/\s+301(?:\s|$)/.test(redirects);
+  const hasLibrarySlash = /(?:^|\n)\/library\/\s+\/wiki\/\s+301(?:\s|$)/.test(redirects);
+  const hasLibraryBare = /(?:^|\n)\/library\s+\/wiki\/\s+301(?:\s|$)/.test(redirects);
   if (!hasLibrarySlash || !hasLibraryBare) {
-    fail("_redirects must map /library/ and /library exactly to / with 301");
+    fail("_redirects must map /library/ and /library exactly to /wiki/ with 301");
   }
-  if (/\/library\/\*\s+\/\s+/.test(redirects)) {
+  if (/^\/library\/\*\s+/m.test(redirects)) {
     fail("_redirects must not catch-all /library/* to /");
   }
   if (!redirects.includes("/library/guides/demo-vs-full-game/index.html")) {

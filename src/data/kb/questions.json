@@ -1,0 +1,972 @@
+[
+  {
+    "id": "troop-pay-payroll-reserve-quick-answer",
+    "title": "How much Silver should I keep for wages?",
+    "description": "Multiply Pay: X/d on the top bar by the days you want to cover. At 16 Silver per day, five days of wages cost 80 Silver. Subtract that reserve and planned purchases from your current balance.",
+    "kind": "answer",
+    "image": "/images/catalog/pay.webp",
+    "category": "Economy",
+    "keywords": [
+      "How much Silver should I keep for wages?",
+      "payroll reserve",
+      "daily pay",
+      "wage buffer"
+    ],
+    "url": "/guides/troop-pay-payroll-reserve/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "cohesion-food-desertion-quick-answer",
+    "title": "How can I stop desertions?",
+    "description": "Below -10 Cohesion, soldiers start deserting at night. Check your food days and pay, set standard or generous rations, and share loot after a win. In Demo 0.4.11, wounded soldiers eat and grain feeds fewer troops than bread.",
+    "kind": "answer",
+    "image": "/images/catalog/food.webp",
+    "category": "Supplies",
+    "keywords": [
+      "How can I stop desertions?",
+      "morale",
+      "food rations",
+      "prevent desertion"
+    ],
+    "url": "/guides/cohesion-food-desertion/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/cohesion-food-desertion/",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "early-silver-jobs-ransoms-quick-answer",
+    "title": "Where can I earn Silver early?",
+    "description": "Choose nearby Jobs and bounties you can finish on one trip. Ransom ordinary prisoners in town, then set aside wages before hiring more troops. Check for quest captives before choosing Ransom All.",
+    "kind": "answer",
+    "image": "/images/catalog/silver.webp",
+    "category": "Economy",
+    "keywords": [
+      "Where can I earn Silver early?",
+      "make money",
+      "early silver",
+      "jobs",
+      "ransom"
+    ],
+    "url": "/guides/early-silver-jobs-ransoms/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "id": "recruitment-settlement-specialty-quick-answer",
+    "title": "Where can I recruit troops?",
+    "description": "Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight. If none appears, take Light Cavalry into battle for XP, gather the required gear and promote the soldier to Knight in Your Warband → Army → Units.",
+    "kind": "answer",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Where can I recruit troops?",
+      "hire troops",
+      "recruitment",
+      "settlement recruits"
+    ],
+    "url": "/guides/recruitment-settlement-specialty/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "siege-prep-engines-costs-quick-answer",
+    "title": "How much do siege engines cost?",
+    "description": "Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the workshop price in your save, reserve wages first and bring ladders or a plan to breach the wall.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "How much do siege engines cost?",
+      "siege workshop",
+      "attack walls",
+      "engine prices"
+    ],
+    "url": "/guides/siege-prep-engines-costs/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/siege-prep-engines-costs/",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "garrison-limits-quick-answer",
+    "title": "How many troops fit in a garrison?",
+    "description": "In Sword and Banner, a Hamlet holds 25 troops, a Village 75, a Town 150 and a City 300, plus 40 for a completed Barracks. An overfilled garrison loses its lowest-tier troops first. Subtract the current defenders from the limit to find open slots.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "How many troops fit in a garrison?",
+      "garrison limit",
+      "garrison capacity",
+      "how many troops in a garrison"
+    ],
+    "url": "/guides/garrison-limits/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "human-troop-upgrade-routes-quick-answer",
+    "title": "Which upgrade leads to a Knight?",
+    "description": "Upgrade eligible Light Cavalry into a Knight or Mounted Archer in Army → Units. Check the soldier’s combat XP and the equipment required by the upgrade button.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Which upgrade leads to a Knight?",
+      "peasant upgrade tree",
+      "unit tree",
+      "troop upgrade",
+      "promote soldiers"
+    ],
+    "url": "/guides/human-troop-upgrade-routes/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/human-troop-upgrade-routes/",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "mercenary-contracts-quick-answer",
+    "title": "Will a mercenary contract cover my wages?",
+    "description": "In Demo 0.4.11, mercenary contracts pay the full wage bill plus 5 Silver per soldier. The original 0.4.0 terms listed 60 days and a daily retainer. Check the dates on your offer before signing.",
+    "kind": "answer",
+    "image": "/images/catalog/contracts.webp",
+    "category": "Economy",
+    "keywords": [
+      "Will a mercenary contract cover my wages?",
+      "contract pay",
+      "mercenary work"
+    ],
+    "url": "/guides/mercenary-contracts/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/mercenary-contracts/",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "demo-vs-full-game-quick-answer",
+    "title": "When is the full game due on Steam?",
+    "description": "Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "When is the full game due on Steam?",
+      "demo 0.4.11 vs full game",
+      "release window",
+      "full game release date",
+      "demo vs full game"
+    ],
+    "url": "/guides/demo-vs-full-game/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "wound-healing-field-surgeon-quick-answer",
+    "title": "How do I heal wounded troops faster?",
+    "description": "Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate. Demo 0.4.0 lists eight days for a wound. Field Surgeon I halves deaths and rank II doubles healing speed.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Recovery",
+    "keywords": [
+      "How do I heal wounded troops faster?",
+      "healing",
+      "rest",
+      "injuries"
+    ],
+    "url": "/guides/wound-healing-field-surgeon/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/wound-healing-field-surgeon/",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "id": "found-a-settlement-quick-answer",
+    "title": "How do I found a settlement?",
+    "description": "Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "How do I found a settlement?",
+      "how to found a settlement",
+      "build a town",
+      "founding a village"
+    ],
+    "url": "/guides/found-a-settlement/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/found-a-settlement/",
+    "evidenceId": "/guides/found-a-settlement/"
+  },
+  {
+    "id": "lieutenants-promotion-quick-answer",
+    "title": "How do I promote a lieutenant?",
+    "description": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "How do I promote a lieutenant?",
+      "promote veteran",
+      "officers",
+      "promotion star"
+    ],
+    "url": "/guides/lieutenants-promotion/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/lieutenants-promotion/",
+    "evidenceId": "/guides/lieutenants-promotion/"
+  },
+  {
+    "id": "controls-hotkeys-quick-answer",
+    "title": "Which hotkeys control my army?",
+    "description": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "Which hotkeys control my army?",
+      "controls",
+      "keyboard shortcuts",
+      "keybinds",
+      "formation"
+    ],
+    "url": "/guides/controls-hotkeys/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/controls-hotkeys/",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "id": "demo-crash-fixes-quick-answer",
+    "title": "How can I troubleshoot a demo crash?",
+    "description": "Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Release",
+    "keywords": [
+      "How can I troubleshoot a demo crash?",
+      "crash",
+      "freeze",
+      "stuck",
+      "bugs",
+      "log file"
+    ],
+    "url": "/guides/demo-crash-fixes/#quick-answer",
+    "anchor": "quick-answer",
+    "page": "/guides/demo-crash-fixes/",
+    "evidenceId": "/guides/demo-crash-fixes/"
+  },
+  {
+    "id": "troop-pay-payroll-reserve-what-are-current-human-daily-wages-by-tier",
+    "title": "What are current Human daily wages by tier?",
+    "description": "The Demo 0.4.0 rates for Human tiers 1–5 are 0.75, 1.5, 2.25, 4.5 and 7.5 Silver per soldier per day. Use the current HUD for your actual bill.",
+    "kind": "answer",
+    "image": "/images/catalog/pay.webp",
+    "category": "Economy",
+    "keywords": [
+      "What are current Human daily wages by tier?",
+      "troop wages by tier",
+      "human troop pay"
+    ],
+    "url": "/guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier",
+    "anchor": "what-are-current-human-daily-wages-by-tier",
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "troop-pay-payroll-reserve-when-do-troops-start-deserting-from-bad-pay",
+    "title": "When do troops start deserting from bad pay?",
+    "description": "Late wages reduce Cohesion. Below -10 Cohesion, troops start deserting at night. Check food and pay together.",
+    "kind": "answer",
+    "image": "/images/catalog/pay.webp",
+    "category": "Economy",
+    "keywords": [
+      "When do troops start deserting from bad pay?"
+    ],
+    "url": "/guides/troop-pay-payroll-reserve/#when-do-troops-start-deserting-from-bad-pay",
+    "anchor": "when-do-troops-start-deserting-from-bad-pay",
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "troop-pay-payroll-reserve-what-does-the-under-15-days-wages-warning-mean",
+    "title": "What does the under-15-days wages warning mean?",
+    "description": "The coin jingle warns that your Silver covers fewer than 15 days of wages. Check the top bar before spending more.",
+    "kind": "answer",
+    "image": "/images/catalog/pay.webp",
+    "category": "Economy",
+    "keywords": [
+      "What does the under-15-days wages warning mean?"
+    ],
+    "url": "/guides/troop-pay-payroll-reserve/#what-does-the-under-15-days-wages-warning-mean",
+    "anchor": "what-does-the-under-15-days-wages-warning-mean",
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "cohesion-food-desertion-how-do-i-raise-cohesion-fast",
+    "title": "How do I raise Cohesion fast?",
+    "description": "In Army → Cohesion, check food, pay, ale and feasts. Rest in town if the score is falling. After a victory, use Share Loot while keeping enough Silver for wages.",
+    "kind": "answer",
+    "image": "/images/catalog/food.webp",
+    "category": "Supplies",
+    "keywords": [
+      "How do I raise Cohesion fast?"
+    ],
+    "url": "/guides/cohesion-food-desertion/#how-do-i-raise-cohesion-fast",
+    "anchor": "how-do-i-raise-cohesion-fast",
+    "page": "/guides/cohesion-food-desertion/",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "cohesion-food-desertion-does-one-food-still-feed-only-ten-men",
+    "title": "Does one food still feed only ten men?",
+    "description": "Demo 0.4.0 raised the baseline from 10 to 15 soldiers per food unit per day. In 0.4.11 grain feeds fewer people than bread. Check the HUD for the actual days of food left.",
+    "kind": "answer",
+    "image": "/images/catalog/food.webp",
+    "category": "Supplies",
+    "keywords": [
+      "Does one food still feed only ten men?"
+    ],
+    "url": "/guides/cohesion-food-desertion/#does-one-food-still-feed-only-ten-men",
+    "anchor": "does-one-food-still-feed-only-ten-men",
+    "page": "/guides/cohesion-food-desertion/",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "cohesion-food-desertion-what-should-i-do-when-cohesion-nears--10",
+    "title": "What should I do when Cohesion nears -10?",
+    "description": "Rest in town, cover wages and check your food days before nightfall. Soldiers can start deserting once Cohesion drops below -10.",
+    "kind": "answer",
+    "image": "/images/catalog/food.webp",
+    "category": "Supplies",
+    "keywords": [
+      "What should I do when Cohesion nears -10?"
+    ],
+    "url": "/guides/cohesion-food-desertion/#what-should-i-do-when-cohesion-nears--10",
+    "anchor": "what-should-i-do-when-cohesion-nears--10",
+    "page": "/guides/cohesion-food-desertion/",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "early-silver-jobs-ransoms-how-do-i-make-silver-early-in-sword-and-banner",
+    "title": "How do I make silver early in Sword and Banner?",
+    "description": "Pick town Jobs on the same route, collect nearby bounties and ransom ordinary prisoners in town. Reserve enough Silver for payroll before hiring again.",
+    "kind": "answer",
+    "image": "/images/catalog/silver.webp",
+    "category": "Economy",
+    "keywords": [
+      "How do I make silver early in Sword and Banner?"
+    ],
+    "url": "/guides/early-silver-jobs-ransoms/#how-do-i-make-silver-early-in-sword-and-banner",
+    "anchor": "how-do-i-make-silver-early-in-sword-and-banner",
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "id": "early-silver-jobs-ransoms-how-much-do-jobs-and-bounties-pay",
+    "title": "How much do jobs and bounties pay?",
+    "description": "Demo 0.4.0 listed 250–2,000 Silver for mercenary bounties and jobs. Individual board rewards vary. The Seaton example shows a job paying 240 Silver.",
+    "kind": "answer",
+    "image": "/images/catalog/silver.webp",
+    "category": "Economy",
+    "keywords": [
+      "How much do jobs and bounties pay?"
+    ],
+    "url": "/guides/early-silver-jobs-ransoms/#how-much-do-jobs-and-bounties-pay",
+    "anchor": "how-much-do-jobs-and-bounties-pay",
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "id": "early-silver-jobs-ransoms-should-i-take-a-mercenary-contract-early",
+    "title": "Should I take a mercenary contract early?",
+    "description": "Check the terms and your ability to finish the work first. You can start with local Jobs and ransoms while building a wage reserve.",
+    "kind": "answer",
+    "image": "/images/catalog/silver.webp",
+    "category": "Economy",
+    "keywords": [
+      "Should I take a mercenary contract early?"
+    ],
+    "url": "/guides/early-silver-jobs-ransoms/#should-i-take-a-mercenary-contract-early",
+    "anchor": "should-i-take-a-mercenary-contract-early",
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "id": "recruitment-settlement-specialty-where-do-i-recruit-knights",
+    "title": "Where do I recruit knights?",
+    "description": "Check Recruit for a Knight in stock. If none appears, open Army → Units and upgrade Light Cavalry with enough XP and the required gear. No specific town is confirmed to always stock Knights in Demo 0.4.11.",
+    "kind": "answer",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Where do I recruit knights?",
+      "how to get knights"
+    ],
+    "url": "/guides/recruitment-settlement-specialty/#where-do-i-recruit-knights",
+    "anchor": "where-do-i-recruit-knights",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "recruitment-settlement-specialty-does-each-settlement-offer-the-same-troops",
+    "title": "Does each settlement offer the same troops?",
+    "description": "The older Thornholt and Dunholme village screens show different choices. Check Settlement Recruits and the local list each time you visit.",
+    "kind": "answer",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Does each settlement offer the same troops?"
+    ],
+    "url": "/guides/recruitment-settlement-specialty/#does-each-settlement-offer-the-same-troops",
+    "anchor": "does-each-settlement-offer-the-same-troops",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "recruitment-settlement-specialty-how-do-peasant-upgrades-work",
+    "title": "How do Peasant upgrades work?",
+    "description": "Earn combat XP, gather the gear shown on the upgrade button, then choose Archer, Spearman or Swordsman under Army → Units.",
+    "kind": "answer",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "How do Peasant upgrades work?"
+    ],
+    "url": "/guides/recruitment-settlement-specialty/#how-do-peasant-upgrades-work",
+    "anchor": "how-do-peasant-upgrades-work",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "siege-prep-engines-costs-how-much-does-a-catapult-cost-in-sword-and-banner",
+    "title": "How much does a Catapult cost in Sword and Banner?",
+    "description": "The 0.4.0 workshop list priced a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the local price and your payroll reserve before buying.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "How much does a Catapult cost in Sword and Banner?"
+    ],
+    "url": "/guides/siege-prep-engines-costs/#how-much-does-a-catapult-cost-in-sword-and-banner",
+    "anchor": "how-much-does-a-catapult-cost-in-sword-and-banner",
+    "page": "/guides/siege-prep-engines-costs/",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "siege-prep-engines-costs-how-many-hits-does-it-take-to-break-a-wall",
+    "title": "How many hits does it take to break a wall?",
+    "description": "The 0.4.0 siege notes specify five Catapult hits to bring down one section of a stone wall. Damage to the engine carries over between battles.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "How many hits does it take to break a wall?"
+    ],
+    "url": "/guides/siege-prep-engines-costs/#how-many-hits-does-it-take-to-break-a-wall",
+    "anchor": "how-many-hits-does-it-take-to-break-a-wall",
+    "page": "/guides/siege-prep-engines-costs/",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "siege-prep-engines-costs-what-should-i-do-before-lay-siege",
+    "title": "What should I do before Lay Siege?",
+    "description": "Save, check ladders and pick an attack side. Keep enough Silver and food to support the warband through the siege.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "What should I do before Lay Siege?"
+    ],
+    "url": "/guides/siege-prep-engines-costs/#what-should-i-do-before-lay-siege",
+    "anchor": "what-should-i-do-before-lay-siege",
+    "page": "/guides/siege-prep-engines-costs/",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "garrison-limits-what-is-the-garrison-limit-for-each-settlement-size",
+    "title": "What is the garrison limit for each settlement size?",
+    "description": "The 0.4.0 base limits are 25 troops for a Hamlet, 75 for a Village, 150 for a Town and 300 for a City. A Barracks adds 40.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "What is the garrison limit for each settlement size?"
+    ],
+    "url": "/guides/garrison-limits/#what-is-the-garrison-limit-for-each-settlement-size",
+    "anchor": "what-is-the-garrison-limit-for-each-settlement-size",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "garrison-limits-what-happens-if-a-garrison-goes-over-the-limit",
+    "title": "What happens if a garrison goes over the limit?",
+    "description": "The lowest-tier troops go first under the published overflow rule. Check the settlement's open slots before transferring more soldiers.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "What happens if a garrison goes over the limit?"
+    ],
+    "url": "/guides/garrison-limits/#what-happens-if-a-garrison-goes-over-the-limit",
+    "anchor": "what-happens-if-a-garrison-goes-over-the-limit",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "garrison-limits-does-a-barracks-change-the-garrison-limit",
+    "title": "Does a barracks change the garrison limit?",
+    "description": "A Barracks adds 40 places to the base capacity. For example, a Village goes from 75 to 115 defenders.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "Does a barracks change the garrison limit?"
+    ],
+    "url": "/guides/garrison-limits/#does-a-barracks-change-the-garrison-limit",
+    "anchor": "does-a-barracks-change-the-garrison-limit",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "garrison-limits-what-do-i-need-to-build-a-barracks",
+    "title": "What do I need to build a Barracks?",
+    "description": "Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own. Confirm the costs in the building panel before you commit.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "What do I need to build a Barracks?",
+      "build barracks",
+      "barracks requirements"
+    ],
+    "url": "/guides/garrison-limits/#what-do-i-need-to-build-a-barracks",
+    "anchor": "what-do-i-need-to-build-a-barracks",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "garrison-limits-how-fast-do-garrisons-refill",
+    "title": "How fast do garrisons refill?",
+    "description": "Demo 0.4.2 lists 2 troops per day for a Hamlet, 4 for a Village, 6 for a Town and 10 for a City. A food shortage halves the rate. Refill stops during a siege under the 0.4.0 rule.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "How fast do garrisons refill?",
+      "garrison replenishment"
+    ],
+    "url": "/guides/garrison-limits/#how-fast-do-garrisons-refill",
+    "anchor": "how-fast-do-garrisons-refill",
+    "page": "/guides/garrison-limits/",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "human-troop-upgrade-routes-what-can-a-peasant-upgrade-into",
+    "title": "What can a Peasant upgrade into?",
+    "description": "A Peasant can become an Archer, Spearman or Swordsman. Check XP and gear in Army → Units.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "What can a Peasant upgrade into?"
+    ],
+    "url": "/guides/human-troop-upgrade-routes/#what-can-a-peasant-upgrade-into",
+    "anchor": "what-can-a-peasant-upgrade-into",
+    "page": "/guides/human-troop-upgrade-routes/",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "human-troop-upgrade-routes-where-does-an-archer-go-next",
+    "title": "Where does an Archer go next?",
+    "description": "An Archer can become a Crossbowman or Longbowman. Hover over each upgrade to see the equipment needed.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Where does an Archer go next?"
+    ],
+    "url": "/guides/human-troop-upgrade-routes/#where-does-an-archer-go-next",
+    "anchor": "where-does-an-archer-go-next",
+    "page": "/guides/human-troop-upgrade-routes/",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "human-troop-upgrade-routes-how-do-light-cavalry-upgrades-split",
+    "title": "How do Light Cavalry upgrades split?",
+    "description": "Light Cavalry can become a Knight or Mounted Archer. In Army → Units, check the required gear and the soldier’s XP before promoting them.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "How do Light Cavalry upgrades split?"
+    ],
+    "url": "/guides/human-troop-upgrade-routes/#how-do-light-cavalry-upgrades-split",
+    "anchor": "how-do-light-cavalry-upgrades-split",
+    "page": "/guides/human-troop-upgrade-routes/",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "mercenary-contracts-what-does-a-mercenary-contract-pay",
+    "title": "What does a mercenary contract pay?",
+    "description": "Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11. Compare your troop count and Pay: X/d with the actual payment.",
+    "kind": "answer",
+    "image": "/images/catalog/contracts.webp",
+    "category": "Economy",
+    "keywords": [
+      "What does a mercenary contract pay?"
+    ],
+    "url": "/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay",
+    "anchor": "what-does-a-mercenary-contract-pay",
+    "page": "/guides/mercenary-contracts/",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "mercenary-contracts-how-long-is-a-mercenary-contract",
+    "title": "How long is a mercenary contract?",
+    "description": "Demo 0.4.0 introduced 60-day contracts with a daily retainer. The 0.4.11 pay update lists no new duration. Check the dates on your contract.",
+    "kind": "answer",
+    "image": "/images/catalog/contracts.webp",
+    "category": "Economy",
+    "keywords": [
+      "How long is a mercenary contract?"
+    ],
+    "url": "/guides/mercenary-contracts/#how-long-is-a-mercenary-contract",
+    "anchor": "how-long-is-a-mercenary-contract",
+    "page": "/guides/mercenary-contracts/",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "mercenary-contracts-should-i-sign-a-mercenary-contract-early",
+    "title": "Should I sign a mercenary contract early?",
+    "description": "Check whether your warband can finish the work and cover expenses between payments. Nearby Jobs and prisoner ransoms can fund a smaller force first.",
+    "kind": "answer",
+    "image": "/images/catalog/contracts.webp",
+    "category": "Economy",
+    "keywords": [
+      "Should I sign a mercenary contract early?"
+    ],
+    "url": "/guides/mercenary-contracts/#should-i-sign-a-mercenary-contract-early",
+    "anchor": "should-i-sign-a-mercenary-contract-early",
+    "page": "/guides/mercenary-contracts/",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "mercenary-contracts-what-should-i-compare-before-i-sign",
+    "title": "What should I compare before I sign?",
+    "description": "Check the offered pay, duration and current wage bill. Calculate how much reserve you will need when the term ends.",
+    "kind": "answer",
+    "image": "/images/catalog/contracts.webp",
+    "category": "Economy",
+    "keywords": [
+      "What should I compare before I sign?"
+    ],
+    "url": "/guides/mercenary-contracts/#what-should-i-compare-before-i-sign",
+    "anchor": "what-should-i-compare-before-i-sign",
+    "page": "/guides/mercenary-contracts/",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "demo-vs-full-game-when-did-the-demo-launch",
+    "title": "When did the demo launch?",
+    "description": "The Sword and Banner demo release date was December 3, 2026 on Steam. The demo includes a sandbox island and custom battles with Human and Goblin units.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "When did the demo launch?",
+      "demo release date",
+      "steam demo launch date"
+    ],
+    "url": "/guides/demo-vs-full-game/#when-did-the-demo-launch",
+    "anchor": "when-did-the-demo-launch",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "demo-vs-full-game-is-the-full-game-of-sword-and-banner-out",
+    "title": "Is the full game of Sword and Banner out?",
+    "description": "As of December 22, 2026, the full game was still awaiting release. Steam lists Q1 2027, with no specific day announced.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "Is the full game of Sword and Banner out?"
+    ],
+    "url": "/guides/demo-vs-full-game/#is-the-full-game-of-sword-and-banner-out",
+    "anchor": "is-the-full-game-of-sword-and-banner-out",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "demo-vs-full-game-what-changed-in-demo-0411",
+    "title": "What changed in Demo 0.4.11?",
+    "description": "The December 14 update revised settlement growth and vassalage, added a Settlement Recruits tooltip, changed mercenary pay and reduced the food value of grain relative to bread.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "What changed in Demo 0.4.11?"
+    ],
+    "url": "/guides/demo-vs-full-game/#what-changed-in-demo-0411",
+    "anchor": "what-changed-in-demo-0411",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "demo-vs-full-game-what-changed-in-demo-0410",
+    "title": "What changed in Demo 0.4.10?",
+    "description": "Demo 0.4.10 added battle speed controls, a clearer overworld path and deployment presets for siege assaults. It also fixed garrisons failing to retain the troops left there.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "What changed in Demo 0.4.10?"
+    ],
+    "url": "/guides/demo-vs-full-game/#what-changed-in-demo-0410",
+    "anchor": "what-changed-in-demo-0410",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "demo-vs-full-game-which-wage-numbers-should-i-use-in-the-demo",
+    "title": "Which wage numbers should I use in the demo?",
+    "description": "Use the top-bar Pay: X/d for your current warband. Use the Human wage table from Demo 0.4.0 for estimates before recruiting.",
+    "kind": "answer",
+    "image": "/images/catalog/demo.webp",
+    "category": "Release",
+    "keywords": [
+      "Which wage numbers should I use in the demo?"
+    ],
+    "url": "/guides/demo-vs-full-game/#which-wage-numbers-should-i-use-in-the-demo",
+    "anchor": "which-wage-numbers-should-i-use-in-the-demo",
+    "page": "/guides/demo-vs-full-game/",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "wound-healing-field-surgeon-how-long-do-wounds-take-to-heal",
+    "title": "How long do wounds take to heal?",
+    "description": "The 0.4.0 baseline is eight days. Resting in town doubles healing speed. Herbs can heal a soldier immediately.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Recovery",
+    "keywords": [
+      "How long do wounds take to heal?"
+    ],
+    "url": "/guides/wound-healing-field-surgeon/#how-long-do-wounds-take-to-heal",
+    "anchor": "how-long-do-wounds-take-to-heal",
+    "page": "/guides/wound-healing-field-surgeon/",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "id": "wound-healing-field-surgeon-what-does-field-surgeon-do",
+    "title": "What does Field Surgeon do?",
+    "description": "Field Surgeon I halves deaths. Field Surgeon II doubles wound healing speed.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Recovery",
+    "keywords": [
+      "What does Field Surgeon do?"
+    ],
+    "url": "/guides/wound-healing-field-surgeon/#what-does-field-surgeon-do",
+    "anchor": "what-does-field-surgeon-do",
+    "page": "/guides/wound-healing-field-surgeon/",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "id": "wound-healing-field-surgeon-should-i-rest-in-a-town-after-a-fight",
+    "title": "Should I rest in a town after a fight?",
+    "description": "Town rest helps wounds heal faster and speeds recovery from low Cohesion. Check food and wages before the next night.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Recovery",
+    "keywords": [
+      "Should I rest in a town after a fight?"
+    ],
+    "url": "/guides/wound-healing-field-surgeon/#should-i-rest-in-a-town-after-a-fight",
+    "anchor": "should-i-rest-in-a-town-after-a-fight",
+    "page": "/guides/wound-healing-field-surgeon/",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "id": "found-a-settlement-can-i-send-settlers-to-any-flat-land",
+    "title": "Can I send settlers to any flat land?",
+    "description": "The party must be able to reach the site. Players recommend open, level ground. The official notes leave the exact rules for trees, slope and spacing unspecified.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "Can I send settlers to any flat land?"
+    ],
+    "url": "/guides/found-a-settlement/#can-i-send-settlers-to-any-flat-land",
+    "anchor": "can-i-send-settlers-to-any-flat-land",
+    "page": "/guides/found-a-settlement/",
+    "evidenceId": "/guides/found-a-settlement/"
+  },
+  {
+    "id": "found-a-settlement-do-i-need-150-soldiers-to-found-a-town",
+    "title": "Do I need 150 soldiers to found a town?",
+    "description": "Players report dispatching 100 soldiers. Starting with 150 would leave you 50 to guard the journey. Check the required dispatch count in Factions before you recruit.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "Do I need 150 soldiers to found a town?"
+    ],
+    "url": "/guides/found-a-settlement/#do-i-need-150-soldiers-to-found-a-town",
+    "anchor": "do-i-need-150-soldiers-to-found-a-town",
+    "page": "/guides/found-a-settlement/",
+    "evidenceId": "/guides/found-a-settlement/"
+  },
+  {
+    "id": "found-a-settlement-why-is-my-new-settlement-shrinking",
+    "title": "Why is my new settlement shrinking?",
+    "description": "In Demo 0.4.11 a town shrinks when its food runs out. Read the town card for the cause, then inspect food production, staffing and exports.",
+    "kind": "answer",
+    "image": "/images/catalog/garrison.webp",
+    "category": "Garrisons",
+    "keywords": [
+      "Why is my new settlement shrinking?"
+    ],
+    "url": "/guides/found-a-settlement/#why-is-my-new-settlement-shrinking",
+    "anchor": "why-is-my-new-settlement-shrinking",
+    "page": "/guides/found-a-settlement/",
+    "evidenceId": "/guides/found-a-settlement/"
+  },
+  {
+    "id": "lieutenants-promotion-why-is-the-promotion-star-disabled",
+    "title": "Why is the promotion star disabled?",
+    "description": "Check that the named soldier is a veteran and that Skills → Lieutenants covers the soldier’s current unit tier. Expand the troop group to see individual candidates. The published notes give no universal XP threshold for the star.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Why is the promotion star disabled?"
+    ],
+    "url": "/guides/lieutenants-promotion/#why-is-the-promotion-star-disabled",
+    "anchor": "why-is-the-promotion-star-disabled",
+    "page": "/guides/lieutenants-promotion/",
+    "evidenceId": "/guides/lieutenants-promotion/"
+  },
+  {
+    "id": "lieutenants-promotion-does-a-troop-upgrade-also-make-a-lieutenant",
+    "title": "Does a troop upgrade also make a Lieutenant?",
+    "description": "A troop upgrade changes the soldier’s unit type. A Lieutenant promotion gives an eligible veteran a leadership trait through the star on the soldier’s row.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Does a troop upgrade also make a Lieutenant?"
+    ],
+    "url": "/guides/lieutenants-promotion/#does-a-troop-upgrade-also-make-a-lieutenant",
+    "anchor": "does-a-troop-upgrade-also-make-a-lieutenant",
+    "page": "/guides/lieutenants-promotion/",
+    "evidenceId": "/guides/lieutenants-promotion/"
+  },
+  {
+    "id": "lieutenants-promotion-where-can-i-check-a-lieutenants-bonus",
+    "title": "Where can I check a Lieutenant’s bonus?",
+    "description": "Open Your Warband → Army → Lieutenants and inspect the named officer’s trait. Check which units or actions it affects before assigning a battlefield role.",
+    "kind": "answer",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "keywords": [
+      "Where can I check a Lieutenant’s bonus?"
+    ],
+    "url": "/guides/lieutenants-promotion/#where-can-i-check-a-lieutenants-bonus",
+    "anchor": "where-can-i-check-a-lieutenants-bonus",
+    "page": "/guides/lieutenants-promotion/",
+    "evidenceId": "/guides/lieutenants-promotion/"
+  },
+  {
+    "id": "controls-hotkeys-how-do-i-reuse-a-deployment-preset",
+    "title": "How do I reuse a deployment preset?",
+    "description": "Arrange your troops before battle and use Save Preset during deployment. Select the saved layout at the next deployment and check the positions against the terrain. Demo 0.4.10 added siege assault support and rename and delete buttons. Demo 0.4.11 fixed a crash when renaming a preset.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "How do I reuse a deployment preset?"
+    ],
+    "url": "/guides/controls-hotkeys/#how-do-i-reuse-a-deployment-preset",
+    "anchor": "how-do-i-reuse-a-deployment-preset",
+    "page": "/guides/controls-hotkeys/",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "id": "controls-hotkeys-does-shift-speed-up-the-campaign-clock",
+    "title": "Does Shift speed up the campaign clock?",
+    "description": "Shift-click asks for the fastest road route to a destination. Use the x1, x2 or x3 controls on the top bar to change how quickly campaign time passes.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "Does Shift speed up the campaign clock?"
+    ],
+    "url": "/guides/controls-hotkeys/#does-shift-speed-up-the-campaign-clock",
+    "anchor": "does-shift-speed-up-the-campaign-clock",
+    "page": "/guides/controls-hotkeys/",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "id": "controls-hotkeys-why-did-my-battle-hotkeys-change",
+    "title": "Why did my battle hotkeys change?",
+    "description": "Check the selected unit and the current screen. Function keys also select campaign map overlays. Demo 0.4.11 fixed a problem where saving the Controls screen could clear shared bindings. Recheck any keys you changed on an earlier build.",
+    "kind": "answer",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "keywords": [
+      "Why did my battle hotkeys change?"
+    ],
+    "url": "/guides/controls-hotkeys/#why-did-my-battle-hotkeys-change",
+    "anchor": "why-did-my-battle-hotkeys-change",
+    "page": "/guides/controls-hotkeys/",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "id": "demo-crash-fixes-where-is-the-game-log",
+    "title": "Where is the game log?",
+    "description": "Look in the logs subfolder of the Sword & Banner user data folder for godot.log. A native Linux player confirmed the location. The Windows and macOS suggestions follow Godot defaults.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Release",
+    "keywords": [
+      "Where is the game log?"
+    ],
+    "url": "/guides/demo-crash-fixes/#where-is-the-game-log",
+    "anchor": "where-is-the-game-log",
+    "page": "/guides/demo-crash-fixes/",
+    "evidenceId": "/guides/demo-crash-fixes/"
+  },
+  {
+    "id": "demo-crash-fixes-did-demo-0411-fix-every-food-job-problem",
+    "title": "Did Demo 0.4.11 fix every food job problem?",
+    "description": "Demo 0.4.11 standardized worker rules and added an explanation for understaffed buildings. Inspect that message and the food trend before treating a vacancy as a bug.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Release",
+    "keywords": [
+      "Did Demo 0.4.11 fix every food job problem?"
+    ],
+    "url": "/guides/demo-crash-fixes/#did-demo-0411-fix-every-food-job-problem",
+    "anchor": "did-demo-0411-fix-every-food-job-problem",
+    "page": "/guides/demo-crash-fixes/",
+    "evidenceId": "/guides/demo-crash-fixes/"
+  },
+  {
+    "id": "demo-crash-fixes-what-should-i-include-in-a-crash-report",
+    "title": "What should I include in a crash report?",
+    "description": "Include the demo version, operating system, graphics hardware, last action and a short, redacted log excerpt. Mention whether you used Proton and whether the problem repeats after verifying the game files.",
+    "kind": "answer",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Release",
+    "keywords": [
+      "What should I include in a crash report?"
+    ],
+    "url": "/guides/demo-crash-fixes/#what-should-i-include-in-a-crash-report",
+    "anchor": "what-should-i-include-in-a-crash-report",
+    "page": "/guides/demo-crash-fixes/",
+    "evidenceId": "/guides/demo-crash-fixes/"
+  }
+]

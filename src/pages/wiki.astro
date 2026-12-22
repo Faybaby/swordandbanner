@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DirectoryFilter from "../components/DirectoryFilter.astro";
+import { categories } from "../lib/topics";
+import { knowledge, wikiDescription, wikiUrl } from "../lib/knowledge";
+import { sitePath, siteConfig } from "../lib/config";
+import { collectionPageSchema } from "../lib/schema";
+const { entities, edges, get } = knowledge();
+const filters = ["Troops", "Settlements", "Buildings", "Resources & Systems"];
+const groupFor = (kind: string) => ({troop:filters[0], settlement:filters[1], building:filters[2]}[kind] || filters[3]);
+const sectionOf = (id: string, kind: string) =>
+  kind === "troop" || ["upgrades","recruitment","lieutenant"].includes(id) ? 0 :
+  kind === "settlement" || ["garrison","barracks","founding"].includes(id) ? 1 :
+  ["siege","workshop","wounds"].includes(id) ? 3 :
+  ["demo","controls","crashes"].includes(id) ? 4 : 2;
+const groups = categories.map(([id,name],i) => ({id,name,entries:entities.filter(e => sectionOf(e.id,e.kind) === i)}));
+const linksFor = (id:string) => edges.filter(edge => edge.from === id || edge.to === id).map(edge => {
+  const out = edge.from === id;
+  const other = get(out ? edge.to : edge.from);
+  const action = out ? edge.action : ({"upgrades to":"upgrades from", "increases":"increased by", "seen at":"recruit seen", "has a":"available at","affects":"affected by","cost":"used for"}[edge.action] || "related");
+  return { action, other };
+});
+const path = sitePath("/wiki/");
+const title = "Sword and Banner Wiki";
+const schema = collectionPageSchema({title, path, description:wikiDescription,
+  items:groups.flatMap(g => g.entries.map(e => ({name:e.title,path:e.url})))});
+---
+<BaseLayout title={title + ": Troops, Settlements, Buildings & Mechanics [" + siteConfig.currentDemoVersion.split(" ").at(-1) + "]"} path={path} description={wikiDescription} jsonLd={schema}>
+  <div class="directory mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={sitePath("/")}>Home</a> / <span aria-current="page">Wiki</span></nav>
+    <div class="directory-head">
+      <p class="eyebrow">Independent reference · {siteConfig.patchLabel}</p>
+      <h1>{title}</h1>
+      <p>{wikiDescription}</p>
+      <div class="directory-nav">
+        <a class="book-link" href={sitePath("/#wage-planner")}>Wage Planner →</a>
+        <a class="book-link" href="#relations">Explore connections ↓</a>
+        <a class="book-link" href={sitePath("/faq/")}>Player FAQ →</a>
+      </div>
+    </div>
+    <DirectoryFilter label="Find a troop, settlement or resource" filters={filters} />
+    {groups.map(group => <section data-section id={group.id}>
+      <h2 >{group.name} <span>{group.entries.length}</span></h2>
+      <div class="wiki-grid">
+        {group.entries.map(e => (
+          <article class="wiki-entry" id={e.id} data-entry={groupFor(e.kind)} data-aliases={JSON.stringify(e.keywords)}>
+            <div>
+              <img src={e.image} alt="" width="480" height="270" loading="lazy" decoding="async" />
+              <div><span>{e.status}</span><h3>{e.title}</h3></div>
+            </div>
+            <p>{e.description}</p>
+            <nav class="relation-tags" aria-label={"Related to " + e.title}>
+              {linksFor(e.id).map(({action,other}) => <a href={other.url}>{action} · {other.title}</a>)}
+            </nav>
+            <div class="entry-links">
+              <a href={e.source} class="book-link">View guide →</a>
+              <details>
+                <summary>Evidence</summary>
+                <small>{e.evidence.version} · Updated {e.evidence.checked}</small>
+                {e.evidence.sources.map(s => <a href={s.url}>{s.label} ↗</a>)}
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>)}
+    <section class="relationships" id="relations">
+      <div class="book-head"><h2>Connections</h2><a class="book-link" href="#main">Back to Wiki ↑</a></div>
+      <p>Choose a name to view its entry. Follow a connection to the supporting guide. A recruit seen at a settlement in an earlier screenshot may be absent on your visit.</p>
+      <label hidden>Show connections for
+        <select><option value="">All entries</option>
+          {entities.filter(e => edges.some(r => [r.from,r.to].includes(e.id))).map(e => <option value={e.id}>{e.title}</option>)}
+        </select>
+      </label>
+      <ul>
+        {edges.map(edge => <li data-members={edge.from + " " + edge.to}>
+          <a href={wikiUrl(edge.from)}>{get(edge.from).title}</a>
+          <a href={edge.url} title={edge.description} aria-label={edge.title + " · " + edge.description}>
+            {edge.action} →
+          </a>
+          <a href={wikiUrl(edge.to)}>{get(edge.to).title}</a>
+        </li>)}
+      </ul>
+    </section>
+    <aside class="about-game">
+      <h2>Looking for the in-game guide?</h2>
+      <p>Open the Wiki in the game and choose Guide. The <a class="inline-link" href="https://steamdb.info/patchnotes/26959852/">0.4.2 notes</a> also describe access from the battle pause menu. This website is an independent player reference.</p>
+    </aside>
+  </div>
+</BaseLayout>
+<script>
+  const picker = document.querySelector<HTMLSelectElement>(".relationships select")!;
+  picker.parentElement!.hidden = false;
+  function apply() {
+    document.querySelectorAll<HTMLElement>("[data-members]").forEach(row => {
+      row.hidden = !!picker.value && !row.dataset.members!.split(" ").includes(picker.value);
+    });
+  }
+  picker.addEventListener("change",apply);
+  addEventListener("pageshow",apply);
+</script>

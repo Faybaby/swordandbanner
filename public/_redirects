@@ -1,4 +1,4 @@
-# Exact aliases only — do not catch-all /library/* to /
-/library/  /  301
-/library   /  301
+# Exact aliases only. Unknown children must keep their 404 status.
+/library/  /wiki/  301
+/library   /wiki/  301
 /library/guides/demo-vs-full-game/index.html  /guides/demo-vs-full-game/  301

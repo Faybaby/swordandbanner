@@ -39,7 +39,22 @@
       "alternatives": []
     },
     {
+      "page": "/faq/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
       "page": "/guides/cohesion-food-desertion/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/controls-hotkeys/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
       "lang": "en",
       "alternatives": []
     },
@@ -50,6 +65,11 @@
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/found-a-settlement/",
       "lang": "en",
       "alternatives": []
     },
@@ -65,6 +85,11 @@
     },
     {
       "page": "/guides/",
+      "lang": "en",
+      "alternatives": []
+    },
+    {
+      "page": "/guides/lieutenants-promotion/",
       "lang": "en",
       "alternatives": []
     },
@@ -117,12 +142,17 @@
       "page": "/terms/",
       "lang": "en",
       "alternatives": []
+    },
+    {
+      "page": "/wiki/",
+      "lang": "en",
+      "alternatives": []
     }
   ],
   "note": "English only. Additional locales need reciprocal hreflang review.",
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

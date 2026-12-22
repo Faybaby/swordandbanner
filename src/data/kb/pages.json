@@ -1,0 +1,128 @@
+[
+  {
+    "path": "/guides/troop-pay-payroll-reserve/",
+    "leaf": "troop-pay-payroll-reserve",
+    "answerId": "troop-pay-payroll-reserve-quick-answer",
+    "art": "/images/catalog/pay.webp",
+    "need": "Read the daily Pay on your HUD and choose how many days to cover.",
+    "group": "Economy",
+    "summary": "Multiply Pay: X/d on the top bar by the days you want to cover."
+  },
+  {
+    "path": "/guides/cohesion-food-desertion/",
+    "leaf": "cohesion-food-desertion",
+    "answerId": "cohesion-food-desertion-quick-answer",
+    "art": "/images/catalog/food.webp",
+    "need": "Open the Cohesion tab and check supplies and unpaid wages.",
+    "group": "Supplies",
+    "summary": "Below -10 Cohesion, soldiers start deserting at night."
+  },
+  {
+    "path": "/guides/early-silver-jobs-ransoms/",
+    "leaf": "early-silver-jobs-ransoms",
+    "answerId": "early-silver-jobs-ransoms-quick-answer",
+    "art": "/images/catalog/silver.webp",
+    "need": "Start in a town with a Jobs board. Check the route before accepting a bounty.",
+    "group": "Economy",
+    "summary": "Choose nearby Jobs and bounties you can finish on one trip."
+  },
+  {
+    "path": "/guides/recruitment-settlement-specialty/",
+    "leaf": "recruitment-settlement-specialty",
+    "answerId": "recruitment-settlement-specialty-quick-answer",
+    "art": "/images/catalog/recruit.webp",
+    "need": "Visit a settlement with room in your warband and enough Silver to pay the new recruits.",
+    "group": "Recruitment",
+    "summary": "Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight."
+  },
+  {
+    "path": "/guides/siege-prep-engines-costs/",
+    "leaf": "siege-prep-engines-costs",
+    "answerId": "siege-prep-engines-costs-quick-answer",
+    "art": "/images/catalog/siege.webp",
+    "need": "Check your available Silver after setting aside food and wages.",
+    "group": "Siege",
+    "summary": "Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver."
+  },
+  {
+    "path": "/guides/garrison-limits/",
+    "leaf": "garrison-limits",
+    "answerId": "garrison-limits-quick-answer",
+    "art": "/images/catalog/garrison.webp",
+    "need": "Check the settlement size and whether a Barracks is present.",
+    "group": "Garrisons",
+    "summary": "In Sword and Banner, a Hamlet holds 25 troops, a Village 75, a Town 150 and a City 300, plus 40 for a completed Barracks."
+  },
+  {
+    "path": "/guides/human-troop-upgrade-routes/",
+    "leaf": "human-troop-upgrade-routes",
+    "answerId": "human-troop-upgrade-routes-quick-answer",
+    "art": "/images/catalog/upgrades.webp",
+    "need": "Select an experienced Human soldier in Army → Units. Check the equipment shown on the upgrade button.",
+    "group": "Recruitment",
+    "summary": "Upgrade eligible Light Cavalry into a Knight or Mounted Archer in Army → Units."
+  },
+  {
+    "path": "/guides/mercenary-contracts/",
+    "leaf": "mercenary-contracts",
+    "answerId": "mercenary-contracts-quick-answer",
+    "art": "/images/catalog/contracts.webp",
+    "need": "Compare the offered retainer with your current daily pay and food costs.",
+    "group": "Economy",
+    "summary": "In Demo 0.4.11, mercenary contracts pay the full wage bill plus 5 Silver per soldier."
+  },
+  {
+    "path": "/guides/demo-vs-full-game/",
+    "leaf": "demo-vs-full-game",
+    "answerId": "demo-vs-full-game-quick-answer",
+    "art": "/images/catalog/demo.webp",
+    "need": "Check the app name in your Steam library. The demo and full game have separate listings.",
+    "group": "Release",
+    "summary": "Steam lists Q1 2027 for the full game, with no exact day announced."
+  },
+  {
+    "path": "/guides/wound-healing-field-surgeon/",
+    "leaf": "wound-healing-field-surgeon",
+    "answerId": "wound-healing-field-surgeon-quick-answer",
+    "art": "/images/catalog/wounds.webp",
+    "need": "Check who is wounded and whether you can rest in a town.",
+    "group": "Recovery",
+    "summary": "Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate."
+  },
+  {
+    "path": "/guides/found-a-settlement/",
+    "leaf": "found-a-settlement",
+    "answerId": "found-a-settlement-quick-answer",
+    "art": "/images/catalog/garrison.webp",
+    "need": "Check your available soldiers, supplies and the destination shown on the map.",
+    "group": "Garrisons",
+    "summary": "Open Factions and choose a reachable site to found a settlement."
+  },
+  {
+    "path": "/guides/lieutenants-promotion/",
+    "leaf": "lieutenants-promotion",
+    "answerId": "lieutenants-promotion-quick-answer",
+    "art": "/images/catalog/upgrades.webp",
+    "need": "Check Skills and find the candidate in your warband.",
+    "group": "Recruitment",
+    "summary": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote."
+  },
+  {
+    "path": "/guides/controls-hotkeys/",
+    "leaf": "controls-hotkeys",
+    "answerId": "controls-hotkeys-quick-answer",
+    "art": "/images/catalog/siege.webp",
+    "need": "Check your current bindings and whether you are in battle or on the campaign map.",
+    "group": "Siege",
+    "summary": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry."
+  },
+  {
+    "path": "/guides/demo-crash-fixes/",
+    "leaf": "demo-crash-fixes",
+    "answerId": "demo-crash-fixes-quick-answer",
+    "art": "/images/catalog/wounds.webp",
+    "need": "Note your build and the last action before the crash. Back up saves first.",
+    "group": "Release",
+    "summary": "Copy the latest game log before relaunching."
+  }
+]

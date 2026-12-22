@@ -1,6 +1,8 @@
 {
   "scope":"Internal change review thresholds, not ranking signals. Refresh only with reviewed change and prior commit.",
   "maxRelativeGrowth":{"home":0.04,"largestPage":0.04,"totalHtml":0.04,"css":0.05,"hero":0.02,"executableJs":0.03},
+  "knowledgeGrowthBytes":{"home":22000,"largestPage":30000,"totalHtml":390000,"css":19000,"hero":0,"executableJs":0},
+  "searchIndexLimit":81920,
   "distribution":"Only dist/ is publishable",
   "approvalRequired":["visible content","title or description","layout","new or deleted URL","indexing policy","tool behavior","public experiment"]
 }

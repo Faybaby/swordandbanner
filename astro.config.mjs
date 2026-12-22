@@ -1,3 +1,5 @@
+import { rehypeWikiLinks } from "./src/plugins/rehype-wiki-links.mjs";
+import { generateKnowledge } from "./src/lib/knowledge-build.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
@@ -28,6 +30,12 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
+    { name:"guide-knowledge", hooks:{
+      "astro:config:setup": () => generateKnowledge(),
+      "astro:server:setup": ({server}) => server.watcher.on("change", file => {
+        if (file.includes("/content/") && file.endsWith(".md")) generateKnowledge();
+      })
+    }},
     adsenseOutputs({ pubId: getAdsensePubId(site) }),
     imageTodoInventory({
       root,
@@ -38,6 +46,7 @@ export default defineConfig({
     rehypePlugins: [
       rehypeSlug,
       rehypeDropQuickAnswer,
+      ...(site.isMixed ? [rehypeWikiLinks] : []),
       [rehypeImageTodo, { show: site.showTodoPlaceholders !== false }],
       rehypeWrapTables,
       rehypeLazyImages,

@@ -2,31 +2,41 @@
 title: "Sword and Banner Cohesion Food Rations and Desertion"
 slug: "/guides/cohesion-food-desertion/"
 category: "Economy"
-tags: ["troop pay", "wages", "cohesion", "silver", "warband", "jobs", "siege", "demo"]
+tags: ["food", "cohesion", "rations", "desertion", "morale", "pay", "grain", "bread"]
 target_keyword: "Sword and Banner cohesion"
 seo_title: "Sword and Banner Cohesion Desertion Fix [2026]"
-meta_description: "Keep Cohesion above -10 or men desert at night. Set food rations and pay on time, then Share Loot after wins. Demo 0.4.0: 1 food feeds 15 men a day."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
-featured_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/67353d7084543c75846b6af1832668c1218cb342/ss_67353d7084543c75846b6af1832668c1218cb342.1920x1080.jpg?t=1796333250"
+meta_description: "Avoid night desertion below -10 Cohesion. Check food days, wages and Share Loot. In Demo 0.4.11 grain feeds fewer troops than bread and wounded soldiers eat."
+game_version: "Steam Demo 0.4.11"
+verifiedVersion: "Steam Demo 0.4.11"
+updated_at: "2026-12-22"
+featured_image: "/images/guides/food-cohesion-sergeant-warning.jpg"
+sources:
+  - label: "Demo 0.4.11 · grain, bread and wounded soldiers"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+  - label: "Demo 0.4.9 · victory screen"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162"
+  - label: "Playtest 0.4.0 · food and healing baseline"
+    url: "https://steamdb.info/patchnotes/26442483/"
+  - label: "Playtest 0.2.0 · desertion, rations and rest"
+    url: "https://steamdb.info/patchnotes/24480761/"
 ---
-> **Quick Answer:** Keep **Cohesion** above **-10** or men desert at night. Set **food rations** to **standard** or **generous**, pay on time, and use **Share Loot** after wins. Since Demo **0.4.0**, **1 food** feeds **15 men** a day.
+> **Quick Answer:** Below **-10 Cohesion**, soldiers start deserting at night. Check your food days and pay, set standard or generous rations, and share loot after a win. In Demo 0.4.11, wounded soldiers eat and grain feeds fewer troops than bread.
 
-**Cohesion** is the mood ledger for your **Warband**. Food, wages, ale, feasts, and loot share all write into it. Fix the inputs before the night desertion line.
+Check the number on the top bar before committing to another long march. You can change rations in **Army → Cohesion** or stop in town to rest.
 
 ## Getting Started
 
 You need soldiers on the roster plus food in stock or a town you can buy from. Watch the top-bar **Cohesion** meter on the overworld, then open **Army → Cohesion tab** for the full controls.
 
-Know the hard numbers before you march:
+Use these published demo rules to diagnose a falling score.
 
 | Rule | Value |
 | --- | --- |
 | **Cohesion** range | **-100** to **+100** |
 | Resting point | **0** |
 | Night desertion line | Below **-10** |
-| Food feed rate (Demo **0.4.0**) | **1 food** feeds **15 men** a day |
-| Wound heal baseline | **8** days; town rest doubles healing speed |
+| Food estimate (Demo **0.4.0**) | **1 food unit** for **15 soldiers** per day. Food types have different values in 0.4.11. |
+| Wound healing (Demo **0.4.0**) | **8** days. Resting in town doubles the healing rate. |
 
 Diverse, sufficient food raises **Cohesion**. Half rations and hunger lower it. Late wages drop it fast. Battle outcomes add short spikes that fade over days.
 
@@ -36,7 +46,7 @@ Diverse, sufficient food raises **Cohesion**. Half rations and hunger lower it. 
 
 ### Step 1: Cover the route with food first
 
-Before a march, confirm food stock covers the travel days for your current headcount. Use the **15 men per food per day** rule to sanity-check thin inventories.
+Read the HUD after buying supplies or changing rations. A day of food for 30 soldiers would take two food units at the 0.4.0 baseline. In 0.4.11, do not count one grain and one bread as equivalent. Check actual days left in your save, including the wounded.
 
 ### Step 2: Set food rations on the Cohesion tab
 
@@ -50,7 +60,7 @@ If ale is in inventory, enable **ale ration** (**small** or **large**). Pair it 
 
 On wage day, make sure **Silver** covers the current **pay level**. Late wages crush **Cohesion** faster than most players expect. If cash is short, cut spending before you cut the payroll.
 
-Cross-check burn rate with [Try our interactive tool](/#tool) whenever **Pay: X/d** jumps after upgrades.
+Use the [wage planner](/#tool) when **Pay: X/d** changes. Its food estimate uses the older baseline.
 
 ### Step 5: Use Share Loot after big wins
 
@@ -68,21 +78,21 @@ When **Cohesion** drifts toward **-10**, stop the long march. Enter a town and r
 - Summer drought can pull grain used for horses. Leave margin on food stock before dry seasons.
 - Do not run **half** **food rations** across multi-day forced marches.
 - Do not dump every loot coin after a win and then miss the next payday.
-- Wounds heal in **8** days baseline; resting in town doubles that speed, so park injured stacks when **Cohesion** is already soft.
+- Resting in town also speeds [wound healing](/guides/wound-healing-field-surgeon/).
 
 ## Frequently Asked Questions
 
 ### How do I raise Cohesion fast?
 
-Open **Army**, then the **Cohesion tab**. **Cohesion** runs from **-100** to **+100** with **0** as the resting point. Hover the top-bar **Cohesion** meter for a summary, or click through for the full ledger. Raise it with solid food, on-time wages, **ale ration**, a **feast**, and **Share Loot** after wins.
+In **Army → Cohesion**, check food, pay, ale and feasts. Rest in town if the score is falling. After a victory, use **Share Loot** while keeping enough Silver for wages.
 
 ### Does one food still feed only ten men?
 
-No. Since Demo **0.4.0**, **1 food** feeds **15 men** a day. Estimate coverage from food stock and troop count before a long march. Keep **food rations** on **standard** or **generous** unless you are broke, and avoid **half** rations on multi-day routes.
+Demo 0.4.0 raised the baseline from 10 to 15 soldiers per food unit per day. In 0.4.11 grain feeds fewer people than bread. Check the HUD for the actual days of food left.
 
 ### What should I do when Cohesion nears -10?
 
-Head into town and rest as soon as **Cohesion** nears **-10**. Town rest clears bad mood faster, and wound healing also speeds up there. Fix late wages and food first, then use **Share Loot** only after the next win without draining payroll reserve.
+Rest in town, cover wages and check your food days before nightfall. Soldiers can start deserting once Cohesion drops below -10.
 
 ## Related Guides
 

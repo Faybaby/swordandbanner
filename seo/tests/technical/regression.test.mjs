@@ -14,7 +14,7 @@ test('a bad build is rejected without touching the real output',()=>{
       assert.notEqual(old,changed,file);
       fs.writeFileSync(p,changed);
     };
-    edit('index.html',html=>html.replace('rel="canonical"','rel="invalid"').replace('href="/#tool"','href="/#no-such-anchor"').replace('"@type":"WebSite"','"@type":"Unknown"'));
+    edit('index.html',html=>html.replace('rel="canonical"','rel="invalid"').replace('href="/#wage-planner"','href="/#no-such-anchor"').replace('"@type":"WebSite"','"@type":"Unknown"'));
     edit('guides/index.html',html=>html.replace('</main>', `
       <a href="../index.html?ref=test#tool">home</a>
       <a href="https://swordandbannerguide.com/guides/index.html#invalid-fragment">guides</a>
@@ -30,7 +30,9 @@ test('a bad build is rejected without touching the real output',()=>{
     assert.deepEqual(problems.filter(i=>i.code==='noncanonical-index-link').map(i=>i.detail),
       ['../index.html?ref=test#tool','https://swordandbannerguide.com/guides/index.html#invalid-fragment']);
     assert.ok(problems.some(i=>i.code==='missing-fragment'&&i.detail.endsWith('#invalid-fragment')));
-    for (const word of ['unexpected-redirect','canonical','missing-fragment','missing-node','review-robots-change','invalid-xml','robots-policy','faq-not-in-html'])
-      assert.ok(result.stdout.includes(word),word+' '+result.stderr);
+    const reportDir=path.join(root,'report/technical');
+    const codes=fs.readdirSync(reportDir).flatMap(file=>JSON.parse(fs.readFileSync(path.join(reportDir,file))).issues.map(i=>i.code));
+    for (const word of ['non-root-internal-link','unexpected-redirect','canonical-policy','missing-fragment','missing-node','review-robots-change','invalid-xml','robots-policy','faq-not-in-html'])
+      assert.ok(codes.includes(word),word+' missing from '+codes.join(', '));
   } finally {fs.rmSync(root,{recursive:true,force:true});}
 });

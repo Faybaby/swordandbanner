@@ -294,3 +294,38 @@ if (typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.show
 all("article .prose").forEach(enhanceAnswers);
 if (find("[data-reading-root]")) readingMode();
 else contents();
+
+// Filter the published controls table in place. Keyboard labels remain available without JS.
+const bindings = find(".field-guide .prose table");
+if (bindings?.tHead?.rows[0]?.cells[0]?.textContent.trim() === "Context") {
+  const rows = Array.from(bindings.tBodies[0].rows);
+  const bar = document.createElement("div");
+  bar.className = "field-filter binding-tools";
+  const field = document.createElement("input");
+  field.type = "search";
+  field.placeholder = "Find a key or action";
+  field.setAttribute("aria-label", "Filter hotkeys");
+  const context = document.createElement("select");
+  context.setAttribute("aria-label", "Control context");
+  context.add(new Option("All controls", ""));
+  for (const label of new Set(rows.map(row => row.cells[0].textContent.trim()))) context.add(new Option(label, label));
+  const output = document.createElement("output");
+  const clear = document.createElement("button");
+  clear.textContent = "Reset";
+  clear.type = "button";
+  const update = () => {
+    const term = field.value.trim().toLowerCase();
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = (context.value && row.cells[0].textContent.trim() !== context.value) || !row.textContent.toLowerCase().includes(term);
+      if (!row.hidden) count++;
+    }
+    clear.disabled = !field.value && !context.value;
+    output.textContent = count ? count + " of " + rows.length : "No matches. Reset to see all controls.";
+  };
+  clear.onclick = () => { field.value = context.value = ""; update(); field.focus(); };
+  field.oninput = context.onchange = update;
+  bar.append(field,context,clear,output);
+  bindings.parentElement.before(bar);
+  update();
+}

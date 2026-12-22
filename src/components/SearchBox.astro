@@ -1,171 +1,108 @@
 ---
+import "../styles/finder.css";
+import { siteConfig, sitePath } from "../lib/config";
+
 interface Props {
   large?: boolean;
   label?: string;
 }
 
-const { large = false, label = "Search guides" } = Astro.props;
+const { large = false, label = "Search units, wages, quests... (Press /)" } = Astro.props;
 const inputId = large ? "search-page" : "search-header";
 ---
 
-<div class:list={["search", large && "search-large"]} data-search>
-  <label class="sr-only" for={inputId}>{label}</label>
-  <input
-    id={inputId}
-    type="search"
-    data-search-input
-    placeholder={label}
-    role="combobox"
-    aria-autocomplete="list"
-    aria-controls={inputId+"-results"}
-    aria-expanded="false"
-    autocomplete="off"
-    enterkeyhint="search"
-  />
-  <ul id={inputId+"-results"} class="search-panel" aria-label={label} role="listbox" data-search-panel hidden></ul>
-  <span role="status" class="sr-only" data-search-status></span>
+<div class:list={["search", large && "search-large"]} data-search data-mixed={siteConfig.isMixed || undefined}>
+  <form action={sitePath("/search/")} class="finder-form" role="search" aria-label={label}>
+    <label class="sr-only" for={inputId}>{label}</label>
+    <svg class="finder-lens" viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+    </svg>
+    <input
+      id={inputId}
+      type="search"
+      name="q"
+      data-search-input
+      placeholder={label}
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls={inputId+"-results"}
+      aria-expanded="false"
+      autocomplete="off"
+      enterkeyhint="search"
+      maxlength="120"
+      required
+    />
+    <button class="finder-clear" type="button" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </svg>
+    </button>
+    {large && <button type="submit" class="finder-go">Search</button>}
+  </form>
+  <div class="search-panel" data-search-panel hidden>
+    <div class="finder-toolbar">
+      <span role="status" data-search-status></span>
+      <select aria-label="Filter search results" hidden></select>
+      <a class="finder-all" rel="nofollow" hidden>View all results →</a>
+    </div>
+    <ul id={inputId+"-results"} class="finder-list" aria-label={label} role="listbox"></ul>
+    <button type="button" class="finder-more" hidden></button>
+    <div class="finder-help" hidden>
+      <button type="button" class="finder-retry" hidden>Try again</button>
+      {!siteConfig.isTool && <a href={sitePath("/guides/")}>Browse guides →</a>}
+    </div>
+  </div>
+  <template>
+    <li role="presentation">
+      <a role="option" class="finder-result" tabindex="-1">
+        <span class="finder-art" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10M7 10h2m2 0h2m2 0h2M7 14h2m2 0h2m2 0h2M7 18h2m2 0h6"/>
+          </svg>
+        </span>
+        <small></small><strong></strong>
+        <span class="finder-answer"></span>
+        <span class="finder-action"></span>
+      </a>
+    </li>
+  </template>
 </div>
 
 <script>
-  const baseUrl = import.meta.env.BASE_URL;
-  type Hit = { title: string; url: string; description: string; category: string; keywords: string[] };
-
-  let indexPromise: Promise<Hit[]> | null = null;
-
-  function loadIndex(): Promise<Hit[]> {
-    if (!indexPromise) {
-      const url = `${baseUrl}search-index.json`;
-      indexPromise = fetch(url).then((response) => {
-        if (!response.ok) throw new Error("Search index failed");
-        return response.json();
-      }).catch(error => { indexPromise = null; throw error; });
-    }
-    return indexPromise;
-  }
-
-  function matches(hit: Hit, query: string): boolean {
-    const haystack = [hit.title, ...hit.keywords].join(" ").toLowerCase();
-    return query
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean)
-      .every((part) => haystack.includes(part));
-  }
-
-  function mount(root: HTMLElement) {
-    const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
-    const panel = root.querySelector<HTMLElement>("[data-search-panel]")!;
-    const status = root.querySelector<HTMLElement>("[data-search-status]")!;
-    const header = !!root.closest("header");
-    let hits: Hit[] = [];
-    let active = 0;
-    let request = 0;
-
-    function close() {
-      request++;
-      panel.hidden = true;
-      hits = [];
-      status.textContent = "";
-      input.setAttribute("aria-expanded", "false");
-      input.removeAttribute("aria-activedescendant");
-    }
-
-    function select(index: number, scroll = false) {
-      active = index;
-      panel.querySelectorAll("a").forEach((link, i) => {
-        link.setAttribute("aria-selected", String(i === active));
-        if (i === active) {
-          input.setAttribute("aria-activedescendant", link.id);
-          if (scroll) link.scrollIntoView({ block: "nearest" });
-        }
+  // Keep both the index and rendering logic off the critical path.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-search]")) {
+    const input = root.querySelector("input")!;
+    const inline = !!root.closest(".finder-page");
+    let loading: Promise<void> | undefined;
+    function activate() {
+      loading ??= import("../scripts/finder").then(({mount}) => mount(root)).catch(() => {
+        loading = undefined;
+        const panel = root.querySelector<HTMLElement>("[data-search-panel]")!;
+        panel.hidden = false;
+        panel.querySelector("[data-search-status]")!.textContent = "Search unavailable. Try again or browse the guides.";
+        panel.querySelector<HTMLElement>(".finder-help")!.hidden = false;
       });
     }
-
-    function display(message: string) {
-      panel.replaceChildren();
-      panel.hidden = false;
-      input.setAttribute("aria-expanded", "true");
-      status.textContent = message;
-      if (!hits.length) {
-        const item = document.createElement("li");
-        item.setAttribute("role", "presentation");
-        item.style.padding = ".8rem";
-        item.textContent = message;
-        panel.append(item);
-      }
-      for (const [i, hit] of hits.entries()) {
-        const item = document.createElement("li");
-        item.setAttribute("role", "presentation");
-        const link = document.createElement("a");
-        link.href = hit.url;
-        link.id = panel.id + "-" + i;
-        link.setAttribute("role", "option");
-        link.tabIndex = -1;
-        const title = document.createElement("strong");
-        title.textContent = hit.title;
-        const meta = document.createElement("small");
-        meta.textContent = hit.category;
-        link.append(title, meta);
-        item.append(link);
-        panel.append(item);
-      }
-      select(0);
-    }
-
-    async function run() {
-      close();
-      const query = input.value.trim();
-      if (query.length < 2) return;
-      const ticket = request;
-      status.textContent = "Searching guides…";
-      try {
-        const data = await loadIndex();
-        if (request !== ticket) return;
-        hits = data.filter(hit => matches(hit, query)).slice(0, 8);
-        display(hits.length ? hits.length + " guides shown." : "No matching guides. Try a shorter keyword.");
-      } catch {
-        if (request === ticket) display("Search couldn't load. Press Enter to try again.");
-      }
-    }
-
-    input.addEventListener("input", run);
-    input.addEventListener("focus", () => { if (panel.hidden && input.value) void run(); });
-    input.addEventListener("keydown", event => {
-      if (event.isComposing) return;
-      if (event.key === "Escape" && !panel.hidden) {
-        event.preventDefault();
-        close();
-      } else if (event.key === "Enter") {
-        event.preventDefault();
-        if (hits[active]) window.location.assign(hits[active].url);
-        else void run();
-      } else if (hits.length && ["ArrowDown","ArrowUp"].includes(event.key)) {
-        event.preventDefault();
-        select((active + (event.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length, true);
-      }
-    });
-    if (header) {
-      for (const type of ["click", "focusin"]) document.addEventListener(type, event => {
-        if (!root.contains(event.target as Node) && !(event.target as Element).closest(".find-toggle")) close();
-      });
-      return;
-    }
+    input.addEventListener("focus", activate);
+    input.addEventListener("input", activate);
+    if (root.closest("header")) continue;
     const suggestions = document.querySelector<HTMLElement>("[data-suggestions]");
     if (suggestions) {
       suggestions.hidden = false;
       suggestions.addEventListener("click", event => {
-        const target = (event.target as HTMLElement).closest("button");
-        if (!target) return;
+        const target = (event.target as HTMLElement).closest<HTMLElement>("button, a[data-query]");
+        if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        input.value = (target.dataset.query || target.textContent || "").slice(0, input.maxLength);
         input.focus();
-        input.value = target.textContent || "";
-        void run();
+        input.dispatchEvent(new Event("input"));
       });
-      const query = new URLSearchParams(location.search).get("q");
-      if (query) {
-        input.value = query;
-        void run();
-      }
+    }
+    const saved = history.state?.finder;
+    const query = saved?.query || (inline && new URLSearchParams(location.search).get("q"));
+    if (query) {
+      input.value = query.slice(0, input.maxLength);
+      activate();
     }
   }
-  document.querySelectorAll<HTMLElement>("[data-search]").forEach(mount);
 </script>

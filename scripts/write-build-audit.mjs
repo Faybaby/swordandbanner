@@ -466,11 +466,11 @@ function collectTitles(dist, toolMode) {
     if (rel === "404.html" || rel.startsWith("search/")) {
       return { file: rel, text, ok: true, reason };
     }
-    if (!/\b(20\d{2}|Guide|Guides|Calculator|Compare|Checklist|Presets|FAQ|Patch|Troubleshoot|About|Privacy|Terms|Contact|Settings|Money|Beginner)\b/i.test(text)) {
+    if (!/\b(20\d{2}|Guide|Guides|Wiki|Calculator|Compare|Checklist|Presets|FAQ|Patch|Troubleshoot|About|Privacy|Terms|Contact|Settings|Money|Beginner)\b/i.test(text)) {
       ok = false;
       reason = "missing year or action/tool bait";
     }
-    if (/\bWiki\b|\bDatabase\b/i.test(text) && !/\b(20\d{2}|Guide|Compare|Calculator)/i.test(text)) {
+    if (/\bWiki\b|\bDatabase\b/i.test(text) && !/\b(20\d{2}|Guide|Compare|Calculator|Troops|Mechanics)/i.test(text)) {
       ok = false;
       reason = "dry Wiki/Database title";
     }

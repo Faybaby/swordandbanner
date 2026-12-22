@@ -5,23 +5,33 @@ category: "Siege"
 tags: ["siege", "catapult", "mantlet", "silver", "troop pay", "cohesion"]
 target_keyword: "Sword and Banner siege"
 seo_title: "Sword and Banner Siege Prep: Catapult Costs [2026]"
-meta_description: "Buy a Catapult for 2,250 silver or a Mantlet for 450 after your payroll reserve still covers the siege."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
-featured_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/ef4afad3717cf11dedd5439d2ce888dfb58d9da3/ss_ef4afad3717cf11dedd5439d2ce888dfb58d9da3.1920x1080.jpg?t=1796333250"
+meta_description: "Check the published Catapult and Mantlet prices, reserve Silver for wages, and bring ladders or a breach plan before attacking a walled settlement."
+game_version: "Steam Demo 0.4.11"
+verifiedVersion: "Steam Demo 0.4.11"
+updated_at: "2026-12-22"
+featured_image: "/images/guides/steam-siege.webp"
+sources:
+  - label: "Playtest 0.4.0 · engines, original workshops and costs"
+    url: "https://steamdb.info/patchnotes/26442483/"
+  - label: "Playtest 0.4.2 · new campaign map"
+    url: "https://steamdb.info/patchnotes/26959852/"
+  - label: "Demo 0.4.10 · presets for siege assaults"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+  - label: "Demo 0.4.11 · embargoes and repairs"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
 ---
-> **Quick Answer:** Buy siege engines only after your payroll reserve still covers the coming siege. A **Catapult** costs **2,250 silver**, and a **Mantlet** costs **450 silver**. The **siege workshops** are in **Chalcombe**, **Rushmoor**, and **Mabington**.
+> **Quick Answer:** Demo 0.4.0 listed a Catapult at **2,250 Silver** and a Mantlet at **450 Silver**. Check the workshop price in your save, reserve wages first and bring ladders or a plan to breach the wall.
 
-Bring **ladders** or a breach plan before you press **Lay Siege**. A siege can run long, so keep paying **Wages** and keeping food on hand.
+A siege can take several paydays. Set aside enough Silver and food for the army before buying an engine.
 
 ## Getting Started
 
-Demo **0.4.0** put **siege workshops** in **Chalcombe**, **Rushmoor**, and **Mabington**. Those workshops build **Catapults** and **Mantlets**, and they can repair them.
+The 0.4.0 playtest named workshops in **Chalcombe**, **Rushmoor** and **Mabington**. Demo 0.4.2 introduced a new map. Look for a siege workshop in your campaign before traveling to any of those older locations.
 
-| Engine | Workshop price | What it does |
+| Engine | 0.4.0 workshop price | What it does |
 | --- | --- | --- |
 | **Catapult** | **2,250 silver** | Knocks down wall bricks. **5 hits** remove one wall segment. |
-| **Mantlet** | **450 silver** | Mobile shield for the approach. |
+| **Mantlet** | **450 silver** | Wheeled cover for up to three archers. |
 
 Siege engines are inventory items. Damage on an engine carries across battles. If you lose the battle, the engine can be taken. A lord's army of **150+** troops can carry siege engines.
 
@@ -35,46 +45,42 @@ Read top-bar **Pay: X/d**. Set aside your reserve days before you price an engin
 
 ### Step 2: Buy the engine at a siege workshop
 
-Go to **Chalcombe**, **Rushmoor**, or **Mabington**. Buy a **Catapult** for **2,250 silver** or a **Mantlet** for **450 silver**. Confirm the engine is in your inventory so you can take it to the walls.
-
-[IMAGE_TODO: YouTube时间戳 20:37 - Advanced mercenary operations，截攻城器械或前线编制]
+Find a **siege workshop** and check the quote. A Catapult and a Mantlet together would cost **2,700 Silver** at the original prices. Confirm that the engine appears in your inventory before heading to the walls.
 
 ### Step 3: Save, then Lay Siege
 
-Save before you start the assault. Then use **Lay Siege** outside the target walls. If you have no **ladders**, the game warns you before a direct assault. Right-click the wall to have ladder units place **ladders**.
+Save before the assault. Choose **Lay Siege** at the target. If you attack without ladders, the game warns you. Select your ladder bearers, then right-click a wall to plant ladders and climb.
 
 ### Step 4: Load a deployment preset
 
-From Demo **0.4.10**, **deployment presets** can be used in siege assaults. Load the preset first, then choose the ladder side or the breach. You can rename or delete a preset.
+Demo 0.4.10 added **deployment presets** to siege assaults. Load a saved formation, then choose the ladder side or the breach. You can rename or delete a preset.
 
-[IMAGE_TODO: YouTube时间戳 34:02 - Mastering tactical combat，截攻城部署]
+![Steam demo view of attackers approaching a fortified settlement](/images/guides/steam-siege.webp)
 
 ### Step 5: Keep paying wages and food during the siege
 
 A siege can last many days. Keep **Silver** for **Pay: X/d**, and keep food for the **Warband**. Pull **Cohesion** back up before you settle in, because a long siege keeps draining the same reserves.
 
-[IMAGE_TODO: YouTube时间戳 30:00 - 长实况攻城段，需人工确认精确秒数后再截城墙与器械]
-
 ## Tips & Common Mistakes
 
 - Do not spend the payroll reserve on a **Catapult**. If **Silver** hits zero after the purchase, the next payday can push **Cohesion** down.
 - Do not assault without **ladders** or a breach plan.
-- Do not skip the Demo **0.4.10** **deployment presets** when you set the assault.
-- Repair engines at the **siege workshops** in **Chalcombe**, **Rushmoor**, and **Mabington** instead of buying a replacement if the engine is damaged but still yours.
+- Check the direction of the attack when you reuse a saved formation.
+- Repair surviving engines at a siege workshop. In Demo 0.4.11, an embargo can block repairs and commissions.
 
 ## Frequently Asked Questions
 
 ### How much does a Catapult cost in Sword and Banner?
 
-A **Catapult** costs **2,250 silver**, and a **Mantlet** costs **450 silver**. Both are sold at the **siege workshops** in **Chalcombe**, **Rushmoor**, and **Mabington**. Buy one only if **Silver** still covers your payroll reserve after the purchase. Keep enough for daily **Wages** while the siege continues.
+The 0.4.0 workshop list priced a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the local price and your payroll reserve before buying.
 
 ### How many hits does it take to break a wall?
 
-A **Catapult** knocks down wall bricks, and **5 hits** remove one wall segment. Engine damage carries across battles because the engine is an inventory item. If you lose the battle, that engine can be taken from you. Repair it at a **siege workshop** in **Chalcombe**, **Rushmoor**, or **Mabington**.
+The 0.4.0 siege notes specify five Catapult hits to bring down one section of a stone wall. Damage to the engine carries over between battles.
 
 ### What should I do before Lay Siege?
 
-Save, check **ladders**, and load a **deployment preset** if you are on Demo **0.4.10**. Press **Lay Siege** only after the payroll reserve still covers the siege. Keep food and **Wages** ready, and raise **Cohesion** before a long siege wears the warband down.
+Save, check ladders and pick an attack side. Keep enough Silver and food to support the warband through the siege.
 
 ## Related Guides
 

@@ -4,9 +4,9 @@
   "results": {
     "ai-queries": {
       "n": 12,
-      "plain": 8,
-      "context": 10,
-      "wins": 2,
+      "plain": 6,
+      "context": 7,
+      "wins": 1,
       "losses": 0,
       "trials": [
         {
@@ -24,26 +24,26 @@
         {
           "query": "How much money should I save before expanding my roster?",
           "target": "troop-pay-payroll-reserve",
-          "plain": "siege-prep-engines-costs",
+          "plain": "controls-hotkeys",
           "context": "siege-prep-engines-costs"
         },
         {
           "query": "How do I deal with desertion when cohesion gets low?",
           "target": "cohesion-food-desertion",
           "plain": "wound-healing-field-surgeon",
-          "context": "cohesion-food-desertion"
+          "context": "wound-healing-field-surgeon"
         },
         {
           "query": "Which first jobs are good sources of silver?",
           "target": "early-silver-jobs-ransoms",
-          "plain": "ledger",
+          "plain": "early-silver-jobs-ransoms",
           "context": "early-silver-jobs-ransoms"
         },
         {
           "query": "How can I find knights for hire in a settlement?",
           "target": "recruitment-settlement-specialty",
-          "plain": "recruitment-settlement-specialty",
-          "context": "recruitment-settlement-specialty"
+          "plain": "garrison-limits",
+          "context": "garrison-limits"
         },
         {
           "query": "What does a mantlet cost in the workshop?",
@@ -66,14 +66,14 @@
         {
           "query": "How long does mercenary work last?",
           "target": "mercenary-contracts",
-          "plain": "mercenary-contracts",
+          "plain": "early-silver-jobs-ransoms",
           "context": "mercenary-contracts"
         },
         {
           "query": "Which features came with the 0.4.10 update?",
           "target": "demo-vs-full-game",
-          "plain": "demo-vs-full-game",
-          "context": "demo-vs-full-game"
+          "plain": "mercenary-contracts",
+          "context": "mercenary-contracts"
         },
         {
           "query": "How do I recover faster from wounds?",
@@ -85,15 +85,15 @@
     },
     "holdout-queries": {
       "n": 12,
-      "plain": 8,
-      "context": 9,
-      "wins": 1,
-      "losses": 0,
+      "plain": 9,
+      "context": 10,
+      "wins": 2,
+      "losses": 1,
       "trials": [
         {
           "query": "Is there a calculator for my army budget?",
           "target": "tool",
-          "plain": "recruitment-settlement-specialty",
+          "plain": "human-troop-upgrade-routes",
           "context": "human-troop-upgrade-routes"
         },
         {
@@ -117,14 +117,14 @@
         {
           "query": "What does the bounty board pay?",
           "target": "early-silver-jobs-ransoms",
-          "plain": "early-silver-jobs-ransoms",
+          "plain": "tool",
           "context": "early-silver-jobs-ransoms"
         },
         {
           "query": "Can I rely on seeing the same units at every town?",
           "target": "recruitment-settlement-specialty",
           "plain": "early-silver-jobs-ransoms",
-          "context": "early-silver-jobs-ransoms"
+          "context": "recruitment-settlement-specialty"
         },
         {
           "query": "How many catapult hits bring down a section of wall?",
@@ -135,7 +135,7 @@
         {
           "query": "Which soldiers disappear if my castle is over capacity?",
           "target": "garrison-limits",
-          "plain": "tool",
+          "plain": "garrison-limits",
           "context": "garrison-limits"
         },
         {
@@ -147,8 +147,8 @@
         {
           "query": "Does the retainer cover all my payroll?",
           "target": "mercenary-contracts",
-          "plain": "early-silver-jobs-ransoms",
-          "context": "early-silver-jobs-ransoms"
+          "plain": "mercenary-contracts",
+          "context": "troop-pay-payroll-reserve"
         },
         {
           "query": "Did the developer announce a specific launch day?",

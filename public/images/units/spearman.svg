@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+<title>Spearman · Spear and pennon</title>
+<defs>
+ <linearGradient id="g" x2=".45" y2="1"><stop stop-color="#fff4b5"/><stop offset=".3" stop-color="#df9d39"/><stop offset=".6" stop-color="#ffd978"/><stop offset="1" stop-color="#a0581f"/></linearGradient>
+ <linearGradient id="s" x2=".8" y2=".5"><stop stop-color="#78939e"/><stop offset=".4" stop-color="#f5ffff"/><stop offset=".65" stop-color="#b3cdd8"/><stop offset="1" stop-color="#587387"/></linearGradient>
+ <radialGradient id="field" cy=".33" r=".74"><stop stop-color="#2f7964"/><stop offset="1" stop-color="#0a2828"/></radialGradient>
+ <pattern id="oak" patternUnits="userSpaceOnUse" width="29" height="120">
+  <path fill="#2d211a" d="M0 0h29v120H0z"/>
+  <path fill="#433024" d="M2 0c13 27-2 29 4 56S0 85 3 120H1V0M9 0Q24 21 15 40T9 89Q6 69 10 48T9 0M26 120q-12-31-6-47t6-51z"/>
+  <path stroke="#180f0c" fill="none" d="M0 0v120m14 0q1-11-2-24t6-44q7-17 2-52"/>
+ </pattern>
+ <path id="crest" d="M80 6Q58 17 31 16Q29 94 80 114Q131 94 129 16Q102 17 80 6Z"/>
+</defs>
+<path fill="url(#oak)" d="M0 0h160v120H0z"/>
+<path fill="#100e0e" opacity=".48" d="M0 0h160v8H0zm0 106h160v14H0z"/>
+<g stroke="#9f7139" stroke-width="1.3" fill="#6d4423"><path d="M0 8h160M0 106h160M12 50l5 10-5 10-5-10zm136 0l5 10-5 10-5-10z"/></g>
+<use href="#crest" fill="#1c1211" stroke="#130d09" stroke-width="5" transform="translate(0 2)"/>
+<use href="#crest" fill="url(#field)" stroke="url(#g)" stroke-width="3"/>
+<path d="M80 8v104Q130 89 127 18Q104 18 80 8" fill="#160a09" opacity=".22"/>
+<use href="#crest" fill="none" stroke="#ffe0a4" opacity=".5" transform="translate(7 5) scale(.912)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(29 80 60)">
+ <path fill="#9c4f24" stroke="#1d100e" stroke-width="2" d="M76 43h8v67h-8z"/>
+ <path stroke="#ffc565" stroke-width="2" d="M78 52v54"/>
+ <path fill="#ac251e" stroke="#441913" stroke-width="2" d="M76 48C61 39 50 60 32 53l12 12-12 15Q47 81 59 72Q70 64 76 70Z"/>
+ <path fill="#ed5734" d="M75 49Q67 44 54 54Q43 60 36 55L44 62Q54 61 61 55T75 51"/>
+ <path fill="#ffd06d" d="M52 58l6 3 5-6-2 8 5 2-6 1-3 5-1-4-7 2 5-6Z"/>
+ <path fill="url(#s)" stroke="#13202a" stroke-width="2" d="M80 5Q94 28 92 38L86 48H74L68 38Q66 28 80 5Z"/>
+ <path fill="#4b6171" d="M80 10v36l9-9Z"/>
+ <path fill="#f7ffff" d="M80 9L71 36l6-5 3 14Z"/>
+ <path fill="url(#g)" stroke="#422319" d="M72 42h16l-3 18H75z"/>
+ <path d="M75 48h10m-9 6h8m-7 32 6 4-6 4 6 4-6 4 6 4" stroke="#572916" stroke-width="2" fill="none"/>
+</g>
+</g>
+</svg>

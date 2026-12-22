@@ -58,6 +58,7 @@ const toolLinks = shouldShowToolNav();
                 <summary class="nav-link">Guides <span class="nav-caret" aria-hidden="true">▾</span></summary>
                 <div class="nav-menu">
                   <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
+                  <a href={sitePath("/#ledger")}>Troop Ledger</a>
                   {categories.map(({ category, guides: items }) => (
                     <a href={sitePath(`/category/${category.slug}/`)}>
                       <span class="cat-dot" data-cat={category.slug} aria-hidden="true"></span>
@@ -66,8 +67,9 @@ const toolLinks = shouldShowToolNav();
                   ))}
                 </div>
               </details>
-              <a class="nav-link" href={sitePath("/#ledger")}>Troop Ledger</a>
-              <a class="nav-link" href={sitePath("/#tool")}>Wage Planner</a>
+              <a class="nav-link" href={sitePath("/wiki/")}>Wiki</a>
+              <a class="nav-link" href={sitePath("/#wage-planner")}>Wage Planner</a>
+              <a class="nav-link" href={sitePath("/faq/")}>FAQ</a>
               <a class="nav-link" href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             </>
           ) : (
@@ -117,13 +119,15 @@ const toolLinks = shouldShowToolNav();
         {!siteConfig.isTool && siteConfig.isMixed && (
           <>
             <a href={sitePath("/guides/")}>All guides ({guides.length})</a>
+            <a href={sitePath("/wiki/")}>Wiki</a>
+            <a href={sitePath("/faq/")}>FAQ</a>
             <ReadingModeLink variant="mobile" />
             <button type="button" class="theme-toggle theme-toggle-mobile" data-theme-toggle aria-label="Switch theme">
               <span class="theme-when-dark">Day mode</span>
               <span class="theme-when-light">Night mode</span>
             </button>
             <a href={sitePath("/#ledger")}>Troop Ledger</a>
-            <a href={sitePath("/#tool")}>Wage Planner</a>
+            <a href={sitePath("/#wage-planner")}>Wage Planner</a>
             <a href={sitePath("/guides/demo-vs-full-game/")}>Demo vs Full Game</a>
             <p class="nav-mobile-kicker">Categories</p>
             {categories.map(({ category }) => (

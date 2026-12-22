@@ -14,6 +14,8 @@ import {
   type Guide,
 } from "../lib/guides";
 import { extractFaqs, extractSteps, extractToc, firstParagraph, inlineMarkdownToHtml } from "../lib/markdown";
+import { knowledge, guideInfo } from "../lib/knowledge";
+import { guideSectionSlug } from "../lib/guides";
 import { articleGraph } from "../lib/schema";
 
 function freshnessLabel(version: string | undefined, updated: string | Date | undefined): string {
@@ -41,9 +43,30 @@ interface Props {
 const { guide, guides } = Astro.props;
 const category = categoryOf(guide);
 const path = guidePath(guide);
+const leaf = guideSectionSlug(guide).leaf;
+const topic = guideInfo(path);
+const kb = knowledge();
+const relatedIds: Record<string, string[]> = {
+  "recruitment-settlement-specialty": ["peasant","light-cavalry","knight"],
+  "garrison-limits": ["village","town","barracks"],
+  "human-troop-upgrade-routes": ["peasant","archer","knight"],
+  "troop-pay-payroll-reserve": ["silver","wages","cohesion"],
+  "early-silver-jobs-ransoms": ["silver","contracts","wages"],
+  "mercenary-contracts": ["contracts","wages","silver"],
+  "cohesion-food-desertion": ["food","cohesion","wages"],
+  "wound-healing-field-surgeon": ["wounds","food","town"],
+  "siege-prep-engines-costs": ["siege","workshop","silver"],
+  "demo-vs-full-game": ["demo","recruitment","controls"],
+  "found-a-settlement": ["founding","food","garrison"],
+  "lieutenants-promotion": ["lieutenant","upgrades","wages"],
+  "controls-hotkeys": ["controls","siege","demo"],
+  "demo-crash-fixes": ["crashes","demo","controls"]
+};
+const entries = (relatedIds[leaf] || []).map(kb.get).filter(Boolean);
+const capacities = kb.entities.filter(e => e.kind === "settlement" || e.id === "barracks");
 const markdown = guideMarkdown(guide);
 const published = guidePublishedDate(guide);
-const quickAnswer = (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
+const quickAnswer = topic?.main.description ?? (guide.data.quickAnswer?.trim() || firstParagraph(markdown)).replace(/^\s*\**Quick Answer:?\**\s*:?\s*/i, "");
 const toc = extractToc(markdown);
 const steps = extractSteps(markdown).map((step) => ({
   ...step,
@@ -104,12 +127,20 @@ const jsonLd = articleGraph({
           <h1 class="mt-3 font-semibold text-balance">
             {guide.data.title}
           </h1>
-          <p class="mt-3 text-[var(--text-muted)]">{guide.data.description || guide.data.meta_description}</p>
+          {leaf === "garrison-limits" && <dl class="capacity-strip" aria-label="Garrison capacity in troops">
+            {capacities.map(e => <div><dt>{e.title}</dt><dd>{e.id === "barracks" ? "+" : ""}{e.description.match(/\d+/)?.[0]}</dd></div>)}
+          </dl>}
+          {topic?.evidence.status === "pending gameplay check" &&
+            <div class="evidence-note">Source review · Gameplay checks still needed. Confirm reported controls and values in your build.</div>}
         </header>
 
-        <aside class="quick-answer max-w-3xl" aria-label="Quick answer">
-          <p class="kicker">Quick Answer</p>
+        <aside id="quick-answer" class="quick-answer max-w-3xl" aria-label="Quick answer">
+          <p class="kicker">{leaf === "demo-vs-full-game" ? "Quick Answer · 20-second overview" : "Quick Answer"}</p>
           <p set:html={inlineMarkdownToHtml(quickAnswer)} />
+          {leaf === "recruitment-settlement-specialty" && <div class="evidence-note"><strong>Demo 0.4.2 removed town specialities.</strong> In 0.4.11, use the current Recruit list. The older screenshots show examples of local availability.</div>}
+          {topic && <div class="guide-next"><span><strong>Before you start</strong> · {topic.need}</span>
+            <a class="book-link" href="#step-by-step-guide">Go to steps ↓</a>
+          </div>}
         </aside>
 
         {
@@ -132,13 +163,14 @@ const jsonLd = articleGraph({
             <figure class="my-6 max-w-3xl">
               <img
                 src={guide.data.featured_image}
-                alt={`${siteConfig.gameName} illustration for ${guide.data.title}`}
+                alt={guide.data.title + " · gameplay illustration"}
                 width="1920"
                 height="1080"
                 loading="lazy"
                 decoding="async"
                 class="h-auto w-full border border-[var(--border-subtle)]" style="border-radius: var(--radius-lg);"
               />
+              {leaf === "garrison-limits" && <figcaption>Sword and Banner campaign map. Check the current settlement panel for garrison size.</figcaption>}
             </figure>
           )
         }
@@ -147,14 +179,16 @@ const jsonLd = articleGraph({
 
         <div class="prose prose-theme max-w-3xl">
           <slot />
-          <p>
-              Official references:
-              <a href={siteConfig.steamUrl} rel="noopener noreferrer">Steam store page</a>
-              and
-              <a href={(siteConfig as any).authoritativeOutbound || `https://store.steampowered.com/news/app/${siteConfig.steamAppId}/`} rel="noopener noreferrer">Demo 0.4.x patch notes</a>
-              (Steam App ID {siteConfig.steamAppId}).
-            </p>
         </div>
+        {topic?.evidence.sources.length && <section class="references">
+          <h2 id="sources">Sources and version</h2>
+          <p>Updated <time datetime={guideDate(guide)}>{formatGuideDate(guide)}</time> · {guide.data.game_version}</p>
+          <ul>{topic.evidence.sources.map(source => <li><a class="inline-link" href={source.url} rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul>
+        </section>}
+        {entries.length > 0 && <section class="related-wiki">
+          <div class="book-head"><h2>In the Wiki</h2><a class="book-link" href={sitePath("/wiki/")}>Browse all →</a></div>
+          <div>{entries.map(e => <a href={e.url}><img src={e.image} width="480" height="270" loading="lazy" decoding="async" alt="" /><strong>{e.title}</strong></a>)}</div>
+        </section>}
 
         {
           siteConfig.isMixed && (
@@ -164,7 +198,7 @@ const jsonLd = articleGraph({
               <p class="mt-2 text-sm text-[var(--text-muted)]">
                 Lock payroll reserve from HUD Pay/d or Human tier estimates before you spend Silver on recruits, food, or siege engines.
               </p>
-              <a class="btn mt-4" href={sitePath("/#tool")}>Open Troop Pay calculator</a>
+              <a class="btn mt-4" href={sitePath("/#wage-planner")}>Open Wage Planner</a>
             </aside>
           )
         }

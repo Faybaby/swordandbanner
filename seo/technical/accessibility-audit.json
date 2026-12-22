@@ -6,7 +6,7 @@
     {
       "page": "/404.html",
       "headings": "12333",
-      "images": 0,
+      "images": 3,
       "ariaReferences": 3
     },
     {
@@ -17,27 +17,27 @@
     },
     {
       "page": "/category/economy/",
-      "headings": "12222",
+      "headings": "12222223332",
       "images": 4,
-      "ariaReferences": 2
+      "ariaReferences": 5
     },
     {
       "page": "/category/reference/",
-      "headings": "12",
-      "images": 1,
-      "ariaReferences": 2
+      "headings": "1222223332",
+      "images": 3,
+      "ariaReferences": 5
     },
     {
       "page": "/category/siege/",
-      "headings": "12",
+      "headings": "12223332",
       "images": 1,
-      "ariaReferences": 2
+      "ariaReferences": 5
     },
     {
       "page": "/category/warband/",
-      "headings": "12222",
-      "images": 4,
-      "ariaReferences": 2
+      "headings": "1222222223332",
+      "images": 6,
+      "ariaReferences": 5
     },
     {
       "page": "/contact/",
@@ -46,87 +46,117 @@
       "ariaReferences": 2
     },
     {
+      "page": "/faq/",
+      "headings": "1233333233333233332333332333",
+      "images": 0,
+      "ariaReferences": 2
+    },
+    {
       "page": "/guides/cohesion-food-desertion/",
-      "headings": "122333333223332223333",
-      "images": 3,
+      "headings": "12233333322333222223333",
+      "images": 9,
+      "ariaReferences": 3
+    },
+    {
+      "page": "/guides/controls-hotkeys/",
+      "headings": "12233322333222223333",
+      "images": 8,
+      "ariaReferences": 3
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
+      "headings": "12233323332333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/guides/demo-vs-full-game/",
-      "headings": "1223333223332223333",
-      "images": 1,
+      "headings": "1222233332233333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
-      "headings": "12233333223332223333",
-      "images": 3,
+      "headings": "1223333322333222223333",
+      "images": 9,
+      "ariaReferences": 3
+    },
+    {
+      "page": "/guides/found-a-settlement/",
+      "headings": "122333322333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/guides/garrison-limits/",
-      "headings": "1223333223332223333",
-      "images": 1,
+      "headings": "122333322233333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/guides/human-troop-upgrade-routes/",
-      "headings": "1223333223332223333",
-      "images": 3,
+      "headings": "12233332333322333222223333",
+      "images": 10,
       "ariaReferences": 3
     },
     {
       "page": "/guides/",
-      "headings": "1223333233332323",
-      "images": 10,
-      "ariaReferences": 6
+      "headings": "122233332333333232333",
+      "images": 14,
+      "ariaReferences": 8
+    },
+    {
+      "page": "/guides/lieutenants-promotion/",
+      "headings": "122332332333222223333",
+      "images": 8,
+      "ariaReferences": 3
     },
     {
       "page": "/guides/mercenary-contracts/",
-      "headings": "12233333223332223333",
-      "images": 2,
+      "headings": "12233333223333222223333",
+      "images": 9,
       "ariaReferences": 3
     },
     {
       "page": "/guides/recruitment-settlement-specialty/",
-      "headings": "1223333223332223333",
-      "images": 3,
+      "headings": "12332233332332333222223333",
+      "images": 11,
       "ariaReferences": 3
     },
     {
       "page": "/guides/siege-prep-engines-costs/",
-      "headings": "12233333223332223333",
-      "images": 1,
+      "headings": "1223333322333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
-      "headings": "122333333223332223333",
-      "images": 4,
+      "headings": "12233333322333222223333",
+      "images": 10,
       "ariaReferences": 3
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
-      "headings": "1223333223332223333",
-      "images": 1,
+      "headings": "122333322333222223333",
+      "images": 8,
       "ariaReferences": 3
     },
     {
       "page": "/",
-      "headings": "1222333333333",
-      "images": 10,
-      "ariaReferences": 12
+      "headings": "12222233333333333333222",
+      "images": 23,
+      "ariaReferences": 14
     },
     {
       "page": "/privacy/",
-      "headings": "1222222222",
+      "headings": "12222222222",
       "images": 0,
       "ariaReferences": 2
     },
     {
       "page": "/read/",
-      "headings": "12233333322333212233333322333212233333223332122333322333212233333223332122333322333212233332233321223333322333212233332233321223333223332",
-      "images": 12,
+      "headings": "1223333332233321223333332233321223333322333212332233332332333212233333223332122333322233333212233332333322333212233333223333212222333322333332122333322333212233332233321223323323332122333223332122333233323332",
+      "images": 24,
       "ariaReferences": 1
     },
     {
@@ -140,12 +170,18 @@
       "headings": "1222222222",
       "images": 0,
       "ariaReferences": 2
+    },
+    {
+      "page": "/wiki/",
+      "headings": "12333333333333233333332333332333233322",
+      "images": 30,
+      "ariaReferences": 2
     }
   ],
   "note": "Static checks only. Keyboard, screen reader and contrast testing remain separate.",
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

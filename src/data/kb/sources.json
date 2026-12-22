@@ -1,0 +1,414 @@
+[
+  {
+    "id": "/guides/troop-pay-payroll-reserve/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Playtest 0.4.0 · Human tier wages and Goblin wage change",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.2.0 · wage warning and pay controls",
+        "url": "https://steamdb.info/patchnotes/24480761/"
+      },
+      {
+        "label": "Demo 0.4.11 · contract income",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/cohesion-food-desertion/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.11 · grain, bread and wounded soldiers",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Demo 0.4.9 · victory screen",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162"
+      },
+      {
+        "label": "Playtest 0.4.0 · food and healing baseline",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.2.0 · desertion, rations and rest",
+        "url": "https://steamdb.info/patchnotes/24480761/"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/early-silver-jobs-ransoms/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.11 · quest prisoners and contract income",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Playtest 0.4.7 · ransom limits",
+        "url": "https://steamdb.info/patchnotes/27095867/"
+      },
+      {
+        "label": "Playtest 0.4.0 · jobs and bounties",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/recruitment-settlement-specialty/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.11 · Settlement Recruits and workers",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Demo store · Dunholme Recruit screenshot",
+        "url": "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/"
+      },
+      {
+        "label": "Playtest 0.4.2 · town specialties and equipment",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Playtest 0.3.1 · upgrade paths in Recruit",
+        "url": "https://steamdb.info/patchnotes/24702163/"
+      },
+      {
+        "label": "Playtest 0.1.5 · staging and confirming hires",
+        "url": "https://steamdb.info/patchnotes/24342651/"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/siege-prep-engines-costs/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Playtest 0.4.0 · engines, original workshops and costs",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.4.2 · new campaign map",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Demo 0.4.10 · presets for siege assaults",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+      },
+      {
+        "label": "Demo 0.4.11 · embargoes and repairs",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/garrison-limits/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Playtest 0.2.5 · garrison after conquest",
+        "url": "https://steamdb.info/patchnotes/24600977/"
+      },
+      {
+        "label": "Playtest 0.4.0 · limits, overflow and sieges",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.4.2 · barracks cost and daily refill",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Playtest 0.4.7 · equipment shortages",
+        "url": "https://steamdb.info/patchnotes/27095867/"
+      },
+      {
+        "label": "Demo 0.4.10 · retaining the stationed troops",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+      },
+      {
+        "label": "Demo 0.4.11 · city shrinkage fix",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/human-troop-upgrade-routes/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Steam · soldier experience and equipment",
+        "url": "https://store.steampowered.com/app/4574370/Sword_Banner/"
+      },
+      {
+        "label": "Playtest 0.4.2 · upgrade requirements",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Demo 0.4.11 · upgrade interface fixes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/mercenary-contracts/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.11 · mercenary pay",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Playtest 0.4.0 · contract term and retainer",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/demo-vs-full-game/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Steam · full game and planned release",
+        "url": "https://store.steampowered.com/app/4574370/Sword_Banner/"
+      },
+      {
+        "label": "Steam · demo release date",
+        "url": "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/"
+      },
+      {
+        "label": "Demo launch · playable modes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021038364"
+      },
+      {
+        "label": "Demo 0.4.9 · cohesion and loading fixes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162"
+      },
+      {
+        "label": "Demo 0.4.10 · battle controls and siege presets",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+      },
+      {
+        "label": "Demo 0.4.11 · settlements, contracts and food",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Playtest 0.4.2 · older save compatibility",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Playtest 0.4.0 · economy baseline",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/wound-healing-field-surgeon/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Playtest 0.4.0 · wound recovery, herbs and Field Surgeon",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.4.2 · heal controls",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Demo 0.4.11 · food for the wounded",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "source reviewed"
+  },
+  {
+    "id": "/guides/found-a-settlement/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.7 · founding and border tension",
+        "url": "https://steamdb.info/patchnotes/27095867/"
+      },
+      {
+        "label": "Demo 0.4.9 · reachable sites and settler fixes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162"
+      },
+      {
+        "label": "Demo 0.4.11 · settlement growth, workers and food",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Steam player report · supplies, Factions and dispatch",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588015108/#c568179071588039988"
+      },
+      {
+        "label": "Steam discussion · founding on open ground",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568178748713810957/#c568178748713816288"
+      },
+      {
+        "label": "Steam Demo gallery · campaign map",
+        "url": "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/"
+      }
+    ],
+    "status": "pending gameplay check"
+  },
+  {
+    "id": "/guides/lieutenants-promotion/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Playtest 0.4.0 · veterans, traits and the Lieutenants skill branch",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.4.2 · Lieutenant perks by unit tier",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Demo 0.4.11 · unit upgrade screen changes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Community guide · promotion screens in Demo 0.4.9",
+        "url": "https://swordandbanner.wiki/guide/promote-lieutenant/"
+      },
+      {
+        "label": "Steam discussion · Crossbowman promotion and Knight traits",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588014325/"
+      },
+      {
+        "label": "Steam discussion · limits of testing duplicate traits",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588106001/"
+      }
+    ],
+    "status": "pending gameplay check"
+  },
+  {
+    "id": "/guides/controls-hotkeys/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Steam Demo gallery · selection keys and campaign speed controls",
+        "url": "https://store.steampowered.com/app/5533850/Sword_Banner_Demo/"
+      },
+      {
+        "label": "Developer on Steam · X and left-click for attack-move",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/571557082000847363/#c571557410806726794"
+      },
+      {
+        "label": "Playtest 0.2.0 · market trade modifiers",
+        "url": "https://steamdb.info/patchnotes/24480761/"
+      },
+      {
+        "label": "Playtest 0.2.4 · numbered control groups",
+        "url": "https://steamdb.info/patchnotes/24581557/"
+      },
+      {
+        "label": "Playtest 0.3.2 · move and rotate a formation",
+        "url": "https://steamdb.info/patchnotes/24737325/"
+      },
+      {
+        "label": "Playtest 0.3.8 · optional tactical pause",
+        "url": "https://steamdb.info/patchnotes/25304672/"
+      },
+      {
+        "label": "Playtest 0.4.0 · queued orders, curved charges and presets",
+        "url": "https://steamdb.info/patchnotes/26442483/"
+      },
+      {
+        "label": "Playtest 0.4.2 · shield walls, road routes and map modes",
+        "url": "https://steamdb.info/patchnotes/26959852/"
+      },
+      {
+        "label": "Community reference · formation and charge keys in Demo 0.4.9",
+        "url": "https://swordandbanner.wiki/controls-hotkeys-reference/"
+      },
+      {
+        "label": "Demo 0.4.10 · siege deployment and preset management",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+      },
+      {
+        "label": "Demo 0.4.11 · shared bindings and preset rename fix",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      }
+    ],
+    "status": "pending gameplay check"
+  },
+  {
+    "id": "/guides/demo-crash-fixes/",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Demo 0.4.9 · menu, tutorial and Linux fixes",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162"
+      },
+      {
+        "label": "Demo 0.4.10 · bridge fix",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990"
+      },
+      {
+        "label": "Demo 0.4.11 · workers, growth and deployment presets",
+        "url": "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+      },
+      {
+        "label": "Steam Support · verify game files",
+        "url": "https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB"
+      },
+      {
+        "label": "Steam discussion · temporary road route workaround",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588040093/#c568179071588186496"
+      },
+      {
+        "label": "Steam discussion · empty food jobs in conquered towns",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568178748713893597/"
+      },
+      {
+        "label": "Steam discussion · food export limits",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588129323/#c568179071588223802"
+      },
+      {
+        "label": "Steam report · native Linux crash log and developer reply",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568178748713770751/"
+      },
+      {
+        "label": "Steam report · Windows game data folder",
+        "url": "https://steamcommunity.com/app/4574370/discussions/0/568179071588139466/"
+      },
+      {
+        "label": "Godot documentation · default user data paths",
+        "url": "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html"
+      },
+      {
+        "label": "Godot documentation · log files and rotation",
+        "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/logging.html"
+      }
+    ],
+    "status": "pending gameplay check"
+  }
+]

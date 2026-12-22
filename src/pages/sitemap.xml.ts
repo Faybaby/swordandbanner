@@ -21,21 +21,22 @@ export const GET: APIRoute = async () => {
       : [];
   const legal =
     siteConfig.emitLegalPages
-      ? [urlEntry("/about/"), urlEntry("/privacy/"), urlEntry("/terms/"), urlEntry("/contact/")]
+      ? [urlEntry("/about/",siteConfig.lastSiteAuditDate), urlEntry("/privacy/",siteConfig.lastSiteAuditDate), urlEntry("/terms/",siteConfig.lastSiteAuditDate), urlEntry("/contact/")]
       : [];
   // Exclude search and 404 (noindex)
   // /read/ is a continuous-reading duplicate of all guides: noindex, excluded from sitemap
   const reading: string[] = [];
   const urls = [
-    urlEntry("/", undefined, [
+    urlEntry("/", siteConfig.lastSiteAuditDate, [
       "/images/hero-keyart.jpg",
       ...(siteConfig.isMixed ? ["/images/hero-battlefield.jpg"] : []),
     ]),
     ...legal,
+    ...(siteConfig.isMixed ? [urlEntry("/wiki/", siteConfig.lastSiteAuditDate), urlEntry("/faq/", siteConfig.lastSiteAuditDate)] : []),
     ...helperPages,
     ...reading,
-    ...(siteConfig.isTool ? [] : [urlEntry(sitePath("/guides/"))]),
-    ...categoriesWithGuides(guides).map(({ category }) => urlEntry(sitePath(`/category/${category.slug}/`))),
+    ...(siteConfig.isTool ? [] : [urlEntry(sitePath("/guides/"),siteConfig.lastSiteAuditDate)]),
+    ...categoriesWithGuides(guides).map(({ category }) => urlEntry(sitePath(`/category/${category.slug}/`),siteConfig.lastSiteAuditDate)),
     ...guides.map((guide) =>
       urlEntry(guidePath(guide), guideDate(guide), [guide.data.featured_image || "/images/hero-keyart.jpg"]),
     ),

@@ -16,7 +16,7 @@ const adsOn = adsensePubId.length > 0;
   <p>
     This policy describes how {siteConfig.siteName} ({siteConfig.domain}) handles information when you read
     guides for {siteConfig.gameName}. The site is a static publication. It does not offer accounts, comments,
-    or a checkout. Last updated December 15, 2026.
+    or a checkout. Last updated December 22, 2026.
   </p>
 
   {
@@ -89,7 +89,9 @@ const adsOn = adsensePubId.length > 0;
       <p>
         This deployment loads Google Analytics 4 with measurement ID {siteConfig.ga4Id.trim()}. Google may
         set cookies and receive usage data such as pages viewed, approximate location, and device type.
-        See Google’s policy at{" "}
+        We measure search terms, result counts, searches with no results, card clicks, answer visits and
+        planner interactions. We do not include your planner amounts in these events. Avoid entering private
+        details in search. See Google’s policy at{" "}
         <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. You can opt out of
         Google Analytics with the browser add-on at{" "}
         <a href="https://tools.google.com/dlpage/gaoptout">tools.google.com/dlpage/gaoptout</a>.
@@ -139,6 +141,14 @@ const adsOn = adsensePubId.length > 0;
     Host log retention is set by the hosting provider. Email we receive is kept long enough to handle the
     request and any follow-up dispute, then deleted when it is no longer needed for that purpose. The
     published articles stay online until an editor replaces or removes them.
+  </p>
+
+  <h2>Privacy requests</h2>
+  <p>
+    Depending on your location, privacy laws such as the GDPR or the California CCPA as amended by the
+    CPRA may give you rights to access, correct or delete personal information. To ask about a message
+    you sent us or to exercise an applicable right, contact <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1]}</a>.
+    To remove local planner settings, use Reset or clear site data on your device.
   </p>
 
   <h2>Children</h2>

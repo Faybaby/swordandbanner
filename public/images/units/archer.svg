@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+<title>Archer · Drawn bow</title>
+<defs>
+ <linearGradient id="g" x2=".45" y2="1"><stop stop-color="#fff4b5"/><stop offset=".3" stop-color="#df9d39"/><stop offset=".6" stop-color="#ffd978"/><stop offset="1" stop-color="#a0581f"/></linearGradient>
+ <linearGradient id="s" x2=".8" y2=".5"><stop stop-color="#78939e"/><stop offset=".4" stop-color="#f5ffff"/><stop offset=".65" stop-color="#b3cdd8"/><stop offset="1" stop-color="#587387"/></linearGradient>
+ <radialGradient id="field" cy=".33" r=".74"><stop stop-color="#2f7964"/><stop offset="1" stop-color="#0a2828"/></radialGradient>
+ <pattern id="oak" patternUnits="userSpaceOnUse" width="29" height="120">
+  <path fill="#2d211a" d="M0 0h29v120H0z"/>
+  <path fill="#433024" d="M2 0c13 27-2 29 4 56S0 85 3 120H1V0M9 0Q24 21 15 40T9 89Q6 69 10 48T9 0M26 120q-12-31-6-47t6-51z"/>
+  <path stroke="#180f0c" fill="none" d="M0 0v120m14 0q1-11-2-24t6-44q7-17 2-52"/>
+ </pattern>
+ <path id="crest" d="M80 6Q58 17 31 16Q29 94 80 114Q131 94 129 16Q102 17 80 6Z"/>
+</defs>
+<path fill="url(#oak)" d="M0 0h160v120H0z"/>
+<path fill="#100e0e" opacity=".48" d="M0 0h160v8H0zm0 106h160v14H0z"/>
+<g stroke="#9f7139" stroke-width="1.3" fill="#6d4423"><path d="M0 8h160M0 106h160M12 50l5 10-5 10-5-10zm136 0l5 10-5 10-5-10z"/></g>
+<use href="#crest" fill="#1c1211" stroke="#130d09" stroke-width="5" transform="translate(0 2)"/>
+<use href="#crest" fill="url(#field)" stroke="url(#g)" stroke-width="3"/>
+<path d="M80 8v104Q130 89 127 18Q104 18 80 8" fill="#160a09" opacity=".22"/>
+<use href="#crest" fill="none" stroke="#ffe0a4" opacity=".5" transform="translate(7 5) scale(.912)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-17 80 60)">
+ <path d="M60 16 38 60l22 44" stroke="#f7ebca" stroke-width="2.4" fill="none"/>
+ <path d="M55 14C77 15 93 32 99 60Q92 99 55 106Q79 95 83 78Q92 60 83 42Q79 25 55 14Z" fill="url(#g)" stroke="#3d2416" stroke-width="2"/>
+ <path d="M65 17Q92 28 94 57M65 103Q92 92 94 63" fill="none" stroke="#ffe09c" stroke-width="2"/>
+ <path d="M87 47h12v26H87z" fill="#812814" stroke="#491822" stroke-width="2"/>
+ <path d="M87 48h12M87 72h12M89 54l8 4M89 62l8 4" stroke="#ffcb64" stroke-width="3"/>
+ <path fill="#ec513c" stroke="#532019" d="M34 51h18l12 9-12 9H34l6-9Z"/>
+ <path d="M35 60h81" stroke="#371f10" stroke-width="6"/>
+ <path d="M35 60h81" stroke="#ffda87" stroke-width="3.5"/>
+ <path d="M107 48l28 12-28 12 6-12Z" fill="url(#s)" stroke="#142334" stroke-width="1.8"/>
+ <path d="M113 60h17l-18 8z" fill="#58778b"/>
+</g>
+</g>
+</svg>

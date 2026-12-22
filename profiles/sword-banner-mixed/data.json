@@ -2,9 +2,9 @@
   "game": "Sword and Banner",
   "steamAppId": "4574370",
   "demoAppId": "5533850",
-  "notice": "Human tier wages (0.75 / 1.5 / 2.25 / 4.5 / 7.5), 1 food feeds 15 men, desertion below -10 cohesion, and siege workshop prices come from verified Demo 0.4.x patch notes. Pay-level multipliers (half / generous), recruit hire prices, and Campaign Goal wage buffs are unverified \u2014 treat any multiplier field as a user-adjustable estimate defaulting to 1.0.",
+  "notice": "Human wages use the five published 0.4.0 rates. Use HUD Pay/d for your actual warband. Pay multipliers and wage buffs are estimates. Food days use the older ration formula. In Demo 0.4.11 grain feeds fewer soldiers than bread, and wounded troops still eat.",
   "version": {
-    "label": "Steam Demo 0.4.10"
+    "label": "Steam Demo 0.4.11"
   },
   "data_notice_title": "Transparent Data Notice",
   "calculator": {
@@ -160,10 +160,10 @@
     },
     {
       "name": "Men fed per 1 food per day",
-      "kind": "1 food now feeds 15 men a day",
+      "kind": "Ration estimate before the grain change",
       "value": "15 men/food/day",
-      "source": "Demo 0.4.x patch notes",
-      "status": "verified"
+      "source": "0.4.0 baseline",
+      "status": "estimate"
     },
     {
       "name": "Night desertion threshold",
@@ -205,7 +205,7 @@
     },
     {
       "q": "How much food does one unit feed?",
-      "a": "Since Demo 0.4.0, 1 food feeds 15 men a day."
+      "a": "The 0.4.0 estimate was 15 men per food unit. Grain and bread have different food values in 0.4.11."
     },
     {
       "q": "What silver costs do siege engines have?",
@@ -213,7 +213,7 @@
     },
     {
       "q": "Is the full game out?",
-      "a": "No. Steam still lists Q1 2027; the public demo (App 5533850) is on Demo 0.4.10 for this research pass."
+      "a": "Steam lists Q1 2027 as the planned release window. The public demo is available."
     }
   ]
 }

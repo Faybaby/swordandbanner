@@ -114,7 +114,7 @@ for (const r of redirects) {
   if (!pages.has(r.to) || !['301','302'].includes(r.status) || r.from.includes('*') || pages.has(r.from) || files.has(r.from.slice(1)))
     issue('crawl', '/_redirects', 'unexpected-redirect', r);
 }
-for (const [from,to] of [['/library/','/'],['/library','/'],['/library/guides/demo-vs-full-game/index.html','/guides/demo-vs-full-game/']]) {
+for (const [from,to] of [['/library/','/wiki/'],['/library','/wiki/'],['/library/guides/demo-vs-full-game/index.html','/guides/demo-vs-full-game/']]) {
   if (!redirects.some(r => r.from === from && r.to === to && r.status === '301'))
     issue('crawl', '/_redirects', 'missing-legacy-301', from);
 }
@@ -158,7 +158,8 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
   const types = graph.map(n => n['@type']);
   const required = page === '/' ? ['WebSite','Organization','ItemList','VideoGame','WebApplication'] :
     /^\/guides\/[^/]+\/$/.test(page) ? ['Article','WebPage','BreadcrumbList'] :
-    page === '/guides/' || page.startsWith('/category/') ? ['CollectionPage','ItemList'] :
+    page === '/wiki/' || page === '/guides/' || page.startsWith('/category/') ? ['CollectionPage','ItemList','BreadcrumbList'] :
+    page === '/faq/' ? ['FAQPage','BreadcrumbList'] :
     excluded.has(page) ? [] : ['WebPage'];
   for (const t of required) if (!types.includes(t)) issue('schema', page, 'missing-node', t);
   const visit = (obj, key, links) => {
@@ -173,6 +174,10 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
   const present = s => norm(s).length > 0 && body.includes(norm(s));
   // Match the passage itself. Swapping two visible answers must not pass the audit.
   const sections = nodes.filter(n => n.tagName === 'h3' && attr(n, 'id')).map(n => {
+    if (n.parentNode.tagName === 'summary' && n.parentNode.parentNode.tagName === 'details') {
+      const answer = n.parentNode.parentNode.childNodes.find(child => child.tagName === 'p');
+      return { id: attr(n,'id'), heading:norm(text(n)), content:answer ? norm(text(answer)) : '' };
+    }
     const siblings = n.parentNode.childNodes;
     const parts = [];
     for (const sibling of siblings.slice(siblings.indexOf(n) + 1)) {
@@ -199,7 +204,7 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
       issue('schema', page, 'page-url', node.url);
     if (type === 'VideoGame' && (node.name !== site.gameName || node.sameAs !== site.steamUrl))
       issue('schema', page, 'game-identity', id);
-    if (type === 'WebApplication' && (node.url !== origin + '/#tool' || !ids.has('tool') ||
+    if (type === 'WebApplication' && (node.url !== origin + '/#wage-planner' || !ids.has('wage-planner') || !ids.has('tool') ||
         !present(node.name) || !Array.isArray(node.featureList) || !node.featureList.length || !node.featureList.every(present)))
       issue('schema', page, 'calculator-mismatch', id);
     if (type === 'Article') {
@@ -233,11 +238,13 @@ function checkSchema(page, nodes, main, lang, title, modified, ids) {
       }
     }
     if(type==='ItemList' && Array.isArray(node.itemListElement)) {
-      const cards=nodes.filter(n=>attr(n,'class')?.split(' ').includes('guide-card-title')).map(n=>{
+      const cards=page === '/wiki/' ? nodes.filter(n=>attr(n,'class')==='wiki-entry').map(n=>({
+        path:page+'#'+attr(n,'id'), label:text([...elements(n)].find(el=>el.tagName==='h3'))
+      })) : nodes.filter(n=>attr(n,'class')?.split(' ').includes('guide-card-title')).map(n=>{
         const anchor=[...elements(n)].find(a=>a.tagName==='a');
         return {path:attr(anchor,'href'),label:text(anchor)};
       });
-      const items=node.itemListElement.map(i=>({path:internal(i.url,page)?.pathname,label:i.name}));
+      const items=node.itemListElement.map(i=>({path:internal(i.url,page)?.pathname + (internal(i.url,page)?.hash || ''),label:i.name}));
       if(items.length!==cards.length) issue('schema',page,'list-size',{cards:cards.length,items:items.length});
       if(items.map(i=>i.path).join('|')!==cards.map(c=>c.path).join('|') && cards.length===items.length)
         issue('schema',page,'list-order','ItemList order differs from cards');
@@ -340,6 +347,8 @@ for (const [page, { nodes, tags, idSet, file }] of pages) {
       if (link && /^https?:$/.test(url.protocol)) external.add(url.href);
       continue;
     }
+    // Same-page fragments are safe even when served on a deep 404. Page paths must start at the root.
+    if (link && !/^(?:\/(?!\/)|#)/.test(raw)) issue('crawl', page, 'non-root-internal-link', raw);
     let path, hash;
     try { path = decodeURIComponent(url.pathname); hash = decodeURIComponent(url.hash.slice(1)); }
     catch { issue('crawl', page, 'invalid-url-encoding', raw); continue; }

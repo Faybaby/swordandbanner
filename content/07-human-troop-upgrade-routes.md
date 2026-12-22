@@ -2,80 +2,105 @@
 title: "Sword and Banner Human Troop Upgrade Routes"
 slug: "/guides/human-troop-upgrade-routes/"
 category: "Warband"
-tags: ["upgrade", "peasant", "archer", "warband", "troop pay"]
+tags: ["upgrade", "peasant", "archer", "light cavalry", "knight", "equipment", "combat XP", "warband", "troop pay"]
 target_keyword: "Sword and Banner peasant upgrade"
-seo_title: "Sword and Banner Peasant Upgrade Routes [2026]"
-meta_description: "A Peasant upgrades into an Archer, Spearman, or Swordsman. An Archer becomes a Crossbowman or Longbowman. Light Cavalry becomes a Knight or Mounted Archer."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
-featured_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/3fb394700560099b3dfb8efaca73d8d40edd62ef/ss_3fb394700560099b3dfb8efaca73d8d40edd62ef.1920x1080.jpg?t=1796333250"
+seo_title: "Sword and Banner Human Troop Upgrade Guide"
+meta_description: "Compare Peasant, Archer and Light Cavalry upgrade paths in Sword and Banner. Check a soldier’s XP and missing gear before promoting them in Army → Units."
+game_version: "Steam Demo 0.4.11"
+verifiedVersion: "Steam Demo 0.4.11"
+updated_at: "2026-12-22"
+featured_image: "/images/guides/steam-upgrade-gear.webp"
+sources:
+  - label: "Steam · soldier experience and equipment"
+    url: "https://store.steampowered.com/app/4574370/Sword_Banner/"
+  - label: "Playtest 0.4.2 · upgrade requirements"
+    url: "https://steamdb.info/patchnotes/26959852/"
+  - label: "Demo 0.4.11 · upgrade interface fixes"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
 ---
-> **Quick Answer:** Each soldier has a name, experience, and an upgrade route. **Peasant** can become **Archer**, **Spearman**, or **Swordsman**. **Archer** can become **Crossbowman** or **Longbowman**. **Light Cavalry** can become **Knight** or **Mounted Archer**.
+> **Quick Answer:** Upgrade eligible **Light Cavalry** into a **Knight** or **Mounted Archer** in **Army → Units**. Check the soldier’s combat XP and the equipment required by the upgrade button.
 
-Fight to earn experience, then open **Your Warband → Army → Units** and choose the route. Check daily **Wages** before you move a soldier into a higher role.
+Open **Your Warband → Army → Units**, expand a troop type and find the soldier by name. Check the XP shown on that row, then hover over the promotion you want. A soldier can have enough XP and still need equipment.
 
 ## Getting Started
 
-The Human upgrade routes you can follow are these three branches.
+The Units screen shows three Human branches. Use the XP and equipment listed in your own game to decide who can advance. The figures below describe the pictured saves.
 
-| From | Upgrade choices |
-| --- | --- |
-| **Peasant** | **Archer**, **Spearman**, or **Swordsman** |
-| **Archer** | **Crossbowman** or **Longbowman** |
-| **Light Cavalry** | **Knight** or **Mounted Archer** |
+| From | Upgrade choices | XP and equipment checks | Still unconfirmed |
+| --- | --- | --- | --- |
+| **Peasant** | **Archer**, **Spearman**, or **Swordsman** | Check the soldier's XP and each branch's gear icons. | Current XP threshold and full gear list for each branch. |
+| **Archer** | **Crossbowman** or **Longbowman** | The pictured Crossbowman upgrade needs 300 XP, a Helmet, a Crossbow and Chainmail. | Exact Longbowman gear and whether the pictured cost applies to every build. |
+| **Light Cavalry** | **Knight** or **Mounted Archer** | Check the rider's XP and hover over each promotion for gear. | Exact XP and item counts for the two mounted branches. |
 
-Demo **0.4.0** Human daily **Wages** by tier are **0.75**, **1.5**, **2.25**, **4.5**, and **7.5** silver. After an upgrade, read top-bar **Pay: X/d** to see the live daily burn.
+After an upgrade, read **Pay: X/d** to see how the new wages affect your [payroll reserve](/guides/troop-pay-payroll-reserve/).
+
+## Human troop branches
+
+### Peasant
+
+For a future Crossbowman or Longbowman, promote a Peasant to **Archer** first. For a Spearman or Swordsman, choose the matching button directly on the Peasant row. Each button shows the equipment for that choice.
+
+### Archer
+
+In the Units screenshot below, Botolph has **399/300 XP** and can become a Longbowman. The Crossbowman option is dimmed and the crossbow count is zero. Oswald has **172/300 XP**, so he still needs experience before either promotion.
+
+### Light Cavalry
+
+Look for **Knight** and **Mounted Archer** on the Light Cavalry row. Hover over the option you want to see what the rider needs. The picture shows both buttons but leaves the individual riders' XP hidden.
+
+![Human upgrade choices under Archer, Light Cavalry and Peasant, with four Archers ready for Longbowman](/images/guides/human-upgrade-routes-warband.jpg)
+
+### Knight
+
+If a Knight is your goal, check for an eligible Light Cavalry soldier before spending Silver on a fresh recruit. The screenshot confirms the final promotion. The earlier steps into Light Cavalry remain unverified, so check the [upgrade path in Recruit](/guides/recruitment-settlement-specialty/#how-to-recruit-knights) before buying a lower-tier troop.
 
 ## Step-by-Step Guide
 
 ### Step 1: Earn experience in combat
 
-Fight to earn experience for that soldier. Each soldier keeps a name, experience, and an upgrade route. Open **Units** after combat and choose the upgrade.
-
-![Warband Units list showing Human upgrade routes from Peasant and Archer](/images/guides/human-upgrade-routes-warband.jpg)
+Take the soldier into battle. After combat, check that soldier's XP bar in **Units**. Two soldiers of the same type can reach the next promotion at different times.
 
 ### Step 2: Open the Units page
 
-Open **Your Warband → Army → Units**. Find the soldier by name. Choose one upgrade from that soldier's route.
+Open **Your Warband → Army → Units** and hover over an upgrade. In the Steam screenshot, Herefrid has **789/300 XP**. The Crossbowman tooltip lists **0/1** for Helmet, Crossbow and Chainmail. Collect one of each before trying again.
+
+![Crossbowman upgrade tooltip showing missing helmet, crossbow and chainmail despite enough experience](/images/guides/steam-upgrade-gear.webp)
 
 ### Step 3: Pick the branch that matches the role you need
 
-- From **Peasant**, choose **Archer**, **Spearman**, or **Swordsman**.
-- From **Archer**, choose **Crossbowman** or **Longbowman**.
-- From **Light Cavalry**, choose **Knight** or **Mounted Archer**.
+Choose the promotion next to the named soldier. Check the updated unit list before upgrading anyone else. If you still need a starting troop, [check the local roster](/guides/recruitment-settlement-specialty/#check-settlement-recruits). In the older Linden example, the left column offers Crossbowmen for hire, but the warband has no empty slots.
 
-If you still need to recruit the base troop, check the **Settlement Recruits** tooltip and local roster in **Recruit**. See [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/).
-
-![Lindon Recruit panel listing available Human troop types](/images/guides/recruit-before-upgrade-panel.jpg)
+![Linden Town Recruit panel listing available Human troop types](/images/guides/recruit-before-upgrade-panel.jpg)
 
 ### Step 4: Recheck daily pay after the upgrade
 
-Read top-bar **Pay: X/d** after you confirm the upgrade. If the daily burn rises, rebuild the payroll reserve before you upgrade more soldiers. Before you push into an elite, check whether the troop is Human or Goblin. **Goblin troop wages** are halved.
+Check **Pay: X/d** after you confirm the upgrade. If the bill rises, recalculate your reserve before upgrading more soldiers.
 
-[Try our interactive tool](/#tool) to compare the new daily pay with the **Silver** you can spare.
+Use the [payroll calculator](/#tool) to compare the new daily pay with the **Silver** you can spare.
 
 ## Tips & Common Mistakes
 
-- Do not upgrade several soldiers at once and skip the top bar. **Pay: X/d** is the daily burn to trust.
-- Do not treat older Demo **0.2.0** wage examples as current. Demo **0.4.0** cut Human **Wages** by 25%, and the current five tiers are **0.75**, **1.5**, **2.25**, **4.5**, and **7.5** silver a day.
-- A community suggestion is to expand early with **Peasants**. If you do, still count the daily **Wages** before you upgrade that batch.
+- Read **Pay: X/d** on the top bar to check your actual daily wage bill.
+- When the upgrade button stays dim, check for missing equipment before spending another day on combat.
+- If you start with several Peasants, try one promotion and compare your wage bill before upgrading the rest.
 - Check which base units are available locally before planning your upgrade route.
 
 ## Frequently Asked Questions
 
 ### What can a Peasant upgrade into?
 
-A **Peasant** can upgrade into an **Archer**, a **Spearman**, or a **Swordsman**. Earn experience in combat, then open **Your Warband → Army → Units** and pick one of those three routes. Check top-bar **Pay: X/d** after the upgrade so the new daily **Wages** still fit your reserve.
+A Peasant can become an Archer, Spearman or Swordsman. Check XP and gear in **Army → Units**.
 
 ### Where does an Archer go next?
 
-An **Archer** can upgrade into a **Crossbowman** or a **Longbowman**. Earn experience in combat, then open **Your Warband → Army → Units** and choose one of those two routes. Hiring from **Recruit** adds a new soldier. An upgrade changes the soldier you already have.
+An Archer can become a Crossbowman or Longbowman. Hover over each upgrade to see the equipment needed.
 
 ### How do Light Cavalry upgrades split?
 
-**Light Cavalry** can upgrade into a **Knight** or a **Mounted Archer**. Open **Your Warband → Army → Units** after combat and choose one of those two routes. After you confirm it, read top-bar **Pay: X/d** and keep the payroll reserve intact.
+Light Cavalry can become a Knight or Mounted Archer. In **Army → Units**, check the required gear and the soldier’s XP before promoting them.
 
 ## Related Guides
 
-- [Sword and Banner Recruitment: How to Check Available Troops](/guides/recruitment-settlement-specialty/)
+- [How to recruit Knights and other troops](/guides/recruitment-settlement-specialty/)
+- [Check garrison capacity before leaving troops behind](/guides/garrison-limits/)
 - [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-reserve/)

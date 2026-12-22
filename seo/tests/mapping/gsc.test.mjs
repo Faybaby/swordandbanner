@@ -44,7 +44,7 @@ test('page-only rows preserve historical landings even when no query is visible'
   assert.equal(report.reviewCount,5);
   assert.equal(report.pages[1].buildCanonical,siteUrl);
   assert.deepEqual(report.pages[1].reasons,['index-file-alias']);
-  assert.equal(report.pages[2].configuredRedirect.to,'/');
+  assert.equal(report.pages[2].configuredRedirect.to,'/wiki/');
   assert.deepEqual(report.pages[3].reasons,['unmapped-path']);
   assert.ok(report.pages[4].reasons.includes('excluded-from-sitemap'));
   assert.deepEqual(report.pages[5].reasons,['query-or-fragment']);

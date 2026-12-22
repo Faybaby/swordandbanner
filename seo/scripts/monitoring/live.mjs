@@ -9,7 +9,9 @@ const origin = 'https://swordandbannerguide.com';
 const paths = [
   ['/',200], ['/robots.txt',200], ['/sitemap.xml',200],
   ['/guides/',200], ['/guides/recruitment-settlement-specialty/',200],
-  ['/library/',301,'/'], ['/library/guides/demo-vs-full-game/index.html',301,'/guides/demo-vs-full-game/'],
+  ['/wiki/',200], ['/faq/',200], ['/category/reference/',200], ['/llms.txt',200],
+  ['/help/',404], ['/disclaimer/',404], ['/feedback/',404],
+  ['/library/',301,'/wiki/'], ['/library/guides/demo-vs-full-game/index.html',301,'/guides/demo-vs-full-game/'],
   ['/library/does-not-exist-20261215/',404]
 ];
 function snapshot(html, path) {

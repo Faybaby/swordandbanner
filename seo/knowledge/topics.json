@@ -9,6 +9,10 @@
   {"id":"mercenary-contracts","name":"mercenary contracts","clusterId":"Economy","page":"/guides/mercenary-contracts/","entityIds":["game","demo","daily-retainer","wages"]},
   {"id":"demo-vs-full-game","name":"demo release window","clusterId":"Reference","page":"/guides/demo-vs-full-game/","entityIds":["game","demo","steam"]},
   {"id":"wound-healing-field-surgeon","name":"wound healing","clusterId":"Warband","page":"/guides/wound-healing-field-surgeon/","entityIds":["game","demo","field-surgeon","wounds"]},
+  {"id":"found-a-settlement","name":"settlement founding","clusterId":"Warband","page":"/guides/found-a-settlement/","entityIds":["game","demo","settlers","food"]},
+  {"id":"lieutenants-promotion","name":"lieutenant promotion","clusterId":"Warband","page":"/guides/lieutenants-promotion/","entityIds":["game","demo","lieutenant","skills"]},
+  {"id":"controls-hotkeys","name":"battle controls","clusterId":"Reference","page":"/guides/controls-hotkeys/","entityIds":["game","demo","formations","hotkeys"]},
+  {"id":"demo-crash-fixes","name":"demo troubleshooting","clusterId":"Reference","page":"/guides/demo-crash-fixes/","entityIds":["game","demo","crash","logs"]},
   {"id":"tool","name":"wage calculator","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","wages"]},
   {"id":"ledger","name":"tier wages","clusterId":"Economy","page":"/","entityIds":["game","demo","human-tier","silver"]}
 ]

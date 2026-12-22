@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DirectoryFilter from "../components/DirectoryFilter.astro";
+import { faqGroups as groups, featuredFaqs as questions } from "../lib/knowledge";
+import { sitePath, siteConfig } from "../lib/config";
+import { faqPageSchema } from "../lib/schema";
+const path = sitePath("/faq/");
+const schema = faqPageSchema(path, groups.flatMap(g => g.items.map(q => ({q:q.title, a:q.description}))));
+---
+<BaseLayout title="Sword and Banner FAQ | Recruiting, Wages, Garrisons & Siege" path={path}
+  description="Get answers to Sword and Banner demo questions about hiring Knights, paying troops, building Barracks and preparing sieges. Each answer links to the full guide." jsonLd={schema}>
+  <div class="directory questions mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={sitePath("/")}>Home</a> / <span aria-current="page">FAQ</span></nav>
+    <div class="directory-head">
+      <p class="eyebrow">{questions.length} questions · {siteConfig.patchLabel}</p>
+      <h1>Sword and Banner FAQ</h1>
+      <p>Find a short answer, then follow the guide for steps, examples and sources. Looking for a specific unit? <a class="inline-link" href={sitePath("/wiki/")}>Browse the Wiki →</a></p>
+    </div>
+    <nav class="jump-topics" aria-label="Jump to topic">
+      {groups.map((group,i) => <a href={"#topic-" + i}>{group.name}</a>)}
+    </nav>
+    <DirectoryFilter label="Search questions and answers" filters={groups.map(g => g.name)} />
+    {groups.map((group,i) => <section data-section id={"topic-"+i}>
+      <h2>{group.name} <span>{group.items.length}</span></h2>
+      {group.items.map(q => <details class="answer-row" id={q.id} data-entry={group.name} data-aliases={JSON.stringify(q.keywords.slice(1))}>
+        <summary><h3 id={q.id + "-title"}>{q.title}</h3></summary>
+        <p>{q.description}</p>
+        <a class="book-link" href={q.page + "#step-by-step-guide"}>Read full steps →</a>
+        <a class="book-link" href={q.page+"#sources"}>{q.evidence.version} · Sources →</a>
+      </details>)}
+    </section>)}
+    <p class="about-game">Still looking? <a class="inline-link" href={sitePath("/guides/")}>Browse all guides</a> or <a class="inline-link" href={sitePath("/contact/")}>send a correction</a>.</p>
+  </div>
+</BaseLayout>

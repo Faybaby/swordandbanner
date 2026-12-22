@@ -13,10 +13,10 @@
   {
     "page": "/404.html",
     "target": "/",
-    "count": 8,
+    "count": 7,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -27,10 +27,10 @@
   {
     "page": "/404.html",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -47,7 +47,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -65,33 +65,57 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
     ]
   },
   {
     "page": "/404.html",
-    "target": "/guides/demo-vs-full-game/",
-    "count": 4,
+    "target": "/wiki/",
+    "count": 3,
     "anchors": [
-      "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 3,
+    "anchors": [
+      "Demo vs Full Game"
     ]
   },
   {
     "page": "/404.html",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
   },
   {
     "page": "/404.html",
-    "target": "/guides/recruitment-settlement-specialty/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Recruitment: How to Check Available Troops"
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner"
     ]
   },
   {
@@ -100,6 +124,30 @@
     "count": 1,
     "anchors": [
       "Cohesion Food Rations and Desertion"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -160,7 +208,7 @@
     "count": 9,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -172,11 +220,12 @@
   {
     "page": "/about/",
     "target": "/guides/",
-    "count": 4,
+    "count": 5,
     "anchors": [
-      "All guides (10)",
-      "Economy / Warband / Siege / Reference guides",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →",
+      "All Guides",
+      "Economy / Warband / Siege / Reference guides"
     ]
   },
   {
@@ -193,7 +242,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -211,22 +260,45 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
     ]
   },
   {
     "page": "/about/",
-    "target": "/guides/demo-vs-full-game/",
+    "target": "/wiki/",
+    "count": 5,
+    "fragments": [
+      "troops-upgrades"
+    ],
+    "anchors": [
+      "Wiki",
+      "Looking for troops, buildings, or mechanics? Open the Sword and Banner Wiki →",
+      "Troop Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/faq/",
     "count": 3,
     "anchors": [
-      "Demo vs Full Game"
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 4,
+    "anchors": [
+      "Demo vs Full Game",
+      "demo comparison"
     ]
   },
   {
     "page": "/about/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -242,6 +314,30 @@
   },
   {
     "page": "/about/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/about/",
     "target": "/search/",
     "count": 1,
     "anchors": [
@@ -267,29 +363,37 @@
   {
     "page": "/category/economy/",
     "target": "/category/economy/",
-    "count": 3,
+    "count": 6,
     "fragments": [
-      "main"
+      "main",
+      "what-does-the-under-15-days-wages-warning-mean",
+      "how-do-i-raise-cohesion-fast",
+      "what-should-i-compare-before-i-sign"
     ],
     "anchors": [
       "Skip to content",
       "Economy 4",
-      "Economy"
+      "Economy",
+      "What does the under-15-days wages warning mean?",
+      "How do I raise Cohesion fast?",
+      "What should I compare before I sign?"
     ]
   },
   {
     "page": "/category/economy/",
     "target": "/",
-    "count": 9,
+    "count": 10,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
       "Troop Ledger",
       "Wage Planner",
-      "Home"
+      "Home",
+      "Estimate your payroll reserve →",
+      "Compare Human troop wages →"
     ]
   },
   {
@@ -297,8 +401,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -306,7 +410,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -324,8 +428,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -339,17 +460,33 @@
   {
     "page": "/category/economy/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
   },
   {
     "page": "/category/economy/",
-    "target": "/guides/cohesion-food-desertion/",
-    "count": 1,
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 2,
+    "fragments": [
+      "what-does-the-under-15-days-wages-warning-mean"
+    ],
     "anchors": [
-      "Cohesion Food Rations and Desertion"
+      "How much Silver should I keep for wages?",
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 2,
+    "fragments": [
+      "how-do-i-raise-cohesion-fast"
+    ],
+    "anchors": [
+      "How can I stop desertions?",
+      "Read the guide →"
     ]
   },
   {
@@ -357,23 +494,43 @@
     "target": "/guides/early-silver-jobs-ransoms/",
     "count": 1,
     "anchors": [
-      "Early Silver Loop: Jobs, Prisoners, and Ransoms"
+      "Where can I earn Silver early?"
     ]
   },
   {
     "page": "/category/economy/",
     "target": "/guides/mercenary-contracts/",
-    "count": 1,
+    "count": 2,
+    "fragments": [
+      "what-should-i-compare-before-i-sign"
+    ],
     "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
+      "Will a mercenary contract cover my wages?",
+      "Read the guide →"
     ]
   },
   {
     "page": "/category/economy/",
-    "target": "/guides/troop-pay-payroll-reserve/",
+    "target": "/guides/recruitment-settlement-specialty/",
     "count": 1,
     "anchors": [
-      "Troop Pay and Payroll Reserve"
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -419,23 +576,29 @@
   {
     "page": "/category/reference/",
     "target": "/category/reference/",
-    "count": 3,
+    "count": 6,
     "fragments": [
-      "main"
+      "main",
+      "what-changed-in-demo-0411",
+      "how-do-i-reuse-a-deployment-preset",
+      "where-is-the-game-log"
     ],
     "anchors": [
       "Skip to content",
-      "Reference 1",
-      "Reference"
+      "Reference 3",
+      "Reference",
+      "What changed in Demo 0.4.11?",
+      "How do I reuse a deployment preset?",
+      "Where is the game log?"
     ]
   },
   {
     "page": "/category/reference/",
     "target": "/",
-    "count": 9,
+    "count": 8,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -449,8 +612,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -467,7 +630,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -482,23 +645,107 @@
   },
   {
     "page": "/category/reference/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/category/reference/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 4,
+    "count": 5,
+    "fragments": [
+      "what-changed-in-demo-0411"
+    ],
     "anchors": [
       "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "When is the full game due on Steam?",
+      "Read the guide →"
     ]
   },
   {
     "page": "/category/reference/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
   },
   {
     "page": "/category/reference/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 2,
+    "fragments": [
+      "how-do-i-reuse-a-deployment-preset"
+    ],
+    "anchors": [
+      "Which hotkeys control my army?",
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 2,
+    "fragments": [
+      "where-is-the-game-log"
+    ],
+    "anchors": [
+      "How can I troubleshoot a demo crash?",
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Find your first recruits →",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/early-silver-jobs-ransoms/",
+    "count": 1,
+    "fragments": [
+      "step-by-step-guide"
+    ],
+    "anchors": [
+      "Earn Silver from nearby jobs →"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/category/reference/",
     "target": "/search/",
     "count": 1,
     "anchors": [
@@ -540,23 +787,29 @@
   {
     "page": "/category/siege/",
     "target": "/category/siege/",
-    "count": 3,
+    "count": 6,
     "fragments": [
-      "main"
+      "main",
+      "what-should-i-do-before-lay-siege",
+      "how-many-hits-does-it-take-to-break-a-wall",
+      "how-do-i-reuse-a-deployment-preset"
     ],
     "anchors": [
       "Skip to content",
       "Siege 1",
-      "Siege"
+      "Siege",
+      "What should I do before Lay Siege?",
+      "How many hits does it take to break a wall?",
+      "How do I reuse a deployment preset?"
     ]
   },
   {
     "page": "/category/siege/",
     "target": "/",
-    "count": 9,
+    "count": 8,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -570,8 +823,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -588,7 +841,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -597,8 +850,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -612,7 +882,7 @@
   {
     "page": "/category/siege/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -620,9 +890,64 @@
   {
     "page": "/category/siege/",
     "target": "/guides/siege-prep-engines-costs/",
+    "count": 3,
+    "fragments": [
+      "what-should-i-do-before-lay-siege",
+      "how-many-hits-does-it-take-to-break-a-wall"
+    ],
+    "anchors": [
+      "How much do siege engines cost?",
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 1,
+    "fragments": [
+      "how-do-i-reuse-a-deployment-preset"
+    ],
+    "anchors": [
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/garrison-limits/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Count open garrison slots →",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 1,
+    "fragments": [
+      "step-by-step-guide"
+    ],
+    "anchors": [
+      "Treat wounded troops →"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/recruitment-settlement-specialty/",
     "count": 1,
     "anchors": [
-      "Siege Prep: Engines and Silver Costs"
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -668,14 +993,20 @@
   {
     "page": "/category/warband/",
     "target": "/category/warband/",
-    "count": 3,
+    "count": 6,
     "fragments": [
-      "main"
+      "main",
+      "what-can-a-peasant-upgrade-into",
+      "why-is-the-promotion-star-disabled",
+      "what-do-i-need-to-build-a-barracks"
     ],
     "anchors": [
       "Skip to content",
-      "Warband 4",
-      "Warband"
+      "Warband 6",
+      "Warband",
+      "What can a Peasant upgrade into?",
+      "Why is the promotion star disabled?",
+      "What do I need to build a Barracks?"
     ]
   },
   {
@@ -684,13 +1015,14 @@
     "count": 9,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
       "Troop Ledger",
       "Wage Planner",
-      "Home"
+      "Home",
+      "Budget wages for the new roster →"
     ]
   },
   {
@@ -698,8 +1030,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -725,8 +1057,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -740,7 +1089,7 @@
   {
     "page": "/category/warband/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -748,25 +1097,36 @@
   {
     "page": "/category/warband/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 1,
+    "count": 2,
     "anchors": [
-      "Recruitment: How to Check Available Troops"
+      "Where can I recruit troops?",
+      "Recruitment"
     ]
   },
   {
     "page": "/category/warband/",
     "target": "/guides/garrison-limits/",
-    "count": 1,
+    "count": 3,
+    "fragments": [
+      "what-do-i-need-to-build-a-barracks"
+    ],
     "anchors": [
-      "Garrison Limits by Settlement Size"
+      "How many troops fit in a garrison?",
+      "Read the guide →",
+      "Garrison Limits"
     ]
   },
   {
     "page": "/category/warband/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 1,
+    "count": 3,
+    "fragments": [
+      "what-can-a-peasant-upgrade-into"
+    ],
     "anchors": [
-      "Human Troop Upgrade Routes"
+      "Which upgrade leads to a Knight?",
+      "Read the guide →",
+      "Upgrade Routes"
     ]
   },
   {
@@ -774,7 +1134,38 @@
     "target": "/guides/wound-healing-field-surgeon/",
     "count": 1,
     "anchors": [
-      "Wound Healing and Field Surgeon"
+      "How do I heal wounded troops faster?"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How do I found a settlement?"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 2,
+    "fragments": [
+      "why-is-the-promotion-star-disabled"
+    ],
+    "anchors": [
+      "How do I promote a lieutenant?",
+      "Read the guide →"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 1,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Check food and Cohesion →"
     ]
   },
   {
@@ -832,10 +1223,10 @@
   {
     "page": "/contact/",
     "target": "/",
-    "count": 8,
+    "count": 7,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -848,8 +1239,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -866,7 +1257,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -884,8 +1275,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -899,7 +1307,7 @@
   {
     "page": "/contact/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -915,6 +1323,30 @@
   },
   {
     "page": "/contact/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/contact/",
     "target": "/search/",
     "count": 1,
     "anchors": [
@@ -938,13 +1370,289 @@
     ]
   },
   {
-    "page": "/guides/cohesion-food-desertion/",
-    "target": "/guides/cohesion-food-desertion/",
-    "count": 29,
+    "page": "/faq/",
+    "target": "/faq/",
+    "count": 8,
     "fragments": [
       "main",
-      "getting-started",
+      "topic-0",
+      "topic-1",
+      "topic-2",
+      "topic-3",
+      "topic-4"
+    ],
+    "anchors": [
+      "Skip to content",
+      "FAQ",
+      "Recruitment & Upgrades",
+      "Wages & Economy",
+      "Garrisons & Settlements",
+      "Sieges & Combat",
+      "Demo & Release"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/",
+    "count": 8,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/",
+    "count": 4,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →",
+      "Browse all guides"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/category/warband/",
+    "count": 2,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/category/reference/",
+    "count": 2,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/wiki/",
+    "count": 4,
+    "anchors": [
+      "Wiki",
+      "Browse the Wiki →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 9,
+    "fragments": [
       "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Demo vs Full Game",
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 5,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 7,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 4,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 2,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/early-silver-jobs-ransoms/",
+    "count": 2,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 2,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/garrison-limits/",
+    "count": 9,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 6,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 4,
+    "fragments": [
+      "step-by-step-guide",
+      "sources"
+    ],
+    "anchors": [
+      "Read full steps →",
+      "Steam Demo 0.4.11 · Sources →"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/contact/",
+    "count": 2,
+    "anchors": [
+      "send a correction",
+      "Contact"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 30,
+    "fragments": [
+      "main",
+      "step-by-step-guide",
+      "getting-started",
       "step-1-cover-the-route-with-food-first",
       "step-2-set-food-rations-on-the-cohesion-tab",
       "step-3-turn-on-ale-ration-when-you-have-stock",
@@ -960,6 +1668,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Cover the route with food first",
@@ -979,9 +1688,10 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -989,8 +1699,8 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "wage planner",
+      "Open Wage Planner"
     ]
   },
   {
@@ -998,8 +1708,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -1016,7 +1726,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -1034,8 +1744,42 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/wiki/",
+    "count": 13,
+    "fragments": [
+      "cohesion",
+      "town",
+      "food",
+      "controls",
+      "wages",
+      "silver"
+    ],
+    "anchors": [
+      "Wiki",
+      "Cohesion",
+      "town",
+      "food",
+      "controls",
+      "wages",
+      "Silver",
+      "Browse all →",
+      "Food",
+      "Wages",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -1049,9 +1793,18 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 2,
+    "anchors": [
+      "wound healing",
+      "Sword and Banner Wound Healing and Field Surgeon"
     ]
   },
   {
@@ -1074,26 +1827,42 @@
   },
   {
     "page": "/guides/cohesion-food-desertion/",
-    "target": "/guides/wound-healing-field-surgeon/",
-    "count": 1,
-    "anchors": [
-      "Sword and Banner Wound Healing and Field Surgeon"
-    ]
-  },
-  {
-    "page": "/guides/cohesion-food-desertion/",
     "target": "/guides/mercenary-contracts/",
     "count": 1,
     "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
+      "Mercenary Contracts: Pay and Duration"
     ]
   },
   {
     "page": "/guides/cohesion-food-desertion/",
-    "target": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Siege Prep: Engines and Silver Costs"
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -1137,20 +1906,506 @@
     ]
   },
   {
-    "page": "/guides/demo-vs-full-game/",
-    "target": "/guides/demo-vs-full-game/",
-    "count": 28,
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 24,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
+      "step-1-select-your-front-line",
+      "step-2-place-the-formation",
+      "step-3-bring-archers-into-range-and-charge-from-the-side",
+      "tips--common-mistakes",
+      "frequently-asked-questions",
+      "how-do-i-reuse-a-deployment-preset",
+      "does-shift-speed-up-the-campaign-clock",
+      "why-did-my-battle-hotkeys-change",
+      "related-guides"
+    ],
+    "anchors": [
+      "Skip to content",
+      "Go to steps ↓",
+      "Getting Started",
+      "Step-by-Step Guide",
+      "Step 1: Select your front line",
+      "Step 2: Place the formation",
+      "Step 3: Bring archers into range and charge from the side",
+      "Tips & Common Mistakes",
+      "Frequently Asked Questions",
+      "How do I reuse a deployment preset?",
+      "Does Shift speed up the campaign clock?",
+      "Why did my battle hotkeys change?",
+      "Related Guides"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/",
+    "count": 9,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home",
+      "Open Wage Planner"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/",
+    "count": 3,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/category/warband/",
+    "count": 2,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/category/reference/",
+    "count": 4,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/wiki/",
+    "count": 8,
+    "fragments": [
+      "controls",
+      "siege",
+      "demo"
+    ],
+    "anchors": [
+      "Wiki",
+      "Controls",
+      "Browse all →",
+      "Siege",
+      "Steam demo",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 4,
+    "anchors": [
+      "Demo vs Full Game",
+      "Demo 0.4.11 vs Full Game (Q1 2027)"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 1,
+    "anchors": [
+      "Prepare a siege assault"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 2,
+    "anchors": [
+      "Choose a Lieutenant for a formation",
+      "How to Promote a Lieutenant in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Check a deployment preset crash",
+      "Demo Crash Fixes and Log Locations"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/contact/",
+    "count": 1,
+    "anchors": [
+      "Contact"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 31,
+    "fragments": [
+      "main",
+      "step-by-step-guide",
+      "getting-started",
+      "step-1-preserve-the-crash-details",
+      "step-2-check-the-steam-installation",
+      "step-3-repeat-only-the-failing-action",
+      "tips--common-mistakes",
+      "free-an-army-stuck-at-a-bridge",
+      "inspect-food-jobs-after-capturing-a-town",
+      "log-file-paths",
+      "frequently-asked-questions",
+      "where-is-the-game-log",
+      "did-demo-0411-fix-every-food-job-problem",
+      "what-should-i-include-in-a-crash-report",
+      "related-guides"
+    ],
+    "anchors": [
+      "Skip to content",
+      "Go to steps ↓",
+      "Getting Started",
+      "Step-by-Step Guide",
+      "Step 1: Preserve the crash details",
+      "Step 2: Check the Steam installation",
+      "Step 3: Repeat only the failing action",
+      "Tips & Common Mistakes",
+      "Free an army stuck at a bridge",
+      "Inspect food jobs after capturing a town",
+      "Log file paths",
+      "Frequently Asked Questions",
+      "Where is the game log?",
+      "Did Demo 0.4.11 fix every food job problem?",
+      "What should I include in a crash report?",
+      "Related Guides",
+      "game log"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/",
+    "count": 9,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home",
+      "Open Wage Planner"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/",
+    "count": 3,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/category/warband/",
+    "count": 2,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/category/reference/",
+    "count": 4,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/wiki/",
+    "count": 9,
+    "fragments": [
+      "town",
+      "food",
+      "crashes",
+      "demo",
+      "controls"
+    ],
+    "anchors": [
+      "Wiki",
+      "town",
+      "food",
+      "Browse all →",
+      "Crash fixes",
+      "Steam demo",
+      "Controls",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 5,
+    "anchors": [
+      "Demo vs Full Game",
+      "Check the demo version and release status",
+      "Demo 0.4.11 vs Full Game (Q1 2027)"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Check campaign shortcuts and battle presets",
+      "Controls and Hotkeys"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/found-a-settlement/",
+    "count": 2,
+    "anchors": [
+      "Maintain a new settlement’s food and garrison",
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/contact/",
+    "count": 1,
+    "anchors": [
+      "Contact"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 37,
+    "fragments": [
+      "main",
+      "step-by-step-guide",
+      "getting-started",
+      "demo-saves-and-older-campaigns",
+      "what-changed-from-049-to-0411",
       "step-1-check-which-build-you-are-playing",
       "step-2-read-the-demo-0410-changes",
       "step-3-keep-the-current-economy-numbers",
       "step-4-separate-the-demo-from-the-full-game-window",
       "tips--common-mistakes",
       "frequently-asked-questions",
+      "when-did-the-demo-launch",
       "is-the-full-game-of-sword-and-banner-out",
+      "what-changed-in-demo-0411",
       "what-changed-in-demo-0410",
       "which-wage-numbers-should-i-use-in-the-demo",
       "related-guides"
@@ -1158,7 +2413,10 @@
     "anchors": [
       "Skip to content",
       "Demo vs Full Game",
+      "Go to steps ↓",
       "Getting Started",
+      "Demo saves and older campaigns",
+      "What changed from 0.4.9 to 0.4.11?",
       "Step-by-Step Guide",
       "Step 1: Check which build you are playing",
       "Step 2: Read the Demo 0.4.10 changes",
@@ -1166,7 +2424,9 @@
       "Step 4: Separate the demo from the full-game window",
       "Tips & Common Mistakes",
       "Frequently Asked Questions",
+      "When did the demo launch?",
       "Is the full game of Sword and Banner out?",
+      "What changed in Demo 0.4.11?",
       "What changed in Demo 0.4.10?",
       "Which wage numbers should I use in the demo?",
       "Related Guides"
@@ -1175,17 +2435,17 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/",
-    "count": 10,
+    "count": 9,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Open Troop Pay calculator"
+      "Open Wage Planner"
     ]
   },
   {
@@ -1193,8 +2453,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -1211,7 +2471,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -1229,14 +2489,47 @@
     "target": "/category/reference/",
     "count": 4,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
     ]
   },
   {
     "page": "/guides/demo-vs-full-game/",
+    "target": "/wiki/",
+    "count": 11,
+    "fragments": [
+      "controls",
+      "siege",
+      "silver",
+      "food",
+      "demo",
+      "recruitment"
+    ],
+    "anchors": [
+      "Wiki",
+      "controls",
+      "Siege",
+      "Silver",
+      "food",
+      "Browse all →",
+      "Steam demo",
+      "Recruitment",
+      "Controls",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -1245,41 +2538,83 @@
     "page": "/guides/demo-vs-full-game/",
     "target": "/guides/troop-pay-payroll-reserve/",
     "count": 3,
+    "fragments": [
+      "getting-started"
+    ],
     "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Human wage table",
+      "Troop pay and payroll reserve",
       "Troop Pay and Payroll Reserve"
     ]
   },
   {
     "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 1,
+    "fragments": [
+      "what-does-a-mercenary-contract-pay"
+    ],
+    "anchors": [
+      "mercenary contracts"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "Sword and Banner Recruitment: How to Check Available Troops"
+      "settlement recruitment",
+      "Settlement recruitment",
+      "Recruitment"
     ]
   },
   {
     "page": "/guides/demo-vs-full-game/",
-    "target": "/guides/cohesion-food-desertion/",
+    "target": "/guides/siege-prep-engines-costs/",
     "count": 1,
     "anchors": [
-      "Cohesion Food Rations and Desertion"
-    ]
-  },
-  {
-    "page": "/guides/demo-vs-full-game/",
-    "target": "/guides/early-silver-jobs-ransoms/",
-    "count": 1,
-    "anchors": [
-      "Early Silver Loop: Jobs, Prisoners, and Ransoms"
+      "preparing siege engines"
     ]
   },
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/guides/garrison-limits/",
+    "count": 2,
+    "anchors": [
+      "Garrison limits by settlement size",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/controls-hotkeys/",
     "count": 1,
     "anchors": [
-      "Garrison Limits by Settlement Size"
+      "Controls and Hotkeys"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 1,
+    "anchors": [
+      "Demo Crash Fixes and Log Locations"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -1325,11 +2660,11 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/guides/early-silver-jobs-ransoms/",
-    "count": 27,
+    "count": 28,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
       "step-1-open-jobs-in-a-nearby-town",
       "step-2-chain-jobs-on-the-same-route",
       "step-3-ransom-prisoners-after-the-fight",
@@ -1344,6 +2679,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Open Jobs in a nearby town",
@@ -1362,9 +2698,10 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -1373,7 +2710,7 @@
       "Wage Planner",
       "Home",
       "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "Open Wage Planner"
     ]
   },
   {
@@ -1381,8 +2718,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -1399,7 +2736,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -1417,23 +2754,51 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
     ]
   },
   {
     "page": "/guides/early-silver-jobs-ransoms/",
-    "target": "/guides/demo-vs-full-game/",
-    "count": 4,
+    "target": "/wiki/",
+    "count": 10,
+    "fragments": [
+      "silver",
+      "town",
+      "wages",
+      "contracts"
+    ],
     "anchors": [
-      "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "Wiki",
+      "Silver",
+      "town",
+      "wages",
+      "Browse all →",
+      "Mercenary contracts",
+      "Wages",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 3,
+    "anchors": [
+      "Demo vs Full Game"
     ]
   },
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -1453,9 +2818,9 @@
     "target": "/guides/mercenary-contracts/",
     "count": 3,
     "anchors": [
-      "mercenary contracts guide",
-      "Sword and Banner Mercenary Contracts: 60-Day Retainer",
-      "Mercenary Contracts: 60-Day Retainer"
+      "mercenary contract",
+      "Mercenary contract pay and duration",
+      "Mercenary Contracts: Pay and Duration"
     ]
   },
   {
@@ -1464,6 +2829,31 @@
     "count": 1,
     "anchors": [
       "Cohesion Food Rations and Desertion"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 2,
+    "anchors": [
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
     ]
   },
   {
@@ -1507,38 +2897,291 @@
     ]
   },
   {
-    "page": "/guides/garrison-limits/",
-    "target": "/guides/garrison-limits/",
-    "count": 25,
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/found-a-settlement/",
+    "count": 26,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
+      "step-1-buy-supplies-and-reserve-an-escort",
+      "step-2-open-factions-on-the-campaign-map",
+      "step-3-pick-the-site-and-send-your-settlers",
+      "step-4-check-the-garrison-and-food-supply",
+      "tips--common-mistakes",
+      "frequently-asked-questions",
+      "can-i-send-settlers-to-any-flat-land",
+      "do-i-need-150-soldiers-to-found-a-town",
+      "why-is-my-new-settlement-shrinking",
+      "related-guides"
+    ],
+    "anchors": [
+      "Skip to content",
+      "Go to steps ↓",
+      "Getting Started",
+      "Step-by-Step Guide",
+      "Step 1: Buy supplies and reserve an escort",
+      "Step 2: Open Factions on the campaign map",
+      "Step 3: Pick the site and send your settlers",
+      "Step 4: Check the garrison and food supply",
+      "Tips & Common Mistakes",
+      "Frequently Asked Questions",
+      "Can I send settlers to any flat land?",
+      "Do I need 150 soldiers to found a town?",
+      "Why is my new settlement shrinking?",
+      "Related Guides"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/",
+    "count": 11,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home",
+      "wage calculator",
+      "Recalculate daily wages after the split",
+      "Open Wage Planner"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/",
+    "count": 3,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/category/warband/",
+    "count": 4,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/category/reference/",
+    "count": 2,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/wiki/",
+    "count": 10,
+    "fragments": [
+      "food",
+      "town",
+      "silver",
+      "founding",
+      "garrison"
+    ],
+    "anchors": [
+      "Wiki",
+      "Food",
+      "town",
+      "Silver",
+      "Browse all →",
+      "Founding a settlement",
+      "Garrison",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 3,
+    "anchors": [
+      "Demo vs Full Game"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/garrison-limits/",
+    "count": 4,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "open garrison slots",
+      "Calculate how many defenders will fit",
+      "Garrison Limits by Settlement Size",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 1,
+    "anchors": [
+      "Keep your traveling army fed"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 1,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Diagnose a stalled food building after conquest"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 2,
+    "anchors": [
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 2,
+    "anchors": [
+      "Recruitment Guide for Knights and Other Troops",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/contact/",
+    "count": 1,
+    "anchors": [
+      "Contact"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/guides/garrison-limits/",
+    "count": 34,
+    "fragments": [
+      "main",
+      "step-by-step-guide",
+      "getting-started",
       "step-1-read-the-settlement-size",
       "step-2-add-the-barracks-bonus",
       "step-3-leave-troops-only-up-to-that-number",
       "step-4-recheck-daily-wages-after-you-split-the-warband",
+      "defending-a-newly-captured-settlement",
       "tips--common-mistakes",
       "frequently-asked-questions",
       "what-is-the-garrison-limit-for-each-settlement-size",
       "what-happens-if-a-garrison-goes-over-the-limit",
       "does-a-barracks-change-the-garrison-limit",
+      "what-do-i-need-to-build-a-barracks",
+      "how-fast-do-garrisons-refill",
       "related-guides"
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Read the settlement size",
       "Step 2: Add the barracks bonus",
       "Step 3: Leave troops only up to that number",
       "Step 4: Recheck daily Wages after you split the Warband",
+      "Defending a newly captured settlement",
       "Tips & Common Mistakes",
       "Frequently Asked Questions",
       "What is the garrison limit for each settlement size?",
       "What happens if a garrison goes over the limit?",
       "Does a barracks change the garrison limit?",
-      "Related Guides"
+      "What do I need to build a Barracks?",
+      "How fast do garrisons refill?",
+      "Related Guides",
+      "materials and build time",
+      "Garrison Limits"
     ]
   },
   {
@@ -1547,6 +3190,7 @@
     "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -1554,7 +3198,8 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Open Troop Pay calculator"
+      "payroll calculator",
+      "Open Wage Planner"
     ]
   },
   {
@@ -1562,8 +3207,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -1580,7 +3225,7 @@
     "target": "/category/warband/",
     "count": 4,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -1598,8 +3243,42 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/wiki/",
+    "count": 14,
+    "fragments": [
+      "town",
+      "barracks",
+      "village",
+      "garrison",
+      "city",
+      "food",
+      "siege"
+    ],
+    "anchors": [
+      "Wiki",
+      "Town",
+      "Barracks",
+      "Village",
+      "garrison",
+      "City",
+      "food",
+      "siege",
+      "Browse all →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -1613,7 +3292,7 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -1623,8 +3302,19 @@
     "target": "/guides/recruitment-settlement-specialty/",
     "count": 3,
     "anchors": [
-      "Sword and Banner Recruitment: How to Check Available Troops",
-      "Recruitment: How to Check Available Troops"
+      "Check local recruits before hiring",
+      "Recruitment Guide for Knights and Other Troops",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 3,
+    "anchors": [
+      "Compare Human troop upgrades",
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
     ]
   },
   {
@@ -1632,31 +3322,31 @@
     "target": "/guides/troop-pay-payroll-reserve/",
     "count": 1,
     "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve"
+      "Reserve wages for your traveling troops"
     ]
   },
   {
     "page": "/guides/garrison-limits/",
-    "target": "/guides/human-troop-upgrade-routes/",
+    "target": "/guides/siege-prep-engines-costs/",
     "count": 1,
     "anchors": [
-      "Human Troop Upgrade Routes"
+      "Prepare for a siege"
     ]
   },
   {
     "page": "/guides/garrison-limits/",
-    "target": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Wound Healing and Field Surgeon"
+      "How to Found a Settlement in Sword and Banner"
     ]
   },
   {
     "page": "/guides/garrison-limits/",
-    "target": "/guides/cohesion-food-desertion/",
+    "target": "/guides/lieutenants-promotion/",
     "count": 1,
     "anchors": [
-      "Cohesion Food Rations and Desertion"
+      "How to Promote a Lieutenant in Sword and Banner"
     ]
   },
   {
@@ -1702,11 +3392,16 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 25,
+    "count": 37,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
+      "human-troop-branches",
+      "peasant",
+      "archer",
+      "light-cavalry",
+      "knight",
       "step-1-earn-experience-in-combat",
       "step-2-open-the-units-page",
       "step-3-pick-the-branch-that-matches-the-role-you-need",
@@ -1720,7 +3415,13 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
+      "Human troop branches",
+      "Peasant",
+      "Archer",
+      "Light Cavalry",
+      "Knight",
       "Step-by-Step Guide",
       "Step 1: Earn experience in combat",
       "Step 2: Open the Units page",
@@ -1731,15 +3432,17 @@
       "What can a Peasant upgrade into?",
       "Where does an Archer go next?",
       "How do Light Cavalry upgrades split?",
-      "Related Guides"
+      "Related Guides",
+      "Upgrade Routes"
     ]
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -1747,8 +3450,8 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "payroll calculator",
+      "Open Wage Planner"
     ]
   },
   {
@@ -1756,8 +3459,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -1774,7 +3477,7 @@
     "target": "/category/warband/",
     "count": 4,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -1792,8 +3495,50 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/wiki/",
+    "count": 18,
+    "fragments": [
+      "wages",
+      "crossbowman",
+      "longbowman",
+      "peasant",
+      "archer",
+      "spearman",
+      "swordsman",
+      "knight",
+      "mounted-archer",
+      "light-cavalry",
+      "silver"
+    ],
+    "anchors": [
+      "Wiki",
+      "wages",
+      "Crossbowman",
+      "Longbowman",
+      "Peasant",
+      "Archer",
+      "Spearman",
+      "Swordsman",
+      "Knight",
+      "Mounted Archer",
+      "Light Cavalry",
+      "Silver",
+      "Browse all →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -1807,34 +3552,43 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/guides/recruitment-settlement-specialty/",
-    "count": 3,
-    "anchors": [
-      "Sword and Banner Recruitment: How to Check Available Troops",
-      "Recruitment: How to Check Available Troops"
-    ]
-  },
-  {
-    "page": "/guides/human-troop-upgrade-routes/",
     "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 1,
+    "count": 2,
     "anchors": [
+      "payroll reserve",
       "Sword and Banner Troop Pay and Payroll Reserve"
     ]
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/guides/garrison-limits/",
-    "count": 1,
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 5,
+    "fragments": [
+      "how-to-recruit-knights",
+      "check-settlement-recruits"
+    ],
     "anchors": [
-      "Garrison Limits by Settlement Size"
+      "upgrade path in Recruit",
+      "check the local roster",
+      "How to recruit Knights and other troops",
+      "Recruitment Guide for Knights and Other Troops",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/guides/garrison-limits/",
+    "count": 2,
+    "anchors": [
+      "Check garrison capacity before leaving troops behind",
+      "Garrison Limits"
     ]
   },
   {
@@ -1847,10 +3601,18 @@
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/guides/cohesion-food-desertion/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Cohesion Food Rations and Desertion"
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner"
     ]
   },
   {
@@ -1896,7 +3658,7 @@
   {
     "page": "/guides/",
     "target": "/guides/",
-    "count": 8,
+    "count": 9,
     "fragments": [
       "main",
       "group-economy",
@@ -1906,12 +3668,12 @@
     ],
     "anchors": [
       "Skip to content",
-      "All guides (10)",
+      "All guides (14)",
+      "Browse guides →",
       "Economy · 4",
-      "Warband · 4",
+      "Warband · 6",
       "Siege · 1",
-      "Reference · 1",
-      "All 10 Guides"
+      "Reference · 3"
     ]
   },
   {
@@ -1920,7 +3682,7 @@
     "count": 11,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -1928,7 +3690,8 @@
       "Wage Planner",
       "Home",
       "wage planner",
-      "verified troop ledger"
+      "verified troop ledger",
+      "Human troop daily wages"
     ]
   },
   {
@@ -1946,7 +3709,7 @@
     "target": "/category/warband/",
     "count": 3,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband",
       "Warband category page →"
     ]
@@ -1966,24 +3729,46 @@
     "target": "/category/reference/",
     "count": 3,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference",
       "Reference category page →"
     ]
   },
   {
     "page": "/guides/",
-    "target": "/guides/demo-vs-full-game/",
+    "target": "/wiki/",
     "count": 4,
     "anchors": [
+      "Wiki",
+      "Browse Wiki →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 5,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
       "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "Demo 0.4.11 vs Full Game",
+      "When is the full game due on Steam?"
     ]
   },
   {
     "page": "/guides/",
     "target": "/read/",
-    "count": 4,
+    "count": 3,
     "anchors": [
       "Reading mode",
       "Open in reading mode →"
@@ -1995,16 +3780,21 @@
     "count": 2,
     "anchors": [
       "Troop pay and payroll reserve",
-      "Troop Pay and Payroll Reserve"
+      "How much Silver should I keep for wages?"
     ]
   },
   {
     "page": "/guides/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 2,
+    "count": 4,
+    "fragments": [
+      "how-to-recruit-knights"
+    ],
     "anchors": [
-      "Recruitment and settlement specialty",
-      "Recruitment: How to Check Available Troops"
+      "Recruitment and local rosters",
+      "Where to recruit knights",
+      "Where can I recruit troops?",
+      "Recruitment"
     ]
   },
   {
@@ -2013,7 +3803,45 @@
     "count": 2,
     "anchors": [
       "Siege prep and engine costs",
-      "Siege Prep: Engines and Silver Costs"
+      "How much do siege engines cost?"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/garrison-limits/",
+    "count": 3,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "Garrison limit by town size",
+      "How many troops fit in a garrison?",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 3,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "Peasant upgrade tree",
+      "Which upgrade leads to a Knight?",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/found-a-settlement/",
+    "count": 2,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "How to found a settlement",
+      "How do I found a settlement?"
     ]
   },
   {
@@ -2021,7 +3849,7 @@
     "target": "/guides/cohesion-food-desertion/",
     "count": 1,
     "anchors": [
-      "Cohesion Food Rations and Desertion"
+      "How can I stop desertions?"
     ]
   },
   {
@@ -2029,7 +3857,7 @@
     "target": "/guides/early-silver-jobs-ransoms/",
     "count": 1,
     "anchors": [
-      "Early Silver Loop: Jobs, Prisoners, and Ransoms"
+      "Where can I earn Silver early?"
     ]
   },
   {
@@ -2037,23 +3865,7 @@
     "target": "/guides/mercenary-contracts/",
     "count": 1,
     "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/garrison-limits/",
-    "count": 1,
-    "anchors": [
-      "Garrison Limits by Settlement Size"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/human-troop-upgrade-routes/",
-    "count": 1,
-    "anchors": [
-      "Human Troop Upgrade Routes"
+      "Will a mercenary contract cover my wages?"
     ]
   },
   {
@@ -2061,7 +3873,31 @@
     "target": "/guides/wound-healing-field-surgeon/",
     "count": 1,
     "anchors": [
-      "Wound Healing and Field Surgeon"
+      "How do I heal wounded troops faster?"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How do I promote a lieutenant?"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 1,
+    "anchors": [
+      "Which hotkeys control my army?"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 1,
+    "anchors": [
+      "How can I troubleshoot a demo crash?"
     ]
   },
   {
@@ -2105,13 +3941,249 @@
     ]
   },
   {
-    "page": "/guides/mercenary-contracts/",
-    "target": "/guides/mercenary-contracts/",
-    "count": 27,
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 26,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
+      "step-1-match-the-skill-to-the-soldier",
+      "step-2-promote-one-veteran-and-check-the-trait",
+      "tips--common-mistakes",
+      "match-the-trait-to-the-formation",
+      "check-a-second-officer-before-investing",
+      "frequently-asked-questions",
+      "why-is-the-promotion-star-disabled",
+      "does-a-troop-upgrade-also-make-a-lieutenant",
+      "where-can-i-check-a-lieutenants-bonus",
+      "related-guides"
+    ],
+    "anchors": [
+      "Skip to content",
+      "Go to steps ↓",
+      "Getting Started",
+      "Step-by-Step Guide",
+      "Step 1: Match the skill to the soldier",
+      "Step 2: Promote one veteran and check the trait",
+      "Tips & Common Mistakes",
+      "Match the trait to the formation",
+      "Check a second officer before investing",
+      "Frequently Asked Questions",
+      "Why is the promotion star disabled?",
+      "Does a troop upgrade also make a Lieutenant?",
+      "Where can I check a Lieutenant’s bonus?",
+      "Related Guides"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/",
+    "count": 9,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home",
+      "Open Wage Planner"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/",
+    "count": 3,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/category/warband/",
+    "count": 4,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/category/reference/",
+    "count": 2,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/wiki/",
+    "count": 11,
+    "fragments": [
+      "lieutenant",
+      "archer",
+      "crossbowman",
+      "controls",
+      "upgrades",
+      "wages"
+    ],
+    "anchors": [
+      "Wiki",
+      "Lieutenants",
+      "Archer",
+      "Crossbowman",
+      "controls",
+      "Browse all →",
+      "Troop upgrades",
+      "Wages",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 3,
+    "anchors": [
+      "Demo vs Full Game"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 3,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Check the Human troop upgrade routes and equipment",
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 1,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Select infantry, archers and cavalry in battle"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 3,
+    "anchors": [
+      "Recruit replacements for your warband",
+      "Recruitment Guide for Knights and Other Troops",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/guides/garrison-limits/",
+    "count": 2,
+    "anchors": [
+      "Garrison Limits by Settlement Size",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/contact/",
+    "count": 1,
+    "anchors": [
+      "Contact"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 30,
+    "fragments": [
+      "main",
+      "step-by-step-guide",
+      "getting-started",
       "step-1-lock-the-payroll-reserve",
       "step-2-finish-the-jobs-and-ransom-loop",
       "step-3-open-a-mercenary-contract-in-the-mid-game",
@@ -2119,6 +4191,7 @@
       "step-5-recheck-pay-during-the-60-days",
       "tips--common-mistakes",
       "frequently-asked-questions",
+      "what-does-a-mercenary-contract-pay",
       "how-long-is-a-mercenary-contract",
       "should-i-sign-a-mercenary-contract-early",
       "what-should-i-compare-before-i-sign",
@@ -2126,6 +4199,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Lock the payroll reserve",
@@ -2135,6 +4209,7 @@
       "Step 5: Recheck pay during the 60 days",
       "Tips & Common Mistakes",
       "Frequently Asked Questions",
+      "What does a mercenary contract pay?",
       "How long is a mercenary contract?",
       "Should I sign a mercenary contract early?",
       "What should I compare before I sign?",
@@ -2144,9 +4219,10 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -2154,8 +4230,8 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "payroll calculator",
+      "Open Wage Planner"
     ]
   },
   {
@@ -2163,8 +4239,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -2181,7 +4257,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -2199,8 +4275,34 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/wiki/",
+    "count": 8,
+    "fragments": [
+      "silver",
+      "contracts",
+      "wages"
+    ],
+    "anchors": [
+      "Wiki",
+      "Silver",
+      "Browse all →",
+      "Mercenary contracts",
+      "Wages",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -2214,7 +4316,7 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -2224,7 +4326,7 @@
     "target": "/guides/early-silver-jobs-ransoms/",
     "count": 2,
     "anchors": [
-      "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
+      "Early Silver from jobs, prisoners and ransoms",
       "Early Silver Loop: Jobs, Prisoners, and Ransoms"
     ]
   },
@@ -2233,7 +4335,7 @@
     "target": "/guides/troop-pay-payroll-reserve/",
     "count": 2,
     "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve",
+      "Troop pay and payroll reserve",
       "Troop Pay and Payroll Reserve"
     ]
   },
@@ -2251,6 +4353,30 @@
     "count": 1,
     "anchors": [
       "Siege Prep: Engines and Silver Costs"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -2296,16 +4422,21 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 25,
+    "count": 37,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
+      "how-to-recruit-knights",
+      "check-settlement-recruits",
+      "recruiting-by-settlement",
       "step-1-estimate-the-new-daily-pay",
       "step-2-check-the-local-roster",
       "step-3-choose-an-upgrade-route-after-combat",
       "step-4-check-the-garrison-limit-if-you-are-stocking-a-settlement",
       "tips--common-mistakes",
+      "upgrade-vs-hire",
+      "garrison-and-wages-check",
       "frequently-asked-questions",
       "where-do-i-recruit-knights",
       "does-each-settlement-offer-the-same-troops",
@@ -2314,18 +4445,25 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
+      "How to recruit Knights",
+      "Check Settlement Recruits",
+      "Recruiting by settlement",
       "Step-by-Step Guide",
       "Step 1: Estimate the new daily pay",
       "Step 2: Check the local roster",
       "Step 3: Choose an upgrade route after combat",
       "Step 4: Check the garrison limit if you are stocking a settlement",
       "Tips & Common Mistakes",
+      "Upgrade vs hire",
+      "Garrison and wages check",
       "Frequently Asked Questions",
       "Where do I recruit knights?",
       "Does each settlement offer the same troops?",
       "How do Peasant upgrades work?",
-      "Related Guides"
+      "Related Guides",
+      "Recruitment"
     ]
   },
   {
@@ -2334,6 +4472,7 @@
     "count": 11,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -2341,8 +4480,8 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "payroll calculator",
+      "Open Wage Planner"
     ]
   },
   {
@@ -2350,8 +4489,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -2368,7 +4507,7 @@
     "target": "/category/warband/",
     "count": 4,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -2386,8 +4525,58 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
+    "target": "/wiki/",
+    "count": 22,
+    "fragments": [
+      "town",
+      "demo",
+      "village",
+      "peasant",
+      "spearman",
+      "hamlet",
+      "city",
+      "wages",
+      "silver",
+      "light-cavalry",
+      "knight",
+      "mounted-archer",
+      "garrison",
+      "crossbowman",
+      "archer"
+    ],
+    "anchors": [
+      "Wiki",
+      "Town",
+      "Steam demo",
+      "Village",
+      "Peasant",
+      "Spearman",
+      "Hamlet",
+      "City",
+      "wages",
+      "Silver",
+      "Light Cavalry",
+      "Knight",
+      "Mounted Archer",
+      "garrison",
+      "Crossbowman",
+      "Archer",
+      "Browse all →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -2401,7 +4590,7 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -2409,21 +4598,34 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 3,
+    "count": 6,
+    "fragments": [
+      "light-cavalry",
+      "step-2-open-the-units-page",
+      "archer"
+    ],
     "anchors": [
-      "Human troop upgrade guide",
-      "Sword and Banner Human Troop Upgrade Routes",
-      "Human Troop Upgrade Routes"
+      "the Light Cavalry branch",
+      "Human upgrade routes and equipment example",
+      "upgrade requirements",
+      "Human troop upgrade routes",
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
     ]
   },
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/guides/garrison-limits/",
-    "count": 3,
+    "count": 5,
+    "fragments": [
+      "getting-started"
+    ],
     "anchors": [
-      "garrison limits guide",
-      "Sword and Banner Garrison Limits by Settlement Size",
-      "Garrison Limits by Settlement Size"
+      "capacity table",
+      "garrison limit",
+      "Garrison limits by settlement size",
+      "Garrison Limits by Settlement Size",
+      "Garrison Limits"
     ]
   },
   {
@@ -2431,23 +4633,23 @@
     "target": "/guides/troop-pay-payroll-reserve/",
     "count": 1,
     "anchors": [
-      "Sword and Banner Troop Pay and Payroll Reserve"
+      "Troop pay and payroll reserve"
     ]
   },
   {
     "page": "/guides/recruitment-settlement-specialty/",
-    "target": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Wound Healing and Field Surgeon"
+      "How to Found a Settlement in Sword and Banner"
     ]
   },
   {
     "page": "/guides/recruitment-settlement-specialty/",
-    "target": "/guides/cohesion-food-desertion/",
+    "target": "/guides/lieutenants-promotion/",
     "count": 1,
     "anchors": [
-      "Cohesion Food Rations and Desertion"
+      "How to Promote a Lieutenant in Sword and Banner"
     ]
   },
   {
@@ -2493,11 +4695,11 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/guides/siege-prep-engines-costs/",
-    "count": 27,
+    "count": 28,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
       "step-1-lock-the-payroll-reserve-first",
       "step-2-buy-the-engine-at-a-siege-workshop",
       "step-3-save-then-lay-siege",
@@ -2512,6 +4714,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Lock the payroll reserve first",
@@ -2530,9 +4733,10 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/",
-    "count": 11,
+    "count": 10,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -2541,7 +4745,7 @@
       "Wage Planner",
       "Home",
       "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "Open Wage Planner"
     ]
   },
   {
@@ -2549,8 +4753,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -2567,7 +4771,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -2585,8 +4789,42 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/wiki/",
+    "count": 13,
+    "fragments": [
+      "siege",
+      "silver",
+      "food",
+      "workshop",
+      "wages",
+      "cohesion"
+    ],
+    "anchors": [
+      "Wiki",
+      "siege",
+      "Silver",
+      "food",
+      "siege workshop",
+      "wages",
+      "Cohesion",
+      "Browse all →",
+      "Siege",
+      "Siege workshop",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -2600,7 +4838,7 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -2636,7 +4874,31 @@
     "target": "/guides/mercenary-contracts/",
     "count": 1,
     "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
+      "Mercenary Contracts: Pay and Duration"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -2682,11 +4944,11 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 29,
+    "count": 30,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
       "step-1-read-pay-after-every-roster-change",
       "step-2-pick-a-reserve-window",
       "step-3-lock-the-payroll-reserve-before-spending",
@@ -2702,6 +4964,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Read Pay after every roster change",
@@ -2724,6 +4987,7 @@
     "count": 11,
     "fragments": [
       "ledger",
+      "wage-planner",
       "tool"
     ],
     "anchors": [
@@ -2731,8 +4995,9 @@
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Try our interactive tool",
-      "Open Troop Pay calculator"
+      "wage planner",
+      "payroll calculator",
+      "Open Wage Planner"
     ]
   },
   {
@@ -2740,8 +5005,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -2758,7 +5023,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -2776,8 +5041,38 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/wiki/",
+    "count": 12,
+    "fragments": [
+      "silver",
+      "wages",
+      "cohesion",
+      "food",
+      "town"
+    ],
+    "anchors": [
+      "Wiki",
+      "Silver",
+      "Wages",
+      "Cohesion",
+      "food",
+      "town",
+      "Browse all →",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -2791,9 +5086,21 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 2,
+    "fragments": [
+      "what-does-a-mercenary-contract-pay"
+    ],
+    "anchors": [
+      "mercenary contract",
+      "Mercenary Contracts: Pay and Duration"
     ]
   },
   {
@@ -2816,18 +5123,34 @@
   },
   {
     "page": "/guides/troop-pay-payroll-reserve/",
-    "target": "/guides/mercenary-contracts/",
-    "count": 1,
-    "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
-    ]
-  },
-  {
-    "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/guides/siege-prep-engines-costs/",
     "count": 1,
     "anchors": [
       "Siege Prep: Engines and Silver Costs"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -2873,11 +5196,11 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/guides/wound-healing-field-surgeon/",
-    "count": 25,
+    "count": 26,
     "fragments": [
       "main",
-      "getting-started",
       "step-by-step-guide",
+      "getting-started",
       "step-1-count-the-baseline-heal-time",
       "step-2-rest-in-a-town",
       "step-3-use-field-surgeon-if-you-have-it",
@@ -2891,6 +5214,7 @@
     ],
     "anchors": [
       "Skip to content",
+      "Go to steps ↓",
       "Getting Started",
       "Step-by-Step Guide",
       "Step 1: Count the baseline heal time",
@@ -2908,17 +5232,17 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/",
-    "count": 10,
+    "count": 9,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
       "Troop Ledger",
       "Wage Planner",
       "Home",
-      "Open Troop Pay calculator"
+      "Open Wage Planner"
     ]
   },
   {
@@ -2926,8 +5250,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -2944,7 +5268,7 @@
     "target": "/category/warband/",
     "count": 4,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -2962,8 +5286,40 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/wiki/",
+    "count": 11,
+    "fragments": [
+      "town",
+      "controls",
+      "cohesion",
+      "food",
+      "wounds"
+    ],
+    "anchors": [
+      "Wiki",
+      "town",
+      "controls",
+      "Cohesion",
+      "food",
+      "Browse all →",
+      "Wounds",
+      "Food",
+      "Town",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -2977,7 +5333,7 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -2985,35 +5341,56 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/guides/cohesion-food-desertion/",
-    "count": 3,
+    "count": 2,
     "anchors": [
-      "Sword and Banner Cohesion Food Rations and Desertion",
-      "Cohesion Food Rations and Desertion"
-    ]
-  },
-  {
-    "page": "/guides/wound-healing-field-surgeon/",
-    "target": "/guides/recruitment-settlement-specialty/",
-    "count": 3,
-    "anchors": [
-      "Sword and Banner Recruitment: How to Check Available Troops",
-      "Recruitment: How to Check Available Troops"
+      "Sword and Banner Cohesion Food Rations and Desertion"
     ]
   },
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/guides/garrison-limits/",
-    "count": 1,
+    "count": 3,
+    "fragments": [
+      "getting-started"
+    ],
     "anchors": [
-      "Garrison Limits by Settlement Size"
+      "check the garrison limit",
+      "Garrison Limits by Settlement Size",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 2,
+    "anchors": [
+      "Sword and Banner Recruitment: How to Check Available Troops",
+      "Recruitment"
     ]
   },
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/guides/human-troop-upgrade-routes/",
+    "count": 2,
+    "anchors": [
+      "Human Troop Upgrade Routes",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/found-a-settlement/",
     "count": 1,
     "anchors": [
-      "Human Troop Upgrade Routes"
+      "How to Found a Settlement in Sword and Banner"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner"
     ]
   },
   {
@@ -3059,29 +5436,32 @@
   {
     "page": "/",
     "target": "/",
-    "count": 10,
+    "count": 11,
     "fragments": [
       "main",
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Skip to content",
       "Sword and Banner Guide",
       "Troop Ledger",
       "Wage Planner",
-      "Open the wage planner"
+      "Open the wage planner",
+      "Human troop daily wages",
+      "Wage Planner Calculate your daily payroll →"
     ]
   },
   {
     "page": "/",
     "target": "/guides/",
-    "count": 6,
+    "count": 7,
     "anchors": [
-      "All guides (10)",
-      "Browse all 10 guides",
-      "View all 10 guides →",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →",
+      "Browse all 14 guides",
+      "Guides Recruitment, wages & siege →",
+      "View all 14 guides →"
     ]
   },
   {
@@ -3099,9 +5479,9 @@
     "target": "/category/warband/",
     "count": 3,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband",
-      "Warband · 4"
+      "Warband · 6"
     ]
   },
   {
@@ -3119,87 +5499,186 @@
     "target": "/category/reference/",
     "count": 3,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference",
-      "Reference · 1"
+      "Reference · 3"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/wiki/",
+    "count": 12,
+    "fragments": [
+      "troops-upgrades",
+      "settlements-garrisons",
+      "economy-wages",
+      "siege-battles",
+      "demo-controls",
+      "relations"
+    ],
+    "anchors": [
+      "Wiki",
+      "Browse Wiki →",
+      "Game Wiki Troops, buildings & resources →",
+      "All entries →",
+      "Troops & Upgrades Follow the Human upgrade tree.",
+      "Settlements & Garrisons Check capacity and the Barracks bonus.",
+      "Economy & Wages Plan pay, food and Silver reserves.",
+      "Siege & Battles Budget engines and heal soldiers.",
+      "Demo & Controls Find hotkeys and patch changes.",
+      "Explore troop and settlement connections",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/faq/",
+    "count": 3,
+    "anchors": [
+      "FAQ",
+      "All 22 questions →"
     ]
   },
   {
     "page": "/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 4,
+    "count": 8,
+    "fragments": [
+      "quick-answer",
+      "step-by-step-guide"
+    ],
     "anchors": [
       "Demo vs Full Game",
-      "Demo 0.4.10 vs Full Game Q1 2027"
+      "Demo 0.4.11 vs Full Game",
+      "When is the full game due on Steam?",
+      "Read full steps →",
+      "Full game status →",
+      "full game release window"
     ]
   },
   {
     "page": "/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
   },
   {
     "page": "/",
-    "target": "/guides/cohesion-food-desertion/",
-    "count": 3,
-    "anchors": [
-      "food, cohesion, and desertion",
-      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
-      "Cohesion Food Rations and Desertion"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/siege-prep-engines-costs/",
-    "count": 2,
-    "anchors": [
-      "siege prep and engine costs",
-      "Siege Prep: Engines and Silver Costs"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
-      "Troop Pay and Payroll Reserve"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/early-silver-jobs-ransoms/",
-    "count": 2,
-    "anchors": [
-      "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners",
-      "Early Silver Loop: Jobs, Prisoners, and Ransoms"
-    ]
-  },
-  {
-    "page": "/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 1,
+    "count": 5,
+    "fragments": [
+      "how-to-recruit-knights",
+      "garrison-and-wages-check",
+      "step-by-step-guide"
+    ],
     "anchors": [
-      "Recruitment: How to Check Available Troops"
+      "Where to recruit knights",
+      "Recruit costs →",
+      "Where can I recruit troops?",
+      "Read full steps →",
+      "Recruitment"
     ]
   },
   {
     "page": "/",
     "target": "/guides/garrison-limits/",
-    "count": 1,
+    "count": 6,
+    "fragments": [
+      "quick-answer",
+      "step-by-step-guide"
+    ],
     "anchors": [
-      "Garrison Limits by Settlement Size"
+      "Garrison limit by town size",
+      "How many troops fit in a garrison?",
+      "Read full steps →",
+      "Garrison Limits"
     ]
   },
   {
     "page": "/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 1,
+    "count": 4,
+    "fragments": [
+      "quick-answer",
+      "step-by-step-guide"
+    ],
     "anchors": [
-      "Human Troop Upgrade Routes"
+      "Peasant upgrade tree",
+      "Which upgrade leads to a Knight?",
+      "Read full steps →",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/found-a-settlement/",
+    "count": 2,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "How to found a settlement",
+      "How do I found a settlement?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 6,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "food, cohesion, and desertion",
+      "Food & Cohesion →",
+      "Guide →",
+      "Sword and Banner siege: troops fighting along stone walls above rows of green crop fields",
+      "How can I stop desertions?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 6,
+    "fragments": [
+      "getting-started",
+      "step-by-step-guide"
+    ],
+    "anchors": [
+      "siege prep and engine costs",
+      "Siege budget →",
+      "Guide →",
+      "How much do siege engines cost?",
+      "Read full steps →"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 10,
+    "fragments": [
+      "what-are-current-human-daily-wages-by-tier",
+      "what-does-the-under-15-days-wages-warning-mean",
+      "step-by-step-guide"
+    ],
+    "anchors": [
+      "How the reserve works",
+      "Guide →",
+      "Sword and Banner battle: a dense blue army clashes with red and white soldiers in a frozen melee",
+      "How much Silver should I keep for wages?",
+      "Read full steps →"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/early-silver-jobs-ransoms/",
+    "count": 3,
+    "anchors": [
+      "Earn more Silver",
+      "Sword and Banner field battle: blue infantry with shields facing a mixed army carrying banners",
+      "Where can I earn Silver early?"
     ]
   },
   {
@@ -3207,7 +5686,39 @@
     "target": "/guides/mercenary-contracts/",
     "count": 1,
     "anchors": [
-      "Mercenary Contracts: 60-Day Retainer"
+      "Will a mercenary contract cover my wages?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 1,
+    "anchors": [
+      "How do I heal wounded troops faster?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 1,
+    "anchors": [
+      "How do I promote a lieutenant?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 1,
+    "anchors": [
+      "Which hotkeys control my army?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 1,
+    "anchors": [
+      "How can I troubleshoot a demo crash?"
     ]
   },
   {
@@ -3265,10 +5776,10 @@
   {
     "page": "/privacy/",
     "target": "/",
-    "count": 8,
+    "count": 7,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -3281,8 +5792,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -3299,7 +5810,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -3317,8 +5828,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -3332,9 +5860,33 @@
   {
     "page": "/privacy/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -3372,19 +5924,24 @@
   {
     "page": "/read/",
     "target": "/",
-    "count": 8,
+    "count": 13,
     "fragments": [
-      "tool"
+      "tool",
+      "wage-planner"
     ],
     "anchors": [
       "Exit reading",
-      "Try our interactive tool"
+      "wage planner",
+      "payroll calculator",
+      "Try our interactive tool",
+      "wage calculator",
+      "Recalculate daily wages after the split"
     ]
   },
   {
     "page": "/read/",
     "target": "/read/",
-    "count": 28,
+    "count": 41,
     "fragments": [
       "troop-pay-payroll-reserve",
       "cohesion-food-desertion",
@@ -3395,45 +5952,140 @@
       "human-troop-upgrade-routes",
       "mercenary-contracts",
       "demo-vs-full-game",
-      "wound-healing-field-surgeon"
+      "wound-healing-field-surgeon",
+      "found-a-settlement",
+      "lieutenants-promotion",
+      "controls-hotkeys",
+      "demo-crash-fixes",
+      "article-14-log-file-paths"
     ],
     "anchors": [
       "01 Sword and Banner Troop Pay and Payroll Reserve",
       "02 Sword and Banner Cohesion Food Rations and Desertion",
       "03 Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
-      "04 Sword and Banner Recruitment: How to Check Available Troops",
+      "04 Sword and Banner Recruitment Guide for Knights and Other Troops",
       "05 Sword and Banner Siege Prep: Engines and Silver Costs",
       "06 Sword and Banner Garrison Limits by Settlement Size",
       "07 Sword and Banner Human Troop Upgrade Routes",
-      "08 Sword and Banner Mercenary Contracts: 60-Day Retainer",
-      "09 Sword and Banner Demo 0.4.10 vs Full Game Q1 2027",
+      "08 Sword and Banner Mercenary Contracts: Pay and Duration",
+      "09 Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
       "10 Sword and Banner Wound Healing and Field Surgeon",
+      "11 How to Found a Settlement in Sword and Banner",
+      "12 How to Promote a Lieutenant in Sword and Banner",
+      "13 Sword and Banner Controls and Hotkeys",
+      "14 Sword and Banner Demo Crash Fixes and Log Locations",
       "Next guide → Sword and Banner Cohesion Food Rations and Desertion",
       "← Previous guide Sword and Banner Troop Pay and Payroll Reserve",
       "Next guide → Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
       "← Previous guide Sword and Banner Cohesion Food Rations and Desertion",
-      "Next guide → Sword and Banner Recruitment: How to Check Available Troops",
+      "Next guide → Sword and Banner Recruitment Guide for Knights and Other Troops",
       "← Previous guide Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
       "Next guide → Sword and Banner Siege Prep: Engines and Silver Costs",
-      "← Previous guide Sword and Banner Recruitment: How to Check Available Troops",
+      "← Previous guide Sword and Banner Recruitment Guide for Knights and Other Troops",
       "Next guide → Sword and Banner Garrison Limits by Settlement Size",
       "← Previous guide Sword and Banner Siege Prep: Engines and Silver Costs",
       "Next guide → Sword and Banner Human Troop Upgrade Routes",
       "← Previous guide Sword and Banner Garrison Limits by Settlement Size",
-      "Next guide → Sword and Banner Mercenary Contracts: 60-Day Retainer",
+      "Next guide → Sword and Banner Mercenary Contracts: Pay and Duration",
       "← Previous guide Sword and Banner Human Troop Upgrade Routes",
-      "Next guide → Sword and Banner Demo 0.4.10 vs Full Game Q1 2027",
-      "← Previous guide Sword and Banner Mercenary Contracts: 60-Day Retainer",
+      "Next guide → Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
+      "← Previous guide Sword and Banner Mercenary Contracts: Pay and Duration",
       "Next guide → Sword and Banner Wound Healing and Field Surgeon",
-      "← Previous guide Sword and Banner Demo 0.4.10 vs Full Game Q1 2027"
+      "← Previous guide Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
+      "Next guide → How to Found a Settlement in Sword and Banner",
+      "← Previous guide Sword and Banner Wound Healing and Field Surgeon",
+      "Next guide → How to Promote a Lieutenant in Sword and Banner",
+      "← Previous guide How to Found a Settlement in Sword and Banner",
+      "Next guide → Sword and Banner Controls and Hotkeys",
+      "← Previous guide How to Promote a Lieutenant in Sword and Banner",
+      "Next guide → Sword and Banner Demo Crash Fixes and Log Locations",
+      "game log",
+      "← Previous guide Sword and Banner Controls and Hotkeys"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/wiki/",
+    "count": 72,
+    "fragments": [
+      "silver",
+      "wages",
+      "cohesion",
+      "food",
+      "town",
+      "controls",
+      "demo",
+      "village",
+      "peasant",
+      "spearman",
+      "hamlet",
+      "city",
+      "light-cavalry",
+      "knight",
+      "mounted-archer",
+      "garrison",
+      "crossbowman",
+      "archer",
+      "siege",
+      "workshop",
+      "barracks",
+      "longbowman",
+      "swordsman",
+      "lieutenant"
+    ],
+    "anchors": [
+      "Silver",
+      "Wages",
+      "Cohesion",
+      "food",
+      "town",
+      "controls",
+      "wages",
+      "Town",
+      "Steam demo",
+      "Village",
+      "Peasant",
+      "Spearman",
+      "Hamlet",
+      "City",
+      "Light Cavalry",
+      "Knight",
+      "Mounted Archer",
+      "garrison",
+      "Crossbowman",
+      "Archer",
+      "siege",
+      "siege workshop",
+      "Barracks",
+      "Longbowman",
+      "Swordsman",
+      "Siege",
+      "Food",
+      "Lieutenants",
+      "Controls"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 5,
+    "fragments": [
+      "what-does-a-mercenary-contract-pay"
+    ],
+    "anchors": [
+      "mercenary contract",
+      "Mercenary contract pay and duration",
+      "Sword and Banner Mercenary Contracts: Pay and Duration",
+      "mercenary contracts"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/cohesion-food-desertion/",
-    "count": 5,
+    "count": 6,
     "anchors": [
-      "Sword and Banner Cohesion Food Rations and Desertion"
+      "Sword and Banner Cohesion Food Rations and Desertion",
+      "Keep your traveling army fed"
     ]
   },
   {
@@ -3441,75 +6093,157 @@
     "target": "/guides/early-silver-jobs-ransoms/",
     "count": 4,
     "anchors": [
-      "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms"
+      "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
+      "Early Silver from jobs, prisoners and ransoms"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/troop-pay-payroll-reserve/",
-    "count": 11,
+    "count": 12,
+    "fragments": [
+      "getting-started"
+    ],
     "anchors": [
       "Sword and Banner Troop Pay and Payroll Reserve",
-      "payroll reserve guide"
+      "payroll reserve guide",
+      "Troop pay and payroll reserve",
+      "Reserve wages for your traveling troops",
+      "payroll reserve",
+      "Human wage table"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/wound-healing-field-surgeon/",
-    "count": 2,
+    "count": 3,
     "anchors": [
+      "wound healing",
       "Sword and Banner Wound Healing and Field Surgeon"
     ]
   },
   {
     "page": "/read/",
-    "target": "/guides/mercenary-contracts/",
-    "count": 3,
-    "anchors": [
-      "mercenary contracts guide",
-      "Sword and Banner Mercenary Contracts: 60-Day Retainer"
-    ]
-  },
-  {
-    "page": "/read/",
     "target": "/guides/human-troop-upgrade-routes/",
-    "count": 3,
+    "count": 7,
+    "fragments": [
+      "light-cavalry",
+      "step-2-open-the-units-page",
+      "archer",
+      "getting-started"
+    ],
     "anchors": [
-      "Human troop upgrade guide",
-      "Sword and Banner Human Troop Upgrade Routes"
+      "the Light Cavalry branch",
+      "Human upgrade routes and equipment example",
+      "upgrade requirements",
+      "Human troop upgrade routes",
+      "Compare Human troop upgrades",
+      "Sword and Banner Human Troop Upgrade Routes",
+      "Check the Human troop upgrade routes and equipment"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/garrison-limits/",
-    "count": 3,
+    "count": 10,
+    "fragments": [
+      "getting-started",
+      "what-do-i-need-to-build-a-barracks"
+    ],
     "anchors": [
-      "garrison limits guide",
-      "Sword and Banner Garrison Limits by Settlement Size"
+      "capacity table",
+      "garrison limit",
+      "Garrison limits by settlement size",
+      "materials and build time",
+      "Sword and Banner Garrison Limits by Settlement Size",
+      "Check garrison capacity before leaving troops behind",
+      "check the garrison limit",
+      "open garrison slots",
+      "Calculate how many defenders will fit"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/recruitment-settlement-specialty/",
     "count": 9,
+    "fragments": [
+      "how-to-recruit-knights",
+      "check-settlement-recruits"
+    ],
     "anchors": [
-      "Sword and Banner Recruitment: How to Check Available Troops"
+      "Sword and Banner Recruitment Guide for Knights and Other Troops",
+      "Check local recruits before hiring",
+      "upgrade path in Recruit",
+      "check the local roster",
+      "How to recruit Knights and other troops",
+      "settlement recruitment",
+      "Settlement recruitment",
+      "Sword and Banner Recruitment: How to Check Available Troops",
+      "Recruit replacements for your warband"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/siege-prep-engines-costs/",
-    "count": 1,
+    "count": 4,
     "anchors": [
-      "Sword and Banner Siege Prep: Engines and Silver Costs"
+      "Sword and Banner Siege Prep: Engines and Silver Costs",
+      "Prepare for a siege",
+      "preparing siege engines",
+      "Prepare a siege assault"
     ]
   },
   {
     "page": "/read/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 1,
+    "count": 2,
     "anchors": [
-      "Sword and Banner Demo 0.4.10 vs Full Game Q1 2027"
+      "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
+      "Check the demo version and release status"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 3,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Diagnose a stalled food building after conquest",
+      "Check a deployment preset crash",
+      "Sword and Banner Demo Crash Fixes and Log Locations"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/found-a-settlement/",
+    "count": 2,
+    "anchors": [
+      "How to Found a Settlement in Sword and Banner",
+      "Maintain a new settlement’s food and garrison"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 3,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "Select infantry, archers and cavalry in battle",
+      "Sword and Banner Controls and Hotkeys",
+      "Check campaign shortcuts and battle presets"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 2,
+    "anchors": [
+      "How to Promote a Lieutenant in Sword and Banner",
+      "Choose a Lieutenant for a formation"
     ]
   },
   {
@@ -3530,21 +6264,22 @@
     "count": 8,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
       "Troop Ledger",
-      "Wage Planner"
+      "Wage Planner",
+      "Home"
     ]
   },
   {
     "page": "/search/",
     "target": "/guides/",
-    "count": 3,
+    "count": 4,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -3561,7 +6296,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -3579,8 +6314,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -3594,9 +6346,33 @@
   {
     "page": "/search/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/search/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
     ]
   },
   {
@@ -3646,10 +6422,10 @@
   {
     "page": "/terms/",
     "target": "/",
-    "count": 8,
+    "count": 7,
     "fragments": [
       "ledger",
-      "tool"
+      "wage-planner"
     ],
     "anchors": [
       "Sword and Banner Guide",
@@ -3662,8 +6438,8 @@
     "target": "/guides/",
     "count": 3,
     "anchors": [
-      "All guides (10)",
-      "All 10 Guides"
+      "All guides (14)",
+      "Browse guides →"
     ]
   },
   {
@@ -3680,7 +6456,7 @@
     "target": "/category/warband/",
     "count": 2,
     "anchors": [
-      "Warband 4",
+      "Warband 6",
       "Warband"
     ]
   },
@@ -3698,8 +6474,25 @@
     "target": "/category/reference/",
     "count": 2,
     "anchors": [
-      "Reference 1",
+      "Reference 3",
       "Reference"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/wiki/",
+    "count": 3,
+    "anchors": [
+      "Wiki",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/faq/",
+    "count": 2,
+    "anchors": [
+      "FAQ"
     ]
   },
   {
@@ -3713,7 +6506,7 @@
   {
     "page": "/terms/",
     "target": "/read/",
-    "count": 3,
+    "count": 2,
     "anchors": [
       "Reading mode"
     ]
@@ -3738,6 +6531,30 @@
   },
   {
     "page": "/terms/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 1,
+    "anchors": [
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/guides/garrison-limits/",
+    "count": 1,
+    "anchors": [
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 1,
+    "anchors": [
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/terms/",
     "target": "/search/",
     "count": 1,
     "anchors": [
@@ -3750,6 +6567,446 @@
     "count": 1,
     "anchors": [
       "About"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/wiki/",
+    "count": 134,
+    "fragments": [
+      "main",
+      "relations",
+      "archer",
+      "spearman",
+      "swordsman",
+      "village",
+      "town",
+      "peasant",
+      "crossbowman",
+      "longbowman",
+      "knight",
+      "mounted-archer",
+      "light-cavalry",
+      "wages",
+      "demo",
+      "upgrades",
+      "lieutenant",
+      "recruitment",
+      "garrison",
+      "founding",
+      "barracks",
+      "hamlet",
+      "city",
+      "wounds",
+      "cohesion",
+      "silver",
+      "contracts",
+      "food",
+      "controls",
+      "workshop",
+      "siege",
+      "crashes"
+    ],
+    "anchors": [
+      "Skip to content",
+      "Wiki",
+      "Explore connections ↓",
+      "upgrades to · Archer",
+      "upgrades to · Spearman",
+      "upgrades to · Swordsman",
+      "seen at · Village",
+      "seen at · Town",
+      "upgrades from · Peasant",
+      "upgrades to · Crossbowman",
+      "upgrades to · Longbowman",
+      "upgrades from · Archer",
+      "upgrades to · Knight",
+      "upgrades to · Mounted Archer",
+      "upgrades from · Light Cavalry",
+      "affects · Wages",
+      "related · Steam demo",
+      "precedes · Troop upgrades",
+      "related · Lieutenants",
+      "related · Recruitment",
+      "see also · Troop upgrades",
+      "has a · Garrison",
+      "recruit seen · Peasant",
+      "recruit seen · Archer",
+      "recruit seen · Spearman",
+      "recruit seen · Longbowman",
+      "recruit seen · Crossbowman",
+      "increases · Garrison",
+      "related · Founding a settlement",
+      "increased by · Barracks",
+      "available at · Hamlet",
+      "available at · Village",
+      "available at · Town",
+      "available at · City",
+      "see also · Garrison",
+      "used for · Wages",
+      "related · Wounds",
+      "affects · Cohesion",
+      "cost · Silver",
+      "related · Mercenary contracts",
+      "affected by · Knight",
+      "affected by · Food",
+      "help cover · Wages",
+      "related · Controls",
+      "related · Siege workshop",
+      "supplies engines for · Siege",
+      "affect · Food",
+      "related · Crash fixes",
+      "includes · Recruitment",
+      "see also · Siege",
+      "see also · Steam demo",
+      "Back to Wiki ↑",
+      "Peasant",
+      "Archer",
+      "Spearman",
+      "Swordsman",
+      "Crossbowman",
+      "Longbowman",
+      "Light Cavalry",
+      "Knight",
+      "Mounted Archer",
+      "Founding a settlement",
+      "Garrison",
+      "Lieutenants",
+      "Troop upgrades",
+      "Controls",
+      "Siege",
+      "Crash fixes",
+      "Steam demo",
+      "Wounds",
+      "Food",
+      "Recruitment",
+      "Barracks",
+      "Wages",
+      "Silver",
+      "Cohesion",
+      "Siege workshop",
+      "Mercenary contracts",
+      "Hamlet",
+      "Village",
+      "Town",
+      "City",
+      "Sword and Banner Wiki"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/",
+    "count": 9,
+    "fragments": [
+      "ledger",
+      "wage-planner"
+    ],
+    "anchors": [
+      "Sword and Banner Guide",
+      "Troop Ledger",
+      "Wage Planner",
+      "Home",
+      "Wage Planner →"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/",
+    "count": 3,
+    "anchors": [
+      "All guides (14)",
+      "Browse guides →"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/category/economy/",
+    "count": 2,
+    "anchors": [
+      "Economy 4",
+      "Economy"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/category/warband/",
+    "count": 2,
+    "anchors": [
+      "Warband 6",
+      "Warband"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/category/siege/",
+    "count": 2,
+    "anchors": [
+      "Siege 1",
+      "Siege"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/category/reference/",
+    "count": 2,
+    "anchors": [
+      "Reference 3",
+      "Reference"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/faq/",
+    "count": 3,
+    "anchors": [
+      "FAQ",
+      "Player FAQ →"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/demo-vs-full-game/",
+    "count": 5,
+    "fragments": [
+      "quick-answer",
+      "getting-started"
+    ],
+    "anchors": [
+      "Demo vs Full Game",
+      "View guide →",
+      "Steam demo includes Recruitment · Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/read/",
+    "count": 2,
+    "anchors": [
+      "Reading mode"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 19,
+    "fragments": [
+      "peasant",
+      "archer",
+      "getting-started",
+      "light-cavalry",
+      "knight"
+    ],
+    "anchors": [
+      "View guide →",
+      "Peasant upgrades to Archer · Upgrade a soldier from the Peasant line in Army → Units. Upgrade choices include Crossbowman or Longbowman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Peasant upgrades to Spearman · Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Peasant upgrades to Swordsman · Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Archer upgrades to Crossbowman · Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Archer upgrades to Longbowman · Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Light Cavalry upgrades to Knight · Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Light Cavalry upgrades to Mounted Archer · Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+      "Knight affects Wages · Read Pay/d after promoting a soldier to see the daily cost.",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 11,
+    "fragments": [
+      "recruiting-by-settlement",
+      "quick-answer"
+    ],
+    "anchors": [
+      "View guide →",
+      "Recruitment precedes Troop upgrades · Read the Settlement Recruits tooltip and check the local roster before hiring.",
+      "Peasant seen at Village · Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+      "Archer seen at Village · Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+      "Spearman seen at Village · Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+      "Longbowman seen at Village · Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+      "Peasant seen at Town · Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+      "Archer seen at Town · Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+      "Spearman seen at Town · Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+      "Crossbowman seen at Town · Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/lieutenants-promotion/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "View guide →",
+      "Lieutenants see also Troop upgrades · In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/garrison-limits/",
+    "count": 12,
+    "fragments": [
+      "getting-started",
+      "what-do-i-need-to-build-a-barracks"
+    ],
+    "anchors": [
+      "View guide →",
+      "Barracks increases Garrison · Adds 40 garrison slots. Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own.",
+      "Hamlet has a Garrison · Base garrison of 25 troops, or 65 with a Barracks.",
+      "Village has a Garrison · Base garrison of 75 troops, or 115 with a Barracks.",
+      "Town has a Garrison · Base garrison of 150 troops, or 190 with a Barracks.",
+      "City has a Garrison · Base garrison of 300 troops, or 340 with a Barracks.",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/found-a-settlement/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "View guide →",
+      "Founding a settlement see also Garrison · Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/early-silver-jobs-ransoms/",
+    "count": 1,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "View guide →"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/cohesion-food-desertion/",
+    "count": 4,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "View guide →",
+      "Wounds affect Food · Wounded soldiers eat too. Include them in your food budget.",
+      "Food affects Cohesion · Keep food and wages covered. Below -10 cohesion, men start deserting at night."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/troop-pay-payroll-reserve/",
+    "count": 2,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "View guide →",
+      "Wages cost Silver · Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/mercenary-contracts/",
+    "count": 2,
+    "fragments": [
+      "what-does-a-mercenary-contract-pay"
+    ],
+    "anchors": [
+      "View guide →",
+      "Mercenary contracts help cover Wages · Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/siege-prep-engines-costs/",
+    "count": 3,
+    "fragments": [
+      "quick-answer",
+      "getting-started"
+    ],
+    "anchors": [
+      "View guide →",
+      "Siege workshop supplies engines for Siege · Visit a workshop selling siege engines. Check the listed price against your spendable Silver."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/wound-healing-field-surgeon/",
+    "count": 1,
+    "fragments": [
+      "quick-answer"
+    ],
+    "anchors": [
+      "View guide →"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/controls-hotkeys/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "View guide →",
+      "Controls see also Siege · In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/guides/demo-crash-fixes/",
+    "count": 2,
+    "fragments": [
+      "getting-started"
+    ],
+    "anchors": [
+      "View guide →",
+      "Crash fixes see also Steam demo · Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets."
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/about/",
+    "count": 1,
+    "anchors": [
+      "About"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/contact/",
+    "count": 1,
+    "anchors": [
+      "Contact"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/privacy/",
+    "count": 1,
+    "anchors": [
+      "Privacy"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/terms/",
+    "count": 1,
+    "anchors": [
+      "Terms & DMCA"
     ]
   }
 ]

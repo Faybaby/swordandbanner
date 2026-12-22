@@ -1,5 +1,7 @@
 ---
 import { cardTitle, categoryOf, categoryTone, formatGuideDate, guideDate, guidePath, type Guide } from "../lib/guides";
+import { covers } from "../lib/covers";
+import { guideInfo } from "../lib/knowledge";
 
 interface Props {
   guide: Guide;
@@ -14,20 +16,7 @@ const category = categoryOf(guide);
 const tone = categoryTone(category);
 const Heading = headingLevel;
 
-// Local 480×270 WebP derivatives. Steam hashes identify the existing featured_image
-// in content/*.md. The art sets the scene, not proof of an in-game mechanic.
-const covers: Record<string, string> = {
-  "troop-pay-payroll-reserve": "pay", // images/guides/card-troop-pay.jpg
-  "cohesion-food-desertion": "food", // images/guides/card-cohesion-food.jpg
-  "early-silver-jobs-ransoms": "silver", // images/guides/card-early-silver.jpg
-  "recruitment-settlement-specialty": "recruit", // images/guides/recruit-panel-settlement.jpg
-  "siege-prep-engines-costs": "siege", // Steam 5533850, d8686bbac73b35b08e8252cf56e3f582d4d8a6d5
-  "garrison-limits": "garrison", // Steam 4574370, 67353d7084543c75846b6af1832668c1218cb342
-  "human-troop-upgrade-routes": "upgrades", // images/guides/human-upgrade-routes-warband.jpg
-  "mercenary-contracts": "contracts", // Steam 4574370, dc98e82dae6ded56cb87f6c7cecbe30062e98ddd
-  "demo-vs-full-game": "demo", // images/hero-battlefield.jpg
-  "wound-healing-field-surgeon": "wounds", // Steam 4574370, ef4afad3717cf11dedd5439d2ce888dfb58d9da3
-};
+const topic = guideInfo(guidePath(guide));
 const cover = covers[guide.data.slug.split("/").filter(Boolean).at(-1) ?? ""];
 const descriptions: Record<string, string> = {
   pay: "Two armies clash on a frozen battlefield",
@@ -41,7 +30,7 @@ const descriptions: Record<string, string> = {
   demo: "Rival armies face off on a grass field",
   wounds: "Two forces meet at a river crossing",
 };
-const preview = catalog || thumbnail || Astro.url.pathname === base;
+const preview = catalog || thumbnail || Astro.url.pathname === base || Boolean(topic);
 const image = preview && cover ? `${base}images/catalog/${cover}.webp` :
   thumbnail && base + thumbnail.src.replace(/^\//, "");
 
@@ -74,11 +63,11 @@ const glyphs = {
       </span>
     </div>
     <Heading class="guide-card-title">
-      <a href={guidePath(guide)}>{cardTitle(guide.data.title)}</a>
+      <a href={guidePath(guide)}>{catalog && topic ? topic.main.title : cardTitle(guide.data.title)}</a>
     </Heading>
-    <p class="guide-card-excerpt">{guide.data.description}</p>
+    <p class="guide-card-excerpt">{topic?.summary || guide.data.description}</p>
     <p class="guide-card-meta">
-      Updated <time datetime={guideDate(guide)}>{formatGuideDate(guide)}</time> · {guide.data.game_version}
+      {topic?.evidence.status === "pending gameplay check" ? "Source review" : "Updated"} <time datetime={guideDate(guide)}>{formatGuideDate(guide)}</time> · {guide.data.game_version}
     </p>
   </div>
 </article>

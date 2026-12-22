@@ -1,0 +1,342 @@
+# Sword and Banner Guide
+
+Independent player reference. Steam Demo 0.4.11. Sources reviewed 2026-12-22. The game developer is Bitrot Games.
+
+- https://swordandbannerguide.com/wiki/
+- https://swordandbannerguide.com/faq/
+- https://swordandbannerguide.com/guides/
+- https://swordandbannerguide.com/#wage-planner
+- https://swordandbannerguide.com/llms-full.txt
+
+## How much Silver should I keep for wages?
+https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#quick-answer
+Multiply Pay: X/d on the top bar by the days you want to cover. At 16 Silver per day, five days of wages cost 80 Silver. Subtract that reserve and planned purchases from your current balance.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · Human tier wages and Goblin wage change https://steamdb.info/patchnotes/26442483/
+- Playtest 0.2.0 · wage warning and pay controls https://steamdb.info/patchnotes/24480761/
+- Demo 0.4.11 · contract income https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### What are current Human daily wages by tier?
+The Demo 0.4.0 rates for Human tiers 1–5 are 0.75, 1.5, 2.25, 4.5 and 7.5 Silver per soldier per day. Use the current HUD for your actual bill.
+https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier
+
+### When do troops start deserting from bad pay?
+Late wages reduce Cohesion. Below -10 Cohesion, troops start deserting at night. Check food and pay together.
+https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#when-do-troops-start-deserting-from-bad-pay
+
+### What does the under-15-days wages warning mean?
+The coin jingle warns that your Silver covers fewer than 15 days of wages. Check the top bar before spending more.
+https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#what-does-the-under-15-days-wages-warning-mean
+
+## How can I stop desertions?
+https://swordandbannerguide.com/guides/cohesion-food-desertion/#quick-answer
+Below -10 Cohesion, soldiers start deserting at night. Check your food days and pay, set standard or generous rations, and share loot after a win. In Demo 0.4.11, wounded soldiers eat and grain feeds fewer troops than bread.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · grain, bread and wounded soldiers https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Demo 0.4.9 · victory screen https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162
+- Playtest 0.4.0 · food and healing baseline https://steamdb.info/patchnotes/26442483/
+- Playtest 0.2.0 · desertion, rations and rest https://steamdb.info/patchnotes/24480761/
+
+### How do I raise Cohesion fast?
+In Army → Cohesion, check food, pay, ale and feasts. Rest in town if the score is falling. After a victory, use Share Loot while keeping enough Silver for wages.
+https://swordandbannerguide.com/guides/cohesion-food-desertion/#how-do-i-raise-cohesion-fast
+
+### Does one food still feed only ten men?
+Demo 0.4.0 raised the baseline from 10 to 15 soldiers per food unit per day. In 0.4.11 grain feeds fewer people than bread. Check the HUD for the actual days of food left.
+https://swordandbannerguide.com/guides/cohesion-food-desertion/#does-one-food-still-feed-only-ten-men
+
+### What should I do when Cohesion nears -10?
+Rest in town, cover wages and check your food days before nightfall. Soldiers can start deserting once Cohesion drops below -10.
+https://swordandbannerguide.com/guides/cohesion-food-desertion/#what-should-i-do-when-cohesion-nears--10
+
+## Where can I earn Silver early?
+https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#quick-answer
+Choose nearby Jobs and bounties you can finish on one trip. Ransom ordinary prisoners in town, then set aside wages before hiring more troops. Check for quest captives before choosing Ransom All.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · quest prisoners and contract income https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Playtest 0.4.7 · ransom limits https://steamdb.info/patchnotes/27095867/
+- Playtest 0.4.0 · jobs and bounties https://steamdb.info/patchnotes/26442483/
+
+### How do I make silver early in Sword and Banner?
+Pick town Jobs on the same route, collect nearby bounties and ransom ordinary prisoners in town. Reserve enough Silver for payroll before hiring again.
+https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#how-do-i-make-silver-early-in-sword-and-banner
+
+### How much do jobs and bounties pay?
+Demo 0.4.0 listed 250–2,000 Silver for mercenary bounties and jobs. Individual board rewards vary. The Seaton example shows a job paying 240 Silver.
+https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#how-much-do-jobs-and-bounties-pay
+
+### Should I take a mercenary contract early?
+Check the terms and your ability to finish the work first. You can start with local Jobs and ransoms while building a wage reserve.
+https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#should-i-take-a-mercenary-contract-early
+
+## Where can I recruit troops?
+https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#quick-answer
+Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight. If none appears, take Light Cavalry into battle for XP, gather the required gear and promote the soldier to Knight in Your Warband → Army → Units.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · Settlement Recruits and workers https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Demo store · Dunholme Recruit screenshot https://store.steampowered.com/app/5533850/Sword_Banner_Demo/
+- Playtest 0.4.2 · town specialties and equipment https://steamdb.info/patchnotes/26959852/
+- Playtest 0.3.1 · upgrade paths in Recruit https://steamdb.info/patchnotes/24702163/
+- Playtest 0.1.5 · staging and confirming hires https://steamdb.info/patchnotes/24342651/
+
+### Where do I recruit knights?
+Check Recruit for a Knight in stock. If none appears, open Army → Units and upgrade Light Cavalry with enough XP and the required gear. No specific town is confirmed to always stock Knights in Demo 0.4.11.
+https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#where-do-i-recruit-knights
+
+### Does each settlement offer the same troops?
+The older Thornholt and Dunholme village screens show different choices. Check Settlement Recruits and the local list each time you visit.
+https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#does-each-settlement-offer-the-same-troops
+
+### How do Peasant upgrades work?
+Earn combat XP, gather the gear shown on the upgrade button, then choose Archer, Spearman or Swordsman under Army → Units.
+https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#how-do-peasant-upgrades-work
+
+## How much do siege engines cost?
+https://swordandbannerguide.com/guides/siege-prep-engines-costs/#quick-answer
+Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the workshop price in your save, reserve wages first and bring ladders or a plan to breach the wall.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · engines, original workshops and costs https://steamdb.info/patchnotes/26442483/
+- Playtest 0.4.2 · new campaign map https://steamdb.info/patchnotes/26959852/
+- Demo 0.4.10 · presets for siege assaults https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990
+- Demo 0.4.11 · embargoes and repairs https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### How much does a Catapult cost in Sword and Banner?
+The 0.4.0 workshop list priced a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the local price and your payroll reserve before buying.
+https://swordandbannerguide.com/guides/siege-prep-engines-costs/#how-much-does-a-catapult-cost-in-sword-and-banner
+
+### How many hits does it take to break a wall?
+The 0.4.0 siege notes specify five Catapult hits to bring down one section of a stone wall. Damage to the engine carries over between battles.
+https://swordandbannerguide.com/guides/siege-prep-engines-costs/#how-many-hits-does-it-take-to-break-a-wall
+
+### What should I do before Lay Siege?
+Save, check ladders and pick an attack side. Keep enough Silver and food to support the warband through the siege.
+https://swordandbannerguide.com/guides/siege-prep-engines-costs/#what-should-i-do-before-lay-siege
+
+## How many troops fit in a garrison?
+https://swordandbannerguide.com/guides/garrison-limits/#quick-answer
+In Sword and Banner, a Hamlet holds 25 troops, a Village 75, a Town 150 and a City 300, plus 40 for a completed Barracks. An overfilled garrison loses its lowest-tier troops first. Subtract the current defenders from the limit to find open slots.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.2.5 · garrison after conquest https://steamdb.info/patchnotes/24600977/
+- Playtest 0.4.0 · limits, overflow and sieges https://steamdb.info/patchnotes/26442483/
+- Playtest 0.4.2 · barracks cost and daily refill https://steamdb.info/patchnotes/26959852/
+- Playtest 0.4.7 · equipment shortages https://steamdb.info/patchnotes/27095867/
+- Demo 0.4.10 · retaining the stationed troops https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990
+- Demo 0.4.11 · city shrinkage fix https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### What is the garrison limit for each settlement size?
+The 0.4.0 base limits are 25 troops for a Hamlet, 75 for a Village, 150 for a Town and 300 for a City. A Barracks adds 40.
+https://swordandbannerguide.com/guides/garrison-limits/#what-is-the-garrison-limit-for-each-settlement-size
+
+### What happens if a garrison goes over the limit?
+The lowest-tier troops go first under the published overflow rule. Check the settlement's open slots before transferring more soldiers.
+https://swordandbannerguide.com/guides/garrison-limits/#what-happens-if-a-garrison-goes-over-the-limit
+
+### Does a barracks change the garrison limit?
+A Barracks adds 40 places to the base capacity. For example, a Village goes from 75 to 115 defenders.
+https://swordandbannerguide.com/guides/garrison-limits/#does-a-barracks-change-the-garrison-limit
+
+### What do I need to build a Barracks?
+Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own. Confirm the costs in the building panel before you commit.
+https://swordandbannerguide.com/guides/garrison-limits/#what-do-i-need-to-build-a-barracks
+
+### How fast do garrisons refill?
+Demo 0.4.2 lists 2 troops per day for a Hamlet, 4 for a Village, 6 for a Town and 10 for a City. A food shortage halves the rate. Refill stops during a siege under the 0.4.0 rule.
+https://swordandbannerguide.com/guides/garrison-limits/#how-fast-do-garrisons-refill
+
+## Which upgrade leads to a Knight?
+https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#quick-answer
+Upgrade eligible Light Cavalry into a Knight or Mounted Archer in Army → Units. Check the soldier’s combat XP and the equipment required by the upgrade button.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam · soldier experience and equipment https://store.steampowered.com/app/4574370/Sword_Banner/
+- Playtest 0.4.2 · upgrade requirements https://steamdb.info/patchnotes/26959852/
+- Demo 0.4.11 · upgrade interface fixes https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### What can a Peasant upgrade into?
+A Peasant can become an Archer, Spearman or Swordsman. Check XP and gear in Army → Units.
+https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#what-can-a-peasant-upgrade-into
+
+### Where does an Archer go next?
+An Archer can become a Crossbowman or Longbowman. Hover over each upgrade to see the equipment needed.
+https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#where-does-an-archer-go-next
+
+### How do Light Cavalry upgrades split?
+Light Cavalry can become a Knight or Mounted Archer. In Army → Units, check the required gear and the soldier’s XP before promoting them.
+https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#how-do-light-cavalry-upgrades-split
+
+## Will a mercenary contract cover my wages?
+https://swordandbannerguide.com/guides/mercenary-contracts/#quick-answer
+In Demo 0.4.11, mercenary contracts pay the full wage bill plus 5 Silver per soldier. The original 0.4.0 terms listed 60 days and a daily retainer. Check the dates on your offer before signing.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · mercenary pay https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Playtest 0.4.0 · contract term and retainer https://steamdb.info/patchnotes/26442483/
+
+### What does a mercenary contract pay?
+Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11. Compare your troop count and Pay: X/d with the actual payment.
+https://swordandbannerguide.com/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay
+
+### How long is a mercenary contract?
+Demo 0.4.0 introduced 60-day contracts with a daily retainer. The 0.4.11 pay update lists no new duration. Check the dates on your contract.
+https://swordandbannerguide.com/guides/mercenary-contracts/#how-long-is-a-mercenary-contract
+
+### Should I sign a mercenary contract early?
+Check whether your warband can finish the work and cover expenses between payments. Nearby Jobs and prisoner ransoms can fund a smaller force first.
+https://swordandbannerguide.com/guides/mercenary-contracts/#should-i-sign-a-mercenary-contract-early
+
+### What should I compare before I sign?
+Check the offered pay, duration and current wage bill. Calculate how much reserve you will need when the term ends.
+https://swordandbannerguide.com/guides/mercenary-contracts/#what-should-i-compare-before-i-sign
+
+## When is the full game due on Steam?
+https://swordandbannerguide.com/guides/demo-vs-full-game/#quick-answer
+Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam · full game and planned release https://store.steampowered.com/app/4574370/Sword_Banner/
+- Steam · demo release date https://store.steampowered.com/app/5533850/Sword_Banner_Demo/
+- Demo launch · playable modes https://steamcommunity.com/games/4574370/announcements/detail/685272339021038364
+- Demo 0.4.9 · cohesion and loading fixes https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162
+- Demo 0.4.10 · battle controls and siege presets https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990
+- Demo 0.4.11 · settlements, contracts and food https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Playtest 0.4.2 · older save compatibility https://steamdb.info/patchnotes/26959852/
+- Playtest 0.4.0 · economy baseline https://steamdb.info/patchnotes/26442483/
+
+### When did the demo launch?
+The Sword and Banner demo release date was December 3, 2026 on Steam. The demo includes a sandbox island and custom battles with Human and Goblin units.
+https://swordandbannerguide.com/guides/demo-vs-full-game/#when-did-the-demo-launch
+
+### Is the full game of Sword and Banner out?
+As of December 22, 2026, the full game was still awaiting release. Steam lists Q1 2027, with no specific day announced.
+https://swordandbannerguide.com/guides/demo-vs-full-game/#is-the-full-game-of-sword-and-banner-out
+
+### What changed in Demo 0.4.11?
+The December 14 update revised settlement growth and vassalage, added a Settlement Recruits tooltip, changed mercenary pay and reduced the food value of grain relative to bread.
+https://swordandbannerguide.com/guides/demo-vs-full-game/#what-changed-in-demo-0411
+
+### What changed in Demo 0.4.10?
+Demo 0.4.10 added battle speed controls, a clearer overworld path and deployment presets for siege assaults. It also fixed garrisons failing to retain the troops left there.
+https://swordandbannerguide.com/guides/demo-vs-full-game/#what-changed-in-demo-0410
+
+### Which wage numbers should I use in the demo?
+Use the top-bar Pay: X/d for your current warband. Use the Human wage table from Demo 0.4.0 for estimates before recruiting.
+https://swordandbannerguide.com/guides/demo-vs-full-game/#which-wage-numbers-should-i-use-in-the-demo
+
+## How do I heal wounded troops faster?
+https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#quick-answer
+Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate. Demo 0.4.0 lists eight days for a wound. Field Surgeon I halves deaths and rank II doubles healing speed.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · wound recovery, herbs and Field Surgeon https://steamdb.info/patchnotes/26442483/
+- Playtest 0.4.2 · heal controls https://steamdb.info/patchnotes/26959852/
+- Demo 0.4.11 · food for the wounded https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### How long do wounds take to heal?
+The 0.4.0 baseline is eight days. Resting in town doubles healing speed. Herbs can heal a soldier immediately.
+https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#how-long-do-wounds-take-to-heal
+
+### What does Field Surgeon do?
+Field Surgeon I halves deaths. Field Surgeon II doubles wound healing speed.
+https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#what-does-field-surgeon-do
+
+### Should I rest in a town after a fight?
+Town rest helps wounds heal faster and speeds recovery from low Cohesion. Check food and wages before the next night.
+https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#should-i-rest-in-a-town-after-a-fight
+
+## How do I found a settlement?
+https://swordandbannerguide.com/guides/found-a-settlement/#quick-answer
+Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.7 · founding and border tension https://steamdb.info/patchnotes/27095867/
+- Demo 0.4.9 · reachable sites and settler fixes https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162
+- Demo 0.4.11 · settlement growth, workers and food https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Steam player report · supplies, Factions and dispatch https://steamcommunity.com/app/4574370/discussions/0/568179071588015108/#c568179071588039988
+- Steam discussion · founding on open ground https://steamcommunity.com/app/4574370/discussions/0/568178748713810957/#c568178748713816288
+- Steam Demo gallery · campaign map https://store.steampowered.com/app/5533850/Sword_Banner_Demo/
+
+### Can I send settlers to any flat land?
+The party must be able to reach the site. Players recommend open, level ground. The official notes leave the exact rules for trees, slope and spacing unspecified.
+https://swordandbannerguide.com/guides/found-a-settlement/#can-i-send-settlers-to-any-flat-land
+
+### Do I need 150 soldiers to found a town?
+Players report dispatching 100 soldiers. Starting with 150 would leave you 50 to guard the journey. Check the required dispatch count in Factions before you recruit.
+https://swordandbannerguide.com/guides/found-a-settlement/#do-i-need-150-soldiers-to-found-a-town
+
+### Why is my new settlement shrinking?
+In Demo 0.4.11 a town shrinks when its food runs out. Read the town card for the cause, then inspect food production, staffing and exports.
+https://swordandbannerguide.com/guides/found-a-settlement/#why-is-my-new-settlement-shrinking
+
+## How do I promote a lieutenant?
+https://swordandbannerguide.com/guides/lieutenants-promotion/#quick-answer
+In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · veterans, traits and the Lieutenants skill branch https://steamdb.info/patchnotes/26442483/
+- Playtest 0.4.2 · Lieutenant perks by unit tier https://steamdb.info/patchnotes/26959852/
+- Demo 0.4.11 · unit upgrade screen changes https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Community guide · promotion screens in Demo 0.4.9 https://swordandbanner.wiki/guide/promote-lieutenant/
+- Steam discussion · Crossbowman promotion and Knight traits https://steamcommunity.com/app/4574370/discussions/0/568179071588014325/
+- Steam discussion · limits of testing duplicate traits https://steamcommunity.com/app/4574370/discussions/0/568179071588106001/
+
+### Why is the promotion star disabled?
+Check that the named soldier is a veteran and that Skills → Lieutenants covers the soldier’s current unit tier. Expand the troop group to see individual candidates. The published notes give no universal XP threshold for the star.
+https://swordandbannerguide.com/guides/lieutenants-promotion/#why-is-the-promotion-star-disabled
+
+### Does a troop upgrade also make a Lieutenant?
+A troop upgrade changes the soldier’s unit type. A Lieutenant promotion gives an eligible veteran a leadership trait through the star on the soldier’s row.
+https://swordandbannerguide.com/guides/lieutenants-promotion/#does-a-troop-upgrade-also-make-a-lieutenant
+
+### Where can I check a Lieutenant’s bonus?
+Open Your Warband → Army → Lieutenants and inspect the named officer’s trait. Check which units or actions it affects before assigning a battlefield role.
+https://swordandbannerguide.com/guides/lieutenants-promotion/#where-can-i-check-a-lieutenants-bonus
+
+## Which hotkeys control my army?
+https://swordandbannerguide.com/guides/controls-hotkeys/#quick-answer
+In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam Demo gallery · selection keys and campaign speed controls https://store.steampowered.com/app/5533850/Sword_Banner_Demo/
+- Developer on Steam · X and left-click for attack-move https://steamcommunity.com/app/4574370/discussions/0/571557082000847363/#c571557410806726794
+- Playtest 0.2.0 · market trade modifiers https://steamdb.info/patchnotes/24480761/
+- Playtest 0.2.4 · numbered control groups https://steamdb.info/patchnotes/24581557/
+- Playtest 0.3.2 · move and rotate a formation https://steamdb.info/patchnotes/24737325/
+- Playtest 0.3.8 · optional tactical pause https://steamdb.info/patchnotes/25304672/
+- Playtest 0.4.0 · queued orders, curved charges and presets https://steamdb.info/patchnotes/26442483/
+- Playtest 0.4.2 · shield walls, road routes and map modes https://steamdb.info/patchnotes/26959852/
+- Community reference · formation and charge keys in Demo 0.4.9 https://swordandbanner.wiki/controls-hotkeys-reference/
+- Demo 0.4.10 · siege deployment and preset management https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990
+- Demo 0.4.11 · shared bindings and preset rename fix https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+### How do I reuse a deployment preset?
+Arrange your troops before battle and use Save Preset during deployment. Select the saved layout at the next deployment and check the positions against the terrain. Demo 0.4.10 added siege assault support and rename and delete buttons. Demo 0.4.11 fixed a crash when renaming a preset.
+https://swordandbannerguide.com/guides/controls-hotkeys/#how-do-i-reuse-a-deployment-preset
+
+### Does Shift speed up the campaign clock?
+Shift-click asks for the fastest road route to a destination. Use the x1, x2 or x3 controls on the top bar to change how quickly campaign time passes.
+https://swordandbannerguide.com/guides/controls-hotkeys/#does-shift-speed-up-the-campaign-clock
+
+### Why did my battle hotkeys change?
+Check the selected unit and the current screen. Function keys also select campaign map overlays. Demo 0.4.11 fixed a problem where saving the Controls screen could clear shared bindings. Recheck any keys you changed on an earlier build.
+https://swordandbannerguide.com/guides/controls-hotkeys/#why-did-my-battle-hotkeys-change
+
+## How can I troubleshoot a demo crash?
+https://swordandbannerguide.com/guides/demo-crash-fixes/#quick-answer
+Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.9 · menu, tutorial and Linux fixes https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162
+- Demo 0.4.10 · bridge fix https://steamcommunity.com/games/4574370/announcements/detail/685272339021040990
+- Demo 0.4.11 · workers, growth and deployment presets https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+- Steam Support · verify game files https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB
+- Steam discussion · temporary road route workaround https://steamcommunity.com/app/4574370/discussions/0/568179071588040093/#c568179071588186496
+- Steam discussion · empty food jobs in conquered towns https://steamcommunity.com/app/4574370/discussions/0/568178748713893597/
+- Steam discussion · food export limits https://steamcommunity.com/app/4574370/discussions/0/568179071588129323/#c568179071588223802
+- Steam report · native Linux crash log and developer reply https://steamcommunity.com/app/4574370/discussions/0/568178748713770751/
+- Steam report · Windows game data folder https://steamcommunity.com/app/4574370/discussions/0/568179071588139466/
+- Godot documentation · default user data paths https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html
+- Godot documentation · log files and rotation https://docs.godotengine.org/en/stable/tutorials/scripting/logging.html
+
+### Where is the game log?
+Look in the logs subfolder of the Sword & Banner user data folder for godot.log. A native Linux player confirmed the location. The Windows and macOS suggestions follow Godot defaults.
+https://swordandbannerguide.com/guides/demo-crash-fixes/#where-is-the-game-log
+
+### Did Demo 0.4.11 fix every food job problem?
+Demo 0.4.11 standardized worker rules and added an explanation for understaffed buildings. Inspect that message and the food trend before treating a vacancy as a bug.
+https://swordandbannerguide.com/guides/demo-crash-fixes/#did-demo-0411-fix-every-food-job-problem
+
+### What should I include in a crash report?
+Include the demo version, operating system, graphics hardware, last action and a short, redacted log excerpt. Mention whether you used Proton and whether the problem repeats after verifying the game files.
+https://swordandbannerguide.com/guides/demo-crash-fixes/#what-should-i-include-in-a-crash-report

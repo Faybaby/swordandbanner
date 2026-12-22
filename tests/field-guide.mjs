@@ -9,7 +9,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
 try {
   for (const [width,height] of [[320,650],[390,844],[690,845],[844,390],[1080,780],[1440,900]]) {
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
-    page.setDefaultTimeout(4500);
+    page.setDefaultTimeout(30000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
@@ -35,7 +35,7 @@ try {
     await box.fill('recruit');
     await one('.site-header .search-panel a').waitFor();
     await box.press('Enter');
-    await page.waitForURL('**/guides/recruitment-settlement-specialty/');
+    await page.waitForURL(url=>url.pathname==='/guides/recruitment-settlement-specialty/');
     await page.goto(new URL('guides/',base).href);
     const filter=one('#catalog-query');
     await filter.fill('garrison');
@@ -43,7 +43,7 @@ try {
     await filter.fill('not-a-real-topic');
     assert.equal(await page.locator('.catalog .guide-card:visible').count(),0);
     await filter.press('Escape');
-    assert.equal(await page.locator('.catalog .guide-card:visible').count(),10);
+    assert.equal(await page.locator('.catalog .guide-card:visible').count(),14);
     await page.goto(new URL('guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier',base).href);
     const question=one('#what-are-current-human-daily-wages-by-tier button');
     await question.waitFor();

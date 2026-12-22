@@ -229,6 +229,24 @@
       "evaluation": "Review against the stated Demo build and primary evidence."
     },
     {
+      "queryId": "q-28e21461dcb1",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what do I need to build a Barracks?",
+      "topic": "garrison-limits",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/#what-do-i-need-to-build-a-barracks",
+      "answerId": "a-garrison-limits-4f51488ded",
+      "evaluation": "Review against the stated Demo build and primary evidence."
+    },
+    {
+      "queryId": "q-f43e70d33967",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how fast do garrisons refill?",
+      "topic": "garrison-limits",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/garrison-limits/#how-fast-do-garrisons-refill",
+      "answerId": "a-garrison-limits-baf0b3e4de",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
       "queryId": "q-5d66db2df646",
       "prompt": "In the Steam game Sword & Banner by Bitrot Games, which Human upgrade branches are available to my warband?",
       "topic": "human-troop-upgrade-routes",
@@ -274,6 +292,15 @@
       "evaluation": "Check latest primary sources before grading."
     },
     {
+      "queryId": "q-28056b925ab3",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what does a mercenary contract pay?",
+      "topic": "mercenary-contracts",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay",
+      "answerId": "a-mercenary-contracts-a5a5a7a14c",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
       "queryId": "q-f20839107c52",
       "prompt": "In the Steam game Sword & Banner by Bitrot Games, how long is a mercenary contract?",
       "topic": "mercenary-contracts",
@@ -310,12 +337,30 @@
       "evaluation": "Check latest primary sources before grading."
     },
     {
+      "queryId": "q-902b490e9d44",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, when did the demo launch?",
+      "topic": "demo-vs-full-game",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#when-did-the-demo-launch",
+      "answerId": "a-demo-vs-full-game-a09e3f5043",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
       "queryId": "q-7fde8c1cd144",
       "prompt": "In the Steam game Sword & Banner by Bitrot Games, is the full game of Sword and Banner out?",
       "topic": "demo-vs-full-game",
       "origin": "published_faq",
       "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#is-the-full-game-of-sword-and-banner-out",
       "answerId": "a-demo-vs-full-game-8db4c7ce31",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-d406415cb8db",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what changed in Demo 0.4.11?",
+      "topic": "demo-vs-full-game",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-vs-full-game/#what-changed-in-demo-0411",
+      "answerId": "a-demo-vs-full-game-13d0fd26c2",
       "evaluation": "Check latest primary sources before grading."
     },
     {
@@ -370,6 +415,150 @@
       "origin": "published_faq",
       "reference": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#should-i-rest-in-a-town-after-a-fight",
       "answerId": "a-wound-healing-field-surgeon-5af7f08ad9",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-4029c6ef36e5",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where can I send settlers to build a new settlement?",
+      "topic": "found-a-settlement",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/found-a-settlement/",
+      "answerId": "a-found-a-settlement",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-be7a72e33cdb",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, can I send settlers to any flat land?",
+      "topic": "found-a-settlement",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/found-a-settlement/#can-i-send-settlers-to-any-flat-land",
+      "answerId": "a-found-a-settlement-5740441383",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-11cb40f9889d",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, do I need 150 soldiers to found a town?",
+      "topic": "found-a-settlement",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/found-a-settlement/#do-i-need-150-soldiers-to-found-a-town",
+      "answerId": "a-found-a-settlement-1995fe38a7",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-9375a07b2281",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, why is my new settlement shrinking?",
+      "topic": "found-a-settlement",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/found-a-settlement/#why-is-my-new-settlement-shrinking",
+      "answerId": "a-found-a-settlement-7edf561e4f",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-48a165ed57c6",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where do I look for a veteran promotion?",
+      "topic": "lieutenants-promotion",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/lieutenants-promotion/",
+      "answerId": "a-lieutenants-promotion",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-389d0034cb51",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, why is the promotion star disabled?",
+      "topic": "lieutenants-promotion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/lieutenants-promotion/#why-is-the-promotion-star-disabled",
+      "answerId": "a-lieutenants-promotion-e8b36dcb0e",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-2dd50355cc68",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, does a troop upgrade also make a Lieutenant?",
+      "topic": "lieutenants-promotion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/lieutenants-promotion/#does-a-troop-upgrade-also-make-a-lieutenant",
+      "answerId": "a-lieutenants-promotion-027a0a6141",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-7295d23ed459",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where can I check a Lieutenant’s bonus?",
+      "topic": "lieutenants-promotion",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/lieutenants-promotion/#where-can-i-check-a-lieutenants-bonus",
+      "answerId": "a-lieutenants-promotion-3f39e830b9",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-68832d3b6ea5",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, which controls change my formation during a battle?",
+      "topic": "controls-hotkeys",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/controls-hotkeys/",
+      "answerId": "a-controls-hotkeys",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-4a6f1a2f3c43",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, how do I reuse a deployment preset?",
+      "topic": "controls-hotkeys",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/controls-hotkeys/#how-do-i-reuse-a-deployment-preset",
+      "answerId": "a-controls-hotkeys-0fed1f5caa",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-7b8535d105ad",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, does Shift speed up the campaign clock?",
+      "topic": "controls-hotkeys",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/controls-hotkeys/#does-shift-speed-up-the-campaign-clock",
+      "answerId": "a-controls-hotkeys-0610dce76f",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-801daa782e67",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, why did my battle hotkeys change?",
+      "topic": "controls-hotkeys",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/controls-hotkeys/#why-did-my-battle-hotkeys-change",
+      "answerId": "a-controls-hotkeys-4422c20cae",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-4dce1dc85088",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what should I collect before reporting a demo crash?",
+      "topic": "demo-crash-fixes",
+      "origin": "editorial_hypothesis",
+      "reference": "https://swordandbannerguide.com/guides/demo-crash-fixes/",
+      "answerId": "a-demo-crash-fixes",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-62bb481b28bb",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, where is the game log?",
+      "topic": "demo-crash-fixes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-crash-fixes/#where-is-the-game-log",
+      "answerId": "a-demo-crash-fixes-c4bf38e3f9",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-ef8fc89ef09c",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, did Demo 0.4.11 fix every food job problem?",
+      "topic": "demo-crash-fixes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-crash-fixes/#did-demo-0411-fix-every-food-job-problem",
+      "answerId": "a-demo-crash-fixes-2ec23f5b90",
+      "evaluation": "Check latest primary sources before grading."
+    },
+    {
+      "queryId": "q-b73d8b9e7143",
+      "prompt": "In the Steam game Sword & Banner by Bitrot Games, what should I include in a crash report?",
+      "topic": "demo-crash-fixes",
+      "origin": "published_faq",
+      "reference": "https://swordandbannerguide.com/guides/demo-crash-fixes/#what-should-i-include-in-a-crash-report",
+      "answerId": "a-demo-crash-fixes-e0b6d0653a",
       "evaluation": "Check latest primary sources before grading."
     },
     {

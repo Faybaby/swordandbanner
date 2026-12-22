@@ -11,57 +11,57 @@
         "Page not found"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/about/",
-      "title": "About | Sword and Banner Guide",
+      "title": "About Sword and Banner Guide",
       "description": "Sword and Banner Guide is an unofficial fan-made guide site for the Steam version of Sword and Banner. It is not affiliated with Bitrot Games.",
       "h1": [
-        "About this guide site"
+        "About Sword and Banner Guide"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/category/economy/",
       "title": "Economy guides | Sword and Banner Guide",
-      "description": "Economy guides for Sword and Banner, including 4 updated articles for 2026 players.",
+      "description": "Plan Sword and Banner troop wages, food and hiring costs. Compare jobs, ransoms and mercenary pay, then check how many days your warband can stay on the road.",
       "h1": [
         "Economy guides"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/category/reference/",
       "title": "Reference guides | Sword and Banner Guide",
-      "description": "Reference guides for Sword and Banner, including 1 updated article for 2026 players.",
+      "description": "Compare the Sword and Banner Steam demo with the full game, look up battle and campaign hotkeys, and troubleshoot crashes at the menu or after the tutorial.",
       "h1": [
         "Reference guides"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/category/siege/",
       "title": "Siege guides | Sword and Banner Guide",
-      "description": "Siege guides for Sword and Banner, including 1 updated article for 2026 players.",
+      "description": "Plan a Sword and Banner siege from workshop to breach. Check Catapult and Mantlet costs, reserve wages, prepare ladders and choose an approach to the walls.",
       "h1": [
         "Siege guides"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/category/warband/",
       "title": "Warband guides | Sword and Banner Guide",
-      "description": "Warband guides for Sword and Banner, including 4 updated articles for 2026 players.",
+      "description": "Recruit and upgrade troops in Sword and Banner, promote veterans to Lieutenants, heal wounded soldiers and plan how many defenders to leave in a settlement.",
       "h1": [
         "Warband guides"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/contact/",
@@ -71,127 +71,177 @@
         "Contact"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
+    },
+    {
+      "page": "/faq/",
+      "title": "Sword and Banner FAQ | Recruiting, Wages, Garrisons & Siege",
+      "description": "Get answers to Sword and Banner demo questions about hiring Knights, paying troops, building Barracks and preparing sieges. Each answer links to the full guide.",
+      "h1": [
+        "Sword and Banner FAQ"
+      ],
+      "modified": null,
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/guides/cohesion-food-desertion/",
       "title": "Sword and Banner Cohesion Desertion Fix [2026]",
-      "description": "Keep Cohesion above -10 or men desert at night. Set food rations and pay on time, then Share Loot after wins. Demo 0.4.0: 1 food feeds 15 men a day.",
+      "description": "Avoid night desertion below -10 Cohesion. Check food days, wages and Share Loot. In Demo 0.4.11 grain feeds fewer troops than bread and wounded soldiers eat.",
       "h1": [
         "Sword and Banner Cohesion Food Rations and Desertion"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/67353d7084543c75846b6af1832668c1218cb342/ss_67353d7084543c75846b6af1832668c1218cb342.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/food-cohesion-sergeant-warning.jpg"
+    },
+    {
+      "page": "/guides/controls-hotkeys/",
+      "title": "Sword and Banner Controls and Hotkeys Guide",
+      "description": "Find battle and campaign hotkeys in Sword and Banner. Select infantry, form a shield wall, attack-move, charge, reuse a preset and follow the fastest road.",
+      "h1": [
+        "Sword and Banner Controls and Hotkeys"
+      ],
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-formations.webp"
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
+      "title": "Sword and Banner Demo Crash Guide: Fixes and Logs",
+      "description": "Diagnose Sword and Banner demo crashes at the main menu or after the tutorial. Check bridge and food job problems, verify Steam files and find the game log.",
+      "h1": [
+        "Sword and Banner Demo Crash Fixes and Log Locations"
+      ],
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-settlements.webp"
     },
     {
       "page": "/guides/demo-vs-full-game/",
-      "title": "Sword and Banner Demo 0.4.10 vs Q1 2027 [2026]",
-      "description": "The public demo is on Demo 0.4.10. The full game is not out, and the Steam store still lists Q1 2027.",
+      "title": "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
+      "description": "Sword and Banner Demo 0.4.11 vs full game planned for Q1 2027. Compare free demo modes, save limits and Steam's launch plans. Checked December 22, 2026.",
       "h1": [
-        "Sword and Banner Demo 0.4.10 vs Full Game Q1 2027"
+        "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5533850/d8686bbac73b35b08e8252cf56e3f582d4d8a6d5/ss_d8686bbac73b35b08e8252cf56e3f582d4d8a6d5.1920x1080.jpg?t=1796333257"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-battle.webp"
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
       "title": "Sword and Banner Jobs Guide: Early Silver [2026]",
-      "description": "Take Road patrol and Poachers jobs on one route, then ransom Prisoners. Jobs and bounties pay 250-2,000 silver.",
+      "description": "Earn Silver early in Sword and Banner by choosing nearby Jobs, comparing deadlines and ransoming prisoners. Check quest captives before confirming a ransom.",
       "h1": [
         "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/dc98e82dae6ded56cb87f6c7cecbe30062e98ddd/ss_dc98e82dae6ded56cb87f6c7cecbe30062e98ddd.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/town-jobs-board-seaton.jpg"
+    },
+    {
+      "page": "/guides/found-a-settlement/",
+      "title": "Sword and Banner Settlement Guide: How to Found a Town",
+      "description": "Check the reported soldier, wood, stone and bread costs for founding a settlement in Sword and Banner. Pick a reachable site and feed your new garrison.",
+      "h1": [
+        "How to Found a Settlement in Sword and Banner"
+      ],
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-founding.webp"
     },
     {
       "page": "/guides/garrison-limits/",
-      "title": "Sword and Banner Garrison Limits Guide [2026]",
-      "description": "Garrison limits are 25 for a hamlet, 75 for a village, 150 for a town, and 300 for a city. A barracks adds 40.",
+      "title": "Sword and Banner Garrison Limits Guide by Settlement",
+      "description": "Sword and Banner garrison limits are 25, 75, 150 or 300 troops by settlement size. A Barracks adds 40. Check open slots, overflow and daily reinforcements.",
       "h1": [
         "Sword and Banner Garrison Limits by Settlement Size"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/04271da70ffe6f7566ec029e10edb545e078672e/ss_04271da70ffe6f7566ec029e10edb545e078672e.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-settlements.webp"
     },
     {
       "page": "/guides/human-troop-upgrade-routes/",
-      "title": "Sword and Banner Peasant Upgrade Routes [2026]",
-      "description": "A Peasant upgrades into an Archer, Spearman, or Swordsman. An Archer becomes a Crossbowman or Longbowman. Light Cavalry becomes a Knight or Mounted Archer.",
+      "title": "Sword and Banner Human Troop Upgrade Guide",
+      "description": "Compare Peasant, Archer and Light Cavalry upgrade paths in Sword and Banner. Check a soldier’s XP and missing gear before promoting them in Army → Units.",
       "h1": [
         "Sword and Banner Human Troop Upgrade Routes"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/3fb394700560099b3dfb8efaca73d8d40edd62ef/ss_3fb394700560099b3dfb8efaca73d8d40edd62ef.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-upgrade-gear.webp"
     },
     {
       "page": "/guides/",
       "title": "All Sword and Banner Guides: Wages, Warband & Siege [2026]",
-      "description": "All 10 Sword and Banner guides in one list: troop pay and payroll, cohesion and food, early silver, recruitment, upgrades, garrisons, and siege prep.",
+      "description": "All 14 Sword and Banner guides in one list: troop pay and payroll, cohesion and food, early silver, recruitment, upgrades, garrisons, and siege prep.",
       "h1": [
         "All Sword and Banner Guides"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
+    },
+    {
+      "page": "/guides/lieutenants-promotion/",
+      "title": "Sword and Banner Lieutenant Promotion Guide",
+      "description": "Unlock the right Lieutenant skill for a veteran in Sword and Banner, find the promotion star in Army, check the new trait and diagnose a disabled button.",
+      "h1": [
+        "How to Promote a Lieutenant in Sword and Banner"
+      ],
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/human-upgrade-routes-warband.jpg"
     },
     {
       "page": "/guides/mercenary-contracts/",
-      "title": "Sword and Banner Mercenary Contracts: 60 Days [2026]",
-      "description": "Mercenary contracts last 60 days and include a daily retainer. Compare that retainer with your daily Pay: X/d before you sign.",
+      "title": "Sword and Banner Mercenary Contract Guide: Pay and Duration",
+      "description": "Demo 0.4.11 pays the full wage bill plus 5 Silver per soldier on a mercenary contract. Check the term, compare your payroll and plan for the contract's end.",
       "h1": [
-        "Sword and Banner Mercenary Contracts: 60-Day Retainer"
+        "Sword and Banner Mercenary Contracts: Pay and Duration"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/dc98e82dae6ded56cb87f6c7cecbe30062e98ddd/ss_dc98e82dae6ded56cb87f6c7cecbe30062e98ddd.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-territories.webp"
     },
     {
       "page": "/guides/recruitment-settlement-specialty/",
-      "title": "Sword and Banner Guide: How to Check Settlement Recruits",
-      "description": "Open Recruit, read the Settlement Recruits tooltip and check the local roster before hiring. Compare daily pay with your Silver reserve.",
+      "title": "Sword and Banner Recruitment Guide for Knights and Troops",
+      "description": "Looking for a Knight in Sword and Banner? Check Settlement Recruits, compare local rosters and learn how to promote Light Cavalry with combat XP and gear.",
       "h1": [
-        "Sword and Banner Recruitment: How to Check Available Troops"
+        "Sword and Banner Recruitment Guide for Knights and Other Troops"
       ],
-      "modified": "2026-12-15",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/3fb394700560099b3dfb8efaca73d8d40edd62ef/ss_3fb394700560099b3dfb8efaca73d8d40edd62ef.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-dunholme.webp"
     },
     {
       "page": "/guides/siege-prep-engines-costs/",
       "title": "Sword and Banner Siege Prep: Catapult Costs [2026]",
-      "description": "Buy a Catapult for 2,250 silver or a Mantlet for 450 after your payroll reserve still covers the siege.",
+      "description": "Check the published Catapult and Mantlet prices, reserve Silver for wages, and bring ladders or a breach plan before attacking a walled settlement.",
       "h1": [
         "Sword and Banner Siege Prep: Engines and Silver Costs"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/ef4afad3717cf11dedd5439d2ce888dfb58d9da3/ss_ef4afad3717cf11dedd5439d2ce888dfb58d9da3.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-siege.webp"
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
-      "title": "Sword and Banner Troop Pay Reserve [2026]",
-      "description": "Lock N days of wages as payroll reserve so Pay: X/d never empties your Silver. Demo 0.4.10 Human tiers pay 0.75–7.5 silver a day after the 25% cut.",
+      "title": "Sword and Banner Troop Wages and Payroll Reserve Guide",
+      "description": "Read Pay per day, check Human tier wages and set aside Silver for payroll. Work through a five-day example before spending on food, gear or recruits.",
       "h1": [
         "Sword and Banner Troop Pay and Payroll Reserve"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/hud-pay-food-cohesion-topbar.jpg"
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
       "title": "Sword and Banner Field Surgeon Guide [2026]",
-      "description": "Wounds heal in 8 days. Resting in a town doubles healing speed. Field Surgeon I halves deaths, and Field Surgeon II doubles healing speed.",
+      "description": "Use herbs in Army for immediate healing or rest in town for faster recovery. Compare the two Field Surgeon ranks and budget food for wounded soldiers.",
       "h1": [
         "Sword and Banner Wound Healing and Field Surgeon"
       ],
-      "modified": "2026-12-09",
-      "socialImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/67353d7084543c75846b6af1832668c1218cb342/ss_67353d7084543c75846b6af1832668c1218cb342.1920x1080.jpg?t=1796333250"
+      "modified": "2026-12-22",
+      "socialImage": "https://swordandbannerguide.com/images/guides/steam-crossing.webp"
     },
     {
       "page": "/",
-      "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
-      "description": "Verified Sword and Banner Steam Demo guides, human troop upgrade costs, payroll calculator, and siege prep tips to keep your warband funded.",
+      "title": "Sword and Banner Guide & Wiki | Wages, Upgrades & Siege [Demo 0.4.11]",
+      "description": "Check Human tier wages of 0.75–7.5 Silver/day in Sword and Banner. Use the Wage Planner and Troop Wiki for recruitment, garrisons and Demo 0.4.11.",
       "h1": [
         "Sword and Banner Guide"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/privacy/",
@@ -201,36 +251,40 @@
         "Privacy Policy"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/read/",
       "title": "Sword and Banner Guides — Reading Mode [2026]",
-      "description": "Read all 10 Sword and Banner guides in order in a distraction-free handbook view with a contents sidebar.",
+      "description": "Read all 14 Sword and Banner guides in order in a distraction-free handbook view with a contents sidebar.",
       "h1": [
         "Sword and Banner Troop Pay and Payroll Reserve",
         "Sword and Banner Cohesion Food Rations and Desertion",
         "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
-        "Sword and Banner Recruitment: How to Check Available Troops",
+        "Sword and Banner Recruitment Guide for Knights and Other Troops",
         "Sword and Banner Siege Prep: Engines and Silver Costs",
         "Sword and Banner Garrison Limits by Settlement Size",
         "Sword and Banner Human Troop Upgrade Routes",
-        "Sword and Banner Mercenary Contracts: 60-Day Retainer",
-        "Sword and Banner Demo 0.4.10 vs Full Game Q1 2027",
-        "Sword and Banner Wound Healing and Field Surgeon"
+        "Sword and Banner Mercenary Contracts: Pay and Duration",
+        "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
+        "Sword and Banner Wound Healing and Field Surgeon",
+        "How to Found a Settlement in Sword and Banner",
+        "How to Promote a Lieutenant in Sword and Banner",
+        "Sword and Banner Controls and Hotkeys",
+        "Sword and Banner Demo Crash Fixes and Log Locations"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/search/",
-      "title": "Search guides | Sword and Banner Guide",
-      "description": "Search Sword and Banner Guide by title and keyword. This utility page is noindex.",
+      "title": "Search the guide | Sword and Banner Guide",
+      "description": "Search Sword and Banner questions, units, settlements and tools for answers and step-by-step guides.",
       "h1": [
-        "Search guides"
+        "Search the guide"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     },
     {
       "page": "/terms/",
@@ -240,12 +294,22 @@
         "Terms of Use and DMCA"
       ],
       "modified": null,
-      "socialImage": "https://swordandbannerguide.com/images/hero.png"
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
+    },
+    {
+      "page": "/wiki/",
+      "title": "Sword and Banner Wiki: Troops, Settlements, Buildings & Mechanics [0.4.11]",
+      "description": "Look up troop upgrades, settlement garrisons, buildings, resources and game systems. Follow each rule to the guide and its sources.",
+      "h1": [
+        "Sword and Banner Wiki"
+      ],
+      "modified": null,
+      "socialImage": "https://swordandbannerguide.com/images/hero-keyart.jpg"
     }
   ],
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

@@ -1,0 +1,674 @@
+[
+  {
+    "id": "peasant-archer",
+    "from": "peasant",
+    "to": "archer",
+    "action": "upgrades to",
+    "chain": [
+      "Peasant",
+      "Archer"
+    ],
+    "kind": "relation",
+    "title": "Peasant upgrades to Archer",
+    "keywords": [
+      "Peasant",
+      "Archer",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Upgrade choices include Crossbowman or Longbowman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "peasant-spearman",
+    "from": "peasant",
+    "to": "spearman",
+    "action": "upgrades to",
+    "chain": [
+      "Peasant",
+      "Spearman"
+    ],
+    "kind": "relation",
+    "title": "Peasant upgrades to Spearman",
+    "keywords": [
+      "Peasant",
+      "Spearman",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "peasant-swordsman",
+    "from": "peasant",
+    "to": "swordsman",
+    "action": "upgrades to",
+    "chain": [
+      "Peasant",
+      "Swordsman"
+    ],
+    "kind": "relation",
+    "title": "Peasant upgrades to Swordsman",
+    "keywords": [
+      "Peasant",
+      "Swordsman",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "archer-crossbowman",
+    "from": "archer",
+    "to": "crossbowman",
+    "action": "upgrades to",
+    "chain": [
+      "Archer",
+      "Crossbowman"
+    ],
+    "kind": "relation",
+    "title": "Archer upgrades to Crossbowman",
+    "keywords": [
+      "Archer",
+      "Crossbowman",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "archer-longbowman",
+    "from": "archer",
+    "to": "longbowman",
+    "action": "upgrades to",
+    "chain": [
+      "Archer",
+      "Longbowman"
+    ],
+    "kind": "relation",
+    "title": "Archer upgrades to Longbowman",
+    "keywords": [
+      "Archer",
+      "Longbowman",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "light-cavalry-knight",
+    "from": "light-cavalry",
+    "to": "knight",
+    "action": "upgrades to",
+    "chain": [
+      "Light Cavalry",
+      "Knight"
+    ],
+    "kind": "relation",
+    "title": "Light Cavalry upgrades to Knight",
+    "keywords": [
+      "Light Cavalry",
+      "Knight",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "light-cavalry-mounted-archer",
+    "from": "light-cavalry",
+    "to": "mounted-archer",
+    "action": "upgrades to",
+    "chain": [
+      "Light Cavalry",
+      "Mounted Archer"
+    ],
+    "kind": "relation",
+    "title": "Light Cavalry upgrades to Mounted Archer",
+    "keywords": [
+      "Light Cavalry",
+      "Mounted Archer",
+      "upgrades to"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+  },
+  {
+    "id": "founding-garrison",
+    "from": "founding",
+    "to": "garrison",
+    "action": "see also",
+    "chain": [
+      "Founding a settlement",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "Founding a settlement see also Garrison",
+    "keywords": [
+      "Founding a settlement",
+      "Garrison",
+      "see also"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/found-a-settlement/#getting-started",
+    "description": "Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies."
+  },
+  {
+    "id": "lieutenant-upgrades",
+    "from": "lieutenant",
+    "to": "upgrades",
+    "action": "see also",
+    "chain": [
+      "Lieutenants",
+      "Troop upgrades"
+    ],
+    "kind": "relation",
+    "title": "Lieutenants see also Troop upgrades",
+    "keywords": [
+      "Lieutenants",
+      "Troop upgrades",
+      "see also"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/lieutenants-promotion/#getting-started",
+    "description": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants."
+  },
+  {
+    "id": "controls-siege",
+    "from": "controls",
+    "to": "siege",
+    "action": "see also",
+    "chain": [
+      "Controls",
+      "Siege"
+    ],
+    "kind": "relation",
+    "title": "Controls see also Siege",
+    "keywords": [
+      "Controls",
+      "Siege",
+      "see also"
+    ],
+    "category": "Siege",
+    "image": "/images/catalog/siege.webp",
+    "url": "/guides/controls-hotkeys/#getting-started",
+    "description": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route."
+  },
+  {
+    "id": "crashes-demo",
+    "from": "crashes",
+    "to": "demo",
+    "action": "see also",
+    "chain": [
+      "Crash fixes",
+      "Steam demo"
+    ],
+    "kind": "relation",
+    "title": "Crash fixes see also Steam demo",
+    "keywords": [
+      "Crash fixes",
+      "Steam demo",
+      "see also"
+    ],
+    "category": "Release",
+    "image": "/images/catalog/wounds.webp",
+    "url": "/guides/demo-crash-fixes/#getting-started",
+    "description": "Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets."
+  },
+  {
+    "id": "wounds-food",
+    "from": "wounds",
+    "to": "food",
+    "action": "affect",
+    "chain": [
+      "Wounds",
+      "Food"
+    ],
+    "kind": "relation",
+    "title": "Wounds affect Food",
+    "keywords": [
+      "Wounds",
+      "Food",
+      "affect"
+    ],
+    "category": "Supplies",
+    "image": "/images/catalog/food.webp",
+    "url": "/guides/cohesion-food-desertion/#quick-answer",
+    "description": "Wounded soldiers eat too. Include them in your food budget."
+  },
+  {
+    "id": "demo-recruitment",
+    "from": "demo",
+    "to": "recruitment",
+    "action": "includes",
+    "chain": [
+      "Steam demo",
+      "Recruitment"
+    ],
+    "kind": "relation",
+    "title": "Steam demo includes Recruitment",
+    "keywords": [
+      "Steam demo",
+      "Recruitment",
+      "includes"
+    ],
+    "category": "Release",
+    "image": "/images/catalog/demo.webp",
+    "url": "/guides/demo-vs-full-game/#getting-started",
+    "description": "Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed."
+  },
+  {
+    "id": "barracks-garrison",
+    "from": "barracks",
+    "to": "garrison",
+    "action": "increases",
+    "chain": [
+      "Barracks",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "Barracks increases Garrison",
+    "keywords": [
+      "Barracks",
+      "Garrison",
+      "increases"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/garrison-limits/#getting-started",
+    "description": "Adds 40 garrison slots. Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own."
+  },
+  {
+    "id": "wages-silver",
+    "from": "wages",
+    "to": "silver",
+    "action": "cost",
+    "chain": [
+      "Wages",
+      "Silver"
+    ],
+    "kind": "relation",
+    "title": "Wages cost Silver",
+    "keywords": [
+      "Wages",
+      "Silver",
+      "cost"
+    ],
+    "category": "Economy",
+    "image": "/images/catalog/pay.webp",
+    "url": "/guides/troop-pay-payroll-reserve/#quick-answer",
+    "description": "Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5."
+  },
+  {
+    "id": "food-cohesion",
+    "from": "food",
+    "to": "cohesion",
+    "action": "affects",
+    "chain": [
+      "Food",
+      "Cohesion"
+    ],
+    "kind": "relation",
+    "title": "Food affects Cohesion",
+    "keywords": [
+      "Food",
+      "Cohesion",
+      "affects"
+    ],
+    "category": "Supplies",
+    "image": "/images/catalog/food.webp",
+    "url": "/guides/cohesion-food-desertion/#quick-answer",
+    "description": "Keep food and wages covered. Below -10 cohesion, men start deserting at night."
+  },
+  {
+    "id": "workshop-siege",
+    "from": "workshop",
+    "to": "siege",
+    "action": "supplies engines for",
+    "chain": [
+      "Siege workshop",
+      "Siege"
+    ],
+    "kind": "relation",
+    "title": "Siege workshop supplies engines for Siege",
+    "keywords": [
+      "Siege workshop",
+      "Siege",
+      "supplies engines for"
+    ],
+    "category": "Siege",
+    "image": "/images/catalog/siege.webp",
+    "url": "/guides/siege-prep-engines-costs/#getting-started",
+    "description": "Visit a workshop selling siege engines. Check the listed price against your spendable Silver."
+  },
+  {
+    "id": "contracts-wages",
+    "from": "contracts",
+    "to": "wages",
+    "action": "help cover",
+    "chain": [
+      "Mercenary contracts",
+      "Wages"
+    ],
+    "kind": "relation",
+    "title": "Mercenary contracts help cover Wages",
+    "keywords": [
+      "Mercenary contracts",
+      "Wages",
+      "help cover"
+    ],
+    "category": "Economy",
+    "image": "/images/catalog/contracts.webp",
+    "url": "/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay",
+    "description": "Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11."
+  },
+  {
+    "id": "recruitment-upgrades",
+    "from": "recruitment",
+    "to": "upgrades",
+    "action": "precedes",
+    "chain": [
+      "Recruitment",
+      "Troop upgrades"
+    ],
+    "kind": "relation",
+    "title": "Recruitment precedes Troop upgrades",
+    "keywords": [
+      "Recruitment",
+      "Troop upgrades",
+      "precedes"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#quick-answer",
+    "description": "Read the Settlement Recruits tooltip and check the local roster before hiring."
+  },
+  {
+    "id": "knight-wages",
+    "from": "knight",
+    "to": "wages",
+    "action": "affects",
+    "chain": [
+      "Knight",
+      "Wages"
+    ],
+    "kind": "relation",
+    "title": "Knight affects Wages",
+    "keywords": [
+      "Knight",
+      "Wages",
+      "affects"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/upgrades.webp",
+    "url": "/guides/human-troop-upgrade-routes/#getting-started",
+    "description": "Read Pay/d after promoting a soldier to see the daily cost."
+  },
+  {
+    "id": "hamlet-garrison",
+    "from": "hamlet",
+    "to": "garrison",
+    "action": "has a",
+    "chain": [
+      "Hamlet",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "Hamlet has a Garrison",
+    "keywords": [
+      "Hamlet",
+      "Garrison",
+      "has a"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/garrison-limits/#getting-started",
+    "description": "Base garrison of 25 troops, or 65 with a Barracks."
+  },
+  {
+    "id": "village-garrison",
+    "from": "village",
+    "to": "garrison",
+    "action": "has a",
+    "chain": [
+      "Village",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "Village has a Garrison",
+    "keywords": [
+      "Village",
+      "Garrison",
+      "has a"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/garrison-limits/#getting-started",
+    "description": "Base garrison of 75 troops, or 115 with a Barracks."
+  },
+  {
+    "id": "town-garrison",
+    "from": "town",
+    "to": "garrison",
+    "action": "has a",
+    "chain": [
+      "Town",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "Town has a Garrison",
+    "keywords": [
+      "Town",
+      "Garrison",
+      "has a"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/garrison-limits/#getting-started",
+    "description": "Base garrison of 150 troops, or 190 with a Barracks."
+  },
+  {
+    "id": "city-garrison",
+    "from": "city",
+    "to": "garrison",
+    "action": "has a",
+    "chain": [
+      "City",
+      "Garrison"
+    ],
+    "kind": "relation",
+    "title": "City has a Garrison",
+    "keywords": [
+      "City",
+      "Garrison",
+      "has a"
+    ],
+    "category": "Garrisons",
+    "image": "/images/catalog/garrison.webp",
+    "url": "/guides/garrison-limits/#getting-started",
+    "description": "Base garrison of 300 troops, or 340 with a Barracks."
+  },
+  {
+    "id": "peasant-village",
+    "from": "peasant",
+    "to": "village",
+    "action": "seen at",
+    "chain": [
+      "Peasant",
+      "Village"
+    ],
+    "kind": "relation",
+    "title": "Peasant seen at Village",
+    "keywords": [
+      "Peasant",
+      "Village",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+  },
+  {
+    "id": "archer-village",
+    "from": "archer",
+    "to": "village",
+    "action": "seen at",
+    "chain": [
+      "Archer",
+      "Village"
+    ],
+    "kind": "relation",
+    "title": "Archer seen at Village",
+    "keywords": [
+      "Archer",
+      "Village",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+  },
+  {
+    "id": "spearman-village",
+    "from": "spearman",
+    "to": "village",
+    "action": "seen at",
+    "chain": [
+      "Spearman",
+      "Village"
+    ],
+    "kind": "relation",
+    "title": "Spearman seen at Village",
+    "keywords": [
+      "Spearman",
+      "Village",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+  },
+  {
+    "id": "longbowman-village",
+    "from": "longbowman",
+    "to": "village",
+    "action": "seen at",
+    "chain": [
+      "Longbowman",
+      "Village"
+    ],
+    "kind": "relation",
+    "title": "Longbowman seen at Village",
+    "keywords": [
+      "Longbowman",
+      "Village",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+  },
+  {
+    "id": "peasant-town",
+    "from": "peasant",
+    "to": "town",
+    "action": "seen at",
+    "chain": [
+      "Peasant",
+      "Town"
+    ],
+    "kind": "relation",
+    "title": "Peasant seen at Town",
+    "keywords": [
+      "Peasant",
+      "Town",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+  },
+  {
+    "id": "archer-town",
+    "from": "archer",
+    "to": "town",
+    "action": "seen at",
+    "chain": [
+      "Archer",
+      "Town"
+    ],
+    "kind": "relation",
+    "title": "Archer seen at Town",
+    "keywords": [
+      "Archer",
+      "Town",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+  },
+  {
+    "id": "spearman-town",
+    "from": "spearman",
+    "to": "town",
+    "action": "seen at",
+    "chain": [
+      "Spearman",
+      "Town"
+    ],
+    "kind": "relation",
+    "title": "Spearman seen at Town",
+    "keywords": [
+      "Spearman",
+      "Town",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+  },
+  {
+    "id": "crossbowman-town",
+    "from": "crossbowman",
+    "to": "town",
+    "action": "seen at",
+    "chain": [
+      "Crossbowman",
+      "Town"
+    ],
+    "kind": "relation",
+    "title": "Crossbowman seen at Town",
+    "keywords": [
+      "Crossbowman",
+      "Town",
+      "seen at"
+    ],
+    "category": "Recruitment",
+    "image": "/images/catalog/recruit.webp",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+  }
+]

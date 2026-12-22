@@ -19,5 +19,12 @@
   {"id":"steam","name":"Steam","type":"GuideTerm","context":"Sword and Banner Demo"},
   {"id":"field-surgeon","name":"Field Surgeon","type":"GuideTerm","context":"Sword and Banner Demo"},
   {"id":"wounds","name":"Wounds","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"settlers","name":"Settlers","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"lieutenant","name":"Lieutenant","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"skills","name":"Skills","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"formations","name":"Formations","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"hotkeys","name":"Hotkeys","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"crash","name":"Crash","type":"GuideTerm","context":"Sword and Banner Demo"},
+  {"id":"logs","name":"Logs","type":"GuideTerm","context":"Sword and Banner Demo"},
   {"id":"human-tier","name":"Human tier","type":"GuideTerm","context":"Sword and Banner Demo"}
 ]

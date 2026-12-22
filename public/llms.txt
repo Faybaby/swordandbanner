@@ -1,0 +1,93 @@
+# Sword and Banner Guide
+
+Independent player reference. Steam Demo 0.4.11. Sources reviewed 2026-12-22. The game developer is Bitrot Games.
+
+- https://swordandbannerguide.com/wiki/
+- https://swordandbannerguide.com/faq/
+- https://swordandbannerguide.com/guides/
+- https://swordandbannerguide.com/#wage-planner
+- https://swordandbannerguide.com/llms-full.txt
+
+## How much Silver should I keep for wages?
+https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/#quick-answer
+Multiply Pay: X/d on the top bar by the days you want to cover. At 16 Silver per day, five days of wages cost 80 Silver. Subtract that reserve and planned purchases from your current balance.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · Human tier wages and Goblin wage change https://steamdb.info/patchnotes/26442483/
+
+## How can I stop desertions?
+https://swordandbannerguide.com/guides/cohesion-food-desertion/#quick-answer
+Below -10 Cohesion, soldiers start deserting at night. Check your food days and pay, set standard or generous rations, and share loot after a win. In Demo 0.4.11, wounded soldiers eat and grain feeds fewer troops than bread.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · grain, bread and wounded soldiers https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+## Where can I earn Silver early?
+https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#quick-answer
+Choose nearby Jobs and bounties you can finish on one trip. Ransom ordinary prisoners in town, then set aside wages before hiring more troops. Check for quest captives before choosing Ransom All.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · quest prisoners and contract income https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+## Where can I recruit troops?
+https://swordandbannerguide.com/guides/recruitment-settlement-specialty/#quick-answer
+Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight. If none appears, take Light Cavalry into battle for XP, gather the required gear and promote the soldier to Knight in Your Warband → Army → Units.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · Settlement Recruits and workers https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+## How much do siege engines cost?
+https://swordandbannerguide.com/guides/siege-prep-engines-costs/#quick-answer
+Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver. Check the workshop price in your save, reserve wages first and bring ladders or a plan to breach the wall.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · engines, original workshops and costs https://steamdb.info/patchnotes/26442483/
+
+## How many troops fit in a garrison?
+https://swordandbannerguide.com/guides/garrison-limits/#quick-answer
+In Sword and Banner, a Hamlet holds 25 troops, a Village 75, a Town 150 and a City 300, plus 40 for a completed Barracks. An overfilled garrison loses its lowest-tier troops first. Subtract the current defenders from the limit to find open slots.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.2.5 · garrison after conquest https://steamdb.info/patchnotes/24600977/
+
+## Which upgrade leads to a Knight?
+https://swordandbannerguide.com/guides/human-troop-upgrade-routes/#quick-answer
+Upgrade eligible Light Cavalry into a Knight or Mounted Archer in Army → Units. Check the soldier’s combat XP and the equipment required by the upgrade button.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam · soldier experience and equipment https://store.steampowered.com/app/4574370/Sword_Banner/
+
+## Will a mercenary contract cover my wages?
+https://swordandbannerguide.com/guides/mercenary-contracts/#quick-answer
+In Demo 0.4.11, mercenary contracts pay the full wage bill plus 5 Silver per soldier. The original 0.4.0 terms listed 60 days and a daily retainer. Check the dates on your offer before signing.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.11 · mercenary pay https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247
+
+## When is the full game due on Steam?
+https://swordandbannerguide.com/guides/demo-vs-full-game/#quick-answer
+Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam · full game and planned release https://store.steampowered.com/app/4574370/Sword_Banner/
+
+## How do I heal wounded troops faster?
+https://swordandbannerguide.com/guides/wound-healing-field-surgeon/#quick-answer
+Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate. Demo 0.4.0 lists eight days for a wound. Field Surgeon I halves deaths and rank II doubles healing speed.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · wound recovery, herbs and Field Surgeon https://steamdb.info/patchnotes/26442483/
+
+## How do I found a settlement?
+https://swordandbannerguide.com/guides/found-a-settlement/#quick-answer
+Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.7 · founding and border tension https://steamdb.info/patchnotes/27095867/
+
+## How do I promote a lieutenant?
+https://swordandbannerguide.com/guides/lieutenants-promotion/#quick-answer
+In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants.
+Steam Demo 0.4.11 · 2026-12-22
+- Playtest 0.4.0 · veterans, traits and the Lieutenants skill branch https://steamdb.info/patchnotes/26442483/
+
+## Which hotkeys control my army?
+https://swordandbannerguide.com/guides/controls-hotkeys/#quick-answer
+In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route.
+Steam Demo 0.4.11 · 2026-12-22
+- Steam Demo gallery · selection keys and campaign speed controls https://store.steampowered.com/app/5533850/Sword_Banner_Demo/
+
+## How can I troubleshoot a demo crash?
+https://swordandbannerguide.com/guides/demo-crash-fixes/#quick-answer
+Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets.
+Steam Demo 0.4.11 · 2026-12-22
+- Demo 0.4.9 · menu, tutorial and Linux fixes https://steamcommunity.com/games/4574370/announcements/detail/685272339021039162

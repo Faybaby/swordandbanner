@@ -68,6 +68,15 @@
       "stepCount": 0
     },
     {
+      "page": "/faq/",
+      "types": [
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "faqCount": 22,
+      "stepCount": 0
+    },
+    {
       "page": "/guides/cohesion-food-desertion/",
       "types": [
         "WebPage",
@@ -81,7 +90,7 @@
       "stepCount": 6
     },
     {
-      "page": "/guides/demo-vs-full-game/",
+      "page": "/guides/controls-hotkeys/",
       "types": [
         "WebPage",
         "Article",
@@ -91,6 +100,32 @@
         "FAQPage"
       ],
       "faqCount": 3,
+      "stepCount": 3
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
+      "types": [
+        "WebPage",
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "HowTo",
+        "FAQPage"
+      ],
+      "faqCount": 3,
+      "stepCount": 3
+    },
+    {
+      "page": "/guides/demo-vs-full-game/",
+      "types": [
+        "WebPage",
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "HowTo",
+        "FAQPage"
+      ],
+      "faqCount": 5,
       "stepCount": 4
     },
     {
@@ -107,7 +142,7 @@
       "stepCount": 5
     },
     {
-      "page": "/guides/garrison-limits/",
+      "page": "/guides/found-a-settlement/",
       "types": [
         "WebPage",
         "Article",
@@ -117,6 +152,19 @@
         "FAQPage"
       ],
       "faqCount": 3,
+      "stepCount": 4
+    },
+    {
+      "page": "/guides/garrison-limits/",
+      "types": [
+        "WebPage",
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "HowTo",
+        "FAQPage"
+      ],
+      "faqCount": 5,
       "stepCount": 4
     },
     {
@@ -143,7 +191,7 @@
       "stepCount": 0
     },
     {
-      "page": "/guides/mercenary-contracts/",
+      "page": "/guides/lieutenants-promotion/",
       "types": [
         "WebPage",
         "Article",
@@ -153,6 +201,19 @@
         "FAQPage"
       ],
       "faqCount": 3,
+      "stepCount": 2
+    },
+    {
+      "page": "/guides/mercenary-contracts/",
+      "types": [
+        "WebPage",
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "HowTo",
+        "FAQPage"
+      ],
+      "faqCount": 4,
       "stepCount": 5
     },
     {
@@ -254,12 +315,22 @@
       ],
       "faqCount": 0,
       "stepCount": 0
+    },
+    {
+      "page": "/wiki/",
+      "types": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "faqCount": 0,
+      "stepCount": 0
     }
   ],
   "note": "Local JSON-LD structure, references and page alignment. Does not establish rich result eligibility.",
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

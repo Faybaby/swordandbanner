@@ -1,7 +1,7 @@
 [
-  {"id":"tier-1","entityId":"human-tier","tier":1,"attribute":"daily wage","value":0.75,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.10"},
-  {"id":"tier-2","entityId":"human-tier","tier":2,"attribute":"daily wage","value":1.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.10"},
-  {"id":"tier-3","entityId":"human-tier","tier":3,"attribute":"daily wage","value":2.25,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.10"},
-  {"id":"tier-4","entityId":"human-tier","tier":4,"attribute":"daily wage","value":4.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.10"},
-  {"id":"tier-5","entityId":"human-tier","tier":5,"attribute":"daily wage","value":7.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.10"}
+  {"id":"tier-1","entityId":"human-tier","tier":1,"attribute":"daily wage","value":0.75,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.11"},
+  {"id":"tier-2","entityId":"human-tier","tier":2,"attribute":"daily wage","value":1.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.11"},
+  {"id":"tier-3","entityId":"human-tier","tier":3,"attribute":"daily wage","value":2.25,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.11"},
+  {"id":"tier-4","entityId":"human-tier","tier":4,"attribute":"daily wage","value":4.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.11"},
+  {"id":"tier-5","entityId":"human-tier","tier":5,"attribute":"daily wage","value":7.5,"unit":"silver/day","sourceId":"planner","version":"Steam Demo 0.4.11"}
 ]

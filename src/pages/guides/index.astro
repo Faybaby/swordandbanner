@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerSearch from "../../components/AnswerSearch.astro";
+import { topics } from "../../lib/topics";
+import { guideSectionSlug } from "../../lib/guides";
 import GuideCard from "../../components/GuideCard.astro";
 import ReadingModeLink from "../../components/ReadingModeLink.astro";
 import { siteConfig, sitePath } from "../../lib/config";
@@ -15,7 +18,7 @@ const jsonLd = collectionPageSchema({
   title: `All ${siteConfig.gameName} Guides`,
   description,
   path,
-  items: categories.flatMap(({ guides }) => guides).map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
+  items: categories.flatMap(({ guides }) => guides).map((guide) => ({ name: topics[guideSectionSlug(guide).leaf]?.question ?? cardTitle(guide.data.title), path: guidePath(guide) })),
 });
 ---
 
@@ -28,17 +31,17 @@ const jsonLd = collectionPageSchema({
           <span aria-hidden="true"> / </span>
           <span class="text-[var(--text-main)]" aria-current="page">All guides</span>
         </nav>
-        <p class="version-bar mt-4">Updated for {siteConfig.patchLabel} · Dec 2026</p>
+        <p class="version-bar mt-4">{siteConfig.currentDemoVersion} · Checked {siteConfig.lastSiteAuditDate}</p>
         <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">All {siteConfig.gameName} Guides</h1>
         <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
           {guides.length} guides on troop pay, cohesion and food, early silver, recruitment, upgrades, garrisons, siege prep,
           mercenary contracts, wounds, and the Steam demo versus the full game. Jump to the
-          <a class="inline-link" href={sitePath("/#tool")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
+          <a class="inline-link" href={sitePath("/#wage-planner")}>wage planner</a> or the <a class="inline-link" href={sitePath("/#ledger")}>verified troop ledger</a> on the homepage.
         </p>
       </div>
       <details class="beginner-routes" open>
         <summary><h2 id="beginner-routes-heading" class="text-lg font-semibold tracking-tight">Beginner reading routes</h2></summary>
-        <p class="mt-1 text-sm text-[var(--text-muted)]">Three short paths through the existing guides. The full list stays below.</p>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">Three short paths through the existing guides. Choose a topic or browse all {guides.length} below.</p>
         <ol class="beginner-route-list mt-3">
           <li>
             <span class="beginner-route-label">Wage planning</span>
@@ -46,7 +49,7 @@ const jsonLd = collectionPageSchema({
           </li>
           <li>
             <span class="beginner-route-label">Recruitment &amp; garrison</span>
-            <a class="inline-link" href={sitePath("/guides/recruitment-settlement-specialty/")}>Recruitment and settlement specialty</a>
+            <a class="inline-link" href={sitePath("/guides/recruitment-settlement-specialty/")}>Recruitment and local rosters</a>
           </li>
           <li>
             <span class="beginner-route-label">Siege preparation</span>
@@ -58,6 +61,7 @@ const jsonLd = collectionPageSchema({
         if (matchMedia("(max-width: 55.99rem)").matches) document.querySelector(".beginner-routes").open = false;
       </script>
     </div>
+    <AnswerSearch />
     <div class="guides-filter-row mt-6" id="catalog-filters">
       <div class="catalog-query" hidden>
         <label for="catalog-query">

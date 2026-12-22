@@ -9,6 +9,10 @@
   {"id":"mercenary-contracts","root":"mercenary contracts","language":"en","origin":"editorial_hypothesis"},
   {"id":"demo-vs-full-game","root":"demo release window","language":"en","origin":"editorial_hypothesis"},
   {"id":"wound-healing-field-surgeon","root":"wound healing","language":"en","origin":"editorial_hypothesis"},
+  {"id":"found-a-settlement","root":"settlement founding","language":"en","origin":"editorial_hypothesis"},
+  {"id":"lieutenants-promotion","root":"lieutenant promotion","language":"en","origin":"editorial_hypothesis"},
+  {"id":"controls-hotkeys","root":"battle controls","language":"en","origin":"editorial_hypothesis"},
+  {"id":"demo-crash-fixes","root":"demo troubleshooting","language":"en","origin":"editorial_hypothesis"},
   {"id":"tool","root":"wage calculator","language":"en","origin":"editorial_hypothesis"},
   {"id":"ledger","root":"tier wages","language":"en","origin":"editorial_hypothesis"}
 ]

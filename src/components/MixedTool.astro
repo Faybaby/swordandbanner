@@ -1,7 +1,7 @@
 ---
 import AdSlot from "./AdSlot.astro";
 import mixedData from "../../profiles/sword-banner-mixed/data.json";
-import { sitePath } from "../lib/config";
+import { siteConfig, sitePath } from "../lib/config";
 
 const presets = mixedData.presets;
 const ledger = mixedData.ledger.slice(0, 10);
@@ -26,10 +26,11 @@ const resIcons = {"coin": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"
 const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] ?? 0));
 ---
 
+<div id="wage-planner">
 <section id="tool" class="scroll-mt-24" aria-labelledby="tool-heading">
   <div class="tool-head">
     <div class="tool-head-main">
-      <p class="eyebrow">Wage planner</p>
+      <p class="eyebrow">Wage planner · {siteConfig.currentDemoVersion}</p>
       <div class="tool-title-row">
         <h2 id="tool-heading" class="text-2xl font-semibold tracking-tight">Troop Pay and Payroll Reserve Calculator</h2>
       </div>
@@ -41,7 +42,7 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <div class="hint-body">
           <p>Set how many soldiers you have in each <strong>Human tier</strong>. The planner multiplies each count by the verified Demo tier wage and adds them up to get your daily payroll.</p>
           <ul>
-            <li>Human tiers pay <strong>0.75 / 1.5 / 2.25 / 4.5 / 7.5</strong> silver a day (Demo 0.4.0).</li>
+            <li>Human tiers pay <strong>{wages.join(" / ")}</strong> silver a day (Demo 0.4.0).</li>
             <li>Under <strong>15 days of wages</strong>, the demo warns with a coin jingle.</li>
             <li>Below <strong>-10 cohesion</strong>, men start deserting at night.</li>
             <li>Already have a live warband? Switch to <strong>Use HUD Pay/d</strong> and type the top-bar <strong>Pay: X/d</strong>.</li>
@@ -246,16 +247,23 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         <p class="mt-1">{notice}</p>
         <p class="mt-2"><strong>Formulas.</strong> Daily payroll = Σ(tier count × tier wage) × pay-level multiplier × (1 − wage buff). Wage buff is an unverified user-entered estimate (default 0). Payroll reserve = daily payroll × reserve days. Spendable Silver = current Silver − payroll reserve − planned one-time costs. Days affordable = floor(current Silver ÷ daily payroll). Estimated food days (Demo 0.4.0) = floor(food units × {formulas.men_fed_per_food} ÷ troop count).</p>
       </div>
+      <p class="text-sm mt-3"><a class="inline-link" href={sitePath("/guides/troop-pay-payroll-reserve/")}>How the reserve works</a> · <a class="inline-link" href={sitePath("/guides/early-silver-jobs-ransoms/")}>Earn more Silver</a></p>
+      <nav class="planner-links" aria-label="Plan your next expense">
+        <a href={sitePath("/guides/recruitment-settlement-specialty/#garrison-and-wages-check")}>Recruit costs →</a>
+        <a href={sitePath("/guides/cohesion-food-desertion/#getting-started")}>Food &amp; Cohesion →</a>
+        <a href={sitePath("/guides/siege-prep-engines-costs/#getting-started")}>Siege budget →</a>
+      </nav>
       <AdSlot name="home-after-tool" />
     </div>
   </div>
 </section>
+</div>
 
 <section id="ledger" class="scroll-mt-24 mt-12" aria-labelledby="ledger-heading">
   <div class="ledger-head">
     <div>
       <h2 id="ledger-heading" class="text-2xl font-semibold tracking-tight">Troop Wages &amp; Costs Ledger</h2>
-      <p class="mt-1 text-sm text-[var(--text-muted)]">Verified Demo 0.4.x figures used by the wage planner: Human tier wages, food, cohesion, and siege workshop prices.</p>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">Human wages, cohesion and siege prices from the 0.4.x notes. Food is a 0.4.0 estimate.</p>
     </div>
     <div class="ledger-filter">
       <label class="sr-only" for="ledger-filter">Filter the verified data ledger</label>
@@ -276,12 +284,17 @@ const tierDefaults = [1, 2, 3, 4, 5].map((t) => Number(roster[`tier${t}_count`] 
         </thead>
         <tbody>
           {
-            ledger.map((row) => (
+            ledger.map((row,i) => (
               <tr data-ledger-row>
                 <td>{row.name}</td>
                 <td class="muted">{row.kind}</td>
                 <td class="num ledger-value">{row.value}</td>
-                <td class="muted">{row.source}</td>
+                <td class="muted">{row.source} · <a class="inline-link" href={sitePath("/guides/" + (
+                  i < 5 ? "troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier" :
+                  i < 7 ? "cohesion-food-desertion/#getting-started" :
+                  i === 7 ? "troop-pay-payroll-reserve/#what-does-the-under-15-days-wages-warning-mean" :
+                  "siege-prep-engines-costs/#getting-started"
+                ))}>Guide →</a></td>
               </tr>
             ))
           }

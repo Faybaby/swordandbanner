@@ -126,6 +126,21 @@
     ]
   },
   {
+    "page": "/faq/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/faq/#faq",
+        "type": "FAQPage",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/faq/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
     "page": "/guides/cohesion-food-desertion/",
     "nodes": [
       {
@@ -161,6 +176,88 @@
       },
       {
         "id": "https://swordandbannerguide.com/guides/cohesion-food-desertion/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/controls-hotkeys/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/controls-hotkeys/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/controls-hotkeys/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/controls-hotkeys/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/controls-hotkeys/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/controls-hotkeys/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-crash-fixes/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-crash-fixes/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/demo-crash-fixes/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-crash-fixes/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-crash-fixes/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/demo-crash-fixes/#faq",
         "type": "FAQPage",
         "links": {}
       }
@@ -243,6 +340,47 @@
       },
       {
         "id": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/#faq",
+        "type": "FAQPage",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/found-a-settlement/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/found-a-settlement/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/found-a-settlement/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/found-a-settlement/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/found-a-settlement/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/found-a-settlement/#faq",
         "type": "FAQPage",
         "links": {}
       }
@@ -348,6 +486,47 @@
       {
         "id": "https://swordandbannerguide.com/guides/#breadcrumb",
         "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/guides/lieutenants-promotion/#webpage",
+        "type": "WebPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/lieutenants-promotion/#article",
+        "type": "Article",
+        "links": {
+          "mainEntityOfPage": "https://swordandbannerguide.com/guides/lieutenants-promotion/#webpage",
+          "author": "https://swordandbannerguide.com/#organization",
+          "publisher": "https://swordandbannerguide.com/#organization"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/#organization",
+        "type": "Organization",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/lieutenants-promotion/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/lieutenants-promotion/#howto",
+        "type": "HowTo",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/guides/lieutenants-promotion/#faq",
+        "type": "FAQPage",
         "links": {}
       }
     ]
@@ -657,6 +836,28 @@
       },
       {
         "id": "https://swordandbannerguide.com/terms/#breadcrumb",
+        "type": "BreadcrumbList",
+        "links": {}
+      }
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "nodes": [
+      {
+        "id": "https://swordandbannerguide.com/wiki/#collection",
+        "type": "CollectionPage",
+        "links": {
+          "isPartOf": "https://swordandbannerguide.com/#website"
+        }
+      },
+      {
+        "id": "https://swordandbannerguide.com/wiki/#itemlist",
+        "type": "ItemList",
+        "links": {}
+      },
+      {
+        "id": "https://swordandbannerguide.com/wiki/#breadcrumb",
         "type": "BreadcrumbList",
         "links": {}
       }

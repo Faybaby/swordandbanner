@@ -1,0 +1,517 @@
+[
+  {
+    "id": "peasant",
+    "kind": "troop",
+    "title": "Peasant",
+    "category": "Troops",
+    "image": "/images/units/peasant.svg",
+    "description": "Upgrade choices include Archer, Spearman, or Swordsman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Peasant",
+      "soldier",
+      "Human"
+    ],
+    "url": "/wiki/#peasant",
+    "source": "/guides/human-troop-upgrade-routes/#peasant",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "archer",
+    "kind": "troop",
+    "title": "Archer",
+    "category": "Troops",
+    "image": "/images/units/archer.svg",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Upgrade choices include Crossbowman or Longbowman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Archer",
+      "ranged",
+      "Human"
+    ],
+    "url": "/wiki/#archer",
+    "source": "/guides/human-troop-upgrade-routes/#archer",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "spearman",
+    "kind": "troop",
+    "title": "Spearman",
+    "category": "Troops",
+    "image": "/images/units/spearman.svg",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Spearman",
+      "infantry",
+      "Human"
+    ],
+    "url": "/wiki/#spearman",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "swordsman",
+    "kind": "troop",
+    "title": "Swordsman",
+    "category": "Troops",
+    "image": "/images/units/swordsman.svg",
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Swordsman",
+      "infantry",
+      "Human"
+    ],
+    "url": "/wiki/#swordsman",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "crossbowman",
+    "kind": "troop",
+    "title": "Crossbowman",
+    "category": "Troops",
+    "image": "/images/units/crossbowman.svg",
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Crossbowman",
+      "ranged",
+      "Human"
+    ],
+    "url": "/wiki/#crossbowman",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "longbowman",
+    "kind": "troop",
+    "title": "Longbowman",
+    "category": "Troops",
+    "image": "/images/units/longbowman.svg",
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Longbowman",
+      "ranged",
+      "Human"
+    ],
+    "url": "/wiki/#longbowman",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "light-cavalry",
+    "kind": "troop",
+    "title": "Light Cavalry",
+    "category": "Troops",
+    "image": "/images/units/light-cavalry.svg",
+    "description": "Upgrade choices include Knight or Mounted Archer. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Light Cavalry",
+      "soldier",
+      "Human"
+    ],
+    "url": "/wiki/#light-cavalry",
+    "source": "/guides/human-troop-upgrade-routes/#light-cavalry",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "knight",
+    "kind": "troop",
+    "title": "Knight",
+    "category": "Troops",
+    "image": "/images/units/knight.svg",
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Knight",
+      "cavalry",
+      "Human"
+    ],
+    "url": "/wiki/#knight",
+    "source": "/guides/human-troop-upgrade-routes/#knight",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "mounted-archer",
+    "kind": "troop",
+    "title": "Mounted Archer",
+    "category": "Troops",
+    "image": "/images/units/mounted-archer.svg",
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "keywords": [
+      "Mounted Archer",
+      "cavalry",
+      "Human"
+    ],
+    "url": "/wiki/#mounted-archer",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Human troop",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "hamlet",
+    "kind": "settlement",
+    "title": "Hamlet",
+    "category": "Settlements",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Base garrison of 25 troops, or 65 with a Barracks.",
+    "keywords": [
+      "Hamlet",
+      "garrison",
+      "capacity"
+    ],
+    "url": "/wiki/#hamlet",
+    "source": "/guides/garrison-limits/#getting-started",
+    "status": "Base limit",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "village",
+    "kind": "settlement",
+    "title": "Village",
+    "category": "Settlements",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Base garrison of 75 troops, or 115 with a Barracks.",
+    "keywords": [
+      "Village",
+      "garrison",
+      "capacity"
+    ],
+    "url": "/wiki/#village",
+    "source": "/guides/garrison-limits/#getting-started",
+    "status": "Base limit",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "town",
+    "kind": "settlement",
+    "title": "Town",
+    "category": "Settlements",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Base garrison of 150 troops, or 190 with a Barracks.",
+    "keywords": [
+      "Town",
+      "garrison",
+      "capacity"
+    ],
+    "url": "/wiki/#town",
+    "source": "/guides/garrison-limits/#getting-started",
+    "status": "Base limit",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "city",
+    "kind": "settlement",
+    "title": "City",
+    "category": "Settlements",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Base garrison of 300 troops, or 340 with a Barracks.",
+    "keywords": [
+      "City",
+      "garrison",
+      "capacity"
+    ],
+    "url": "/wiki/#city",
+    "source": "/guides/garrison-limits/#getting-started",
+    "status": "Base limit",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "barracks",
+    "kind": "building",
+    "title": "Barracks",
+    "category": "Buildings",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Adds 40 garrison slots. Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own.",
+    "keywords": [
+      "Barracks",
+      "build",
+      "construction"
+    ],
+    "url": "/wiki/#barracks",
+    "source": "/guides/garrison-limits/#what-do-i-need-to-build-a-barracks",
+    "status": "Guide reference",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "silver",
+    "kind": "resource",
+    "title": "Silver",
+    "category": "Resources",
+    "image": "/images/catalog/silver.webp",
+    "description": "Earn Silver from town jobs, bounties and prisoner ransoms. Set aside payroll before shopping.",
+    "keywords": [
+      "Silver",
+      "money",
+      "coins"
+    ],
+    "url": "/wiki/#silver",
+    "source": "/guides/early-silver-jobs-ransoms/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "id": "food",
+    "kind": "resource",
+    "title": "Food",
+    "category": "Resources",
+    "image": "/images/catalog/food.webp",
+    "description": "The 0.4.0 estimate was 15 men per food unit per day. In 0.4.11 grain feeds fewer troops than bread. Count wounded troops too.",
+    "keywords": [
+      "Food",
+      "grain",
+      "bread",
+      "rations"
+    ],
+    "url": "/wiki/#food",
+    "source": "/guides/cohesion-food-desertion/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "wages",
+    "kind": "system",
+    "title": "Wages",
+    "category": "Systems",
+    "image": "/images/catalog/pay.webp",
+    "description": "Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5.",
+    "keywords": [
+      "Wages",
+      "wage",
+      "payroll"
+    ],
+    "url": "/wiki/#wages",
+    "source": "/guides/troop-pay-payroll-reserve/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "recruitment",
+    "kind": "system",
+    "title": "Recruitment",
+    "category": "Systems",
+    "image": "/images/catalog/recruit.webp",
+    "description": "Read the Settlement Recruits tooltip and check the local roster before hiring.",
+    "keywords": [
+      "Recruitment",
+      "hiring",
+      "settlement recruits"
+    ],
+    "url": "/wiki/#recruitment",
+    "source": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "status": "Guide reference",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "garrison",
+    "kind": "system",
+    "title": "Garrison",
+    "category": "Systems",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Start with settlement size and add the Barracks bonus. Check the cap before leaving troops.",
+    "keywords": [
+      "Garrison",
+      "station troops"
+    ],
+    "url": "/wiki/#garrison",
+    "source": "/guides/garrison-limits/#getting-started",
+    "status": "Guide reference",
+    "evidenceId": "/guides/garrison-limits/"
+  },
+  {
+    "id": "upgrades",
+    "kind": "system",
+    "title": "Troop upgrades",
+    "category": "Systems",
+    "image": "/images/catalog/upgrades.webp",
+    "description": "After combat, check experience and equipment in Your Warband → Army → Units.",
+    "keywords": [
+      "Troop upgrades",
+      "promotion",
+      "skill tree"
+    ],
+    "url": "/wiki/#upgrades",
+    "source": "/guides/human-troop-upgrade-routes/#getting-started",
+    "status": "Guide reference",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
+  },
+  {
+    "id": "cohesion",
+    "kind": "system",
+    "title": "Cohesion",
+    "category": "Systems",
+    "image": "/images/catalog/food.webp",
+    "description": "Keep food and wages covered. Below -10 cohesion, men start deserting at night.",
+    "keywords": [
+      "Cohesion",
+      "morale",
+      "desertion"
+    ],
+    "url": "/wiki/#cohesion",
+    "source": "/guides/cohesion-food-desertion/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/cohesion-food-desertion/"
+  },
+  {
+    "id": "siege",
+    "kind": "system",
+    "title": "Siege",
+    "category": "Systems",
+    "image": "/images/catalog/siege.webp",
+    "description": "Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver.",
+    "keywords": [
+      "Siege",
+      "lay siege"
+    ],
+    "url": "/wiki/#siege",
+    "source": "/guides/siege-prep-engines-costs/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "workshop",
+    "kind": "building",
+    "title": "Siege workshop",
+    "category": "Buildings",
+    "image": "/images/catalog/siege.webp",
+    "description": "Visit a workshop selling siege engines. Check the listed price against your spendable Silver.",
+    "keywords": [
+      "Siege workshop",
+      "catapult",
+      "mantlet"
+    ],
+    "url": "/wiki/#workshop",
+    "source": "/guides/siege-prep-engines-costs/#getting-started",
+    "status": "Guide reference",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "id": "contracts",
+    "kind": "system",
+    "title": "Mercenary contracts",
+    "category": "Systems",
+    "image": "/images/catalog/contracts.webp",
+    "description": "Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11.",
+    "keywords": [
+      "Mercenary contracts",
+      "retainer"
+    ],
+    "url": "/wiki/#contracts",
+    "source": "/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay",
+    "status": "Guide reference",
+    "evidenceId": "/guides/mercenary-contracts/"
+  },
+  {
+    "id": "wounds",
+    "kind": "system",
+    "title": "Wounds",
+    "category": "Systems",
+    "image": "/images/catalog/wounds.webp",
+    "description": "Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate. Demo 0.4.0 lists eight days for a wound. Field Surgeon I halves deaths and rank II doubles healing speed.",
+    "keywords": [
+      "Wounds",
+      "surgeon",
+      "rest"
+    ],
+    "url": "/wiki/#wounds",
+    "source": "/guides/wound-healing-field-surgeon/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "id": "demo",
+    "kind": "system",
+    "title": "Steam demo",
+    "category": "Systems",
+    "image": "/images/catalog/demo.webp",
+    "description": "Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed.",
+    "keywords": [
+      "Steam demo",
+      "full game",
+      "release date"
+    ],
+    "url": "/wiki/#demo",
+    "source": "/guides/demo-vs-full-game/#quick-answer",
+    "status": "Guide reference",
+    "evidenceId": "/guides/demo-vs-full-game/"
+  },
+  {
+    "id": "founding",
+    "kind": "system",
+    "title": "Founding a settlement",
+    "category": "Systems",
+    "image": "/images/catalog/garrison.webp",
+    "description": "Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies.",
+    "keywords": [
+      "Founding a settlement",
+      "how to found a settlement",
+      "build a town",
+      "founding a village"
+    ],
+    "url": "/wiki/#founding",
+    "source": "/guides/found-a-settlement/#getting-started",
+    "status": "Source review",
+    "evidenceId": "/guides/found-a-settlement/"
+  },
+  {
+    "id": "lieutenant",
+    "kind": "system",
+    "title": "Lieutenants",
+    "category": "Systems",
+    "image": "/images/catalog/upgrades.webp",
+    "description": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants.",
+    "keywords": [
+      "Lieutenants",
+      "promote veteran",
+      "officers",
+      "promotion star"
+    ],
+    "url": "/wiki/#lieutenant",
+    "source": "/guides/lieutenants-promotion/#getting-started",
+    "status": "Source review",
+    "evidenceId": "/guides/lieutenants-promotion/"
+  },
+  {
+    "id": "controls",
+    "kind": "system",
+    "title": "Controls",
+    "category": "Systems",
+    "image": "/images/catalog/siege.webp",
+    "description": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route.",
+    "keywords": [
+      "Controls",
+      "controls",
+      "keyboard shortcuts",
+      "keybinds",
+      "formation"
+    ],
+    "url": "/wiki/#controls",
+    "source": "/guides/controls-hotkeys/#getting-started",
+    "status": "Source review",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "id": "crashes",
+    "kind": "system",
+    "title": "Crash fixes",
+    "category": "Systems",
+    "image": "/images/catalog/wounds.webp",
+    "description": "Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets.",
+    "keywords": [
+      "Crash fixes",
+      "crash",
+      "freeze",
+      "stuck",
+      "bugs",
+      "log file"
+    ],
+    "url": "/wiki/#crashes",
+    "source": "/guides/demo-crash-fixes/#getting-started",
+    "status": "Source review",
+    "evidenceId": "/guides/demo-crash-fixes/"
+  }
+]

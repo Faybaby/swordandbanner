@@ -3,9 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SearchBox from "../components/SearchBox.astro";
 import { siteConfig, sitePath } from "../lib/config";
 import { pageSchema } from "../lib/schema";
+import { popular } from "../lib/topics";
 
-const title = siteConfig.isTool ? "Search tool pages" : "Search guides";
-const description = `Search ${siteConfig.siteName} by title and keyword. This utility page is noindex.`;
+const title = siteConfig.isTool ? "Search tool pages" : "Search the guide";
+const description = siteConfig.isTool ? "Find a tool or help page." :
+  `Search ${siteConfig.gameName} questions, units, settlements and tools for answers and step-by-step guides.`;
 const path = sitePath("/search/");
 ---
 
@@ -17,16 +19,20 @@ const path = sitePath("/search/");
   jsonLd={pageSchema({ title, description, path })}
 >
   <div class="finder-page mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <nav class="crumbs mb-4 text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
+      <a href={sitePath("/")}>Home</a> <span aria-hidden="true"> / </span>
+      <span aria-current="page">Search</span>
+    </nav>
     <h1 class="text-3xl font-semibold tracking-tight">{title}</h1>
-    <p class="mt-3 text-[var(--text-muted)]">
-      Search runs in your browser against the local index. Try a keyword from the homepage or a guide title.
-    </p>
+    <p class="mt-3 text-[var(--text-muted)]">{description}</p>
     <div class="mt-6">
       <SearchBox large label={`Search ${siteConfig.gameName}`} />
     </div>
     <div class="suggestions" data-suggestions hidden>
       <span>Try</span>
-      {["Troop pay", "Siege", "Recruitment", "Silver"].map(term => <button type="button">{term}</button>)}
+      {siteConfig.isMixed
+        ? popular.map(([label, query]) => <button type="button" data-query={query}>{label}</button>)
+        : (siteConfig.isTool ? ["Compare", "Presets"] : ["Guides"]).map(term => <button type="button">{term}</button>)}
     </div>
   </div>
 </BaseLayout>

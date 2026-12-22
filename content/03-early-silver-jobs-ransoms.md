@@ -5,14 +5,22 @@ category: "Economy"
 tags: ["jobs", "silver", "prisoners", "ransoms", "warband", "troop pay"]
 target_keyword: "Sword and Banner jobs"
 seo_title: "Sword and Banner Jobs Guide: Early Silver [2026]"
-meta_description: "Take Road patrol and Poachers jobs on one route, then ransom Prisoners. Jobs and bounties pay 250-2,000 silver."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
-featured_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4574370/dc98e82dae6ded56cb87f6c7cecbe30062e98ddd/ss_dc98e82dae6ded56cb87f6c7cecbe30062e98ddd.1920x1080.jpg?t=1796333250"
+meta_description: "Earn Silver early in Sword and Banner by choosing nearby Jobs, comparing deadlines and ransoming prisoners. Check quest captives before confirming a ransom."
+game_version: "Steam Demo 0.4.11"
+verifiedVersion: "Steam Demo 0.4.11"
+updated_at: "2026-12-22"
+featured_image: "/images/guides/town-jobs-board-seaton.jpg"
+sources:
+  - label: "Demo 0.4.11 · quest prisoners and contract income"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
+  - label: "Playtest 0.4.7 · ransom limits"
+    url: "https://steamdb.info/patchnotes/27095867/"
+  - label: "Playtest 0.4.0 · jobs and bounties"
+    url: "https://steamdb.info/patchnotes/26442483/"
 ---
-> **Quick Answer:** Open the town **Jobs** board and take **Road patrol**, **Poachers**, and bandit bounties that sit on the same route. After the fight, ransom **Prisoners** in town, then rebuild your payroll reserve before you hire again. **Bounties** and **Jobs** pay **250-2,000 silver**.
+> **Quick Answer:** Choose nearby **Jobs** and bounties you can finish on one trip. Ransom ordinary prisoners in town, then set aside wages before hiring more troops. Check for quest captives before choosing **Ransom All**.
 
-Early **Silver** comes from work you can finish on one trip, not from emptying the board and riding off. Keep a wage floor under the **Warband** while that loop pays you.
+Compare travel time against your wage bill. A nearby job with a smaller reward can leave more Silver after payday.
 
 ## Getting Started
 
@@ -20,10 +28,10 @@ You need enough troops to clear a small **Bandits** group, and enough **Silver**
 
 | Silver source | What to do | Pay range |
 | --- | --- | --- |
-| **Jobs** | Take **Road patrol** and **Poachers** on one route | **250-2,000 silver** |
-| **Bounties** | Clear the listed **Bandits** | **250-2,000 silver** |
+| **Jobs** | Look for **Road patrol** and **Poachers** along one route | Read each board reward |
+| **Bounties** | Clear the listed bandits | Check the offered amount |
 | **Prisoners** | Ransom captives on the town **Prisoners** page | Check the page after the fight |
-| **Mercenary contracts** | Mid-game, compare the **daily retainer** with your wage gap | Contract length **60 days** |
+| **Mercenary contracts** | Check the term on the offer | Wage bill plus 5 Silver per soldier in 0.4.11 |
 
 ## Step-by-Step Guide
 
@@ -35,15 +43,13 @@ Go to a town near your starting area and open **Jobs**. Read the payout and the 
 
 ### Step 2: Chain jobs on the same route
 
-Accept **Road patrol**, **Poachers**, and bandit bounties that share one road. Finish them in one loop so travel days do not eat the payout. A Steam community thread on early money says the best early income is to do every job you can. Trade can wait until that loop is running.
+Compare the target, deadline and likely number of paydays. In the Seaton screenshot, **A stolen daughter** offers 240 Silver with a 15-day limit. At the displayed 27 Silver per day, nine days of wages alone cost 243 Silver. Check whether the trip serves another job too.
 
 ### Step 3: Ransom Prisoners after the fight
 
-After combat, check your captives. Ride into town and open **Prisoners** to ransom them. Do not start the next long march while ransom **Silver** is still sitting in the captive list.
+Open **Prisoners** in town. Check each captive and use **Ransom 1** when you need to keep someone else. Since 0.4.7, the paying faction’s funds can limit a ransom. Demo 0.4.11 asks for confirmation before you ransom a quest prisoner.
 
 ![Seaton Prisoners tab with ransom controls for captured soldiers](/images/guides/town-prisoners-ransom-panel.jpg)
-
-[IMAGE_TODO: YouTube时间戳 03:46 - Early questing and expansion，截早期接任务与扩编]
 
 ### Step 4: Recheck payroll reserve
 
@@ -53,30 +59,30 @@ When the job and the ransom are paid, read top-bar **Pay: X/d** again. Set aside
 
 ### Step 5: Compare a mercenary contract later
 
-In the mid-game, open **mercenary contracts**. They last **60 days** and include a **daily retainer**. Compare that retainer with the gap between your income and **Pay: X/d** before you sign. Details are in the [mercenary contracts guide](/guides/mercenary-contracts/).
+Once you know your daily pay, compare a [mercenary contract](/guides/mercenary-contracts/) with your other income. The 0.4.11 terms cover your wage bill plus 5 Silver per soldier.
 
 ## Tips & Common Mistakes
 
-- Do not rely on town trade alone in the early game. The same community thread says trade felt weak next to jobs.
+- Read the actual payout before accepting. The original 0.4.0 range for contract work does not apply to every board offer.
 - Do not ride out on a long trip before you ransom **Prisoners**.
 - Do not hire a higher-tier troop when **Silver** only covers one day of wages.
-- An elite army is not meant to live on town trade. Loot from stronger enemies and ransoms are part of that later income.
+- Compare any new soldier’s daily wages with the number of days you expect to spend traveling.
 
 ## Frequently Asked Questions
 
 ### How do I make silver early in Sword and Banner?
 
-Take jobs you can clear on one route. Open town **Jobs** and pick **Road patrol**, **Poachers**, and bandit bounties that sit together. After the fight, ransom **Prisoners**. Then check **Pay: X/d** and keep your payroll reserve before you spend the new **Silver**.
+Pick town Jobs on the same route, collect nearby bounties and ransom ordinary prisoners in town. Reserve enough Silver for payroll before hiring again.
 
 ### How much do jobs and bounties pay?
 
-**Bounties** and **Jobs** pay **250-2,000 silver**. Read the payout on the board before you accept, and prefer jobs that share a road. After you turn them in, add any ransom from **Prisoners** before you decide to expand the **Warband**.
+Demo 0.4.0 listed 250–2,000 Silver for mercenary bounties and jobs. Individual board rewards vary. The Seaton example shows a job paying 240 Silver.
 
 ### Should I take a mercenary contract early?
 
-Wait until the mid-game before you judge a contract. **Mercenary contracts** last **60 days** and pay a **daily retainer**. Sign one only if that retainer helps cover your daily **Pay: X/d** without draining the payroll reserve you already locked.
+Check the terms and your ability to finish the work first. You can start with local Jobs and ransoms while building a wage reserve.
 
 ## Related Guides
 
 - [Sword and Banner Troop Pay and Payroll Reserve](/guides/troop-pay-payroll-reserve/)
-- [Sword and Banner Mercenary Contracts: 60-Day Retainer](/guides/mercenary-contracts/)
+- [Mercenary contract pay and duration](/guides/mercenary-contracts/)

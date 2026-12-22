@@ -49,7 +49,7 @@ K('entities', {id:'game', name:cfg.gameName, type:'VideoGame', steamAppId:cfg.st
 K('entities', {id:'demo', name:cfg.gameName + ' Demo', type:'Demo', steamAppId:cfg.demoAppId});
 K('sources',{id:'config',file:'site.config.json',url:cfg.steamUrl,scope:'Project metadata. Store status requires a live check.'});
 rel('demo','demoOf','game','config');
-K('sources',{id:'planner',file:'data.json',template:'src/components/MixedTool.astro',url:origin+'/#tool',
+K('sources',{id:'planner',file:'data.json',template:'src/components/MixedTool.astro',url:origin+'/#wage-planner',
   scope:'Published planner and historical Demo inputs. User-entered estimates are not measured game constants.'});
 K('datasets',{id:'wage-ledger',sourceId:'planner',version:data.version.label,
   ledger:data.ledger.map(({name,value,source})=>({name,value,source})),parameters:data.formulas,formulas:data.calculator.formulas,
@@ -71,6 +71,10 @@ const plans = {
   'mercenary-contracts':['comparative','How should I compare retainer income with payroll costs?', 'mercenary contracts','Daily retainer','Wages'],
   'demo-vs-full-game':['temporal','What release window does the demo guide report for the full game?', 'demo release window','Demo','Steam'],
   'wound-healing-field-surgeon':['comparative','How do the two Field Surgeon perks differ?', 'wound healing','Field Surgeon','Wounds'],
+  'found-a-settlement':['navigational','Where can I send settlers to build a new settlement?', 'settlement founding','Settlers','Food'],
+  'lieutenants-promotion':['navigational','Where do I look for a veteran promotion?', 'lieutenant promotion','Lieutenant','Skills'],
+  'controls-hotkeys':['functional','Which controls change my formation during a battle?', 'battle controls','Formations','Hotkeys'],
+  'demo-crash-fixes':['situational','What should I collect before reporting a demo crash?', 'demo troubleshooting','Crash','Logs'],
   tool:['functional','How do I estimate daily wages before recruiting?', 'wage calculator','Human tier','Wages'],
   ledger:['functional','Where can I look up the five Human wage tiers?', 'tier wages','Human tier','Silver']
 };
@@ -114,7 +118,7 @@ function mapAnswer(ctx,key,name,selector,directAnswer,kind='quick') {
   const {topicId,page,sourceId,entityIds,keywordId,intentId,updated,version,featureId=null}=ctx;
   assert(directAnswer && selector, 'Missing raw HTML answer for '+key);
   const id='a-'+key,componentId='c-'+key,passageId='p-'+key;
-  const requiresReview = ['demo-vs-full-game','mercenary-contracts'].includes(topicId) || /\b(food|grain|bread)\b/i.test(directAnswer);
+  const requiresReview = ['demo-vs-full-game','mercenary-contracts','found-a-settlement','lieutenants-promotion','controls-hotkeys','demo-crash-fixes'].includes(topicId) || /\b(food|grain|bread)\b/i.test(directAnswer);
   const status=requiresReview?'freshness_review':'present';
   const queryId=bindQuery(ctx,componentId,id,status,kind==='faq'?'published_faq':'editorial_hypothesis');
   const links={page,componentId,passageId,topicId,entityIds,keywordId,intentId,queryId,featureId,sourceId};
@@ -149,7 +153,7 @@ for (const file of guides) {
   const page=fm.slug, dom=loadPage(page);
   const slug=page.split('/')[2];
   const body=one(dom,hasClass('prose-theme'),page);
-  const refs=unique(all(body,tag('a')).map(n=>attr(n,'href')).filter(url=>/^https?:/.test(url)));
+  const refs=unique(all(dom,tag('a')).map(n=>attr(n,'href')).filter(url=>/^https?:/.test(url)));
   K('sources',{id:slug,file:'content/'+file,url:origin+page,digest:hash(raw),outboundReferences:refs,
     scope:'Page-level links only. Claim-level verification pending.'});
   const ctx={...makeTopic(slug,fm.category,fm.target_keyword,page,slug),updated:(fm.updated_at instanceof Date?fm.updated_at.toISOString():String(fm.updated_at)).slice(0,10),version:fm.game_version};

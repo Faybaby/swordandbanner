@@ -18,5 +18,12 @@
   {"id":"steam:discussedInContextOf:demo","subject":"steam","predicate":"discussedInContextOf","object":"demo","sourceId":"demo-vs-full-game"},
   {"id":"field-surgeon:discussedInContextOf:demo","subject":"field-surgeon","predicate":"discussedInContextOf","object":"demo","sourceId":"wound-healing-field-surgeon"},
   {"id":"wounds:discussedInContextOf:demo","subject":"wounds","predicate":"discussedInContextOf","object":"demo","sourceId":"wound-healing-field-surgeon"},
+  {"id":"settlers:discussedInContextOf:demo","subject":"settlers","predicate":"discussedInContextOf","object":"demo","sourceId":"found-a-settlement"},
+  {"id":"lieutenant:discussedInContextOf:demo","subject":"lieutenant","predicate":"discussedInContextOf","object":"demo","sourceId":"lieutenants-promotion"},
+  {"id":"skills:discussedInContextOf:demo","subject":"skills","predicate":"discussedInContextOf","object":"demo","sourceId":"lieutenants-promotion"},
+  {"id":"formations:discussedInContextOf:demo","subject":"formations","predicate":"discussedInContextOf","object":"demo","sourceId":"controls-hotkeys"},
+  {"id":"hotkeys:discussedInContextOf:demo","subject":"hotkeys","predicate":"discussedInContextOf","object":"demo","sourceId":"controls-hotkeys"},
+  {"id":"crash:discussedInContextOf:demo","subject":"crash","predicate":"discussedInContextOf","object":"demo","sourceId":"demo-crash-fixes"},
+  {"id":"logs:discussedInContextOf:demo","subject":"logs","predicate":"discussedInContextOf","object":"demo","sourceId":"demo-crash-fixes"},
   {"id":"human-tier:discussedInContextOf:demo","subject":"human-tier","predicate":"discussedInContextOf","object":"demo","sourceId":"planner"}
 ]

@@ -8,7 +8,7 @@ const description = `${siteConfig.siteName} is an unofficial fan-made ${isTool ?
 const newsUrl = (siteConfig as any).authoritativeOutbound || `https://store.steampowered.com/news/app/${siteConfig.steamAppId}/`;
 ---
 
-<PageLayout title={title} description={description} path={sitePath("/about/")} documentTitle={isTool ? title : undefined}>
+<PageLayout title={title} description={description} path={sitePath("/about/")} documentTitle={isTool ? title : "About Sword and Banner Guide"}>
   {isTool ? (
     <>
       <h1>About this tool</h1>
@@ -18,22 +18,26 @@ const newsUrl = (siteConfig as any).authoritativeOutbound || `https://store.stea
     </>
   ) : (
     <>
-      <h1>About this guide site</h1>
-      <p>
-        {siteConfig.siteName} is an <strong>Unofficial Fan-Made Guide Site</strong> for the Steam version of {siteConfig.gameName}
-        (App ID {siteConfig.steamAppId}, Demo App ID {(siteConfig as any).demoAppId || "5533850"}).
-        {affiliationLine()}
-      </p>
-      <p>
-        Display name on this site is <strong>Sword and Banner</strong> (Steam formal title uses &amp;). The site is not affiliated with Bitrot Games and is not the same project as any community wiki such as swordandbanner.wiki.
-      </p>
+      <h1>About Sword and Banner Guide</h1>
+      <aside class="about-bridge">
+        <a href={sitePath("/wiki/")}>Looking for troops, buildings, or mechanics? Open the Sword and Banner Wiki →</a>
+        <nav aria-label="Quick links">
+          <a href={sitePath("/wiki/#troops-upgrades")}>Troop Wiki</a>
+          <a href={sitePath("/#wage-planner")}>Wage Planner</a>
+          <a href={sitePath("/guides/")}>All Guides</a>
+          <a href={sitePath("/faq/")}>FAQ</a>
+        </nav>
+      </aside>
+      <p>{siteConfig.siteName} is an <strong>Unofficial Fan-Made Guide Site</strong> for the Steam version of {siteConfig.gameName}
+        (App ID {siteConfig.steamAppId}, Demo App ID {(siteConfig as any).demoAppId || "5533850"}). {affiliationLine()}</p>
+      <p>Steam lists the game as Sword &amp; Banner. We use Sword and Banner here. Our editors work independently of Bitrot Games and other community sites.</p>
       <h2>Data verification</h2>
       <p>
-        Guides and the homepage calculator follow Steam Demo 0.4.10 research. Verified figures include Human tier wages (0.75 / 1.5 / 2.25 / 4.5 / 7.5), 1 food feeding 15 men a day, desertion below -10 cohesion, and siege workshop prices for catapults and mantlets. Pay-level multipliers, recruit hire prices, and Campaign Goal wage buffs stay labeled unverified and are not hard-coded as facts.
+        We reviewed {siteConfig.currentDemoVersion} on {siteConfig.lastSiteAuditDate}. We check developer notes and gameplay screenshots against the version shown on each guide. The wage planner uses published Human tier rates. Its food estimate predates the grain change in Demo 0.4.11. Pay-level multipliers, recruit hire prices, and Campaign Goal wage buffs stay labeled unverified and are not hard-coded as facts.
       </p>
       <h2>What you will find here</h2>
       <p>
-        The homepage <a href={sitePath("/#tool")}>Troops Pay and Payroll Reserve Calculator</a>, a compact verified facts ledger, and <a href={sitePath("/guides/")}>Economy / Warband / Siege / Reference guides</a>. Full release remains Q1 2027 on the Steam store.
+        The homepage <a href={sitePath("/#wage-planner")}>Troops Pay and Payroll Reserve Calculator</a>, a compact verified facts ledger, and <a href={sitePath("/guides/")}>Economy / Warband / Siege / Reference guides</a>. Check the <a href={sitePath("/guides/demo-vs-full-game/")}>demo comparison</a> for the planned release window.
       </p>
       <h2>Who operates it</h2>
       <p>

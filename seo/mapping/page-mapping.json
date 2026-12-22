@@ -9,19 +9,19 @@
     "modified": null,
     "depth": null,
     "incomingPages": 0,
-    "outgoingPages": 15
+    "outgoingPages": 21
   },
   {
     "page": "/about/",
     "file": "about/index.html",
-    "title": "About | Sword and Banner Guide",
+    "title": "About Sword and Banner Guide",
     "canonical": "https://swordandbannerguide.com/about/",
     "candidate": true,
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 17
   },
   {
     "page": "/category/economy/",
@@ -32,8 +32,8 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 16
+    "incomingPages": 27,
+    "outgoingPages": 21
   },
   {
     "page": "/category/reference/",
@@ -44,8 +44,8 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 20
   },
   {
     "page": "/category/siege/",
@@ -56,8 +56,8 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 13
+    "incomingPages": 27,
+    "outgoingPages": 20
   },
   {
     "page": "/category/warband/",
@@ -68,8 +68,8 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 16
+    "incomingPages": 27,
+    "outgoingPages": 21
   },
   {
     "page": "/contact/",
@@ -80,8 +80,20 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 17
+  },
+  {
+    "page": "/faq/",
+    "file": "faq/index.html",
+    "title": "Sword and Banner FAQ | Recruiting, Wages, Garrisons & Siege",
+    "canonical": "https://swordandbannerguide.com/faq/",
+    "candidate": true,
+    "lang": "en",
+    "modified": null,
+    "depth": 1,
+    "incomingPages": 27,
+    "outgoingPages": 23
   },
   {
     "page": "/guides/cohesion-food-desertion/",
@@ -90,22 +102,46 @@
     "canonical": "https://swordandbannerguide.com/guides/cohesion-food-desertion/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
     "incomingPages": 14,
-    "outgoingPages": 18
+    "outgoingPages": 23
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "file": "guides/controls-hotkeys/index.html",
+    "title": "Sword and Banner Controls and Hotkeys Guide",
+    "canonical": "https://swordandbannerguide.com/guides/controls-hotkeys/",
+    "candidate": true,
+    "lang": "en",
+    "modified": "2026-12-22",
+    "depth": 1,
+    "incomingPages": 9,
+    "outgoingPages": 22
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "file": "guides/demo-crash-fixes/index.html",
+    "title": "Sword and Banner Demo Crash Guide: Fixes and Logs",
+    "canonical": "https://swordandbannerguide.com/guides/demo-crash-fixes/",
+    "candidate": true,
+    "lang": "en",
+    "modified": "2026-12-22",
+    "depth": 1,
+    "incomingPages": 8,
+    "outgoingPages": 21
   },
   {
     "page": "/guides/demo-vs-full-game/",
     "file": "guides/demo-vs-full-game/index.html",
-    "title": "Sword and Banner Demo 0.4.10 vs Q1 2027 [2026]",
+    "title": "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
     "canonical": "https://swordandbannerguide.com/guides/demo-vs-full-game/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 22,
-    "outgoingPages": 17
+    "incomingPages": 28,
+    "outgoingPages": 23
   },
   {
     "page": "/guides/early-silver-jobs-ransoms/",
@@ -114,34 +150,46 @@
     "canonical": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 9,
-    "outgoingPages": 16
+    "incomingPages": 11,
+    "outgoingPages": 21
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "file": "guides/found-a-settlement/index.html",
+    "title": "Sword and Banner Settlement Guide: How to Found a Town",
+    "canonical": "https://swordandbannerguide.com/guides/found-a-settlement/",
+    "candidate": true,
+    "lang": "en",
+    "modified": "2026-12-22",
+    "depth": 1,
+    "incomingPages": 15,
+    "outgoingPages": 21
   },
   {
     "page": "/guides/garrison-limits/",
     "file": "guides/garrison-limits/index.html",
-    "title": "Sword and Banner Garrison Limits Guide [2026]",
+    "title": "Sword and Banner Garrison Limits Guide by Settlement",
     "canonical": "https://swordandbannerguide.com/guides/garrison-limits/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 8,
-    "outgoingPages": 18
+    "incomingPages": 28,
+    "outgoingPages": 21
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "file": "guides/human-troop-upgrade-routes/index.html",
-    "title": "Sword and Banner Peasant Upgrade Routes [2026]",
+    "title": "Sword and Banner Human Troop Upgrade Guide",
     "canonical": "https://swordandbannerguide.com/guides/human-troop-upgrade-routes/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 7,
-    "outgoingPages": 18
+    "incomingPages": 28,
+    "outgoingPages": 21
   },
   {
     "page": "/guides/",
@@ -152,32 +200,44 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 21
+    "incomingPages": 27,
+    "outgoingPages": 27
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "file": "guides/lieutenants-promotion/index.html",
+    "title": "Sword and Banner Lieutenant Promotion Guide",
+    "canonical": "https://swordandbannerguide.com/guides/lieutenants-promotion/",
+    "candidate": true,
+    "lang": "en",
+    "modified": "2026-12-22",
+    "depth": 1,
+    "incomingPages": 13,
+    "outgoingPages": 20
   },
   {
     "page": "/guides/mercenary-contracts/",
     "file": "guides/mercenary-contracts/index.html",
-    "title": "Sword and Banner Mercenary Contracts: 60 Days [2026]",
+    "title": "Sword and Banner Mercenary Contract Guide: Pay and Duration",
     "canonical": "https://swordandbannerguide.com/guides/mercenary-contracts/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 8,
-    "outgoingPages": 17
+    "incomingPages": 11,
+    "outgoingPages": 22
   },
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "file": "guides/recruitment-settlement-specialty/index.html",
-    "title": "Sword and Banner Guide: How to Check Settlement Recruits",
+    "title": "Sword and Banner Recruitment Guide for Knights and Troops",
     "canonical": "https://swordandbannerguide.com/guides/recruitment-settlement-specialty/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-15",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 9,
-    "outgoingPages": 18
+    "incomingPages": 28,
+    "outgoingPages": 20
   },
   {
     "page": "/guides/siege-prep-engines-costs/",
@@ -186,22 +246,22 @@
     "canonical": "https://swordandbannerguide.com/guides/siege-prep-engines-costs/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 7,
-    "outgoingPages": 17
+    "incomingPages": 11,
+    "outgoingPages": 22
   },
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "file": "guides/troop-pay-payroll-reserve/index.html",
-    "title": "Sword and Banner Troop Pay Reserve [2026]",
+    "title": "Sword and Banner Troop Wages and Payroll Reserve Guide",
     "canonical": "https://swordandbannerguide.com/guides/troop-pay-payroll-reserve/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
+    "modified": "2026-12-22",
     "depth": 1,
-    "incomingPages": 12,
-    "outgoingPages": 17
+    "incomingPages": 14,
+    "outgoingPages": 22
   },
   {
     "page": "/guides/wound-healing-field-surgeon/",
@@ -210,22 +270,22 @@
     "canonical": "https://swordandbannerguide.com/guides/wound-healing-field-surgeon/",
     "candidate": true,
     "lang": "en",
-    "modified": "2026-12-09",
-    "depth": 2,
-    "incomingPages": 7,
-    "outgoingPages": 17
+    "modified": "2026-12-22",
+    "depth": 1,
+    "incomingPages": 9,
+    "outgoingPages": 21
   },
   {
     "page": "/",
     "file": "index.html",
-    "title": "Sword and Banner Guide: Troop Wages, Siege & Silver [2026]",
+    "title": "Sword and Banner Guide & Wiki | Wages, Upgrades & Siege [Demo 0.4.11]",
     "canonical": "https://swordandbannerguide.com/",
     "candidate": true,
     "lang": "en",
     "modified": null,
     "depth": 0,
-    "incomingPages": 22,
-    "outgoingPages": 20
+    "incomingPages": 28,
+    "outgoingPages": 27
   },
   {
     "page": "/privacy/",
@@ -236,8 +296,8 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 17
   },
   {
     "page": "/read/",
@@ -248,20 +308,20 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 22,
-    "outgoingPages": 11
+    "incomingPages": 28,
+    "outgoingPages": 16
   },
   {
     "page": "/search/",
     "file": "search/index.html",
-    "title": "Search guides | Sword and Banner Guide",
+    "title": "Search the guide | Sword and Banner Guide",
     "canonical": "https://swordandbannerguide.com/search/",
     "candidate": false,
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 17
   },
   {
     "page": "/terms/",
@@ -272,7 +332,19 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 21,
-    "outgoingPages": 12
+    "incomingPages": 27,
+    "outgoingPages": 17
+  },
+  {
+    "page": "/wiki/",
+    "file": "wiki/index.html",
+    "title": "Sword and Banner Wiki: Troops, Settlements, Buildings & Mechanics [0.4.11]",
+    "canonical": "https://swordandbannerguide.com/wiki/",
+    "candidate": true,
+    "lang": "en",
+    "modified": null,
+    "depth": 1,
+    "incomingPages": 28,
+    "outgoingPages": 27
   }
 ]

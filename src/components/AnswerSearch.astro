@@ -1,0 +1,21 @@
+---
+import SearchBox from "./SearchBox.astro";
+import { popular } from "../lib/topics";
+import { sitePath } from "../lib/config";
+---
+<section id="answers" class="answer-search" aria-labelledby="find-heading">
+  <div class="book-head">
+    <h2 id="find-heading"><span class="book-ribbon" aria-hidden="true"></span>Find an answer</h2>
+    <a href={sitePath("/wiki/")} class="book-link">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+      </svg>
+      Browse Wiki <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <SearchBox large label="Troops, wages, sieges…" />
+  <div class="answer-terms" data-suggestions>
+    <span>Quick searches</span>
+    {popular.map(([label,query,path]) => <a data-query={query} href={sitePath(path)}>{label}</a>)}
+  </div>
+</section>

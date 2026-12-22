@@ -1,14 +1,14 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-09T22:33:30.510Z
+- **Built at (UTC)**: 2026-12-22T17:02:13.443Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
 - **pathPrefix**: `(none)`
 - **Monetization**: AdSense
-- **Content mix target**: 1 homepage interactive calculator + 1 compact ledger + 10 guides
-- **showTodoPlaceholders**: true
+- **Content mix target**: 1 homepage interactive calculator + 1 compact ledger + warband guides
+- **showTodoPlaceholders**: false
 - **feed.xml**: ok
 - **_headers**: present
 
@@ -48,30 +48,34 @@
 
 | # | Check | Result | Detail |
 | --- | --- | --- | --- |
-| 1 | Dead links (anchors + assets) | PASS | 805 checked, 0 broken |
+| 1 | Dead links (anchors + assets) | PASS | 2169 checked, 0 broken |
 | 2 | Orphan pages | PASS | every published HTML page has >=1 inbound link |
 | 3 | Trailing slash consistency | PASS | canonical, sitemap, and internal links use trailing slash |
 | 4 | Blank categories / empty tool modules | PASS | categories ok; ledger rows=10 |
-| 5 | Schema parse + WebApplication free offers | PASS | pages=23, article schemas=10 |
+| 5 | Schema parse + WebApplication free offers | PASS | pages=29, article schemas=14 |
 | 6 | 404/search noindex and sitemap exclusion | PASS | ok |
-| 7 | Homepage dilution (ledger <=10, word count) | PASS | ledgerRows=10, homepageWords≈1071 |
-| 8 | Mobile/perf (img attrs, _headers) | PASS | _headers=true; 38 images checked, 0 issues |
+| 7 | Homepage dilution (ledger <=10, word count) | PASS | ledgerRows=10, homepageWords≈1749 |
+| 8 | Mobile/perf (img attrs, _headers) | PASS | _headers=true; 230 images checked, 0 issues |
 | 9 | Visual themeTokens consistency | PASS | token vars present; 0 hardcoded radius class hits |
 
 ## Parsed Markdown / JSON inventory
 
 | File | Slug | Status | updated_at |
 | --- | --- | --- | --- |
-| 01-troop-pay-payroll-reserve.md | /guides/troop-pay-payroll-reserve/ | published | 2026-12-09 |
-| 02-cohesion-food-desertion.md | /guides/cohesion-food-desertion/ | published | 2026-12-09 |
-| 03-early-silver-jobs-ransoms.md | /guides/early-silver-jobs-ransoms/ | published | 2026-12-09 |
-| 04-recruitment-settlement-specialty.md | /guides/recruitment-settlement-specialty/ | published | 2026-12-09 |
-| 05-siege-prep-engines-costs.md | /guides/siege-prep-engines-costs/ | published | 2026-12-09 |
-| 06-garrison-limits.md | /guides/garrison-limits/ | published | 2026-12-09 |
-| 07-human-troop-upgrade-routes.md | /guides/human-troop-upgrade-routes/ | published | 2026-12-09 |
-| 08-mercenary-contracts.md | /guides/mercenary-contracts/ | published | 2026-12-09 |
-| 09-demo-vs-full-game.md | /guides/demo-vs-full-game/ | published | 2026-12-09 |
-| 10-wound-healing-field-surgeon.md | /guides/wound-healing-field-surgeon/ | published | 2026-12-09 |
+| 01-troop-pay-payroll-reserve.md | /guides/troop-pay-payroll-reserve/ | published | 2026-12-22 |
+| 02-cohesion-food-desertion.md | /guides/cohesion-food-desertion/ | published | 2026-12-22 |
+| 03-early-silver-jobs-ransoms.md | /guides/early-silver-jobs-ransoms/ | published | 2026-12-22 |
+| 04-recruitment-settlement-specialty.md | /guides/recruitment-settlement-specialty/ | published | 2026-12-22 |
+| 05-siege-prep-engines-costs.md | /guides/siege-prep-engines-costs/ | published | 2026-12-22 |
+| 06-garrison-limits.md | /guides/garrison-limits/ | published | 2026-12-22 |
+| 07-human-troop-upgrade-routes.md | /guides/human-troop-upgrade-routes/ | published | 2026-12-22 |
+| 08-mercenary-contracts.md | /guides/mercenary-contracts/ | published | 2026-12-22 |
+| 09-demo-vs-full-game.md | /guides/demo-vs-full-game/ | published | 2026-12-22 |
+| 10-wound-healing-field-surgeon.md | /guides/wound-healing-field-surgeon/ | published | 2026-12-22 |
+| 11-found-a-settlement.md | /guides/found-a-settlement/ | published | 2026-12-22 |
+| 12-lieutenants-promotion.md | /guides/lieutenants-promotion/ | published | 2026-12-22 |
+| 13-controls-hotkeys.md | /guides/controls-hotkeys/ | published | 2026-12-22 |
+| 14-demo-crash-fixes.md | /guides/demo-crash-fixes/ | published | 2026-12-22 |
 
 ## Data inventory
 
@@ -81,79 +85,72 @@
 
 ## JSON-LD @graph types seen
 
-WebPage, BreadcrumbList, CollectionPage, ItemList, Article, Organization, HowTo, FAQPage, WebSite
+WebPage, BreadcrumbList, CollectionPage, ItemList, FAQPage, Article, Organization, HowTo, WebSite, VideoGame, WebApplication
 
 ## CTR titles
 
 | File | Title | Result | Why |
 | --- | --- | --- | --- |
 | 404.html | Page not found / Sword and Banner Guide | PASS | ok |
-| about/index.html | About / Sword and Banner Guide | PASS | ok |
+| about/index.html | About Sword and Banner Guide | PASS | ok |
 | category/economy/index.html | Economy guides / Sword and Banner Guide | PASS | ok |
 | category/reference/index.html | Reference guides / Sword and Banner Guide | PASS | ok |
 | category/siege/index.html | Siege guides / Sword and Banner Guide | PASS | ok |
 | category/warband/index.html | Warband guides / Sword and Banner Guide | PASS | ok |
 | contact/index.html | Contact / Sword and Banner Guide | PASS | ok |
+| faq/index.html | Sword and Banner FAQ / Recruiting, Wages, Garrisons &amp; Siege | PASS | ok |
 | guides/cohesion-food-desertion/index.html | Sword and Banner Cohesion Desertion Fix [2026] | PASS | ok |
-| guides/demo-vs-full-game/index.html | Sword and Banner Demo 0.4.10 vs Q1 2027 [2026] | PASS | ok |
+| guides/controls-hotkeys/index.html | Sword and Banner Controls and Hotkeys Guide | PASS | ok |
+| guides/demo-crash-fixes/index.html | Sword and Banner Demo Crash Guide: Fixes and Logs | PASS | ok |
+| guides/demo-vs-full-game/index.html | Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027) | PASS | ok |
 | guides/early-silver-jobs-ransoms/index.html | Sword and Banner Jobs Guide: Early Silver [2026] | PASS | ok |
-| guides/garrison-limits/index.html | Sword and Banner Garrison Limits Guide [2026] | PASS | ok |
-| guides/human-troop-upgrade-routes/index.html | Sword and Banner Peasant Upgrade Routes [2026] | PASS | ok |
+| guides/found-a-settlement/index.html | Sword and Banner Settlement Guide: How to Found a Town | PASS | ok |
+| guides/garrison-limits/index.html | Sword and Banner Garrison Limits Guide by Settlement | PASS | ok |
+| guides/human-troop-upgrade-routes/index.html | Sword and Banner Human Troop Upgrade Guide | PASS | ok |
 | guides/index.html | All Sword and Banner Guides: Wages, Warband &amp; Siege [2026] | PASS | ok |
-| guides/mercenary-contracts/index.html | Sword and Banner Mercenary Contracts: 60 Days [2026] | PASS | ok |
-| guides/recruitment-settlement-specialty/index.html | Sword and Banner Recruit Guide by Town Type [2026] | PASS | ok |
+| guides/lieutenants-promotion/index.html | Sword and Banner Lieutenant Promotion Guide | PASS | ok |
+| guides/mercenary-contracts/index.html | Sword and Banner Mercenary Contract Guide: Pay and Duration | PASS | ok |
+| guides/recruitment-settlement-specialty/index.html | Sword and Banner Recruitment Guide for Knights and Troops | PASS | ok |
 | guides/siege-prep-engines-costs/index.html | Sword and Banner Siege Prep: Catapult Costs [2026] | PASS | ok |
-| guides/troop-pay-payroll-reserve/index.html | Sword and Banner Troop Pay Reserve [2026] | PASS | ok |
+| guides/troop-pay-payroll-reserve/index.html | Sword and Banner Troop Wages and Payroll Reserve Guide | PASS | ok |
 | guides/wound-healing-field-surgeon/index.html | Sword and Banner Field Surgeon Guide [2026] | PASS | ok |
-| index.html | Sword and Banner Guide: Troop Wages, Siege &amp; Silver [2026] | PASS | ok |
+| index.html | Sword and Banner Guide &amp; Wiki / Wages, Upgrades &amp; Siege [Demo 0.4.11] | PASS | ok |
 | privacy/index.html | Privacy Policy / Sword and Banner Guide | PASS | ok |
 | read/index.html | Sword and Banner Guides — Reading Mode [2026] | PASS | ok |
-| search/index.html | Search guides / Sword and Banner Guide | PASS | ok |
+| search/index.html | Search the guide / Sword and Banner Guide | PASS | ok |
 | terms/index.html | Terms of Use and DMCA / Sword and Banner Guide | PASS | ok |
+| wiki/index.html | Sword and Banner Wiki: Troops, Settlements, Buildings &amp; Mechanics [0.4.11] | PASS | ok |
 
 ## Meta description lengths (honest)
 
 Target band is **145–158** characters. Outside the band is reported, not silently padded.
 
 - `about/index.html`: 142 chars (target 145–158)
-- `category/economy/index.html`: 83 chars (target 145–158)
-- `category/reference/index.html`: 84 chars (target 145–158)
-- `category/siege/index.html`: 80 chars (target 145–158)
-- `category/warband/index.html`: 83 chars (target 145–158)
 - `contact/index.html`: 93 chars (target 145–158)
-- `guides/demo-vs-full-game/index.html`: 101 chars (target 145–158)
-- `guides/early-silver-jobs-ransoms/index.html`: 111 chars (target 145–158)
-- `guides/garrison-limits/index.html`: 110 chars (target 145–158)
-- `guides/mercenary-contracts/index.html`: 126 chars (target 145–158)
-- `guides/siege-prep-engines-costs/index.html`: 103 chars (target 145–158)
-- `guides/wound-healing-field-surgeon/index.html`: 138 chars (target 145–158)
-- `index.html`: 140 chars (target 145–158)
-- `privacy/index.html`: 113 chars (target 145–158)
+- `faq/index.html`: 160 chars (target 145–158)
+- `privacy/index.html`: 130 chars (target 145–158)
 - `read/index.html`: 105 chars (target 145–158)
 - `terms/index.html`: 78 chars (target 145–158)
+- `wiki/index.html`: 131 chars (target 145–158)
 
 ## Homepage dilution
 
 - Ledger rows (`data-ledger-row`): **10** (max 10)
-- Homepage word estimate: **1071**
+- Homepage word estimate: **1749**
 
 
 ## IMAGE_TODO
 
-5 marker(s) in `content/`.
+0 marker(s) in `content/`.
 
 | File | Timestamp | Snippet |
 | --- | --- | --- |
-| 03-early-silver-jobs-ransoms.md | 03:46 | YouTube时间戳 03:46 - Early questing and expansion，截早期接任务与扩编 |
-| 05-siege-prep-engines-costs.md | 20:37 | YouTube时间戳 20:37 - Advanced mercenary operations，截攻城器械或前线编制 |
-| 05-siege-prep-engines-costs.md | 34:02 | YouTube时间戳 34:02 - Mastering tactical combat，截攻城部署 |
-| 05-siege-prep-engines-costs.md | 30:00 | YouTube时间戳 30:00 - 长实况攻城段，需人工确认精确秒数后再截城墙与器械 |
-| 08-mercenary-contracts.md | 20:37 | YouTube时间戳 20:37 - Advanced mercenary operations，截雇佣契约与编制 |
+| (none) | | |
 
 ## Internal links
 
-- HTML files: 23
-- Root-relative links checked: 805
+- HTML files: 29
+- Root-relative links checked: 2169
 - Broken: 0
 
 ## Problems

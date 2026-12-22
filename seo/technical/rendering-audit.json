@@ -5,170 +5,212 @@
   "pages": [
     {
       "page": "/404.html",
-      "mainTextLength": 832,
-      "mainTextSHA256": "c993d0d1e3ff608692d53712436a1e07405b19cf4831dc0e139e4b5afde6fe1b",
+      "mainTextLength": 683,
+      "mainTextSHA256": "5e74f12f4c5b7c867f009a0623bd68893b64d33a814e73ecad785dcb961aa5f7",
       "ledgerRows": 0,
-      "scripts": 5
+      "scripts": 6
     },
     {
       "page": "/about/",
-      "mainTextLength": 1663,
-      "mainTextSHA256": "0950ad6dc25803a3c163318b71d8f2b5bea6ff778ee238d73ef95cc225773bc3",
+      "mainTextLength": 1768,
+      "mainTextSHA256": "ba7a398ea4e8d21d463ac02ac329b646ae81937790dfbea01499c0e122da637e",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/category/economy/",
-      "mainTextLength": 1071,
-      "mainTextSHA256": "cf8e7b8dd7c7e49f401ec39b7d21301a33f0b6fdcc48c37216c45332ce2a8056",
+      "mainTextLength": 1815,
+      "mainTextSHA256": "f09058d3f54976b2d7e028e32f58eef14d197a56250aaf49aa6b5c82fe2fbcc1",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/category/reference/",
-      "mainTextLength": 382,
-      "mainTextSHA256": "77df4ccff8831f7e569329ef7eb90ad1eb0c7ddd696130f84325e6704346f81b",
+      "mainTextLength": 2105,
+      "mainTextSHA256": "59e583a5d222cde967f92518cc90c4bdf5bcd0f262715e8514b5f37351ed3738",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/category/siege/",
-      "mainTextLength": 372,
-      "mainTextSHA256": "7d5ead08f0cb21c3b64197015c51aa5d2d6a88fd4d21dfb1e3269673b4a36ac0",
+      "mainTextLength": 1792,
+      "mainTextSHA256": "30cc78cdb37799755e83e30fb02bc82cfe62d224f2dc5a94b1bf7e2cea8914ca",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/category/warband/",
-      "mainTextLength": 1105,
-      "mainTextSHA256": "74c8a320020c19b31bfb687535cd766dbce0fb262754f1ff1fb626c115bce587",
+      "mainTextLength": 2300,
+      "mainTextSHA256": "ca54f15936989fd44f95f739a62413c9a2beb022dea7ae2617d97d0d2ec6c43e",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/contact/",
       "mainTextLength": 1289,
       "mainTextSHA256": "7abee995903f2b7b8a3c5be7be4dc03a642e466fbeadf62291e6f0d375086cab",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
+    },
+    {
+      "page": "/faq/",
+      "mainTextLength": 5219,
+      "mainTextSHA256": "a638d448979f86fc3af514eaac259233ee4a6e0cb8d77f9be7237fc3f9c3d6a5",
+      "ledgerRows": 0,
+      "scripts": 8
     },
     {
       "page": "/guides/cohesion-food-desertion/",
-      "mainTextLength": 6157,
-      "mainTextSHA256": "2db4200f7e24e0e918b0f448f9688d6fdf8daa4088461bd7520c6acd96aae7ab",
+      "mainTextLength": 5951,
+      "mainTextSHA256": "11eae9371d91f601ec9cecd737200a9333b8765fe3883000e91063c1a41fe5ab",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
+    },
+    {
+      "page": "/guides/controls-hotkeys/",
+      "mainTextLength": 6645,
+      "mainTextSHA256": "6ddfc7abcab6bfcab6db0c16e1115f111e2aaed33acc69850b6bf0cfa2b064a1",
+      "ledgerRows": 0,
+      "scripts": 8
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
+      "mainTextLength": 7723,
+      "mainTextSHA256": "e117d636e6734fef639dfae406d46011803d4518cb5d0e6531cdcb751150eb64",
+      "ledgerRows": 0,
+      "scripts": 8
     },
     {
       "page": "/guides/demo-vs-full-game/",
-      "mainTextLength": 5643,
-      "mainTextSHA256": "c713d8e439381b31d78a111592f2232767c3ed0e410cee8217384d0f3cec25ca",
+      "mainTextLength": 7569,
+      "mainTextSHA256": "7b40238da1bf4d4e1d84ff769d5bcc609711b9c65b3d9580c91f5a8f072d1bb1",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/early-silver-jobs-ransoms/",
-      "mainTextLength": 6009,
-      "mainTextSHA256": "6574d19d4cf0b329530c3e2d540242244ed823ae07623d1fc10de13a95ae01d7",
+      "mainTextLength": 5491,
+      "mainTextSHA256": "b728d0d22a66103eec1b03e340ec8204afae5f98d92103bfe08f0c3ffdc60c0c",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
+    },
+    {
+      "page": "/guides/found-a-settlement/",
+      "mainTextLength": 5978,
+      "mainTextSHA256": "ba3e9f07c4f9a1c4b27a02d61126971aab7f91aa94e5702ac85c2e8541d3f4c8",
+      "ledgerRows": 0,
+      "scripts": 8
     },
     {
       "page": "/guides/garrison-limits/",
-      "mainTextLength": 5306,
-      "mainTextSHA256": "2458f2bbadca07d6f8ced34e71333104b6023e472e9c5705a5393ee6c8c3352b",
+      "mainTextLength": 6841,
+      "mainTextSHA256": "a6c41f98292766f49124bf7c50a95b52ee261a1264130b8ee2372b3d685da806",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/human-troop-upgrade-routes/",
-      "mainTextLength": 5590,
-      "mainTextSHA256": "2c981ebd5684b9a2f9b810abaaf952f3b3a67417020e1497f503311bc9521535",
+      "mainTextLength": 6525,
+      "mainTextSHA256": "6444450514f0030afe242aaa817f7187e0ac240f67ecf234ed66c223e1be9f7e",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/",
-      "mainTextLength": 3011,
-      "mainTextSHA256": "1a28101e2796e4daedbdc89a491970217d08b685a3bfb5627baa57908d1c450e",
+      "mainTextLength": 3360,
+      "mainTextSHA256": "3f2de2b06feb2af0085adb782d563eedf08c13eeba103fc2c371d96b82eeebaa",
+      "ledgerRows": 0,
+      "scripts": 9
+    },
+    {
+      "page": "/guides/lieutenants-promotion/",
+      "mainTextLength": 5549,
+      "mainTextSHA256": "5ca4608fea95e4638cf01a39e39ef126a59fd454df9d2785d9d6c1f3408eba3f",
       "ledgerRows": 0,
       "scripts": 8
     },
     {
       "page": "/guides/mercenary-contracts/",
-      "mainTextLength": 5670,
-      "mainTextSHA256": "b5f96f35504e9721b602fbfcd7cb62fad81a0e9eb959be264df9008de640965c",
+      "mainTextLength": 5292,
+      "mainTextSHA256": "81d533bc9223b849401a8a72109b1af59157ac92ac3d2a7466143eee9f53db16",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/recruitment-settlement-specialty/",
-      "mainTextLength": 5416,
-      "mainTextSHA256": "2ff5220b3f891869d1991d1738a71e9e852452bee2b88d9678e98bcb1742b822",
+      "mainTextLength": 7319,
+      "mainTextSHA256": "7a750cd17105230947472b9c383bf2d440ef1bc1659b14cbe8d932771310f79e",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/siege-prep-engines-costs/",
-      "mainTextLength": 5970,
-      "mainTextSHA256": "807140ec61e6a717ba8ee1ee07a62fe379dfe59af242db4c8e3070ede0ac6b7e",
+      "mainTextLength": 5463,
+      "mainTextSHA256": "13ee01b4f6b93bfc5599e574acc5d94a73c989495676476bf2ca5905cceced8e",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/troop-pay-payroll-reserve/",
-      "mainTextLength": 6187,
-      "mainTextSHA256": "c471c4962b9fc41263ad07f1ecbaaafbdb231ad644a0d7ab42f59c3bfe22fe96",
+      "mainTextLength": 5675,
+      "mainTextSHA256": "de996609337fef8ba58cfb062cbc6d1f1fe750065e07dc46bf681a0ebd4c404c",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/guides/wound-healing-field-surgeon/",
-      "mainTextLength": 4970,
-      "mainTextSHA256": "481a6d6fbf96c405f28be9a759bf2e3f9620e565ed9d54d26aae9e1b4c636072",
+      "mainTextLength": 4469,
+      "mainTextSHA256": "6bf45099c6fb8787342c223d868d9b1187b20f9e5bdddc46c551f219a24737ff",
       "ledgerRows": 0,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/",
-      "mainTextLength": 6519,
-      "mainTextSHA256": "4264c5016af48e2072564c438f781383685bae144e0ca06c698d3462089fd307",
+      "mainTextLength": 9696,
+      "mainTextSHA256": "a8b82bcc6bd61043abd5f70a3cc506fa40e8475bb6b553a424bf7655fd25c20b",
       "ledgerRows": 10,
-      "scripts": 7
+      "scripts": 8
     },
     {
       "page": "/privacy/",
-      "mainTextLength": 4214,
-      "mainTextSHA256": "eb0f5a3ea305949538102d5499f739e63c38c1fd8d28297680ff0be26e692a34",
+      "mainTextLength": 4594,
+      "mainTextSHA256": "007dc8d954f7c270f6f4773bb1b99518f5120c7e32639c9b26d6a969d49f9d47",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/read/",
-      "mainTextLength": 37538,
-      "mainTextSHA256": "5b2d9222659fb356a5b1912015ecc521b674a5fc3a5398cac01c67f0cbf5dcf2",
+      "mainTextLength": 57769,
+      "mainTextSHA256": "e50638dcfbee3ad8507c3deacfa961e542f656a118aa3cb08e174cf14e17da57",
       "ledgerRows": 0,
-      "scripts": 4
+      "scripts": 5
     },
     {
       "page": "/search/",
-      "mainTextLength": 179,
-      "mainTextSHA256": "9274b88c282a588bda3b1411367a6297e9144356837f9ce28221218bad2f4c4c",
+      "mainTextLength": 360,
+      "mainTextSHA256": "8e6b43eb1c2049837dad2bf647f0ce6abffab90950ed365e87728a276ea3676c",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
     },
     {
       "page": "/terms/",
-      "mainTextLength": 4055,
-      "mainTextSHA256": "20d95f6a7b43c66e5edbb8f262f2a17e99c9f0507c71008c488c7813c55e34bc",
+      "mainTextLength": 4067,
+      "mainTextSHA256": "9a005b8db003b2e73e5552eaeb4104a46a93183179b85ae2dfc34bf706daeec3",
       "ledgerRows": 0,
-      "scripts": 6
+      "scripts": 7
+    },
+    {
+      "page": "/wiki/",
+      "mainTextLength": 15978,
+      "mainTextSHA256": "8909731cbd0885509b5080d0afd95114bae4d8f345e4dba8e02a7b644974ef73",
+      "ledgerRows": 0,
+      "scripts": 9
     }
   ],
   "note": "Raw SSG HTML only. Browser rendering, interaction and performance require separate tests.",
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

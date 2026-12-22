@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 try {
   const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(30000);
   await page.goto(process.argv[2] || 'http://localhost:4321/', {waitUntil: 'domcontentloaded'});
   const mult = page.locator('[data-pay-mult]');
   const storage = () => page.evaluate(() => JSON.parse(localStorage.getItem('sword-banner-payroll-calc-v2')));

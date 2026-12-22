@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { topics } from "../../lib/topics";
+import { knowledge } from "../../lib/knowledge";
 import GuideCard from "../../components/GuideCard.astro";
 import { siteConfig, sitePath } from "../../lib/config";
-import { cardTitle, categoriesWithGuides, guidePath, publishedGuides } from "../../lib/guides";
+import { cardTitle, categoriesWithGuides, guidePath, guideSectionSlug, guidesInContentOrder, publishedGuides } from "../../lib/guides";
 import { collectionPageSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
@@ -15,20 +17,90 @@ export async function getStaticPaths() {
 }
 
 const { categoryId } = Astro.props;
-const guides = await publishedGuides();
+const guides = await guidesInContentOrder();
 const entry = categoriesWithGuides(guides).find(({ category }) => category.id === categoryId);
 if (!entry || entry.guides.length === 0) {
   throw new Error(`Refusing to build an empty category page for ${categoryId}`);
 }
 const { category } = entry;
 const title = category.name === "Guides" ? "Guides" : `${category.name} guides`;
-const description = `${category.name} guides for ${siteConfig.gameName}, including ${entry.guides.length} updated ${entry.guides.length === 1 ? "article" : "articles"} for 2026 players.`;
+// The article FAQ owns each question and destination. Keep only the editorial selection here.
+const sections: Record<string, {
+  description: string;
+  intro: string[];
+  questions: string[];
+  nextHeading: string;
+  next: [string, string][];
+}> = {
+  reference: {
+    description: "Compare the Sword and Banner Steam demo with the full game, look up battle and campaign hotkeys, and troubleshoot crashes at the menu or after the tutorial.",
+    intro: [
+      "The free Sword and Banner demo lets you run a campaign on an island or try a custom battle. You can save and reload a demo campaign. The developer has yet to confirm whether those saves will carry over to the full game.",
+      "If an order seems to do nothing, check which troops you selected. The controls guide lets you filter shortcuts by screen and action. Shift queues orders in battle and helps you choose a road route on the campaign map.",
+      "If the demo closes unexpectedly, copy the game log before restarting. Match the last screen you saw to the crash guide, then check whether the relevant fix is in your installed version.",
+    ],
+    questions: ["what-changed-in-demo-0411", "how-do-i-reuse-a-deployment-preset", "where-is-the-game-log"],
+    nextHeading: "Starting a campaign?",
+    next: [
+      ["Find your first recruits", "/guides/recruitment-settlement-specialty/#getting-started"],
+      ["Earn Silver from nearby jobs", "/guides/early-silver-jobs-ransoms/#step-by-step-guide"],
+    ],
+  },
+  economy: {
+    description: "Plan Sword and Banner troop wages, food and hiring costs. Compare jobs, ransoms and mercenary pay, then check how many days your warband can stay on the road.",
+    intro: [
+      "Check your daily Pay and remaining food days before accepting a distant bounty. Count the return trip, then compare the reward with the wages and supplies you will spend getting there and back.",
+      "If the reward barely covers the journey, look for a closer job or compare the terms of a mercenary contract. Check Cohesion before leaving town if your troops have already missed a payday.",
+    ],
+    questions: ["what-does-the-under-15-days-wages-warning-mean", "how-do-i-raise-cohesion-fast", "what-should-i-compare-before-i-sign"],
+    nextHeading: "Before you hire more troops",
+    next: [
+      ["Estimate your payroll reserve", "/#wage-planner"],
+      ["Compare Human troop wages", "/#ledger"],
+    ],
+  },
+  warband: {
+    description: "Recruit and upgrade troops in Sword and Banner, promote veterans to Lieutenants, heal wounded soldiers and plan how many defenders to leave in a settlement.",
+    intro: [
+      "Looking for a Knight? Check the local Recruit list first. If the town has none, look for Light Cavalry in your own roster and inspect the equipment needed for the upgrade.",
+      "After a battle, check who needs healing before you divide your army. Count the defenders already in a settlement and leave enough healthy troops to protect your party on the road.",
+    ],
+    questions: ["what-can-a-peasant-upgrade-into", "why-is-the-promotion-star-disabled", "what-do-i-need-to-build-a-barracks"],
+    nextHeading: "Before your next march",
+    next: [
+      ["Budget wages for the new roster", "/#wage-planner"],
+      ["Check food and Cohesion", "/guides/cohesion-food-desertion/#getting-started"],
+    ],
+  },
+  siege: {
+    description: "Plan a Sword and Banner siege from workshop to breach. Check Catapult and Mantlet costs, reserve wages, prepare ladders and choose an approach to the walls.",
+    intro: [
+      "Decide where your soldiers will cross the wall before you visit a siege workshop. A Catapult can open a breach. A Mantlet gives archers mobile cover. If you plan to climb, pick the wall section your ladder bearers can reach.",
+      "For example, suppose your HUD shows a daily payroll of 60 Silver and you want to cover five days away from town. Put 300 Silver aside. With 800 Silver in hand, you have 500 left for supplies and equipment. Enter the actual workshop price in the Wage Planner to see what remains.",
+      "Check the workshop quote against the Silver left after wages and food. A long siege means more paydays, and a damaged engine may need repairs before the next assault.",
+    ],
+    questions: ["what-should-i-do-before-lay-siege", "how-many-hits-does-it-take-to-break-a-wall", "how-do-i-reuse-a-deployment-preset"],
+    nextHeading: "After taking the settlement",
+    next: [
+      ["Count open garrison slots", "/guides/garrison-limits/#getting-started"],
+      ["Treat wounded troops", "/guides/wound-healing-field-surgeon/#step-by-step-guide"],
+    ],
+  },
+};
+const section = siteConfig.domain === "swordandbannerguide.com" ? sections[category.slug] : undefined;
+const description = section?.description ?? `${category.name} guides for ${siteConfig.gameName}.`;
+const { questions } = knowledge();
+const shortcuts = section?.questions.map(anchor => {
+  const item = questions.find(q => q.anchor === anchor);
+  if (!item) throw new Error(`Missing ${category.slug} category answer: ${anchor}`);
+  return item;
+});
 const path = sitePath(`/category/${category.slug}/`);
 const jsonLd = collectionPageSchema({
   title,
   description,
   path,
-  items: entry.guides.map((guide) => ({ name: cardTitle(guide.data.title), path: guidePath(guide) })),
+  items: entry.guides.map((guide) => ({ name: topics[guideSectionSlug(guide).leaf]?.question ?? cardTitle(guide.data.title), path: guidePath(guide) })),
 });
 ---
 
@@ -37,14 +109,64 @@ const jsonLd = collectionPageSchema({
     <nav class="crumbs text-sm text-[var(--text-muted)]" aria-label="Breadcrumb">
       <a href={sitePath("/")}>Home</a>
       <span aria-hidden="true"> / </span>
-      <span class="text-[var(--text-main)]" aria-current="page">{category.name}</span>
+      <span class="text-[var(--text-main)]" aria-current="page">{title}</span>
     </nav>
-    <h1 class="catalog-title mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-    <p class="mt-3 max-w-3xl text-[var(--text-muted)]">
-      {description} Each article is written for {siteConfig.gameName} version notes listed on the card.
-    </p>
+    <div class="catalog-intro mt-4">
+      <div>
+        <h1 class="catalog-title text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        {(section?.intro ?? [description]).map(paragraph => (
+          <p class="mt-3 leading-relaxed">{paragraph}</p>
+        ))}
+      </div>
+      {shortcuts && (
+        <nav class="beginner-routes" aria-labelledby="jump-to-answer">
+          <h2 id="jump-to-answer" class="text-lg font-semibold">Jump to an answer</h2>
+          <ol class="beginner-route-list">
+            {shortcuts.map(item => (
+              <li><a class="inline-link block py-1" href={"#"+item.anchor}>{item.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </div>
     <div class="mt-8 guide-grid">
       {entry.guides.map((guide) => <GuideCard catalog guide={guide} headingLevel="h2" />)}
     </div>
+    {shortcuts && <section class="category-questions" aria-labelledby="category-answers">
+      <h2 id="category-answers">Quick answers</h2>
+      <div>
+        {shortcuts.map(item => <article id={item.anchor}>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <a class="book-link" href={item.url}>Read the guide →</a>
+        </article>)}
+      </div>
+    </section>}
+    {section && (
+      <nav class="mt-7 border-t border-[var(--border-subtle)] pt-5" aria-labelledby="next-steps">
+        <h2 class="text-xl font-semibold" id="next-steps">{section.nextHeading}</h2>
+        <div class="flex flex-wrap gap-x-7">
+          {section.next.map(([label, url]) => (
+            <a class="book-link" href={sitePath(url)}>{label} <span aria-hidden="true">→</span></a>
+          ))}
+        </div>
+      </nav>
+    )}
   </div>
 </BaseLayout>
+
+<style>
+  .category-questions { margin-top:2.25rem }
+  .category-questions h2 { font:700 1.5rem/1.3 var(--font-display,Georgia,serif) }
+  .category-questions>div { display:grid; gap:1.4rem; margin-top:1rem }
+  .category-questions article { border-top:1px solid var(--border-subtle); padding-top:1rem; scroll-margin-top:calc(var(--header-height) + 1rem) }
+  .category-questions h3 { font-weight:650; line-height:1.4 }
+  .category-questions p { font-size:.96rem; margin:.6rem 0; line-height:1.65 }
+  .category-questions article:target { border-color:var(--accent-primary) }
+  @media(min-width:54rem) { .category-questions>div { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+  @media (min-width: 66rem) {
+    .catalog:is([data-cat="reference"], [data-cat="warband"]) .guide-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

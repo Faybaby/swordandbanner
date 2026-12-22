@@ -1,11 +1,37 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { APIRoute } from "astro";
-import { siteConfig, sitePath } from "../lib/config";
-import { publishedGuides, searchRecords } from "../lib/guides";
+import { siteConfig, sitePath, categoryByKey } from "./config";
+import type { Guide } from "./guides";
 
-export const GET: APIRoute = async () => {
-  if (siteConfig.isTool) {
+export interface SearchRecord {
+  title: string;
+  url: string;
+  description: string;
+  category: string;
+  keywords: string[];
+}
+
+export function searchRecords(guides: Guide[]): SearchRecord[] {
+  return guides.map((guide) => {
+    const category = categoryByKey(guide.data.category)!;
+    const keywords = [
+      guide.data.target_keyword,
+      guide.data.title,
+      category.name,
+      siteConfig.gameName,
+      ...(guide.data.keywords ?? []),
+    ];
+    return {
+      title: guide.data.title,
+      url: sitePath(guide.data.slug),
+      description: guide.data.description || guide.data.meta_description,
+      category: category.name,
+      keywords: [...new Set(keywords.map((keyword) => keyword.trim()).filter(Boolean))],
+    };
+  });
+}
+
+export function toolRecords() {
     const file = path.join(process.cwd(), "profiles/mode-b-tool/data.json");
     const data = JSON.parse(fs.readFileSync(file, "utf8")) as { core_keywords?: string[] };
     const keywords = data.core_keywords ?? [siteConfig.primaryKeyword];
@@ -26,14 +52,5 @@ export const GET: APIRoute = async () => {
       category: "Tool",
       keywords: [title, ...keywords],
     }));
-    return new Response(JSON.stringify(records), {
-      headers: { "Content-Type": "application/json; charset=utf-8" },
-    });
-  }
-  const records = searchRecords(await publishedGuides());
-  return new Response(JSON.stringify(records), {
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-    },
-  });
-};
+    return records;
+}

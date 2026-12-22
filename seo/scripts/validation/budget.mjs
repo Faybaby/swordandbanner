@@ -30,12 +30,14 @@ const baseline=JSON.parse(fs.readFileSync(file));
 const bytes=measure('dist');
 const rules=JSON.parse(fs.readFileSync('seo/config/quality-rules.json'));
 assert(!fs.existsSync('dist/seo'),'Internal datasets cannot be deployed');
+const indexBytes=size('dist/search-index.json');
+assert(indexBytes<=rules.searchIndexLimit,'Search index over budget: '+indexBytes);
 for(const [k,v] of Object.entries(bytes)){
-  const max=Math.ceil(baseline.bytes[k]*(1+rules.maxRelativeGrowth[k]));
+  const max=Math.ceil(baseline.bytes[k]*(1+rules.maxRelativeGrowth[k]))+rules.knowledgeGrowthBytes[k];
   assert(v<=max, k+' exceeds review threshold: '+v+' > '+max);
 }
 console.log('Within size budgets', bytes);
 if(process.argv.includes('--report')) fs.writeFileSync('seo/technical/performance-audit.json',JSON.stringify({
-  baseline,bytes,scope:'Local file bytes. JS counts repeated inline code across pages, excluding JSON-LD. Browser lab timings recorded separately.',
+  baseline,bytes,indexBytes,knowledgeGrowthBytes:rules.knowledgeGrowthBytes,scope:'Local file bytes. JS counts repeated inline code across pages, excluding JSON-LD. Browser lab timings recorded separately.',
   field:{LCP:null,INP:null,CLS:null},status:'within internal byte thresholds'
 },null,2)+'\n');

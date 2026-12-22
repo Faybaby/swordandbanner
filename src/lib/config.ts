@@ -61,6 +61,8 @@ export interface SiteConfig {
   monetization: Monetization;
   contentMixTarget: string;
   patchLabel: string;
+  currentDemoVersion: string;
+  lastSiteAuditDate: string;
   friendLinks: FriendLink[];
   categories: Category[];
   themeTokens: ThemeTokens;

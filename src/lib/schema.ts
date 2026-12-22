@@ -54,8 +54,10 @@ export function websiteSchema(featured: Array<{ name: string; path: string }>): 
         {
           "@type": "WebApplication",
           "@id": absoluteUrl("/#tool"),
-          url: absoluteUrl("/#tool"),
+          url: absoluteUrl("/#wage-planner"),
           name: "Troop Pay and Payroll Reserve Calculator",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           featureList: ["Human tier counts", "Use HUD Pay/d"],
           inLanguage: "en",
           about: { "@id": `${siteUrl}/#game` },

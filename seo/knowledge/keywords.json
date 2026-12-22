@@ -9,6 +9,10 @@
   {"id":"mercenary-contracts","keyword":"Sword and Banner mercenary contract","rootId":"mercenary-contracts","language":"en","origin":"guide_frontmatter"},
   {"id":"demo-vs-full-game","keyword":"Sword and Banner demo","rootId":"demo-vs-full-game","language":"en","origin":"guide_frontmatter"},
   {"id":"wound-healing-field-surgeon","keyword":"Sword and Banner field surgeon","rootId":"wound-healing-field-surgeon","language":"en","origin":"guide_frontmatter"},
+  {"id":"found-a-settlement","keyword":"Sword and Banner how to found a settlement","rootId":"found-a-settlement","language":"en","origin":"guide_frontmatter"},
+  {"id":"lieutenants-promotion","keyword":"Sword and Banner how to promote a lieutenant","rootId":"lieutenants-promotion","language":"en","origin":"guide_frontmatter"},
+  {"id":"controls-hotkeys","keyword":"Sword and Banner controls and hotkeys","rootId":"controls-hotkeys","language":"en","origin":"guide_frontmatter"},
+  {"id":"demo-crash-fixes","keyword":"Sword and Banner demo crash fixes","rootId":"demo-crash-fixes","language":"en","origin":"guide_frontmatter"},
   {"id":"tool","keyword":"Sword and Banner wage calculator","rootId":"tool","language":"en","origin":"editorial_hypothesis"},
   {"id":"ledger","keyword":"Sword and Banner Human tier wages","rootId":"ledger","language":"en","origin":"editorial_hypothesis"}
 ]

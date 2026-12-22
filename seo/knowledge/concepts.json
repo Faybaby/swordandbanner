@@ -9,6 +9,10 @@
   {"id":"mercenary-contracts","name":"mercenary contracts","entityIds":["game","demo","daily-retainer","wages"],"context":"Economy"},
   {"id":"demo-vs-full-game","name":"demo release window","entityIds":["game","demo","steam"],"context":"Reference"},
   {"id":"wound-healing-field-surgeon","name":"wound healing","entityIds":["game","demo","field-surgeon","wounds"],"context":"Warband"},
+  {"id":"found-a-settlement","name":"settlement founding","entityIds":["game","demo","settlers","food"],"context":"Warband"},
+  {"id":"lieutenants-promotion","name":"lieutenant promotion","entityIds":["game","demo","lieutenant","skills"],"context":"Warband"},
+  {"id":"controls-hotkeys","name":"battle controls","entityIds":["game","demo","formations","hotkeys"],"context":"Reference"},
+  {"id":"demo-crash-fixes","name":"demo troubleshooting","entityIds":["game","demo","crash","logs"],"context":"Reference"},
   {"id":"tool","name":"wage calculator","entityIds":["game","demo","human-tier","wages"],"context":"Economy"},
   {"id":"ledger","name":"tier wages","entityIds":["game","demo","human-tier","silver"],"context":"Economy"}
 ]

@@ -4,6 +4,7 @@ import "../styles/campaign.css";
 import "../styles/ledger.css";
 import "../styles/catalog.css";
 import "../styles/field-reading.css";
+import "../styles/knowledge.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { absoluteUrl, siteConfig, sitePath, siteUrl, themeCss } from "../lib/config";
@@ -54,7 +55,7 @@ const publicImage = image.startsWith("http") ? image : `${import.meta.env.BASE_U
 const showRss = !siteConfig.isTool;
 const defaultTheme = siteConfig.themeMode === "light" ? "light" : "dark";
 const isReading = chrome === "reading";
-const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
+const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePubId(siteConfig);
 ---
 
 <!doctype html>
@@ -169,6 +170,7 @@ const adsensePubId = isReading ? "" : getAdsensePubId(siteConfig);
         <Header guides={guides} />
       )
     }
+    <script src="../scripts/guide-events.ts"></script>
     <main id="main">
       <slot />
     </main>

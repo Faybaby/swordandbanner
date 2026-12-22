@@ -1,6 +1,6 @@
 [
   {"id":"Economy","page":"/category/economy/","topicIds":["troop-pay-payroll-reserve","cohesion-food-desertion","early-silver-jobs-ransoms","mercenary-contracts","tool","ledger"]},
-  {"id":"Warband","page":"/category/warband/","topicIds":["recruitment-settlement-specialty","garrison-limits","human-troop-upgrade-routes","wound-healing-field-surgeon"]},
+  {"id":"Warband","page":"/category/warband/","topicIds":["recruitment-settlement-specialty","garrison-limits","human-troop-upgrade-routes","wound-healing-field-surgeon","found-a-settlement","lieutenants-promotion"]},
   {"id":"Siege","page":"/category/siege/","topicIds":["siege-prep-engines-costs"]},
-  {"id":"Reference","page":"/category/reference/","topicIds":["demo-vs-full-game"]}
+  {"id":"Reference","page":"/category/reference/","topicIds":["demo-vs-full-game","controls-hotkeys","demo-crash-fixes"]}
 ]

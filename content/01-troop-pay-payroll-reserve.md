@@ -4,15 +4,23 @@ slug: "/guides/troop-pay-payroll-reserve/"
 category: "Economy"
 tags: ["troop pay", "wages", "cohesion", "silver", "warband", "jobs", "siege", "demo"]
 target_keyword: "Sword and Banner troop pay"
-seo_title: "Sword and Banner Troop Pay Reserve [2026]"
-meta_description: "Lock N days of wages as payroll reserve so Pay: X/d never empties your Silver. Demo 0.4.10 Human tiers pay 0.75–7.5 silver a day after the 25% cut."
-game_version: "Steam Demo 0.4.10"
-updated_at: "2026-12-09"
-featured_image: "/images/hero-keyart.jpg"
+seo_title: "Sword and Banner Troop Wages and Payroll Reserve Guide"
+meta_description: "Read Pay per day, check Human tier wages and set aside Silver for payroll. Work through a five-day example before spending on food, gear or recruits."
+game_version: "Steam Demo 0.4.11"
+verifiedVersion: "Steam Demo 0.4.11"
+updated_at: "2026-12-22"
+featured_image: "/images/guides/hud-pay-food-cohesion-topbar.jpg"
+sources:
+  - label: "Playtest 0.4.0 · Human tier wages and Goblin wage change"
+    url: "https://steamdb.info/patchnotes/26442483/"
+  - label: "Playtest 0.2.0 · wage warning and pay controls"
+    url: "https://steamdb.info/patchnotes/24480761/"
+  - label: "Demo 0.4.11 · contract income"
+    url: "https://steamcommunity.com/games/4574370/announcements/detail/678517573151623247"
 ---
-> **Quick Answer:** After every hire or upgrade, read top-bar **Pay: X/d**, then lock daily pay times **N** days as untouchable **Silver**. Demo **0.4.0** Human **Wages** by tier are **0.75 / 1.5 / 2.25 / 4.5 / 7.5** silver a day. Hold under **15 days of wages** and the demo already warns with a coin jingle.
+> **Quick Answer:** Multiply **Pay: X/d** on the top bar by the days you want to cover. At 16 Silver per day, five days of wages cost **80 Silver**. Subtract that reserve and planned purchases from your current balance.
 
-Treat payroll reserve as the floor under your **Warband**, not spare cash. Spend only what sits above that floor on recruits, food stock, or gear.
+The reserve is money you set aside yourself. Use the [wage planner](/#tool) to test how much you can spend on troops, supplies or gear.
 
 ## Getting Started
 
@@ -28,7 +36,7 @@ Use these Demo **0.4.0** Human daily **Wages** when you plan a roster that is no
 | Tier 4 | **4.5** silver |
 | Tier 5 | **7.5** silver |
 
-**Goblin troop wages** are halved. Once the **Warband** is already on the map, use the live top-bar **Pay: X/d** as your daily burn.
+The same patch halved **Goblin troop wages** from their previous rates. It gives no separate five-tier Goblin table. Once the **Warband** is already on the map, use the live top-bar **Pay: X/d** as your daily burn.
 
 ![Top-bar Silver, Food days, Pay per day, and Cohesion on the overworld map](/images/guides/hud-pay-food-cohesion-topbar.jpg)
 
@@ -40,13 +48,13 @@ Hire, upgrade, or dismiss, then look at the top bar again. Trust **Pay: X/d** (o
 
 ### Step 2: Pick a reserve window
 
-Choose reserve days **N** before you shop. Practical starts are **3** days for aggressive play and **5** days for a safer buffer. Align the hard stop with the official **15 days of wages** warning band.
+Start with three or five days as a short-term budget. The coin warning documented in Demo 0.2.0 sounds below **15 days of wages**. Choose a longer reserve if you want to stay above that threshold.
 
 ### Step 3: Lock the payroll reserve before spending
 
-Multiply daily pay by **N**. Mentally mark that chunk of **Silver** as frozen. Only the remainder is spendable on food stock, recruits, or one-time buys.
+In the screenshot, 524 Silver and Pay of 16 per day leave 444 Silver after a five-day reserve. A planned purchase of 100 Silver would leave **344** available for other costs.
 
-[Try our interactive tool](/#tool) if you want the same math without doing it by hand.
+Enter these values in the [payroll calculator](/#tool) using **Use HUD Pay/d**.
 
 ### Step 4: Spend only the surplus
 
@@ -58,7 +66,7 @@ When **Silver** slips under reserve, stop expanding. Clear local **Jobs**, fight
 
 ### Step 6: Adjust pay level with care
 
-Open **Army → Cohesion tab** and review **pay level** (**half**, **full**, **generous**). Use **half** only as a short emergency brake. Long late wages crush **Cohesion** and feed desertion.
+Open **Army → Cohesion** and check **pay level** (half, full or generous). Recheck the HUD after changing the setting. The calculator’s custom multiplier is an estimate. Late wages lower Cohesion.
 
 ![Seaton marketplace with mid-game Pay 34 per day on the top bar](/images/guides/midgame-pay-pressure-marketplace.jpg)
 
@@ -66,24 +74,24 @@ Open **Army → Cohesion tab** and review **pay level** (**half**, **full**, **g
 
 ## Tips & Common Mistakes
 
-- Prefer HUD **Pay: X/d** mode for live warbands; use Human tier estimates only for not-yet-hired plans.
+- For a mixed force, use **HUD Pay/d**. The tier calculator estimates Human wages only.
 - When the coin warning hits under **15 days of wages**, cut elite upgrades before you cut food.
-- If an older clip still shows Demo **0.2.0** daily wages, ignore those figures. Demo **0.4.0** cut Human **Wages** by 25%, and the current five tiers are **0.75**, **1.5**, **2.25**, **4.5**, and **7.5** silver a day.
-- Do not empty **Silver** on gear right before payday and then wonder why **Cohesion** tanks.
+- In Demo 0.4.11 a [mercenary contract](/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay) reimburses wages. Keep the expense and the payment separate when planning.
+- Recheck the reserve immediately after an upgrade. The marketplace screenshot shows a different warband paying 34 Silver a day.
 
 ## Frequently Asked Questions
 
 ### What are current Human daily wages by tier?
 
-Demo **0.4.0** Human **Wages** by tier are **0.75**, **1.5**, **2.25**, **4.5**, and **7.5** silver a day after a 25% cut. Check top-bar **Pay: X/d** after every hire or upgrade for the live daily burn. **Goblin troop wages** are halved. Multiply **Pay: X/d** by your reserve days before you spend.
+The Demo 0.4.0 rates for Human tiers 1–5 are **0.75, 1.5, 2.25, 4.5 and 7.5 Silver per soldier per day**. Use the current HUD for your actual bill.
 
 ### When do troops start deserting from bad pay?
 
-Troops start deserting at night once **Cohesion** falls below **-10**. Late wages drop **Cohesion** fast. Keep enough **Silver** to cover **Pay: X/d** on payday, and open the **Cohesion tab** if you must change **pay level**. Fix food and wages together instead of chasing only one meter.
+Late wages reduce Cohesion. Below **-10 Cohesion**, troops start deserting at night. Check food and pay together.
 
 ### What does the under-15-days wages warning mean?
 
-Treat any hold under **15 days of wages** as a red line. The demo already warns with a coin jingle in that band. Pause elite upgrades, run nearby **Jobs**, ransom **Prisoners**, and rebuild payroll reserve before you expand the **Warband** again.
+The coin jingle warns that your Silver covers fewer than 15 days of wages. Check the top bar before spending more.
 
 ## Related Guides
 

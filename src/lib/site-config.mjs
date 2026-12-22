@@ -120,7 +120,7 @@ export function loadSiteConfig(root) {
   if (config.domainPurchase == null) config.domainPurchase = "example";
   if (config.domainNote == null) config.domainNote = "";
   if (config.contentMixTarget == null) config.contentMixTarget = "";
-  if (config.patchLabel == null) config.patchLabel = "";
+  config.patchLabel = config.currentDemoVersion ?? config.patchLabel ?? "";
 
   if (config.themeMode !== "light" && config.themeMode !== "dark") {
     throw new Error('site.config.json themeMode must be "light" or "dark"');

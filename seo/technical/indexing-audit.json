@@ -53,9 +53,30 @@
       "listed": true
     },
     {
+      "page": "/faq/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/faq/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
       "page": "/guides/cohesion-food-desertion/",
       "candidate": true,
       "canonical": "https://swordandbannerguide.com/guides/cohesion-food-desertion/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/controls-hotkeys/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/controls-hotkeys/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/demo-crash-fixes/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/demo-crash-fixes/",
       "robots": "index, follow, max-image-preview:large",
       "listed": true
     },
@@ -70,6 +91,13 @@
       "page": "/guides/early-silver-jobs-ransoms/",
       "candidate": true,
       "canonical": "https://swordandbannerguide.com/guides/early-silver-jobs-ransoms/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/found-a-settlement/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/found-a-settlement/",
       "robots": "index, follow, max-image-preview:large",
       "listed": true
     },
@@ -91,6 +119,13 @@
       "page": "/guides/",
       "candidate": true,
       "canonical": "https://swordandbannerguide.com/guides/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
+    },
+    {
+      "page": "/guides/lieutenants-promotion/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/guides/lieutenants-promotion/",
       "robots": "index, follow, max-image-preview:large",
       "listed": true
     },
@@ -163,16 +198,23 @@
       "canonical": "https://swordandbannerguide.com/terms/",
       "robots": "index, follow, max-image-preview:large",
       "listed": true
+    },
+    {
+      "page": "/wiki/",
+      "candidate": true,
+      "canonical": "https://swordandbannerguide.com/wiki/",
+      "robots": "index, follow, max-image-preview:large",
+      "listed": true
     }
   ],
   "xRobotsTagConfig": [],
   "liveXRobotsTag": null,
   "indexedPages": null,
   "note": "Candidates reflect the site policy and build only. Search engine index status requires external evidence.",
-  "candidates": 20,
+  "candidates": 26,
   "status": "pass",
   "summary": {
-    "pages": 23,
+    "pages": 29,
     "errors": 0,
     "warnings": 0
   }

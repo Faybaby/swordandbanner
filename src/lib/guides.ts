@@ -120,34 +120,6 @@ export function relatedGuides(guide: Guide, all: Guide[], limit = 4): Guide[] {
   return [...preferred, ...fallback].slice(0, limit);
 }
 
-export interface SearchRecord {
-  title: string;
-  url: string;
-  description: string;
-  category: string;
-  keywords: string[];
-}
-
-export function searchRecords(guides: Guide[]): SearchRecord[] {
-  return guides.map((guide) => {
-    const category = categoryOf(guide);
-    const keywords = [
-      guide.data.target_keyword,
-      guide.data.title,
-      category.name,
-      siteConfig.gameName,
-      ...(guide.data.keywords ?? []),
-    ];
-    return {
-      title: guide.data.title,
-      url: guidePath(guide),
-      description: guide.data.description || guide.data.meta_description,
-      category: category.name,
-      keywords: [...new Set(keywords.map((keyword) => keyword.trim()).filter(Boolean))],
-    };
-  });
-}
-
 export function categoriesWithGuides(guides: Guide[]) {
   return siteConfig.categories
     .map((category) => ({

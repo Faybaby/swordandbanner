@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+<title>Knight · Plumed great helm</title>
+<defs>
+ <linearGradient id="g" x2=".45" y2="1"><stop stop-color="#fff4b5"/><stop offset=".3" stop-color="#df9d39"/><stop offset=".6" stop-color="#ffd978"/><stop offset="1" stop-color="#a0581f"/></linearGradient>
+ <linearGradient id="s" x2=".8" y2=".5"><stop stop-color="#78939e"/><stop offset=".4" stop-color="#f5ffff"/><stop offset=".65" stop-color="#b3cdd8"/><stop offset="1" stop-color="#587387"/></linearGradient>
+ <radialGradient id="field" cy=".33" r=".74"><stop stop-color="#b73e2c"/><stop offset="1" stop-color="#491117"/></radialGradient>
+ <pattern id="oak" patternUnits="userSpaceOnUse" width="29" height="120">
+  <path fill="#2d211a" d="M0 0h29v120H0z"/>
+  <path fill="#433024" d="M2 0c13 27-2 29 4 56S0 85 3 120H1V0M9 0Q24 21 15 40T9 89Q6 69 10 48T9 0M26 120q-12-31-6-47t6-51z"/>
+  <path stroke="#180f0c" fill="none" d="M0 0v120m14 0q1-11-2-24t6-44q7-17 2-52"/>
+ </pattern>
+ <path id="crest" d="M80 6Q58 17 31 16Q29 94 80 114Q131 94 129 16Q102 17 80 6Z"/>
+</defs>
+<path fill="url(#oak)" d="M0 0h160v120H0z"/>
+<path fill="#100e0e" opacity=".48" d="M0 0h160v8H0zm0 106h160v14H0z"/>
+<g stroke="#9f7139" stroke-width="1.3" fill="#6d4423"><path d="M0 8h160M0 106h160M12 50l5 10-5 10-5-10zm136 0l5 10-5 10-5-10z"/></g>
+<use href="#crest" fill="#1c1211" stroke="#130d09" stroke-width="5" transform="translate(0 2)"/>
+<use href="#crest" fill="url(#field)" stroke="url(#g)" stroke-width="3"/>
+<path d="M80 8v104Q130 89 127 18Q104 18 80 8" fill="#160a09" opacity=".22"/>
+<use href="#crest" fill="none" stroke="#ffe0a4" opacity=".5" transform="translate(7 5) scale(.912)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M76 38C43 37 58 17 28 46Q33 24 47 22L35 23Q59 1 81 15Q91 21 83 38Z" fill="#b11d16" stroke="#370e11" stroke-width="2"/>
+<path d="M37 33Q61 4 79 25Q63 17 55 25T37 33" fill="#ff6244"/>
+<path d="M74 31v-9l10-2 5 10z" fill="url(#g)" stroke="#371815" stroke-width="2"/>
+<path d="M52 58Q53 36 79 27Q103 27 109 49L106 88L77 105L52 83Z" stroke="#131821" stroke-width="3" fill="url(#s)"/>
+<path d="M78 30Q99 31 106 50L79 43 56 53Q60 36 78 30" fill="url(#s)"/>
+<path d="M79 48l26 9-2 29-25 15Z" fill="#456077"/>
+<path d="M52 53l27-10 31 9v9L79 51 52 61Z" fill="url(#g)" stroke="#693b1d" stroke-width="2"/>
+<path d="M54 61l25-8 28 8-3 8-25-7-22 7Z" fill="#0b1015"/>
+<path d="M51 64l28-7 29 7v23L78 104 51 83Z" fill="url(#s)" stroke="#1a2634" stroke-width="2.4"/>
+<path d="M80 60l25 6v18L80 99Z" fill="#5c788a"/>
+<path d="M75 46l4-17 4 17-2 53-4 2Z" fill="url(#g)" stroke="#855727" stroke-width="1"/>
+<path d="M59 71v9m7-11v15m6-16v20m15-20v20m6-19v15m6-12v9" stroke="#293744" stroke-width="3.6"/>
+<path d="M51 82l27 18 30-16v5l-30 18-27-20Z" fill="url(#g)" stroke="#492b19" stroke-width="1.5"/>
+<path d="M56 52l17-6m11 0 18 6M55 66l17-5" stroke="#fff3c3" stroke-width="2"/>
+</g>
+</svg>

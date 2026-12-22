@@ -36,7 +36,7 @@ test('the visible calculator is separate from the game and references the site p
   assert.equal(app.about['@id'],game['@id']);
   assert.equal(app.publisher['@id'],get('Organization')['@id']);
   assert.equal(app.isPartOf['@id'],get('WebSite')['@id']);
-  assert.equal(app.url,origin+'/#tool');
+  assert.equal(app.url,origin+'/#wage-planner');
   const tool=walk(nodes.find(n=>attr(n,'id')==='tool'));
   assert.equal(app.name,text(tool.find(n=>attr(n,'id')==='tool-heading')));
   assert.deepEqual(app.featureList,tool.filter(n=>attr(n,'data-mode-tab')).map(text));

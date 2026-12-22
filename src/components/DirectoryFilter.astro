@@ -1,0 +1,80 @@
+---
+interface Props { filters: string[]; label: string }
+const {filters,label} = Astro.props;
+---
+<div class="directory-tools" hidden>
+  <div class="directory-input">
+    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" aria-label={label} placeholder={label} maxlength="120" autocomplete="off" />
+    <button type="button" data-reset disabled>Clear</button>
+  </div>
+  <div class="directory-tabs" role="group" aria-label="Filter by topic">
+    {["All",...filters].map((filter,i) => <button type="button" data-topic={i ? filter : ""} aria-pressed={String(!i)}>{filter}</button>)}
+  </div>
+  <span role="status"></span>
+</div>
+<script>
+  import { rank } from "../lib/rank";
+  import { track } from "../lib/events";
+  for (const bar of document.querySelectorAll<HTMLElement>(".directory-tools")) {
+    const field = bar.querySelector("input")!;
+    const reset = bar.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>("[data-topic]"));
+    const status = bar.querySelector<HTMLElement>("[role=status]")!;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
+    const records = Array.from(document.querySelectorAll<HTMLElement>("[data-entry]"), el => ({
+      el, id:el.id, title:el.querySelector("h3")!.textContent!, url:"#"+el.id,
+      description:el.querySelector("p")!.textContent!, category:el.dataset.entry!, keywords:JSON.parse(el.dataset.aliases!) as string[]
+    }));
+    let group = "", timer = 0, ordered = records;
+    function update(report = false) {
+      const term = field.value.trim();
+      ordered = term ? rank(records, term) : records;
+      const hits = new Set(ordered);
+      let count = 0;
+      for (const r of records) {
+        r.el.hidden = !hits.has(r) || !!group && r.category !== group;
+        if (!r.el.hidden) count++;
+      }
+      for (const section of sections) section.hidden = !section.querySelector("[data-entry]:not([hidden])");
+      for (const btn of buttons) btn.setAttribute("aria-pressed",String(btn.dataset.topic === group));
+      reset.disabled = !group && !field.value;
+      status.textContent = count ? (reset.disabled ? "" : count + " of " + records.length + " shown")
+        : "No matches. Clear the filters or try Silver, troops or garrison.";
+      clearTimeout(timer);
+      if (term && report) timer = window.setTimeout(() => {
+        const params = {search_term:term, result_count:count, content_type:location.pathname};
+        track("view_search_results",params);
+        if (!count) track("zero_result", params);
+      }, 650);
+    }
+    const clear = () => { group = field.value = ""; update(); };
+    function reveal() {
+      const id = location.hash.slice(1);
+      const row = records.find(r => r.id === id);
+      if (!row) {
+        const target = sections.find(el => el.id === id);
+        if (target) { clear(); target.scrollIntoView({block:"start"}); }
+        return;
+      }
+      if (row.el.hidden) clear();
+      if (row.el instanceof HTMLDetailsElement) row.el.open = true;
+      row.el.scrollIntoView({ block: "start" });
+    }
+    for (const button of buttons) button.addEventListener("click", () => { group = button.dataset.topic!; update(true); });
+    reset.onclick = () => { clear(); field.focus(); };
+    field.addEventListener("input", () => update(true));
+    field.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); clear(); }
+      if (e.key === "Enter" && !e.isComposing) {
+        const item = ordered.find(r => !r.el.hidden);
+        if (item) { location.hash = item.id; reveal(); item.el.querySelector<HTMLElement>("summary, a")?.focus({preventScroll:true}); }
+      }
+    });
+    document.querySelectorAll<HTMLAnchorElement>(".jump-topics a").forEach(a => a.addEventListener("click", clear));
+    addEventListener("hashchange", reveal);
+    bar.hidden = false;
+    update();
+    if (location.hash) reveal();
+  }
+</script>
