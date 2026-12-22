@@ -35,7 +35,9 @@ try {
       });
       for(const [selector,color] of Object.entries(palette)){
         const [r,g,b]=color.match(/[\d.]+/g).map(value=>Number(value)*(color.startsWith("color(srgb") ? 255 : 1));
-        assert(dark ? Math.max(r,g,b)<100 : Math.min(r,g,b)>160,selector+" "+mode+" "+color);
+        // The mobile banner carries light text over a darkened photo in either theme.
+        const darkSurface = dark || (width<=760 && selector===".campaign");
+        assert(darkSurface ? Math.max(r,g,b)<100 : Math.min(r,g,b)>160,selector+" "+mode+" "+color);
       }
       return page.locator('meta[name="theme-color"]').getAttribute("content");
     };

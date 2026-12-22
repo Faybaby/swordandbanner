@@ -19,7 +19,7 @@ try {
   await page.goto(host + "/");
   await page.evaluate(()=>document.fonts.ready);
   const sizes = [
-    [320,568],[360,640],[375,667],[375,768],[375,769],[375,812],[390,844],[393,680],
+    [320,568],[359,640],[360,640],[375,667],[375,768],[375,769],[375,812],[390,844],[393,680],
     [430,932],[540,720],[541,720],[667,840],[760,845],[761,845],[768,1024],
     [820,900],[920,768],[1024,768],[1080,720],[1280,800],[1440,900]
   ];
@@ -41,18 +41,21 @@ try {
         const hero = box(".campaign");
         const art = box(".campaign img");
         const fade = getComputedStyle(get(".campaign picture"),"::after");
-        const version = box(".campaign-version");
-        const blended = innerWidth>760 || (
-          fade.backgroundImage.includes("linear-gradient") && parseFloat(fade.bottom)===0 &&
-          parseFloat(fade.height)<=art.height/2 &&
-          art.bottom>=version.bottom && art.bottom<=box(".campaign h1").top &&
+        const actions = box(".campaign-actions");
+        const border = parseFloat(getComputedStyle(get(".campaign")).borderBottomWidth);
+        const fullPhoto = innerWidth>760 || (
+          Math.abs(art.top-hero.top)<1 && Math.abs(art.width-hero.width)<1 &&
+          Math.abs(art.bottom-(hero.bottom-border))<1 &&
+          fade.backgroundImage.includes("linear-gradient") && Math.abs(parseFloat(fade.height)-art.height)<1 &&
+          box(".campaign-deck").height>0 && box(".campaign-deck").bottom<actions.top &&
+          box(".campaign-actions .btn").top===box(".campaign-link").top &&
           parseFloat(getComputedStyle(get(".campaign picture")).borderBottomWidth)===0
         );
         const badge = getComputedStyle(get(".campaign"),"::after");
         // A square rotated 45 degrees extends beyond its width. Include the outer gold rule.
         const outerRadius = (parseFloat(badge.width) / 2 + 4) * Math.SQRT2;
-        const center = hero.bottom - parseFloat(getComputedStyle(get(".campaign")).borderBottomWidth) - parseFloat(badge.bottom);
-        const actionGap = center - outerRadius - box(".campaign-actions").bottom - 3;
+        const center = hero.bottom - border - parseFloat(badge.bottom);
+        const actionGap = center - outerRadius - actions.bottom - 3;
         const headingGap = box("#find-heading").top - center - outerRadius;
         const search = box("#search-page");
         const clear = box("#answers .finder-form").bottom <= innerHeight && [.1,.5,.9].every(f=>document.elementFromPoint(search.x+search.width*f,search.y+search.height/2)===get("#search-page"));
@@ -69,7 +72,7 @@ try {
         });
         return {actionGap:Math.floor(actionGap), headingGap:Math.floor(headingGap),
           clear, fits:document.documentElement.scrollWidth <= innerWidth,
-          photos, blended,
+          photos, fullPhoto,
           twoRows:innerWidth!==393 || innerHeight!==680 || chips[3].getBoundingClientRect().bottom<=innerHeight,
           chips:chips.length===6 && rows};
       });
