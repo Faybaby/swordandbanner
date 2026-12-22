@@ -21,6 +21,22 @@ try {
     assert.equal(await questions.count(),5);
     assert.equal(await page.locator('#updates a[href^="https://store.steampowered.com/news/app/4574370/view/"]').count(),3);
     await page.evaluate(()=>document.fonts.ready);
+    const order=['.campaign','#answers','.field-links','#tool','#start','.browse-wiki','#library','#ledger','#videos','.field-notes','#updates'];
+    const sections=await page.locator(order.join(',')).evaluateAll((nodes,selectors)=>
+      nodes.map(node=>selectors.find(selector=>node.matches(selector))),order);
+    assert.deepEqual(sections,order);
+    const banner=await one('.campaign').boundingBox();
+    const gap=(await one('#answers').boundingBox()).y-banner.y-banner.height;
+    assert(gap>=-1 && gap<=80,'Search should immediately follow the banner');
+    if (height>480) {
+      const search=one('#answers #search-page');
+      assert(await search.isVisible());
+      assert(await search.evaluate(input=>{
+        const r=input.getBoundingClientRect();
+        return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth &&
+          [.1,.5,.9].every(x=>document.elementFromPoint(r.left+r.width*x,r.top+r.height/2)===input);
+      }),`Search should be visible and unobstructed at first load (${width}×${height})`);
+    }
     if(width>=920) {
       for (const selector of ['#start section','.tool-panel']) {
         const rects=await page.locator(selector).evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
@@ -48,8 +64,6 @@ try {
     await questions.nth(1).click();
     await page.evaluate(()=>scrollTo(0,0));
     assert(await one('.campaign a[href="#start"]').isVisible());
-    const sections=await page.locator('#videos,#answers,#tool,#start,#library,#ledger,#updates').evaluateAll(nodes=>nodes.map(n=>n.id));
-    assert.deepEqual(sections,['videos','answers','tool','start','library','ledger','updates']);
     const headings=await page.locator('main h2.section-heading').evaluateAll(nodes=>nodes.map(el=>{
       const css=getComputedStyle(el);
       return [css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.letterSpacing];
@@ -71,10 +85,7 @@ try {
     assert.equal(new Set(await cards.locator('.guide-card-title a').evaluateAll(links=>links.map(a=>a.href))).size,14);
     await expand.click();
     await page.evaluate(()=>scrollTo(0,0));
-    if (height>=720 && width>=390) {
-      const gallery=await one('#videos .guide-grid').boundingBox();
-      assert(gallery.y+gallery.height <= height+1,'Gameplay cards should be visible at first load');
-    }
+    await one('#videos').scrollIntoViewIfNeeded();
     const videos=page.locator('#videos a[href*="/watch?"]');
     const links=await videos.evaluateAll(cards=>cards.map(card=>card.href));
     assert.deepEqual(links.map(link=>new URL(link).searchParams.get('v')),['xSYbPoh6yCA','fKeTlLoJf5w','OxG6sH0TXgE']);
@@ -84,6 +95,13 @@ try {
     assert(links.every(link=>/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(link)));
     for (const card of await videos.all()) {
       assert.equal(await card.getAttribute('target'),'_blank');
+      await card.scrollIntoViewIfNeeded();
+      const cover=card.locator('.guide-card-thumb img');
+      assert(await cover.isVisible());
+      assert(await cover.evaluate(async img=>{
+        await img.decode();
+        return img.naturalWidth>0 && img.naturalHeight>0;
+      }),'Video thumbnail should load after scrolling to the card');
       const badge=card.locator('.guide-card-thumb span');
       assert(await badge.evaluate(el=>{
         const text=document.createRange();
@@ -91,6 +109,7 @@ try {
         return text.getClientRects().length===1 && el.scrollWidth<=el.clientWidth;
       }));
     }
+    await page.evaluate(()=>scrollTo(0,0));
     assert.equal(await one('.campaign img').evaluate(el=>el.naturalWidth),width<=540?864:1438);
     assert.equal(await one('.campaign img').evaluate(el=>el.currentSrc.split('/').pop()),width<=540?'hero-field-mobile.webp':'hero-battlefield.webp');
     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/images/hero-')).length),1);

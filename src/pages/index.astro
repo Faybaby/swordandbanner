@@ -67,31 +67,28 @@ const heroKeyArt = `${import.meta.env.BASE_URL}images/hero-battlefield.jpg`;
 >
   {siteConfig.isMixed ? (
     <>
-      <div class="opening">
-        <section class="campaign">
-          <picture>
-            <source media="(max-width: 540px)" type="image/webp" srcset={mobileArt} />
-            <source type="image/webp" srcset={heroKeyArt.replace(/\.jpg$/, ".webp")} />
-            <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
-          </picture>
-          <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <p class="campaign-version">Guide for {siteConfig.currentDemoVersion} · {siteConfig.lastSiteAuditDate}</p>
-            <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
-            <p class="campaign-deck">
-              Calculate daily wages, see how long your Silver lasts, and plan your next siege.
-            </p>
-            <div class="campaign-actions">
-              <a class="btn" href={sitePath("/#tool")}>
-                <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
-                Calculate troop pay
-              </a>
-              <a class="campaign-link" href="#start">First steps <span aria-hidden="true">↓</span></a>
-              <a class="campaign-link" href={sitePath("/guides/")}>All {guides.length} guides <span aria-hidden="true">→</span></a>
-            </div>
+      <section class="campaign">
+        <picture>
+          <source media="(max-width: 540px)" type="image/webp" srcset={mobileArt} />
+          <source type="image/webp" srcset={heroKeyArt.replace(/\.jpg$/, ".webp")} />
+          <img src={heroKeyArt} width="1438" height="810" alt="Sword and Banner battle with a blue formation facing troops under red and white banners" fetchpriority="high" loading="eager" decoding="async" />
+        </picture>
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <p class="campaign-version">Guide for {siteConfig.currentDemoVersion} · {siteConfig.lastSiteAuditDate}</p>
+          <h1>Sword <em>and</em> Banner <span>Guide</span></h1>
+          <p class="campaign-deck">
+            Calculate daily wages, see how long your Silver lasts, and plan your next siege.
+          </p>
+          <div class="campaign-actions">
+            <a class="btn" href={sitePath("/#tool")}>
+              <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 3 6 4 8 3M2 10c0 2 5 4 9 3M16 6v3"/><circle cx="16.5" cy="16.5" r="5.5"/></svg>
+              Calculate troop pay
+            </a>
+            <a class="campaign-link" href="#start">First steps <span aria-hidden="true">↓</span></a>
+            <a class="campaign-link" href={sitePath("/guides/")}>All {guides.length} guides <span aria-hidden="true">→</span></a>
           </div>
-        </section>
-        <GameplayVideos />
-      </div>
+        </div>
+      </section>
 
       <div class="mx-auto max-w-6xl px-4 sm:px-6 pb-12">
         <AnswerSearch />
@@ -133,6 +130,7 @@ const heroKeyArt = `${import.meta.env.BASE_URL}images/hero-battlefield.jpg`;
           <PayReference screen="army" />
           <TroopLedger embedded />
         </section>
+        <GameplayVideos />
         <FieldNotes questions={featuredFaqs} />
         <GameUpdates />
         <section class="about-game">
