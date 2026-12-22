@@ -170,13 +170,17 @@ html[data-theme=light] .site-header {
   .campaign-deck { max-width:53% }
 }
 @media(max-width: 760px) {
-  /* Keep the entire photo above the copy. No gradient over the mobile artwork. */
-  .campaign { padding-block:0 2.75rem; row-gap:1.25rem }
-  .campaign picture {
-    position:relative; height:clamp(8rem,min(46vw,24svh),14rem);
-    border-bottom:2px solid var(--border-accent);
+  .campaign {
+    --scene-height:clamp(6.5rem,min(31vw,18svh),10rem);
+    padding-block:var(--scene-height) 2.75rem;
   }
-  .campaign picture::after { content:none }
+  .campaign picture { height:calc(var(--scene-height) + 2rem) }
+  .campaign img { object-position:52% 70% }
+  /* Anchor the fade to the version line. Keep the formations above it clear. */
+  .campaign picture::after {
+    top:auto; height:4.25rem;
+    background:linear-gradient(transparent,rgba(var(--sky),.08) 12%,rgba(var(--sky),.9) 53%,rgb(var(--sky)));
+  }
   .campaign::after { width:1.25rem; font-size:.88rem }
   .campaign h1 { font-size:clamp(min(1.96rem,11vw),9.9vw,3.2rem); margin-top:.85rem }
   .campaign-deck { max-width:32rem; margin:1rem 0 1.1rem; font-size:1rem; line-height:1.5 }
@@ -189,10 +193,6 @@ html[data-theme=light] .site-header {
 @media(max-width:760px) and (max-height:48rem) {
   .campaign-deck { display:none }
   .campaign-actions { margin-top:1.35rem }
-}
-@media(max-width:760px) and (max-height:38rem) {
-  .campaign { row-gap:1rem }
-  .campaign picture { height:21svh }
 }
 @media(max-width: 359px) {
   .campaign-version { letter-spacing:.035em; font-size:.65rem }

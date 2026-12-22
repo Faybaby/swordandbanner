@@ -18,7 +18,11 @@ try {
   });
   await page.goto(host + "/");
   await page.evaluate(()=>document.fonts.ready);
-  const sizes = [[393,680],[375,812],[1280,800],[320,568],[360,640],[375,667],[390,844],[430,932],[540,720],[667,840],[760,845],[768,1024],[820,900],[920,768],[1024,768],[1080,720],[1440,900]];
+  const sizes = [
+    [320,568],[360,640],[375,667],[375,768],[375,769],[375,812],[390,844],[393,680],
+    [430,932],[540,720],[541,720],[667,840],[760,845],[761,845],[768,1024],
+    [820,900],[920,768],[1024,768],[1080,720],[1280,800],[1440,900]
+  ];
   const failures = [];
   for (const mode of ["light","dark"]) {
     await page.emulateMedia({colorScheme:mode});
@@ -36,6 +40,14 @@ try {
         await Promise.all([...document.querySelectorAll(".field-links img,.campaign img")].map(el=>el.decode()));
         const hero = box(".campaign");
         const art = box(".campaign img");
+        const fade = getComputedStyle(get(".campaign picture"),"::after");
+        const version = box(".campaign-version");
+        const blended = innerWidth>760 || (
+          fade.backgroundImage.includes("linear-gradient") && parseFloat(fade.bottom)===0 &&
+          parseFloat(fade.height)<=art.height/2 &&
+          art.bottom>=version.bottom && art.bottom<=box(".campaign h1").top &&
+          parseFloat(getComputedStyle(get(".campaign picture")).borderBottomWidth)===0
+        );
         const badge = getComputedStyle(get(".campaign"),"::after");
         // A square rotated 45 degrees extends beyond its width. Include the outer gold rule.
         const outerRadius = (parseFloat(badge.width) / 2 + 4) * Math.SQRT2;
@@ -57,15 +69,15 @@ try {
         });
         return {actionGap:Math.floor(actionGap), headingGap:Math.floor(headingGap),
           clear, fits:document.documentElement.scrollWidth <= innerWidth,
-          photos, separated:innerWidth>760 || (art.bottom<=box(".campaign-version").top &&
-            getComputedStyle(get(".campaign picture"),"::after").content==="none"),
+          photos, blended,
+          twoRows:innerWidth!==393 || innerHeight!==680 || chips[3].getBoundingClientRect().bottom<=innerHeight,
           chips:chips.length===6 && rows};
       });
       if(shots && [393,1280,320,820].includes(width)) {
         await page.screenshot({fullPage:true,path:shots+"/"+width+"-"+mode+".png",clip:{x:0,y:0,width,height:width<500 ? 1410 : 1020}});
       }
       const {actionGap,headingGap,...checks} = metrics;
-      if (actionGap<14 || headingGap<14 || Object.values(checks).includes(false)) failures.push({width,height,mode,...metrics});
+      if (actionGap<(width<=760 ? 20 : 14) || headingGap<14 || Object.values(checks).includes(false)) failures.push({width,height,mode,...metrics});
       console.log(mode,width,actionGap,headingGap,JSON.stringify(checks));
     }
   }
