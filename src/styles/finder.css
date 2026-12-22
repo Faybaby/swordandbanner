@@ -1,4 +1,3 @@
-.search[data-search]::before,.search[data-search]::after { content:none }
 .finder-form {
   display:flex; align-items:center;
   background:var(--bg-surface); color:var(--text-muted);
@@ -47,12 +46,13 @@
 }
 .finder-page [data-search].search .search-panel { max-height:none; overflow:visible }
 .site-header .search .finder-form input[data-search-input] { font-size:.81rem; padding-inline:.53rem }
-/* The masthead keeps its dark palette in both reading themes. */
 @container (width >= 43.125rem) {
-  .site-header .search .finder-form { background:#302b25; border-color:#68563f }
-  .site-header .finder-form :is(.finder-lens,.finder-clear) { color:#dbc9ae }
+  [data-theme=dark] .site-header .finder-form { background:#302b25; border-color:#68563f }
+  [data-theme=dark] .site-header .finder-form input { color:var(--ink-bright) }
+  [data-theme=dark] .site-header .finder-form input::placeholder,
+  [data-theme=dark] .site-header .finder-form :is(.finder-lens,.finder-clear) { color:#dbc9ae }
   .site-header .search .finder-form:is(:focus-within,:hover) { border-color:var(--gilt) }
-  .site-header .finder-form .finder-clear:is(:hover,:focus-visible) { color:var(--gilt); background:#382d20 }
+  .site-header .finder-form .finder-clear:is(:hover,:focus-visible) { color:var(--gilt); background:var(--nav-hover,#382d20) }
 }
 .finder-toolbar,.finder-help {
   display:flex; align-items:center; justify-content:space-between;

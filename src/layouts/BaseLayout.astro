@@ -54,6 +54,7 @@ const publicImage = image.startsWith("http") ? image : `${import.meta.env.BASE_U
 
 const showRss = !siteConfig.isTool;
 const defaultTheme = siteConfig.themeMode === "light" ? "light" : "dark";
+const themeColors = { light: "#E7DEC8", dark: siteConfig.themeTokens.canvas };
 const isReading = chrome === "reading";
 const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePubId(siteConfig);
 ---
@@ -63,28 +64,23 @@ const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline define:vars={{ defaultTheme, isReading }}>
-      (function () {
-        var root = document.documentElement;
+    <meta name="theme-color" content={themeColors[defaultTheme]} data-light={themeColors.light} data-dark={themeColors.dark} />
+    <!-- Resolve the first frame before CSS or deferred controls load. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (root.classList.contains("reading-mode")) root.classList.add("reading-js");
+        let theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         try {
-          // One shared Day/Night choice for the whole site, reading mode included.
-          var stored = localStorage.getItem("sb-theme");
-          if (stored !== "light" && stored !== "dark") {
-            var legacy = localStorage.getItem("sb-reading-theme");
-            if (legacy === "light" || legacy === "dark") {
-              stored = legacy;
-              try { localStorage.setItem("sb-theme", legacy); } catch (e) {}
-            }
-          }
-          var theme = stored === "light" || stored === "dark" ? stored : defaultTheme;
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-          if (isReading) root.classList.add("reading-js");
-        } catch (e) {
-          root.setAttribute("data-theme", defaultTheme);
-        }
+          const saved = [localStorage.getItem("sb-theme"), localStorage.getItem("sb-reading-theme")];
+          theme = saved.find(value => value === "light" || value === "dark") || theme;
+        } catch {}
+        root.dataset.theme = root.style.colorScheme = theme;
+        meta.content = meta.dataset[theme];
       })();
     </script>
+    <script src="../scripts/theme-controls.ts"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -92,7 +88,6 @@ const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePu
     <link rel="icon" href={sitePath("/favicon.ico")} sizes="16x16 32x32 48x48" />
     <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" sizes="any" />
     <link rel="icon" href={sitePath("/favicon-96x96.png")} type="image/png" sizes="96x96" />
-    <meta name="theme-color" content={defaultTheme === "light" ? "#E7DEC8" : siteConfig.themeTokens.canvas} />
     {gsc && <meta name="google-site-verification" content={gsc} />}
     <meta property="og:site_name" content={siteConfig.siteName} />
     <meta property="og:locale" content="en_US" />
@@ -175,50 +170,5 @@ const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePu
       <slot />
     </main>
     {!isReading && <Footer />}
-    <script>
-      (function () {
-        var root = document.documentElement;
-        function current() {
-          return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-        }
-        function sync(theme) {
-          var light = theme === "light";
-          Array.prototype.forEach.call(document.querySelectorAll("[data-theme-toggle]"), function (btn) {
-            btn.setAttribute("aria-label", light ? "Switch to night theme" : "Switch to day theme");
-            btn.setAttribute("aria-pressed", light ? "false" : "true");
-          });
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", light ? "#E7DEC8" : "#121110");
-        }
-        function apply(theme) {
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-          try {
-            localStorage.setItem("sb-theme", theme);
-            localStorage.setItem("sb-reading-theme", theme);
-          } catch (e) {}
-          sync(theme);
-        }
-        sync(current());
-        document.addEventListener("click", function (event) {
-          var btn = event.target.closest && event.target.closest("[data-theme-toggle]");
-          if (!btn) return;
-          const toggle = () => apply(current() === "light" ? "dark" : "light");
-          if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            document.startViewTransition(toggle);
-          } else {
-            toggle();
-          }
-        });
-        window.addEventListener("storage", function (event) {
-          if (event.key !== "sb-theme") return;
-          if (event.newValue === "light" || event.newValue === "dark") {
-            root.setAttribute("data-theme", event.newValue);
-            root.style.colorScheme = event.newValue;
-            sync(event.newValue);
-          }
-        });
-      })();
-    </script>
   </body>
 </html>

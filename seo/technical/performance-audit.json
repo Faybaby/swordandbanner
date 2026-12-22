@@ -11,12 +11,12 @@
     }
   },
   "bytes": {
-    "home": 91558,
-    "largestPage": 125008,
-    "totalHtml": 1251656,
-    "css": 123661,
+    "home": 91385,
+    "largestPage": 124836,
+    "totalHtml": 1246640,
+    "css": 123179,
     "hero": 99796,
-    "executableJs": 103650
+    "executableJs": 95349
   },
   "indexBytes": 65419,
   "knowledgeGrowthBytes": {
