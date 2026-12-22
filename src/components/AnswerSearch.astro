@@ -16,6 +16,13 @@ import { sitePath } from "../lib/config";
   <SearchBox large label="Troops, wages, sieges…" />
   <div class="answer-terms" data-suggestions>
     <span>Quick searches</span>
-    {popular.map(([label,query,path]) => <a data-query={query} href={sitePath(path)}>{label}</a>)}
+    {popular.map(([label, query, path, detail]) => {
+      const [start, end] = label.split(detail);
+      return (
+        <a data-query={query} href={sitePath(path)}>
+          <span>{start}{end !== undefined && <span class="term-detail">{detail}</span>}{end}</span>
+        </a>
+      );
+    })}
   </div>
 </section>

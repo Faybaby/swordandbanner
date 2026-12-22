@@ -71,13 +71,14 @@ export const topics: Record<string, { group: string; question: string; need: str
     aliases: ["crash", "freeze", "stuck","bugs","log file"]
   },
 };
+// The fourth value is the optional part of a label on narrow screens.
 export const popular = [
-  ["Where to recruit knights", "recruit knight", "/guides/recruitment-settlement-specialty/#how-to-recruit-knights"],
-  ["Garrison limit by town size", "garrison limit", "/guides/garrison-limits/#quick-answer"],
-  ["Human troop daily wages", "troop wages", "/#wage-planner"],
-  ["Peasant upgrade tree", "peasant upgrade tree", "/guides/human-troop-upgrade-routes/#quick-answer"],
-  ["How to found a settlement", "how to found a settlement", "/guides/found-a-settlement/#quick-answer"],
-  ["Demo 0.4.11 vs Full Game", "demo 0.4.11 vs full game", "/guides/demo-vs-full-game/#quick-answer"],
+  ["Where to recruit knights", "recruit knight", "/guides/recruitment-settlement-specialty/#how-to-recruit-knights", "Where to "],
+  ["Garrison limit by town size", "garrison limit", "/guides/garrison-limits/#quick-answer", " by town size"],
+  ["Human troop daily wages", "troop wages", "/#wage-planner", "daily "],
+  ["Peasant upgrade tree", "peasant upgrade tree", "/guides/human-troop-upgrade-routes/#quick-answer", " tree"],
+  ["How to found a settlement", "how to found a settlement", "/guides/found-a-settlement/#quick-answer", "How to "],
+  ["Demo 0.4.11 vs Full Game", "demo 0.4.11 vs full game", "/guides/demo-vs-full-game/#quick-answer", "0.4.11 "],
 ];
 export const categories = [
   ["troops-upgrades","Troops & Upgrades","Follow the Human upgrade tree.", "upgrades"],

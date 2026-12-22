@@ -1,6 +1,6 @@
 /* Parchment and crimson use the original profile's day/night palette. */
 :is(#quick-answer,.wiki-entry,.answer-row,#relations,#answers,#sources) { scroll-margin-top: calc(var(--header-height) + 16px) }
-.answer-search { margin-block:2rem 1.15rem; position:relative }
+.answer-search { margin-block:2.45rem 1.15rem; position:relative }
 .book-head,.book-head h2,.book-link,.answer-terms,.directory-nav,.guide-next,.entry-links {
   display:flex; align-items:center; gap:.6rem;
 }
@@ -19,30 +19,21 @@
 .book-link:hover,.answer-terms a:hover,.relationships a:hover { text-decoration:underline; text-underline-offset:4px }
 .answer-terms a { display:inline-flex; align-items:center; font-weight:600 }
 .field-links,.wiki-grid,.related-wiki > div:last-child { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem }
-.field-links { margin-block:1.6rem 3rem }
+.field-links { margin-block:2rem 3rem }
 .field-links a {
-  position:relative; display:flex; align-items:center; gap:1rem; padding:1.4rem 1.15rem;
-  min-height:7.9rem; isolation:isolate; background:var(--bg-surface); color:var(--text-heading); overflow:hidden;
-  border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:0 3px 8px #301e111a;
+  display:grid; grid-template-columns:34% 1fr auto; align-items:center; gap:.85rem;
+  min-height:7rem; padding-right:.9rem; overflow:hidden;
+  background:var(--bg-surface); color:var(--text-heading);
+  border-radius:var(--radius-lg); border:var(--rule-thin); box-shadow:0 3px 8px #301e111a;
 }
-.field-links img,.field-links a::before {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+.field-links img {
+  width:100%; height:100%; min-width:0; object-fit:cover;
+  border-right:1px solid var(--border-subtle);
 }
-.field-links a::before {
-  content:""; z-index:-1;
-  background:linear-gradient(90deg,#19120ded 2%,#1b1510bf 51%,#1b130c45),linear-gradient(transparent 8%,#19120d96);
-}
-[data-theme=light] .field-links a::before {
-  background:linear-gradient(100deg,#faf4e5 6%,#fcf5e6e8 53%,#f9efd7b8 76%,#ffedc55e);
-}
-.field-links svg,.field-links span:last-child { color:var(--accent-primary); flex:none }
-.field-links span:last-child {
-  margin-left:auto; width:1.9rem; aspect-ratio:1; display:grid; place-items:center;
-  font-size:1.2rem; line-height:1; font-weight:600; background:var(--bg-surface);
-  border:var(--rule-thin); border-radius:50%;
-}
-.field-links strong { font:700 clamp(1.05rem,1.7vw,1.43rem)/1.2 var(--font-display) }
-.field-links small { display:block; margin-top:.4rem; font-size:.84rem; line-height:1.4 }
+.field-links svg { color:var(--accent-primary) }
+.field-links span { padding-block:1rem }
+.field-links strong { display:block; font:700 clamp(1.05rem,1.5vw,1.3rem)/1.25 var(--font-display) }
+.field-links small { display:block; margin-top:.35rem; max-width:18ch; font-size:.86rem; line-height:1.45; color:var(--text-muted); text-wrap:balance }
 .field-notes { margin-block:3rem }
 .more-guides summary { cursor:pointer; padding:.9rem 1rem; color:var(--accent-primary); border:var(--rule-thin); border-radius:var(--radius-md); font-weight:600 }
 .more-guides summary:hover { background:var(--hover-paper) }
@@ -109,7 +100,7 @@
 @media (hover:hover) {
   .wiki-entry:hover,.related-wiki a:hover,.directory button:not(:disabled):hover { border-color:var(--accent-primary) }
   .field-links a:hover { border-color:var(--border-accent); box-shadow:0 4px 12px #281b1136 }
-  .field-links a:hover img { transform:scale(1.055); filter:brightness(1.18) }
+  .field-links a:hover img { filter:brightness(1.1) }
 }
 @media (prefers-reduced-motion:no-preference) {
   .field-links img,.field-links a,.wiki-entry,.related-wiki a { transition:transform .24s ease,filter .22s,border-color .18s,box-shadow .18s }
@@ -117,19 +108,21 @@
 }
 @media (max-width:990px) {
   .wiki-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .field-links a { flex-wrap:wrap; padding:1rem; gap:.4rem }
-  .field-links a > span:nth-of-type(1) { width:100% }
-  .field-links span:last-child { position:absolute; top:.8rem; right:1rem }
+}
+@media (761px <= width <= 990px) {
+  .field-links a { grid-template-columns:1fr auto; grid-template-rows:7.5rem 1fr; gap:0 .5rem; padding:0 }
+  .field-links img { grid-column:1/-1; height:7.5rem; border:none }
+  .field-links span { padding-left:1rem; align-self:start }
+  .field-links svg { margin-right:1rem }
 }
 @media (max-width:760px) {
-  .answer-search { margin-top:1.6rem; margin-bottom:1rem }
-  .answer-search .book-head { gap:.3rem; margin-bottom:.5rem }
+  .answer-search { margin-top:2.15rem; margin-bottom:1rem }
+  .answer-search .book-head { gap:.3rem; margin-bottom:.75rem }
   .answer-search h2 { font-size:clamp(1rem,4.7vw,1.36rem); gap:.4rem }
   .answer-search .book-link { font-size:.82rem }
   .wiki-grid,.field-links,.relationships ul,.related-wiki > div:last-child { grid-template-columns:minmax(0,1fr) }
-  .field-links { gap:.75rem; margin-bottom:2rem }
-  .field-links a { flex-wrap:nowrap; min-height:6.25rem; gap:1rem }
-  .field-links span:last-child { position:static }
+  .field-links { margin-bottom:2.5rem }
+  .field-links a { min-height:6.5rem; grid-template-columns:min(34%,10rem) 1fr auto }
   .related-wiki > div:last-child a { display:flex; align-items:center }
   .related-wiki img { width:35%; height:4.4rem }
   .directory button { padding-inline:.7rem; font-size:.875rem }
@@ -141,7 +134,8 @@
 @media(max-width:374px) {
   .book-link svg,.book-ribbon { display:none }
   .book-head h2 { font-size:1.1rem }
-  .field-links a { gap:.6rem }
+  .field-links a { gap:.65rem; padding-right:.65rem }
+  .field-links strong { font-size:.94rem }
 }
 
 /* Shared access points */
@@ -156,7 +150,11 @@
   .site-header .site-nav { gap:.7rem; font-size:.82rem }
   .site-header .site-brand { font-size:.95rem }
 }
-#answers .answer-terms { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem }
+#answers .answer-terms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1.15rem }
+@media(min-width:1152px) {
+  #answers .answer-terms { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  #answers .answer-terms a[data-query] { padding-inline:.25rem }
+}
 #answers .answer-terms > span { display:none }
 #answers .answer-terms a,.relation-tags a {
   justify-content:center; padding:.38rem .7rem; border-radius:2rem;
@@ -195,8 +193,10 @@
   .browse-wiki > div:last-child { grid-template-columns:repeat(3,1fr) }
 }
 @media (max-width:760px) {
-  #answers .answer-terms { display:grid; grid-template-columns:1fr 1fr; gap:.45rem }
-  #answers .answer-terms a { min-height:2.75rem; font-size:clamp(.73rem,3.2vw,.88rem); padding:.32rem .5rem }
+  #answers .answer-terms { grid-template-columns:1fr 1fr; gap:.75rem }
+  #answers .term-detail { display:none }
+  #answers .answer-terms a > span::first-letter { text-transform:uppercase }
+  #answers .answer-terms a { min-height:2.75rem; font-size:clamp(.76rem,3.5vw,.9rem); padding:.4rem }
   .browse-wiki > div:last-child { grid-template-columns:1fr }
   .browse-wiki > div:last-child a { display:flex; align-items:center }
   .browse-wiki img { width:28%; height:5rem }

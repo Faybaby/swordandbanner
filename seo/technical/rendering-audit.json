@@ -166,8 +166,8 @@
     },
     {
       "page": "/",
-      "mainTextLength": 11217,
-      "mainTextSHA256": "37b24e323662cee4cb07f4581f7eac2e70b920a6f12f14edb8224c3fea1b8797",
+      "mainTextLength": 11211,
+      "mainTextSHA256": "b32d874db2632dc7e62beda0fb5b0fc33c96e27682f7e4c66595b621c0bc55c9",
       "ledgerRows": 10,
       "scripts": 10
     },

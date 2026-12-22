@@ -1,7 +1,7 @@
 # BUILD_AUDIT
 
 - **Result**: PASS
-- **Built at (UTC)**: 2026-12-22T18:13:38.951Z
+- **Built at (UTC)**: 2026-12-22T18:25:37.935Z
 - **Route tag**: [工具+撰写混用站]
 - **siteMode**: mixed
 - **Domain**: swordandbannerguide.com
@@ -54,7 +54,7 @@
 | 4 | Blank categories / empty tool modules | PASS | categories ok; ledger rows=10 |
 | 5 | Schema parse + WebApplication free offers | PASS | pages=29, article schemas=14 |
 | 6 | 404/search noindex and sitemap exclusion | PASS | ok |
-| 7 | Largest ledger and homepage word count | PASS | ledgerRows=10, homepageWords≈2047 |
+| 7 | Largest ledger and homepage word count | PASS | ledgerRows=10, homepageWords≈2044 |
 | 8 | Mobile/perf (img attrs, _headers) | PASS | _headers=true; 236 images checked, 0 issues |
 | 9 | Visual themeTokens consistency | PASS | token vars present; 0 hardcoded radius class hits |
 
@@ -136,7 +136,7 @@ Target band is **145–158** characters. Outside the band is reported, not silen
 ## Homepage dilution
 
 - Largest ledger (`data-ledger-row`): **10** (max 10 per page)
-- Homepage word estimate: **2047**
+- Homepage word estimate: **2044**
 
 
 ## IMAGE_TODO

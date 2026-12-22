@@ -106,7 +106,7 @@ html[data-theme=light] .site-header {
   position:relative; isolation:isolate;
   --sky:21,19,16;
   background:rgb(var(--sky)); color:var(--ink-bright); border-bottom:3px double #cb9d59;
-  padding-block:clamp(1.5rem,4svh,3rem);
+  padding-block:clamp(1.5rem,4svh,3rem) 3rem;
 }
 [data-theme=light] .campaign {
   --sky:246,240,226; --gilt:var(--accent-primary); --ink-bright:var(--text-heading);
@@ -119,8 +119,7 @@ html[data-theme=light] .site-header {
 .campaign img { object-position:52% 42%; filter:brightness(1.52) saturate(1.18) }
 .campaign picture::after {
   content:""; background:
-    linear-gradient(90deg,rgb(var(--sky)),rgba(var(--sky),.92) 18%,rgba(var(--sky),.77) 31%,transparent 60%),
-    linear-gradient(0deg,rgba(var(--sky),.54),transparent 45%,rgba(var(--sky),.12));
+    linear-gradient(90deg,rgb(var(--sky)) 3%,rgba(var(--sky),.88) 21%,rgba(var(--sky),.75) 31%,transparent 51%);
 }
 .campaign-version {
   color:var(--gilt); font-size:.78rem; font-weight:700;
@@ -167,28 +166,38 @@ html[data-theme=light] .site-header {
 @media(min-width: 1600px) { .campaign picture { width:calc(50% + 23rem) } }
 @media(max-width: 1079px) {
   .campaign picture { width:100% }
-  .campaign picture::after { background:linear-gradient(90deg,rgb(var(--sky)) 3%,rgba(var(--sky),.87) 52%,transparent 91%) }
+  .campaign picture::after { background:linear-gradient(90deg,rgb(var(--sky)) 3%,rgba(var(--sky),.87) 52%,transparent 85%) }
   .campaign-deck { max-width:53% }
 }
 @media(max-width: 760px) {
-  .campaign { --scene:clamp(7rem,20svh,11.5rem); padding-block:calc(var(--scene) - 2.3rem) 1.5rem }
-  .campaign picture { height:var(--scene) }
-  .campaign picture::after { background:linear-gradient(transparent 18%,rgba(var(--sky),.95) 68%,rgb(var(--sky))) }
+  /* Keep the entire photo above the copy. No gradient over the mobile artwork. */
+  .campaign { padding-block:0 2.75rem; row-gap:1.25rem }
+  .campaign picture {
+    position:relative; height:clamp(8rem,min(46vw,24svh),14rem);
+    border-bottom:2px solid var(--border-accent);
+  }
+  .campaign picture::after { content:none }
+  .campaign::after { width:1.25rem; font-size:.88rem }
   .campaign h1 { font-size:clamp(min(1.96rem,11vw),9.9vw,3.2rem); margin-top:.85rem }
   .campaign-deck { max-width:32rem; margin:1rem 0 1.1rem; font-size:1rem; line-height:1.5 }
   .campaign-version { font-size:.68rem; gap:.5rem; letter-spacing:.08em }
-  .campaign-actions { gap:1rem }
+  .campaign-actions { gap:1.4rem }
   .campaign-actions a:last-child { display:none }
   .campaign-actions .btn { font-size:.9rem; padding:.5rem .8rem; gap:.45rem; min-height:3rem }
   .campaign-link { font-size:.85rem; gap:.25rem }
 }
 @media(max-width:760px) and (max-height:48rem) {
   .campaign-deck { display:none }
-  .campaign-actions { margin-top:1rem }
+  .campaign-actions { margin-top:1.35rem }
+}
+@media(max-width:760px) and (max-height:38rem) {
+  .campaign { row-gap:1rem }
+  .campaign picture { height:21svh }
 }
 @media(max-width: 359px) {
+  .campaign-version { letter-spacing:.035em; font-size:.65rem }
   .campaign-actions .btn svg { display:none }
-  .campaign-actions { gap:.75rem }
+  .campaign-actions { gap:1rem }
   .campaign-actions .btn { font-size:.82rem }
 }
 .home-catalog .text-link-arrow,.footer-col a { display:inline-flex; min-height:var(--hit); align-items:center }
