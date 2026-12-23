@@ -6,10 +6,11 @@ import evidence from "../data/kb/sources.json";
 export { wikiUrl, wikiDescription, entryLabels } from "./directory";
 
 const sourceFor = (id: string) => evidence.find(s => s.id === id)!;
-const entities = rawEntities.map(e => ({ ...e, evidence:sourceFor(e.evidenceId) }));
+// Guide-only examples are indexed at their source. They do not represent permanent Wiki entries.
+const entities = rawEntities.filter(e=>e.url!==e.source).map(e => ({ ...e, evidence:sourceFor(e.evidenceId) }));
 const get = (id: string) => entities.find(e => e.id === id)!;
 const quick = allQuestions.filter(q => q.anchor === "quick-answer");
-const questions = allQuestions.filter(q => q.anchor !== "quick-answer");
+const questions = allQuestions.filter(q => q.kind === "answer" && q.anchor !== "quick-answer");
 export const guideInfo = (path: string) => {
   const row = pages.find(p => p.path === path);
   return row && {...row, main:quick.find(q => q.id === row.answerId)!, evidence:sourceFor(path)};

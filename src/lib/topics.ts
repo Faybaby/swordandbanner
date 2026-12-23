@@ -3,17 +3,17 @@ export const topics: Record<string, { group: string; question: string; need: str
   "recruitment-settlement-specialty": {
     group: "Recruitment", question: "Where can I recruit troops?",
     need: "Visit a settlement with room in your warband and enough Silver to pay the new recruits.",
-    aliases: ["hire troops", "recruitment", "settlement recruits"]
+    aliases: ["recruit", "hire troops", "recruitment", "settlement recruits"]
   },
   "human-troop-upgrade-routes": {
     group: "Recruitment", question: "Which upgrade leads to a Knight?",
     need: "Select an experienced Human soldier in Army → Units. Check the equipment shown on the upgrade button.",
-    aliases: ["peasant upgrade tree", "unit tree", "troop upgrade", "promote soldiers"]
+    aliases: ["unit tree", "troop upgrade", "promote soldiers", "upgrade to knight", "light cavalry to knight"]
   },
   "garrison-limits": {
     group: "Garrisons", question: "How many troops fit in a garrison?",
     need: "Check the settlement size and whether a Barracks is present.",
-    aliases: ["garrison limit", "garrison capacity", "how many troops in a garrison"]
+    aliases: ["garrison limit", "garrison capacity", "how many troops in a garrison", "garrison limit by town size", "garrison limit by settlement size"]
   },
   "troop-pay-payroll-reserve": {
     group: "Economy", question: "How much Silver should I keep for wages?",
@@ -43,12 +43,12 @@ export const topics: Record<string, { group: string; question: string; need: str
   "demo-vs-full-game": {
     group: "Release", question: "When is the full game due on Steam?",
     need: "Check the app name in your Steam library. The demo and full game have separate listings.",
-    aliases: ["demo 0.4.11 vs full game", "release window", "full game release date", "demo vs full game"]
+    aliases: ["demo 0.4.11 vs full game", "release window", "full game release date", "full game release", "full game date", "release date", "demo vs full game"]
   },
   "wound-healing-field-surgeon": {
     group: "Recovery", question: "How do I heal wounded troops faster?",
     need: "Check who is wounded and whether you can rest in a town.",
-    aliases: ["healing", "rest", "injuries"]
+    aliases: ["healing", "rest", "injuries", "herbs", "heal troops", "heal wounded soldiers"]
   },
   "found-a-settlement": {
     group: "Garrisons", question: "How do I found a settlement?",
@@ -58,12 +58,12 @@ export const topics: Record<string, { group: string; question: string; need: str
   "lieutenants-promotion": {
     group: "Recruitment", question: "How do I promote a lieutenant?",
     need: "Check Skills and find the candidate in your warband.",
-    aliases: ["promote veteran", "officers", "promotion star"]
+    aliases: ["promote veteran", "officers", "promotion star", "unlock lieutenant", "lieutenant promotion"]
   },
   "controls-hotkeys": {
     group: "Siege", question: "Which hotkeys control my army?",
     need: "Check your current bindings and whether you are in battle or on the campaign map.",
-    aliases: ["controls", "keyboard shortcuts","keybinds","formation"]
+    aliases: ["controls", "keyboard shortcuts","keybinds","formation","battle controls","group hotkeys"]
   },
   "demo-crash-fixes": {
     group: "Release", question: "How can I troubleshoot a demo crash?",
@@ -71,15 +71,6 @@ export const topics: Record<string, { group: string; question: string; need: str
     aliases: ["crash", "freeze", "stuck","bugs","log file"]
   },
 };
-// The fourth value is the optional part of a label on narrow screens.
-export const popular = [
-  ["Where to recruit knights", "recruit knight", "/guides/recruitment-settlement-specialty/#how-to-recruit-knights", "Where to "],
-  ["Garrison limit by town size", "garrison limit", "/guides/garrison-limits/#quick-answer", " by town size"],
-  ["Human troop daily wages", "troop wages", "/#wage-planner", "daily "],
-  ["Peasant upgrade tree", "peasant upgrade tree", "/guides/human-troop-upgrade-routes/#quick-answer", " tree"],
-  ["How to found a settlement", "how to found a settlement", "/guides/found-a-settlement/#quick-answer", "How to "],
-  ["Demo 0.4.11 vs Full Game", "demo 0.4.11 vs full game", "/guides/demo-vs-full-game/#quick-answer", "0.4.11 "],
-];
 export const categories = [
   ["troops-upgrades","Troops & Upgrades","Follow the Human upgrade tree.", "upgrades"],
   ["settlements-garrisons","Settlements & Garrisons","Check capacity and the Barracks bonus.", "garrison"],

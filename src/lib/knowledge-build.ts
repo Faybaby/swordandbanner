@@ -8,15 +8,25 @@ import type { Guide } from "./guides";
 import { extractFaqs, extractToc, firstParagraph } from "./markdown";
 import { covers } from "./covers";
 import { topics } from "./topics";
-import type { Hit } from "./rank";
+import { rank, type Hit } from "./rank";
+import policy from "../data/search-policy.json";
 import data from "../../profiles/sword-banner-mixed/data.json";
 
 const faqAliases: Record<string, string[]> = {
-  "what-are-current-human-daily-wages-by-tier": ["troop wages by tier", "human troop pay"],
-  "where-do-i-recruit-knights": ["how to get knights"],
+  "what-are-current-human-daily-wages-by-tier": ["troop wages by tier", "human troop pay", "wages by tier", "daily troop wages", "how much do troops cost per day"],
+  "does-one-food-still-feed-only-ten-men": ["food per day","how much food do I need","food consumption","how much food per soldier","grain vs bread"],
+  "how-do-i-raise-cohesion-fast": ["raise cohesion","improve morale","increase cohesion","low morale"],
   "when-did-the-demo-launch": ["demo release date", "steam demo launch date"],
   "what-do-i-need-to-build-a-barracks": ["build barracks", "barracks requirements"],
-  "how-fast-do-garrisons-refill": ["garrison replenishment"],
+  "how-fast-do-garrisons-refill": ["garrison replenishment", "garrison refill rate", "refill garrison"],
+  "what-can-a-peasant-upgrade-into": ["peasant tree", "peasant promotion", "upgrade a peasant"],
+  "where-does-an-archer-go-next": ["archer upgrades", "archer upgrade tree", "promote archer"],
+  "how-do-light-cavalry-upgrades-split": ["light cavalry upgrade", "light cavalry promotion"],
+  "what-happens-if-a-garrison-goes-over-the-limit": ["garrison over capacity", "over garrison limit", "garrison penalty"],
+  "what-does-field-surgeon-do": ["field surgeon skill", "field surgeon effects"],
+  "where-is-the-game-log": ["crash log", "log location"],
+  "how-much-does-a-catapult-cost-in-sword-and-banner": ["catapult price", "mantlet price", "how much does a mantlet cost"],
+  "does-a-barracks-change-the-garrison-limit": ["barracks bonus", "barracks capacity", "barracks garrison bonus"],
 };
 const image = (key: string) => sitePath("/images/catalog/" + key + ".webp");
 function readGuide(guide: Guide) {
@@ -41,7 +51,8 @@ function readGuide(guide: Guide) {
   });
   const table = md.split("\n").filter(line => line.startsWith("|")).map(line =>
     line.slice(1).split("|").map(cell => cell.trim().replaceAll("**", "")));
-  return { leaf, path, main, faqs, art, topic, table, evidence };
+  const steps = headings.filter(h => /^Step \d+:/.test(h.text)).map(h => ({anchor:h.id, title:h.text.replace(/^Step \d+:\s*/, "")}));
+  return { leaf, path, main, faqs, art, topic, table, evidence, steps, headings, md };
 }
 
 type Article = ReturnType<typeof readGuide>;
@@ -115,7 +126,7 @@ function compile(guides: Guide[]) {
   for (const size of ["Hamlet","Village","Town","City"]) {
     const base = Number(cell(fort,size));
     if (!base || !bonus) throw Error("Check garrison table units");
-    entry(slug(size), size, "settlement", fort, "Base garrison of " + base + " troops, or " + (base + bonus) + " with a Barracks.", ["garrison", "capacity"], "getting-started", "Base limit");
+    entry(slug(size), size, "settlement", fort, "Base garrison of " + base + " troops, or " + (base + bonus) + " with a Barracks.", ["garrison", "capacity", size+" garrison limit", size+" garrison capacity"], "getting-started", "Base limit");
   }
   const build = "what-do-i-need-to-build-a-barracks";
   entry("barracks","Barracks","building",fort,"Adds " + bonus + " garrison slots. " + faq(fort,build).split(/(?<=\.) /).slice(0,2).join(" "),["build", "construction"],build);
@@ -164,11 +175,79 @@ function compile(guides: Guide[]) {
   const questions = pages.flatMap(p => p.faqs);
   const guideRows = searchRecords(guides).map((record,i) => ({...record, id: pages[i].leaf,
     kind: "guide" as const, image: pages[i].art, keywords: [...record.keywords, covers[pages[i].leaf]]}));
-  const records: Hit[] = [
-    ...guideRows,
+  const supplemental: Hit[] = [
     { id:"recruit-knight", kind:"answer", image:recruit.art, category:"Recruitment",
       title:"How to recruit Knights", url:recruit.path+"#how-to-recruit-knights", keywords:["recruit knight", "hire a knight","where to recruit knights"],description:recruit.main.description },
-    ...[...quick, ...questions].map(({anchor, page, evidence, ...hit}) => hit),
+    {id:"payroll",kind:"tool",title:"Troop wage planner",url:sitePath("/#wage-planner"),category:"Economy",
+      keywords:["payroll","troop wages","troop pay","payroll calculator","wage calculator","calculate daily payroll","how long will my silver last"],
+      description:"Enter HUD Pay/d or Human tier counts to calculate your payroll reserve and spendable Silver."},
+    {id:"ledger",kind:"tool",title:"Troop wages & costs ledger",url:sitePath("/#ledger"),category:"Economy",
+      keywords:["ledger","tier rates","wage table","costs table"],description:"Filter the wage, food and siege cost reference table."},
+    {id:"wiki",kind:"wiki",title:"Sword and Banner Wiki",url:wikiUrl("wiki-index"),category:"Reference",image:image("garrison"),
+      keywords:["sword and banner","sword and baner","wiki","game database","encyclopedia","what can I find in the Sword and Banner Wiki"],description:wikiDescription},
+  ];
+  const referencePage = (id: string) => id === "wiki" ? sitePath("/wiki/") : page("pay").path;
+  const access = supplemental.map(hit => {
+    const [path,anchor] = hit.url.split("#");
+    return {...hit, page:path, anchor, evidenceId:hit.kind === "answer" ? path : referencePage(hit.id!)};
+  });
+
+  // Additional cards point directly into the source article. Never infer a permanent roster from a screenshot.
+  const details: Hit[] = [];
+  function detail(kind: Hit["kind"], id: string, title:string, p:Article, anchor:string,
+    description:string, keywords:string[], art = p.art) {
+    if (!p.headings.some(h=>h.id===anchor)) throw Error("Missing detail heading " + anchor);
+    details.push({kind,id,title,url:p.path+"#"+anchor,image:art,category:p.topic.group,description,keywords});
+  }
+  const engines=page("siege"), money=page("silver");
+  for (const title of ["Catapult","Mantlet"]) {
+    const use=engines.table.find(row=>row[0]===title)?.[2];
+    if (!use) throw Error("Missing workshop data for "+title);
+    detail("item",slug(title),title,engines,"getting-started",
+      "Siege workshop · "+cell(engines,title)+" in 0.4.0. "+use,["buy "+title,"where to get "+title, "siege engine"],sitePath("/images/units/"+slug(title)+".svg"));
+  }
+  for (const place of ["Thornholt Village","Linden Town"]) {
+    detail("location",slug(place),place,recruit,"recruiting-by-settlement",
+      "Earlier Recruit panel: "+cell(recruit,place)+". Check today's local roster.",[place.split(" ")[0],"recruit list","available troops","settlement recruits"]);
+  }
+  detail("quest","bandit-bounty","Bandit bounties",money,"getting-started",
+    "Bring troops to a town Jobs board. "+cell(money,"Bounties")+" and check the offered reward.",["bounty","bounties","bandit quest","bandits","bounty jobs"],sitePath("/images/guides/town-jobs-board-seaton.jpg"));
+  detail("answer","ransom-prisoners","How do I ransom prisoners?",money,"step-3-ransom-prisoners-after-the-fight",
+    cell(money,"Prisoners")+".",["sell prisoners","ransom captives","ransom prisoners"]);
+  detail("answer","settlement-recruits","How do I check settlement recruits?",recruit,"check-settlement-recruits",
+    "Hover over Settlement Recruits in Recruit and check the available count beside each troop.",["check local roster","see available troops","settlement recruits tooltip"]);
+  const surgeon=page("wounds");
+  detail("skill","field-surgeon","Field Surgeon",surgeon,"step-3-use-field-surgeon-if-you-have-it",
+    faq(surgeon,"what-does-field-surgeon-do"),["surgeon skill","field surgeon I","field surgeon II","healing skill"]);
+  const controls=pages.find(p=>p.leaf==="controls-hotkeys");
+  if (controls) {
+    const binding=(name:string)=>{
+      const key=controls.table.find(row=>row[1]===name)?.[2];
+      if (!key) throw Error("Missing control for "+name);
+      return key;
+    };
+    detail("answer","shield-wall","How do I form a shield wall?",controls,"getting-started",
+      binding("Form a shield wall in place")+" to form a shield wall in place, or "+binding("Place a shield wall").toLowerCase()+" to place it.",
+      ["shield wall","shield wall hotkey","shield wall key"]);
+    detail("answer","attack-move","How do I attack-move?",controls,"getting-started",
+      "Press "+binding("Attack-move")+".",["attack move","attack move hotkey","attack move key"]);
+  }
+  detail("answer","upgrade-gear","Why can't I upgrade a soldier?",upgrades,"step-2-open-the-units-page",
+    "In Army → Units, check combat XP and hover over the promotion to see missing equipment.",
+    ["cannot upgrade","can't upgrade","why can't i upgrade","missing gear","promotion requirements","upgrade requirements","upgrade xp"]);
+  const example = upgrades.md.match(/Herefrid has \*\*([\d/]+ XP)\*\*/);
+  if (!example) throw Error("Recheck the pictured promotion example");
+  detail("character","herefrid","Herefrid",upgrades,"step-2-open-the-units-page",
+    "Example soldier in Army → Units. The screenshot shows "+example[1]+" but missing Crossbowman gear.",["Herefrid XP","crossbowman gear","why can't I upgrade my crossbowman"],sitePath("/images/units/crossbowman.svg"));
+  // Keep the original FAQ anchors in the KB. Merge synonymous FAQ wording into the fuller answer for search.
+  const redirects:Record<string,string>={
+    "where-do-i-recruit-knights":"recruit-knight",
+    "what-is-the-garrison-limit-for-each-settlement-size":fort.main.id,
+    "how-do-peasant-upgrades-work":upgrades.leaf+"-what-can-a-peasant-upgrade-into"
+  };
+  const records: Hit[] = [
+    ...guideRows, ...supplemental, ...details,
+    ...[...quick, ...questions.filter(q=>!redirects[q.anchor])].map(({anchor, page, evidence, ...hit}) => hit),
     ...entities.map(({evidence, status, ...hit}) => hit),
     ...edges.map(({from, to, action, ...hit}) => {
       // Extend only an unambiguous promotion path documented in the same route table.
@@ -176,14 +255,33 @@ function compile(guides: Guide[]) {
       const parents = edges.filter(e => e.action === action && e.to === from && e.url === hit.url);
       return parents.length === 1 ? {...hit, chain:[parents[0].chain[0], ...hit.chain]} : hit;
     }),
-    {id:"payroll",kind:"tool",title:"Troop wage planner",url:sitePath("/#wage-planner"),category:"Economy",
-      keywords:["troop wages","troop pay","payroll calculator","wage calculator"],description:"Enter HUD Pay/d or Human tier counts to calculate your payroll reserve and spendable Silver."},
-    {id:"ledger",kind:"tool",title:"Troop wages & costs ledger",url:sitePath("/#ledger"),category:"Economy",
-      keywords:["ledger","tier rates","engine prices"],description:"Filter the wage, food and siege cost reference table."},
-    {id:"wiki",kind:"wiki",title:"Sword and Banner Wiki",url:sitePath("/wiki/"),category:"Reference",image:image("garrison"),
-      keywords:["wiki","game database","encyclopedia"],description:wikiDescription},
   ];
-  return {entities, edges, get, questions, quick, records, pages};
+  const aliases = new Map(policy.intents.map(intent=>[intent.question_id,intent.aliases]));
+  for (const faq of questions) {
+    const id=redirects[faq.anchor];
+    if (!id) continue;
+    if (!records.some(hit=>hit.id===id)) throw Error("No primary answer for "+faq.title);
+    aliases.set(id,[...(aliases.get(id) || []),...faq.keywords]);
+  }
+  const pending = (leaf:string) => ["found-a-settlement","lieutenants-promotion","controls-hotkeys","demo-crash-fixes"].includes(leaf);
+  const refs = new Map(pages.map(p=>[p.path,p]));
+  const seen = new Set<string>();
+  for (const hit of records) {
+    if (!hit.id || seen.has(hit.id)) throw Error("Missing or duplicate record ID " + hit.id);
+    seen.add(hit.id);
+    const ref = (hit.kind==="tool" ? referencePage(hit.id) : hit.source || hit.url).split("#")[0];
+    const p=refs.get(ref);
+    if (!p && hit.id!=="wiki") throw Error("Missing source for "+hit.id);
+    hit.ref = p?.leaf ?? "wiki";
+    hit.version = p?.evidence.version || siteConfig.currentDemoVersion;
+    if (p && pending(p.leaf)) hit.review = true;
+    hit.keywords = [...new Set([...hit.keywords,...(aliases.get(hit.id)||[])])];
+    if (hit.kind==="guide" && p) {
+      hit.keywords = [...new Set([...hit.keywords.filter(k=>!["warband","jobs","demo","cohesion","silver","wages","siege",siteConfig.gameName,hit.category].includes(k)),p.topic.group])];
+    }
+  }
+  return {entities, edges, questions, quick, records, pages, access, details, pending};
+
 }
 
 // Markdown and the payroll profile are the editable sources. These deterministic
@@ -198,30 +296,59 @@ export function generateKnowledge() {
     if (!fm) throw Error("Missing frontmatter in " + file);
     const data = load(fm[1]) as Guide["data"];
     if (data.updated_at instanceof Date) data.updated_at = data.updated_at.toISOString();
-    data.keywords ??= data.tags;
+    data.keywords ??= data.tags ?? [];
     return {data, body:source.slice(fm[0].length)} as Guide;
   }).filter(g => !g.data.draft);
   if (!siteConfig.isMixed) {
     save("public/search-index.json",JSON.stringify(siteConfig.isTool ? toolRecords() : searchRecords(guides)));
     return;
   }
-  const { pages, quick, questions, edges, entities, records } = compile(guides);
+  const { pages, quick, questions, edges, entities, records, access, details, pending } = compile(guides);
   const snapshots = {
-    entities: entities.map(({evidence,...e}) => ({ ...e, evidenceId:e.source.split("#")[0] })),
-    relations: edges,
-    questions: [...quick,...questions].map(({evidence,...q}) => ({...q,evidenceId:q.page})),
-    pages: pages.map(({path,leaf,main,art,topic}) => ({
-      path,leaf,answerId:main.id,art,need:topic.need,group:topic.group,
+    entities: [
+      ...entities.map(({evidence,...e}) => ({ ...e, evidenceId:e.source.split("#")[0] })),
+      ...details.filter(h=>h.kind!=="answer").map(h=>({...h,source:h.url,status:"Guide example",
+        evidenceId:h.url.split("#")[0]}))
+    ],
+    relations: edges.map(e=>({...e,evidenceId:e.url.split("#")[0]})),
+    questions: [...[...quick,...questions].map(({evidence,...q}) => ({...q,evidenceId:q.page})), ...access,
+      ...details.filter(h=>h.kind==="answer").map(h=>({...h,page:h.url.split("#")[0],anchor:h.url.split("#")[1],evidenceId:h.url.split("#")[0]}))],
+    pages: pages.map(({path,leaf,main,art,topic,steps}) => ({
+      path,leaf,answerId:main.id,art,need:topic.need,group:topic.group,steps,
+      title:records.find(r=>r.id===leaf)!.title,
       summary:main.description.split(/(?<=[.!?])\s+/)[0]
     })),
-    sources: pages.map(({path,evidence}) => ({id:path,...evidence,
-      status: /found-a-settlement|lieutenants-promotion|controls-hotkeys|demo-crash-fixes/.test(path) ? "pending gameplay check" : "source reviewed"})),
+    sources: [...pages.map(({path,leaf,evidence}) => ({id:path,ref:leaf,...evidence,
+      status:pending(leaf) ? "pending gameplay check" : "source reviewed"})),
+      {id:sitePath("/wiki/"),ref:"wiki",version:siteConfig.currentDemoVersion,checked:siteConfig.lastSiteAuditDate,
+        status:"source reviewed",sources:pages.map(({path,main})=>({label:main.title,url:path}))}],
   };
   fs.mkdirSync("src/data/kb",{recursive:true});
   for (const [key, value] of Object.entries(snapshots)) {
     save("src/data/kb/" + key + ".json",JSON.stringify(value,null,2)+"\n");
   }
-  save("public/search-index.json",JSON.stringify(records));
+  // Keep complete answers in KB snapshots. The browser only needs one direct sentence per answer.
+  const brief:Record<string,string>={
+    "recruit-knight":"Check Recruit for a Knight, or promote Light Cavalry with combat XP and gear in Your Warband → Army → Units.",
+    "recruitment-settlement-specialty-quick-answer":"Open Recruit at a settlement and check each troop’s available count, your free slots and your Silver.",
+    "human-troop-upgrade-routes-quick-answer":"In Army → Units, check XP and equipment before promoting Light Cavalry to Knight or Mounted Archer.",
+    "cohesion-food-desertion-does-one-food-still-feed-only-ten-men":records.find(r=>r.id==="food")!.description.split(" Count")[0],
+    "wound-healing-field-surgeon-what-does-field-surgeon-do":records.find(r=>r.id==="field-surgeon")!.description
+  };
+  const index = records.map(r=>{
+    const keywords=r.keywords.filter(k=>k!==r.title);
+    return {...r,keywords:keywords.length ? keywords : [r.title],description:
+      r.kind==="answer" ? (brief[r.id!] ?? r.description.split(/(?<=[.!?])\s+/)[0]) : r.description};
+  });
+  const config=JSON.parse(fs.readFileSync("src/data/recommended-queries.json","utf8"));
+  for (const item of config.recommended_queries) {
+    const match=rank(index,item.query)[0];
+    const target=sitePath(item.target_url)+"#"+item.anchor;
+    if (!match || match.id!==item.question_id || match.review || match.url!==target ||
+      !snapshots.questions.some(q=>q.id===match.id && q.url===target))
+      throw Error("Recommended term lacks a verified first answer: " + item.label);
+  }
+  save("public/search-index.json",JSON.stringify(index));
   const origin = "https://" + siteConfig.domain;
   const intro = "# " + siteConfig.siteName + "\n\nIndependent player reference. " + siteConfig.currentDemoVersion +
     ". Sources reviewed " + siteConfig.lastSiteAuditDate + ". The game developer is Bitrot Games.\n\n" +

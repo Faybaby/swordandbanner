@@ -1,0 +1,45 @@
+---
+import { sitePath, siteConfig } from "../lib/config";
+import SearchBox from "./SearchBox.astro";
+---
+<a class="find-toggle" href={sitePath("/search/")} aria-label="Search" aria-haspopup="dialog" aria-expanded="false" aria-controls="quick-search" aria-keyshortcuts="/">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <span>Search</span><kbd>/</kbd>
+</a>
+<dialog class="site-header-search" id="quick-search" aria-label={"Search "+siteConfig.gameName}>
+  <SearchBox />
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>(".find-toggle")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#quick-search")!;
+  const input = dialog.querySelector("input")!;
+  function open() {
+    if (dialog.open || document.querySelector("dialog[open]") || trigger.closest("[inert]")) return;
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")) menu.open = false;
+    trigger.setAttribute("aria-expanded","true");
+    dialog.showModal();
+    input.focus({preventScroll:true});
+    input.select();
+  }
+  trigger.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    event.preventDefault();
+    open();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.isComposing || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "/" && !(event.target as Element).closest("input,textarea,select,[contenteditable]") && dialog.showModal) {
+      event.preventDefault();
+      open();
+    }
+  });
+  dialog.addEventListener("click", event => {
+    const target = event.target as Element;
+    if (target===dialog || target.closest(".finder-close")) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    trigger.setAttribute("aria-expanded","false");
+    dialog.dispatchEvent(new Event("finder:close"));
+  });
+</script>

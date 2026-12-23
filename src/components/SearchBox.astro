@@ -1,107 +1,125 @@
 ---
 import "../styles/finder.css";
 import { siteConfig, sitePath } from "../lib/config";
+import { search_placeholder, recommended_queries } from "../data/recommended-queries.json";
 
-interface Props {
-  large?: boolean;
-  label?: string;
-}
-
-const { large = false, label = "Search units, wages, quests... (Press /)" } = Astro.props;
+interface Props { large?:boolean; label?:string }
+const {large=false, label="Search the site"}=Astro.props;
 const inputId = large ? "search-page" : "search-header";
+const placeholder = siteConfig.isMixed ? search_placeholder : label;
+const popular = siteConfig.isMixed ? recommended_queries : [];
 ---
-
-<div class:list={["search", large && "search-large"]} data-search data-mixed={siteConfig.isMixed || undefined}>
+<div class:list={["search",large && "search-large"]} data-search data-mixed={siteConfig.isMixed || undefined}>
   <form action={sitePath("/search/")} class="finder-form" role="search" aria-label={label}>
-    <label class="sr-only" for={inputId}>{label}</label>
-    <svg class="finder-lens" viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+    <svg class="finder-lens" viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
       <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
     </svg>
-    <input
-      id={inputId}
-      type="search"
-      name="q"
-      data-search-input
-      placeholder={label}
-      role="combobox"
-      aria-autocomplete="list"
-      aria-controls={inputId+"-results"}
-      aria-expanded="false"
-      autocomplete="off"
-      enterkeyhint="search"
-      maxlength="120"
-      required
-    />
+    <input id={inputId} aria-label={label} type="search" name="q" data-search-input
+      placeholder={placeholder} role="combobox" aria-autocomplete="list" aria-controls={inputId+"-results"}
+      aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="120" required />
     <button class="finder-clear" type="button" aria-label="Clear search" hidden>
-      <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="m6 6 12 12M6 18 18 6" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" width="19" height="19" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
     </button>
-    {large && <button type="submit" class="finder-go">Search</button>}
+    {!large && <button type="button" class="finder-close" aria-label="Close search">Close</button>}
   </form>
-  <div class="search-panel" data-search-panel hidden>
+  {popular.length>0 && (
+    <nav class="popular" aria-label="Popular searches" data-suggestions>
+      <span class="popular-label">
+        {large && <svg viewBox="0 0 20 20" fill="none" width="16" height="16" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 14 6-6 4 4 6-7m-5 0h5v5"/></svg>}
+        Popular searches
+      </span>
+      {large && popular.map(({label,query,question_id,target_url,anchor}) =>
+        <a href={sitePath(target_url)+"#"+anchor} data-query={query} data-answer={question_id}>
+          <span>{label}</span>
+        </a>)}
+    </nav>
+  )}
+  <section class="search-panel" aria-label="Search results" data-search-panel hidden>
     <div class="finder-toolbar">
-      <span role="status" data-search-status></span>
+      <span role="status" aria-live="polite" data-search-status></span>
       <select aria-label="Filter search results" hidden></select>
       <a class="finder-all" rel="nofollow" hidden>View all results →</a>
     </div>
-    <ul id={inputId+"-results"} class="finder-list" aria-label={label} role="listbox"></ul>
-    <button type="button" class="finder-more" hidden></button>
+    <div class="completions" aria-label="Suggested searches" role="group" hidden></div>
+    <ul id={inputId+"-results"} class="finder-list" aria-label="Matches" role="listbox"></ul>
+    <button type="button" class="finder-more" hidden>Show more</button>
     <div class="finder-help" hidden>
       <button type="button" class="finder-retry" hidden>Try again</button>
-      {!siteConfig.isTool && <a href={sitePath("/guides/")}>Browse guides →</a>}
+      {!siteConfig.isTool && <a href={sitePath("/guides/")}>All guides →</a>}
+      {siteConfig.isMixed && <><a href={sitePath("/wiki/")}>Wiki →</a><a href={sitePath("/faq/")}>FAQ →</a></>}
     </div>
-  </div>
-  <template>
-    <li role="presentation">
-      <a role="option" class="finder-result" tabindex="-1">
-        <span class="finder-art" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10M7 10h2m2 0h2m2 0h2M7 14h2m2 0h2m2 0h2M7 18h2m2 0h6"/>
-          </svg>
-        </span>
-        <small></small><strong></strong>
-        <span class="finder-answer"></span>
-        <span class="finder-action"></span>
-      </a>
-    </li>
-  </template>
+  </section>
 </div>
-
 <script>
-  // Keep both the index and rendering logic off the critical path.
+  import { track } from "../lib/events";
+  import { recommended_queries } from "../data/recommended-queries.json";
   for (const root of document.querySelectorAll<HTMLElement>("[data-search]")) {
-    const input = root.querySelector("input")!;
-    const inline = !!root.closest(".finder-page");
-    let loading: Promise<void> | undefined;
+    const input=root.querySelector("input")!;
+    const form=input.form!;
+    const dialog=root.closest("dialog");
+    const clear=root.querySelector<HTMLButtonElement>(".finder-clear")!;
+    const panel=root.querySelector<HTMLElement>("[data-search-panel]")!;
+    const status=panel.querySelector<HTMLElement>("[data-search-status]")!;
+    const retry=panel.querySelector<HTMLButtonElement>(".finder-retry")!;
+    const help=panel.querySelector<HTMLElement>(".finder-help")!;
+    const suggestions=root.querySelector<HTMLElement>("[data-suggestions]");
+    // The modal is JS-only. Leave crawlable fallback anchors on the inline search, including /search/.
+    if (dialog && suggestions) for (const item of recommended_queries) {
+      const link=document.createElement("a");
+      link.href=import.meta.env.BASE_URL+item.target_url.slice(1)+"#"+item.anchor;
+      link.dataset.query=item.query;
+      link.dataset.answer=item.question_id;
+      const label=document.createElement("span");
+      label.textContent=item.label;
+      link.append(label);
+      suggestions.append(link);
+    }
+    let loading:Promise<void>|undefined;
+    let mounted=false;
     function activate() {
-      loading ??= import("../scripts/finder").then(({mount}) => mount(root)).catch(() => {
-        loading = undefined;
-        const panel = root.querySelector<HTMLElement>("[data-search-panel]")!;
-        panel.hidden = false;
-        panel.querySelector("[data-search-status]")!.textContent = "Search unavailable. Try again or browse the guides.";
-        panel.querySelector<HTMLElement>(".finder-help")!.hidden = false;
+      if (mounted || loading) return;
+      root.setAttribute("aria-busy","true");
+      loading=import("../scripts/finder").then(({mount})=>{
+        retry.removeEventListener("click",activate);
+        mounted=true;
+        if (!dialog || dialog.open) panel.hidden=true;
+        mount(root);
+      }).catch(()=>{
+        mounted=false;
+        loading=undefined;
+        root.removeAttribute("aria-busy");
+        status.textContent="Search couldn't load. Check your connection.";
+        retry.hidden=help.hidden=panel.hidden=false;
+        retry.addEventListener("click",activate);
       });
     }
-    input.addEventListener("focus", activate);
-    input.addEventListener("input", activate);
-    if (root.closest("header")) continue;
-    const suggestions = document.querySelector<HTMLElement>("[data-suggestions]");
-    if (suggestions) {
-      suggestions.hidden = false;
-      suggestions.addEventListener("click", event => {
-        const target = (event.target as HTMLElement).closest<HTMLElement>("button, a[data-query]");
-        if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        input.value = (target.dataset.query || target.textContent || "").slice(0, input.maxLength);
-        input.focus();
-        input.dispatchEvent(new Event("input"));
-      });
-    }
-    const saved = history.state?.finder;
-    const query = saved?.query || (inline && new URLSearchParams(location.search).get("q"));
+    input.addEventListener("focus",activate);
+    input.addEventListener("input",()=>{ clear.hidden=!input.value; activate(); });
+    form.addEventListener("submit",event=>{
+      if (!mounted) { event.preventDefault(); root.dataset.submit="true"; activate(); }
+    });
+    clear.addEventListener("click",()=>{
+      input.value="";
+      delete root.dataset.submit;
+      clear.hidden=panel.hidden=true;
+      if(suggestions) suggestions.hidden=false;
+      input.focus({preventScroll:true});
+      root.dispatchEvent(new Event("finder:reset"));
+    });
+    suggestions?.addEventListener("click", event=>{
+      const item=(event.target as Element).closest<HTMLAnchorElement>("a[data-query]");
+      if (!item || !(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      input.value=item.dataset.query!;
+      track("query_click",{search_term:input.value,item_id:item.dataset.answer!,target_url:item.getAttribute("href")!});
+      input.focus({preventScroll:true});
+      input.dispatchEvent(new Event("input"));
+    });
+    if (dialog) continue;
+    const query = history.state?.finder?.query || (root.closest(".finder-page") && new URLSearchParams(location.search).get("q"));
     if (query) {
-      input.value = query.slice(0, input.maxLength);
+      input.value=query.slice(0,input.maxLength);
+      clear.hidden=false;
       activate();
     }
   }

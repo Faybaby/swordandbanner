@@ -1,6 +1,6 @@
 ---
 import { ledgerUrl } from "../lib/pay-urls";
-import SearchBox from "./SearchBox.astro";
+import SearchLauncher from "./SearchLauncher.astro";
 import ReadingModeLink from "./ReadingModeLink.astro";
 import ReadingEntryScript from "./ReadingEntryScript.astro";
 import { categoriesWithGuides, type Guide } from "../lib/guides";
@@ -106,12 +106,7 @@ const toolLinks = shouldShowToolNav();
         <span class="theme-when-light">Night</span>
       </button>
     )}
-    <button type="button" class="find-toggle" aria-label="Search guides" aria-expanded="false" aria-controls="quick-search">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    </button>
-    <div class="site-header-search" id="quick-search">
-      <SearchBox />
-    </div>
+    <SearchLauncher />
     <details class="nav-mobile" data-nav-dropdown>
       <summary class="nav-mobile-toggle" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5L21 5M3 12L21 12M3 19L21 19"/></svg>
@@ -147,8 +142,6 @@ const toolLinks = shouldShowToolNav();
 
   const header = document.querySelector<HTMLElement>(".site-header")!;
   const menus = [...header.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")];
-  const find = header.querySelector<HTMLButtonElement>(".find-toggle")!;
-  const input = header.querySelector<HTMLInputElement>("[data-search-input]")!;
   function measure() {
     document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
   }
@@ -165,18 +158,9 @@ const toolLinks = shouldShowToolNav();
   }
   markCurrent();
   window.addEventListener("hashchange", markCurrent);
-  function search(open: boolean) {
-    find.setAttribute("aria-expanded", String(open));
-    if (open) {
-      menus.forEach(menu => menu.open = false);
-      input.focus();
-    }
-  }
   function outside(target: Node) {
     for (const menu of menus) if (!menu.contains(target)) menu.open = false;
-    if (!find.contains(target) && !input.closest(".site-header-search")!.contains(target)) search(false);
   }
-  find.addEventListener("click", () => search(find.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("click", e => {
     const target = e.target as Element;
     if (target.closest("[data-nav-dropdown] a")) menus.forEach(menu => menu.open = false);
@@ -185,21 +169,12 @@ const toolLinks = shouldShowToolNav();
   document.addEventListener("focusin", e => outside(e.target as Node));
   document.addEventListener("keydown", e => {
     if (e.defaultPrevented || e.isComposing) return;
-    if (e.key === "/" && !(e.ctrlKey || e.altKey || e.metaKey) && !(e.target as Element).closest("input,textarea,select,[contenteditable]")) {
-      e.preventDefault();
-      search(true);
-    }
     if (e.key !== "Escape") return;
     for (const menu of menus) {
       if (menu.open) {
         menu.open = false;
         menu.querySelector("summary")?.focus();
       }
-    }
-    if (find.getAttribute("aria-expanded") === "true") {
-      search(false);
-      if (find.offsetWidth) find.focus();
-      else input.blur();
     }
   });
 </script>

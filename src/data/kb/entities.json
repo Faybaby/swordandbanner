@@ -162,7 +162,9 @@
     "keywords": [
       "Hamlet",
       "garrison",
-      "capacity"
+      "capacity",
+      "Hamlet garrison limit",
+      "Hamlet garrison capacity"
     ],
     "url": "/wiki/#hamlet",
     "source": "/guides/garrison-limits/#getting-started",
@@ -179,7 +181,9 @@
     "keywords": [
       "Village",
       "garrison",
-      "capacity"
+      "capacity",
+      "Village garrison limit",
+      "Village garrison capacity"
     ],
     "url": "/wiki/#village",
     "source": "/guides/garrison-limits/#getting-started",
@@ -196,7 +200,9 @@
     "keywords": [
       "Town",
       "garrison",
-      "capacity"
+      "capacity",
+      "Town garrison limit",
+      "Town garrison capacity"
     ],
     "url": "/wiki/#town",
     "source": "/guides/garrison-limits/#getting-started",
@@ -213,7 +219,9 @@
     "keywords": [
       "City",
       "garrison",
-      "capacity"
+      "capacity",
+      "City garrison limit",
+      "City garrison capacity"
     ],
     "url": "/wiki/#city",
     "source": "/guides/garrison-limits/#getting-started",
@@ -468,7 +476,9 @@
       "Lieutenants",
       "promote veteran",
       "officers",
-      "promotion star"
+      "promotion star",
+      "unlock lieutenant",
+      "lieutenant promotion"
     ],
     "url": "/wiki/#lieutenant",
     "source": "/guides/lieutenants-promotion/#getting-started",
@@ -487,7 +497,9 @@
       "controls",
       "keyboard shortcuts",
       "keybinds",
-      "formation"
+      "formation",
+      "battle controls",
+      "group hotkeys"
     ],
     "url": "/wiki/#controls",
     "source": "/guides/controls-hotkeys/#getting-started",
@@ -513,5 +525,143 @@
     "source": "/guides/demo-crash-fixes/#getting-started",
     "status": "Source review",
     "evidenceId": "/guides/demo-crash-fixes/"
+  },
+  {
+    "kind": "item",
+    "id": "catapult",
+    "title": "Catapult",
+    "url": "/guides/siege-prep-engines-costs/#getting-started",
+    "image": "/images/units/catapult.svg",
+    "category": "Siege",
+    "description": "Siege workshop · 2,250 silver in 0.4.0. Knocks down wall bricks. 5 hits remove one wall segment.",
+    "keywords": [
+      "buy Catapult",
+      "where to get Catapult",
+      "siege engine"
+    ],
+    "ref": "siege-prep-engines-costs",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/siege-prep-engines-costs/#getting-started",
+    "status": "Guide example",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "kind": "item",
+    "id": "mantlet",
+    "title": "Mantlet",
+    "url": "/guides/siege-prep-engines-costs/#getting-started",
+    "image": "/images/units/mantlet.svg",
+    "category": "Siege",
+    "description": "Siege workshop · 450 silver in 0.4.0. Wheeled cover for up to three archers.",
+    "keywords": [
+      "buy Mantlet",
+      "where to get Mantlet",
+      "siege engine"
+    ],
+    "ref": "siege-prep-engines-costs",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/siege-prep-engines-costs/#getting-started",
+    "status": "Guide example",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
+  },
+  {
+    "kind": "location",
+    "id": "thornholt-village",
+    "title": "Thornholt Village",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "description": "Earlier Recruit panel: Peasant, Archer, Spearman, Longbowman. Check today's local roster.",
+    "keywords": [
+      "Thornholt",
+      "recruit list",
+      "available troops",
+      "settlement recruits"
+    ],
+    "ref": "recruitment-settlement-specialty",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "status": "Guide example",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "kind": "location",
+    "id": "linden-town",
+    "title": "Linden Town",
+    "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "description": "Earlier Recruit panel: Peasant, Archer, Spearman, Crossbowman. Check today's local roster.",
+    "keywords": [
+      "Linden",
+      "recruit list",
+      "available troops",
+      "settlement recruits"
+    ],
+    "ref": "recruitment-settlement-specialty",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
+    "status": "Guide example",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "kind": "quest",
+    "id": "bandit-bounty",
+    "title": "Bandit bounties",
+    "url": "/guides/early-silver-jobs-ransoms/#getting-started",
+    "image": "/images/guides/town-jobs-board-seaton.jpg",
+    "category": "Economy",
+    "description": "Bring troops to a town Jobs board. Clear the listed bandits and check the offered reward.",
+    "keywords": [
+      "bounty",
+      "bounties",
+      "bandit quest",
+      "bandits",
+      "bounty jobs"
+    ],
+    "ref": "early-silver-jobs-ransoms",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/early-silver-jobs-ransoms/#getting-started",
+    "status": "Guide example",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "kind": "skill",
+    "id": "field-surgeon",
+    "title": "Field Surgeon",
+    "url": "/guides/wound-healing-field-surgeon/#step-3-use-field-surgeon-if-you-have-it",
+    "image": "/images/catalog/wounds.webp",
+    "category": "Recovery",
+    "description": "Field Surgeon I halves deaths. Field Surgeon II doubles wound healing speed.",
+    "keywords": [
+      "surgeon skill",
+      "field surgeon I",
+      "field surgeon II",
+      "healing skill"
+    ],
+    "ref": "wound-healing-field-surgeon",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/wound-healing-field-surgeon/#step-3-use-field-surgeon-if-you-have-it",
+    "status": "Guide example",
+    "evidenceId": "/guides/wound-healing-field-surgeon/"
+  },
+  {
+    "kind": "character",
+    "id": "herefrid",
+    "title": "Herefrid",
+    "url": "/guides/human-troop-upgrade-routes/#step-2-open-the-units-page",
+    "image": "/images/units/crossbowman.svg",
+    "category": "Recruitment",
+    "description": "Example soldier in Army → Units. The screenshot shows 789/300 XP but missing Crossbowman gear.",
+    "keywords": [
+      "Herefrid XP",
+      "crossbowman gear",
+      "why can't I upgrade my crossbowman"
+    ],
+    "ref": "human-troop-upgrade-routes",
+    "version": "Steam Demo 0.4.11",
+    "source": "/guides/human-troop-upgrade-routes/#step-2-open-the-units-page",
+    "status": "Guide example",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   }
 ]

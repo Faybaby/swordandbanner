@@ -8,7 +8,7 @@
   --gilt: #f0c066;
 }
 html[data-theme="light"] body { background-color:#eee6d5 }
-.site-header-inner,.site-brand,.site-nav,.campaign-actions,.campaign-version,.suggestions:not([hidden]) {
+.site-header-inner,.site-brand,.site-nav,.campaign-actions,.campaign-version {
   display:flex;
   align-items:center;
   gap:.75rem;
@@ -37,7 +37,6 @@ html[data-theme=light] .site-header {
 .site-header :is(.nav-menu,.nav-mobile-panel) a[aria-current] { color:var(--accent-primary) }
 .site-header .nav-menu a { min-height:var(--hit); color:var(--text-main) }
 .nav-dropdown[open] .nav-caret { transform:rotate(180deg) }
-.site-header-search { flex:0 1 11.75rem; min-width:9.6rem }
 .site-header :is(.theme-toggle-header,.reading-entry-header,.find-toggle,.nav-mobile-toggle) {
   display:inline-flex; align-items:center; justify-content:center;
   background:none; border:0; width:var(--hit); height:var(--hit);
@@ -45,7 +44,7 @@ html[data-theme=light] .site-header {
 }
 .site-header :is(.reading-entry-icon,.theme-toggle-icon){ width:1.28rem;height:1.28rem }
 .site-header :is(.reading-entry-header,.theme-toggle-header) span,
-.site-header .find-toggle, .nav-mobile { display:none }
+.nav-mobile { display:none }
 .site-header :is(.reading-entry-header,.theme-toggle-header,.nav-mobile-toggle,.find-toggle):hover,
 .site-header :is(.nav-mobile[open] summary,.find-toggle[aria-expanded=true]) { background:var(--nav-hover,#382d20); color:var(--gilt) }
 .nav-mobile-panel,.nav-menu {
@@ -58,22 +57,16 @@ html[data-theme=light] .site-header {
 .nav-mobile-kicker { padding-top:.5rem;border-top:var(--rule-thin) }
 @container (67.5rem <= width <= 72rem) {
   .site-header-inner { gap:.55rem; font-size:.875rem }
-  .site-header-search { flex-basis:10.5rem }
 }
 @container (width < 67.5rem) {
   .nav-mobile { display:block }
   .site-header .site-nav,.site-header .nav-mobile-panel .theme-toggle { display:none }
   .site-header-inner { gap:.45rem; min-height:3.875rem }
-  .site-header .site-header-search { flex-basis:clamp(11rem,32vw,19rem) }
   .nav-mobile-panel .reading-entry-mobile { display:none }
 }
 @container (width < 43.125rem) {
-  .site-header .reading-entry-header,.site-header-search { display:none }
-  .site-header .find-toggle,.nav-mobile-panel .reading-entry-mobile { display:flex }
-  .find-toggle[aria-expanded=true]+.site-header-search {
-    display:block; position:absolute; top:100%; inset-inline:0;
-    padding:.65rem 1rem; background:var(--bg-surface); box-shadow:var(--shadow)
-  }
+  .site-header .reading-entry-header { display:none }
+  .nav-mobile-panel .reading-entry-mobile { display:flex }
   .site-header-inner { gap:0; padding-inline:.75rem .5rem }
   .site-header :is(.find-toggle,.theme-toggle-header,.nav-mobile-toggle) { border:0 }
   .site-brand { font-size:clamp(.78rem,3.6vw,1.05rem); max-width:calc(100% - 132px); gap:.4rem }
@@ -84,22 +77,8 @@ html[data-theme=light] .site-header {
   .site-header .theme-toggle-header { display:none }
   .site-header .nav-mobile-panel .theme-toggle { display:flex }
 }
-/* The keyboard-accessible picker is a popover in the masthead and an inline list on utility pages. */
-.search input[data-search-input] { height:max(var(--hit),2.75rem); width:100%; padding:.45rem .85rem .45rem 2.5rem; font-size:1rem; line-height:1.3 }
-.search input::placeholder { color:var(--text-muted); opacity:1 }
-.search-panel { max-height:min(52dvh,28rem); overflow:auto; overscroll-behavior:contain }
-.site-header .search-panel { left:auto; width:min(24rem,calc(100vw - 2rem)) }
-.search-panel strong { font-size:.94rem; line-height:1.4; display:block }
-.search-panel small { color:var(--text-muted) }
-.search-panel li:not(:last-child) { border-bottom:var(--rule-thin) }
-.search-panel li[role=status] { padding:.8rem }
 .finder-page { min-height:55vh }
 .finder-page h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1 }
-.finder-page .search-panel { position:static; margin-top:.65rem; max-height:none; box-shadow:none }
-.finder-page:has(.search-panel:not([hidden])) .suggestions { display:none }
-.suggestions { margin-top:1rem; flex-wrap:wrap; font-size:.9rem; color:var(--text-muted) }
-.suggestions button { padding:.25rem .7rem; min-height:var(--hit); cursor:pointer; border:var(--rule-thin); border-radius:var(--radius-sm); color:var(--accent-primary) }
-.suggestions button:hover { background:var(--hover-paper) }
 /* The two sides of the battlefield remain visible behind the title lockup. */
 .campaign {
   display:grid; align-items:center;
@@ -228,14 +207,11 @@ button,summary,.btn { touch-action:manipulation }
 :where(#main,#tool,#ledger,section,article,div)[tabindex="-1"]:focus:not(:focus-visible) { outline:none }
 @media (max-height: 480px) {
   .site-header-inner { min-height:3rem }
-  .site-header .search-panel { max-height:calc(100dvh - var(--header-height) - 5.5rem) }
 }
 
-.site-header .search-panel a[aria-selected=true] { box-shadow: inset 3px 0 var(--accent-primary); }
 @media (prefers-reduced-motion: no-preference) {
   .nav-mobile-toggle path { transition: d .2s; }
   .nav-mobile[open] .nav-mobile-toggle path { d: path("M5 5L19 19M12 12L12 12M5 19L19 5"); }
-  .find-toggle[aria-expanded=true] + .site-header-search,
   #faq details[open] p, .beginner-routes[open] ol { animation: arrive .18s ease-out; }
   .campaign h1 span::after {
     transform-origin: left;
@@ -267,7 +243,7 @@ button,summary,.btn { touch-action:manipulation }
   background-size: 100% 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.faq-trigger, .beginner-route-list li, .reading-pager-link, .nav-menu a, .nav-mobile-panel a, .search-panel a, .reading-rail a, .text-link-arrow, .reading-pill, a.cat-chip), .field-zoom::after {
+  :is(.faq-trigger, .beginner-route-list li, .reading-pager-link, .nav-menu a, .nav-mobile-panel a, .reading-rail a, .text-link-arrow, .reading-pill, a.cat-chip), .field-zoom::after {
     transition: translate .2s, background-color .2s, color .2s, box-shadow .2s, scale .14s;
   }
   :is(.faq-trigger, .beginner-route-list li, .reading-pager-link, .reading-pill, a.cat-chip, .text-link-arrow):active {
@@ -282,7 +258,7 @@ button,summary,.btn { touch-action:manipulation }
     :is(.faq-trigger, .beginner-route-list li, .reading-pager-link):is(:hover, :focus-visible, :has(:focus-visible)):not(:active) {
       translate: 4px -2px;
     }
-    :is(.nav-menu a, .nav-mobile-panel a, .search-panel a, .reading-rail a, .field-guide .toc a, .text-link-arrow):is(:hover, :focus-visible, [aria-selected=true]):not(:active) {
+    :is(.nav-menu a, .nav-mobile-panel a, .reading-rail a, .field-guide .toc a, .text-link-arrow):is(:hover, :focus-visible, [aria-selected=true]):not(:active) {
       translate: 4px;
     }
     :is(.reading-pill, a.cat-chip):is(:hover, :focus-visible):not(:active) { translate: 0 -3px; }

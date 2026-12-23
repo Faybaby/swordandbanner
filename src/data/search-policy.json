@@ -1,0 +1,25 @@
+{
+  "thresholds": {
+    "hot": { "clicks": 3, "clickDays": 2, "recentClicks": 1 },
+    "opportunity": { "impressions": 10, "minPosition": 3, "maxPosition": 10 },
+    "potential": { "impressions": 20 }
+  },
+  "slots": { "hot": 3, "opportunity": 2, "potential": 1 },
+  "examples": ["knights", "wages", "garrisons"],
+  "intents": [
+    { "intent": "wiki", "label": "Sword and Banner Wiki", "example": "wiki", "question_id": "wiki", "aliases": ["wiki", "game wiki", "troop wiki", "game database"] },
+    { "intent": "capacity", "label": "Garrison limits", "example": "garrisons", "question_id": "garrison-limits-quick-answer", "aliases": ["garrison limit", "garrison limits", "garrison size", "garrison capacity", "how many troops in a garrison", "how many troops fit in a garrison"] },
+    { "intent": "demo", "label": "Demo vs full game", "example": "demo", "question_id": "demo-vs-full-game-quick-answer", "aliases": ["demo", "steam demo vs full game", "demo vs full game", "full game release date"] },
+    { "intent": "knight-hire", "label": "Recruit knights", "example": "knights", "question_id": "recruit-knight", "aliases": ["recruit knight", "recruit knights", "where to recruit knights", "where do i recruit knights", "how to recruit knights", "how to get knights", "hire a knight"] },
+    { "intent": "payroll", "label": "Troop wages", "example": "wages", "question_id": "payroll", "aliases": ["troop wages", "troop pay", "wage calculator", "troop wage calculator", "payroll calculator", "wage planner"] },
+    { "intent": "tier-wages", "label": "Wages by tier", "example": "wages", "question_id": "troop-pay-payroll-reserve-what-are-current-human-daily-wages-by-tier", "aliases": ["human troop wages", "troop wages by tier", "human troop daily wages"] },
+    { "intent": "upgrades", "label": "Upgrade tree", "example": "upgrades", "question_id": "human-troop-upgrade-routes-quick-answer", "aliases": ["upgrade tree", "troop upgrade tree", "unit tree"] },
+    { "intent": "peasant", "label": "Peasant upgrades", "example": "peasants", "question_id": "human-troop-upgrade-routes-what-can-a-peasant-upgrade-into", "aliases": ["peasant upgrade tree", "peasant upgrades", "peasant upgrade"] },
+    { "intent": "recruit", "label": "Recruit troops", "example": "recruitment", "question_id": "recruitment-settlement-specialty-quick-answer", "aliases": ["recruit troops", "recruitment guide", "hire troops", "how to recruit troops"] },
+    { "intent": "food", "label": "Stop desertions", "example": "food", "question_id": "cohesion-food-desertion-quick-answer", "aliases": ["stop desertions", "prevent desertion", "how to stop desertion", "food and cohesion"] },
+    { "intent": "silver", "label": "Earn Silver", "example": "silver", "question_id": "early-silver-jobs-ransoms-quick-answer", "aliases": ["earn silver", "early silver", "how to make money"] },
+    { "intent": "siege", "label": "Siege costs", "example": "sieges", "question_id": "siege-prep-engines-costs-quick-answer", "aliases": ["siege costs", "siege engine prices", "siege engine cost", "siege engines cost"] },
+    { "intent": "demo-date", "label": "Demo release date", "example": "demo", "question_id": "demo-vs-full-game-when-did-the-demo-launch", "aliases": ["demo release date", "steam demo release date", "when did the demo launch"] },
+    { "intent": "founding", "label": "Found a settlement", "example": "settlements", "question_id": "found-a-settlement-quick-answer", "aliases": ["found a settlement", "how to found a settlement", "build a town"] }
+  ]
+}

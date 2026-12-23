@@ -1,6 +1,6 @@
 # Sword and Banner Guide
 
-Static mixed guide site for **swordandbannerguide.com**: Troop Pay and Payroll Reserve Calculator + Economy / Warband / Siege / Reference guides for Steam Demo 0.4.10.
+**swordandbannerguide.com** combines the troop wage planner, searchable guides, Wiki and FAQ for the Steam demo. The site profile records the reviewed version.
 
 ## Commands
 
@@ -20,7 +20,7 @@ npm run preview
 
 ## Search checks
 
-Sword mixed builds run offline search checks after the original build audit. Run `node seo/run.mjs ci` for mapping and regression tests. See the [search runbook](seo/README.md).
+See [Search V2.2](docs/search-v2.2.md) for weekly Search Console review, recommended queries, event analysis and offline matching tests. Run `npm run search:test` after building. Each mixed build checks the static destinations and evidence for every search card. Run `node seo/run.mjs ci` for mapping and regression tests. See the [search runbook](seo/README.md).
 
 ## Deploy
 

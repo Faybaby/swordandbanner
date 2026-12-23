@@ -129,7 +129,6 @@ a:hover {
 .data-notice,
 .image-todo,
 .compare-output,
-.search-panel,
 .tool-panel,
 .ledger-frame,
 .hero-shell { border-radius: var(--radius-lg) }
@@ -331,37 +330,6 @@ a:hover {
 
 .toc a:hover {
   color: var(--accent-primary);
-}
-
-.search {
-  position: relative;
-  width: 100%;
-}
-
-.search-panel {
-  position: absolute;
-  z-index: 50;
-  top: calc(100% + 0.4rem);
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: 0.35rem;
-  list-style: none;
-  background: var(--bg-surface);
-  border: var(--rule-base);
-  box-shadow: var(--shadow);
-}
-
-.search-panel a {
-  display: block;
-  padding: 0.55rem 0.7rem;
-  border-radius: var(--radius-sm);
-  color: var(--text-main);
-  text-decoration: none;
-}
-
-.search-panel a:is(:hover, [aria-selected="true"]) {
-  background: var(--bg-inset);
 }
 
 .hero-frame {
@@ -1317,7 +1285,6 @@ html.reading-js .reading-article.is-active {
   .image-todo {
     background: color-mix(in srgb, var(--bg-surface) 88%, var(--accent-primary));
   }
-  .search-panel a:is(:hover, [aria-selected="true"]),
   .reading-rail a:is(:hover, [aria-current="true"]) {
     background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   }
@@ -1540,7 +1507,6 @@ html[data-theme="light"] .reading-pager-link {
   transform: scaleX(0);
 }
 .site-nav .nav-link:is(:hover, :focus-visible, [aria-current])::before { transform: scaleX(1); }
-.search-panel mark { color: var(--accent-primary); background: none; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive { from { opacity: .4; translate: 0 .65rem; } }
   .campaign :is(h1, .campaign-deck, .campaign-actions) {
@@ -1548,7 +1514,7 @@ html[data-theme="light"] .reading-pager-link {
   }
   .campaign .campaign-deck { animation-delay: 55ms; }
   .campaign .campaign-actions { animation-delay: 110ms; }
-  .nav-dropdown[open] .nav-menu, .nav-mobile[open] .nav-mobile-panel, .search-panel:not([hidden]) {
+  .nav-dropdown[open] .nav-menu, .nav-mobile[open] .nav-mobile-panel {
     animation: arrive .18s ease-out;
   }
   .site-nav .nav-link::before, .nav-caret { transition: transform .2s ease; }

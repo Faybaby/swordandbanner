@@ -1,7 +1,7 @@
 /* Parchment and crimson use the original profile's day/night palette. */
-:is(#quick-answer,.wiki-entry,.answer-row,#relations,#answers,#sources) { scroll-margin-top: calc(var(--header-height) + 16px) }
-.answer-search { margin-block:2.45rem 1.15rem; position:relative }
-.book-head,.book-head h2,.book-link,.answer-terms,.directory-nav,.guide-next,.entry-links {
+:is(#quick-answer,.wiki-entry,.answer-row,#relations,#answers,#sources,#wiki-index) { scroll-margin-top: calc(var(--header-height) + 16px) }
+.answer-search { margin-block:3rem 1.45rem; position:relative }
+.book-head,.book-head h2,.book-link,.directory-nav,.guide-next,.entry-links {
   display:flex; align-items:center; gap:.6rem;
 }
 .book-head,.guide-next,.entry-links { justify-content:space-between; flex-wrap:wrap }
@@ -16,8 +16,7 @@
 }
 .book-link { font-size:.91rem; font-weight:650; color:var(--accent-primary) }
 .book-link { display:inline-flex; min-height:2.75rem; gap:.42rem }
-.book-link:hover,.answer-terms a:hover,.relationships a:hover { text-decoration:underline; text-underline-offset:4px }
-.answer-terms a { display:inline-flex; align-items:center; font-weight:600 }
+.book-link:hover,.relationships a:hover { text-decoration:underline; text-underline-offset:4px }
 .field-links,.wiki-grid,.related-wiki > div:last-child { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem }
 .field-links { margin-block:2rem 3rem }
 .field-links a {
@@ -127,10 +126,7 @@
   .field-links small { max-width:18ch }
 }
 @media (max-width:760px) {
-  .answer-search { margin-top:2.15rem; margin-bottom:1rem }
-  .answer-search .book-head { gap:.3rem; margin-bottom:.75rem }
-  .answer-search h2 { font-size:clamp(1rem,4.7vw,1.36rem); gap:.4rem }
-  .answer-search .book-link { font-size:.82rem }
+  .answer-search { margin-block:2.55rem 1rem }
   .wiki-grid,.field-links,.relationships ul,.related-wiki > div:last-child { grid-template-columns:minmax(0,1fr) }
   .field-links { margin-bottom:2.5rem }
   .field-links a { min-height:6.5rem }
@@ -152,8 +148,6 @@
 /* Shared access points */
 @media (min-width:1080px) {
   .site-header-inner { max-width:80rem; gap:.65rem }
-  .site-header .site-header-search { flex:0 1 19.4rem }
-  .site-header .finder-form input[data-search-input] { font-size:.815rem; padding-inline:.45rem }
   .site-header .site-nav { white-space:nowrap }
 }
 @media (min-width:1080px) and (max-width:1190px) {
@@ -161,19 +155,13 @@
   .site-header .site-nav { gap:.7rem; font-size:.82rem }
   .site-header .site-brand { font-size:.95rem }
 }
-#answers .answer-terms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1.15rem }
-@media(min-width:1152px) {
-  #answers .answer-terms { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  #answers .answer-terms a[data-query] { padding-inline:.25rem }
-}
-#answers .answer-terms > span { display:none }
-#answers .answer-terms a,.relation-tags a {
+.relation-tags a {
   justify-content:center; padding:.38rem .7rem; border-radius:2rem;
   background:color-mix(in srgb,var(--bg-surface) 65%,transparent);
   border:var(--rule-thin); font-size:.79rem; color:var(--text-main);
   line-height:1.4; min-height:2.3rem; text-align:center
 }
-#answers .answer-terms a:hover,.relation-tags a:hover {
+.relation-tags a:hover {
   background:var(--hover-paper); color:var(--accent-primary); text-decoration:none; border-color:var(--accent-primary)
 }
 
@@ -204,10 +192,6 @@
   .browse-wiki > div:last-child { grid-template-columns:repeat(3,1fr) }
 }
 @media (max-width:760px) {
-  #answers .answer-terms { grid-template-columns:1fr 1fr; gap:.75rem }
-  #answers .term-detail { display:none }
-  #answers .answer-terms a > span::first-letter { text-transform:uppercase }
-  #answers .answer-terms a { min-height:2.75rem; font-size:clamp(.76rem,3.5vw,.9rem); padding:.4rem }
   .browse-wiki > div:last-child { grid-template-columns:1fr }
   .browse-wiki > div:last-child a { display:flex; align-items:center }
   .browse-wiki img { width:28%; height:5rem }

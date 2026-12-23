@@ -63,6 +63,7 @@
     "category": "Recruitment",
     "keywords": [
       "Where can I recruit troops?",
+      "recruit",
       "hire troops",
       "recruitment",
       "settlement recruits"
@@ -101,7 +102,9 @@
       "How many troops fit in a garrison?",
       "garrison limit",
       "garrison capacity",
-      "how many troops in a garrison"
+      "how many troops in a garrison",
+      "garrison limit by town size",
+      "garrison limit by settlement size"
     ],
     "url": "/guides/garrison-limits/#quick-answer",
     "anchor": "quick-answer",
@@ -117,10 +120,11 @@
     "category": "Recruitment",
     "keywords": [
       "Which upgrade leads to a Knight?",
-      "peasant upgrade tree",
       "unit tree",
       "troop upgrade",
-      "promote soldiers"
+      "promote soldiers",
+      "upgrade to knight",
+      "light cavalry to knight"
     ],
     "url": "/guides/human-troop-upgrade-routes/#quick-answer",
     "anchor": "quick-answer",
@@ -156,6 +160,9 @@
       "demo 0.4.11 vs full game",
       "release window",
       "full game release date",
+      "full game release",
+      "full game date",
+      "release date",
       "demo vs full game"
     ],
     "url": "/guides/demo-vs-full-game/#quick-answer",
@@ -174,7 +181,10 @@
       "How do I heal wounded troops faster?",
       "healing",
       "rest",
-      "injuries"
+      "injuries",
+      "herbs",
+      "heal troops",
+      "heal wounded soldiers"
     ],
     "url": "/guides/wound-healing-field-surgeon/#quick-answer",
     "anchor": "quick-answer",
@@ -210,7 +220,9 @@
       "How do I promote a lieutenant?",
       "promote veteran",
       "officers",
-      "promotion star"
+      "promotion star",
+      "unlock lieutenant",
+      "lieutenant promotion"
     ],
     "url": "/guides/lieutenants-promotion/#quick-answer",
     "anchor": "quick-answer",
@@ -229,7 +241,9 @@
       "controls",
       "keyboard shortcuts",
       "keybinds",
-      "formation"
+      "formation",
+      "battle controls",
+      "group hotkeys"
     ],
     "url": "/guides/controls-hotkeys/#quick-answer",
     "anchor": "quick-answer",
@@ -266,7 +280,10 @@
     "keywords": [
       "What are current Human daily wages by tier?",
       "troop wages by tier",
-      "human troop pay"
+      "human troop pay",
+      "wages by tier",
+      "daily troop wages",
+      "how much do troops cost per day"
     ],
     "url": "/guides/troop-pay-payroll-reserve/#what-are-current-human-daily-wages-by-tier",
     "anchor": "what-are-current-human-daily-wages-by-tier",
@@ -311,7 +328,11 @@
     "image": "/images/catalog/food.webp",
     "category": "Supplies",
     "keywords": [
-      "How do I raise Cohesion fast?"
+      "How do I raise Cohesion fast?",
+      "raise cohesion",
+      "improve morale",
+      "increase cohesion",
+      "low morale"
     ],
     "url": "/guides/cohesion-food-desertion/#how-do-i-raise-cohesion-fast",
     "anchor": "how-do-i-raise-cohesion-fast",
@@ -326,7 +347,12 @@
     "image": "/images/catalog/food.webp",
     "category": "Supplies",
     "keywords": [
-      "Does one food still feed only ten men?"
+      "Does one food still feed only ten men?",
+      "food per day",
+      "how much food do I need",
+      "food consumption",
+      "how much food per soldier",
+      "grain vs bread"
     ],
     "url": "/guides/cohesion-food-desertion/#does-one-food-still-feed-only-ten-men",
     "anchor": "does-one-food-still-feed-only-ten-men",
@@ -401,8 +427,7 @@
     "image": "/images/catalog/recruit.webp",
     "category": "Recruitment",
     "keywords": [
-      "Where do I recruit knights?",
-      "how to get knights"
+      "Where do I recruit knights?"
     ],
     "url": "/guides/recruitment-settlement-specialty/#where-do-i-recruit-knights",
     "anchor": "where-do-i-recruit-knights",
@@ -447,7 +472,10 @@
     "image": "/images/catalog/siege.webp",
     "category": "Siege",
     "keywords": [
-      "How much does a Catapult cost in Sword and Banner?"
+      "How much does a Catapult cost in Sword and Banner?",
+      "catapult price",
+      "mantlet price",
+      "how much does a mantlet cost"
     ],
     "url": "/guides/siege-prep-engines-costs/#how-much-does-a-catapult-cost-in-sword-and-banner",
     "anchor": "how-much-does-a-catapult-cost-in-sword-and-banner",
@@ -507,7 +535,10 @@
     "image": "/images/catalog/garrison.webp",
     "category": "Garrisons",
     "keywords": [
-      "What happens if a garrison goes over the limit?"
+      "What happens if a garrison goes over the limit?",
+      "garrison over capacity",
+      "over garrison limit",
+      "garrison penalty"
     ],
     "url": "/guides/garrison-limits/#what-happens-if-a-garrison-goes-over-the-limit",
     "anchor": "what-happens-if-a-garrison-goes-over-the-limit",
@@ -522,7 +553,10 @@
     "image": "/images/catalog/garrison.webp",
     "category": "Garrisons",
     "keywords": [
-      "Does a barracks change the garrison limit?"
+      "Does a barracks change the garrison limit?",
+      "barracks bonus",
+      "barracks capacity",
+      "barracks garrison bonus"
     ],
     "url": "/guides/garrison-limits/#does-a-barracks-change-the-garrison-limit",
     "anchor": "does-a-barracks-change-the-garrison-limit",
@@ -555,7 +589,9 @@
     "category": "Garrisons",
     "keywords": [
       "How fast do garrisons refill?",
-      "garrison replenishment"
+      "garrison replenishment",
+      "garrison refill rate",
+      "refill garrison"
     ],
     "url": "/guides/garrison-limits/#how-fast-do-garrisons-refill",
     "anchor": "how-fast-do-garrisons-refill",
@@ -570,7 +606,10 @@
     "image": "/images/catalog/upgrades.webp",
     "category": "Recruitment",
     "keywords": [
-      "What can a Peasant upgrade into?"
+      "What can a Peasant upgrade into?",
+      "peasant tree",
+      "peasant promotion",
+      "upgrade a peasant"
     ],
     "url": "/guides/human-troop-upgrade-routes/#what-can-a-peasant-upgrade-into",
     "anchor": "what-can-a-peasant-upgrade-into",
@@ -585,7 +624,10 @@
     "image": "/images/catalog/upgrades.webp",
     "category": "Recruitment",
     "keywords": [
-      "Where does an Archer go next?"
+      "Where does an Archer go next?",
+      "archer upgrades",
+      "archer upgrade tree",
+      "promote archer"
     ],
     "url": "/guides/human-troop-upgrade-routes/#where-does-an-archer-go-next",
     "anchor": "where-does-an-archer-go-next",
@@ -600,7 +642,9 @@
     "image": "/images/catalog/upgrades.webp",
     "category": "Recruitment",
     "keywords": [
-      "How do Light Cavalry upgrades split?"
+      "How do Light Cavalry upgrades split?",
+      "light cavalry upgrade",
+      "light cavalry promotion"
     ],
     "url": "/guides/human-troop-upgrade-routes/#how-do-light-cavalry-upgrades-split",
     "anchor": "how-do-light-cavalry-upgrades-split",
@@ -767,7 +811,9 @@
     "image": "/images/catalog/wounds.webp",
     "category": "Recovery",
     "keywords": [
-      "What does Field Surgeon do?"
+      "What does Field Surgeon do?",
+      "field surgeon skill",
+      "field surgeon effects"
     ],
     "url": "/guides/wound-healing-field-surgeon/#what-does-field-surgeon-do",
     "anchor": "what-does-field-surgeon-do",
@@ -932,7 +978,9 @@
     "image": "/images/catalog/wounds.webp",
     "category": "Release",
     "keywords": [
-      "Where is the game log?"
+      "Where is the game log?",
+      "crash log",
+      "log location"
     ],
     "url": "/guides/demo-crash-fixes/#where-is-the-game-log",
     "anchor": "where-is-the-game-log",
@@ -968,5 +1016,180 @@
     "anchor": "what-should-i-include-in-a-crash-report",
     "page": "/guides/demo-crash-fixes/",
     "evidenceId": "/guides/demo-crash-fixes/"
+  },
+  {
+    "id": "recruit-knight",
+    "kind": "answer",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "title": "How to recruit Knights",
+    "url": "/guides/recruitment-settlement-specialty/#how-to-recruit-knights",
+    "keywords": [
+      "recruit knight",
+      "hire a knight",
+      "where to recruit knights"
+    ],
+    "description": "Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight. If none appears, take Light Cavalry into battle for XP, gather the required gear and promote the soldier to Knight in Your Warband → Army → Units.",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "anchor": "how-to-recruit-knights",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "id": "payroll",
+    "kind": "tool",
+    "title": "Troop wage planner",
+    "url": "/#wage-planner",
+    "category": "Economy",
+    "keywords": [
+      "payroll",
+      "troop wages",
+      "troop pay",
+      "payroll calculator",
+      "wage calculator",
+      "calculate daily payroll",
+      "how long will my silver last"
+    ],
+    "description": "Enter HUD Pay/d or Human tier counts to calculate your payroll reserve and spendable Silver.",
+    "page": "/",
+    "anchor": "wage-planner",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "ledger",
+    "kind": "tool",
+    "title": "Troop wages & costs ledger",
+    "url": "/#ledger",
+    "category": "Economy",
+    "keywords": [
+      "ledger",
+      "tier rates",
+      "wage table",
+      "costs table"
+    ],
+    "description": "Filter the wage, food and siege cost reference table.",
+    "page": "/",
+    "anchor": "ledger",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
+  },
+  {
+    "id": "wiki",
+    "kind": "wiki",
+    "title": "Sword and Banner Wiki",
+    "url": "/wiki/#wiki-index",
+    "category": "Reference",
+    "image": "/images/catalog/garrison.webp",
+    "keywords": [
+      "sword and banner",
+      "sword and baner",
+      "wiki",
+      "game database",
+      "encyclopedia",
+      "what can I find in the Sword and Banner Wiki"
+    ],
+    "description": "Look up troop upgrades, settlement garrisons, buildings, resources and game systems. Follow each rule to the guide and its sources.",
+    "page": "/wiki/",
+    "anchor": "wiki-index",
+    "evidenceId": "/wiki/"
+  },
+  {
+    "kind": "answer",
+    "id": "ransom-prisoners",
+    "title": "How do I ransom prisoners?",
+    "url": "/guides/early-silver-jobs-ransoms/#step-3-ransom-prisoners-after-the-fight",
+    "image": "/images/catalog/silver.webp",
+    "category": "Economy",
+    "description": "Ransom captives on the town Prisoners page.",
+    "keywords": [
+      "sell prisoners",
+      "ransom captives",
+      "ransom prisoners"
+    ],
+    "ref": "early-silver-jobs-ransoms",
+    "version": "Steam Demo 0.4.11",
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "anchor": "step-3-ransom-prisoners-after-the-fight",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
+    "kind": "answer",
+    "id": "settlement-recruits",
+    "title": "How do I check settlement recruits?",
+    "url": "/guides/recruitment-settlement-specialty/#check-settlement-recruits",
+    "image": "/images/catalog/recruit.webp",
+    "category": "Recruitment",
+    "description": "Hover over Settlement Recruits in Recruit and check the available count beside each troop.",
+    "keywords": [
+      "check local roster",
+      "see available troops",
+      "settlement recruits tooltip"
+    ],
+    "ref": "recruitment-settlement-specialty",
+    "version": "Steam Demo 0.4.11",
+    "page": "/guides/recruitment-settlement-specialty/",
+    "anchor": "check-settlement-recruits",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
+  },
+  {
+    "kind": "answer",
+    "id": "shield-wall",
+    "title": "How do I form a shield wall?",
+    "url": "/guides/controls-hotkeys/#getting-started",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "description": "Tap F to form a shield wall in place, or hold f and drag to place it.",
+    "keywords": [
+      "shield wall",
+      "shield wall hotkey",
+      "shield wall key"
+    ],
+    "ref": "controls-hotkeys",
+    "version": "Steam Demo 0.4.11",
+    "review": true,
+    "page": "/guides/controls-hotkeys/",
+    "anchor": "getting-started",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "kind": "answer",
+    "id": "attack-move",
+    "title": "How do I attack-move?",
+    "url": "/guides/controls-hotkeys/#getting-started",
+    "image": "/images/catalog/siege.webp",
+    "category": "Siege",
+    "description": "Press X, then left-click the destination.",
+    "keywords": [
+      "attack move",
+      "attack move hotkey",
+      "attack move key"
+    ],
+    "ref": "controls-hotkeys",
+    "version": "Steam Demo 0.4.11",
+    "review": true,
+    "page": "/guides/controls-hotkeys/",
+    "anchor": "getting-started",
+    "evidenceId": "/guides/controls-hotkeys/"
+  },
+  {
+    "kind": "answer",
+    "id": "upgrade-gear",
+    "title": "Why can't I upgrade a soldier?",
+    "url": "/guides/human-troop-upgrade-routes/#step-2-open-the-units-page",
+    "image": "/images/catalog/upgrades.webp",
+    "category": "Recruitment",
+    "description": "In Army → Units, check combat XP and hover over the promotion to see missing equipment.",
+    "keywords": [
+      "cannot upgrade",
+      "can't upgrade",
+      "why can't i upgrade",
+      "missing gear",
+      "promotion requirements",
+      "upgrade requirements",
+      "upgrade xp"
+    ],
+    "ref": "human-troop-upgrade-routes",
+    "version": "Steam Demo 0.4.11",
+    "page": "/guides/human-troop-upgrade-routes/",
+    "anchor": "step-2-open-the-units-page",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   }
 ]

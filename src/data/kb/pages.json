@@ -6,6 +6,33 @@
     "art": "/images/catalog/pay.webp",
     "need": "Read the daily Pay on your HUD and choose how many days to cover.",
     "group": "Economy",
+    "steps": [
+      {
+        "anchor": "step-1-read-pay-after-every-roster-change",
+        "title": "Read Pay after every roster change"
+      },
+      {
+        "anchor": "step-2-pick-a-reserve-window",
+        "title": "Pick a reserve window"
+      },
+      {
+        "anchor": "step-3-lock-the-payroll-reserve-before-spending",
+        "title": "Lock the payroll reserve before spending"
+      },
+      {
+        "anchor": "step-4-spend-only-the-surplus",
+        "title": "Spend only the surplus"
+      },
+      {
+        "anchor": "step-5-refill-silver-when-the-floor-cracks",
+        "title": "Refill Silver when the floor cracks"
+      },
+      {
+        "anchor": "step-6-adjust-pay-level-with-care",
+        "title": "Adjust pay level with care"
+      }
+    ],
+    "title": "Sword and Banner Troop Pay and Payroll Reserve",
     "summary": "Multiply Pay: X/d on the top bar by the days you want to cover."
   },
   {
@@ -15,6 +42,33 @@
     "art": "/images/catalog/food.webp",
     "need": "Open the Cohesion tab and check supplies and unpaid wages.",
     "group": "Supplies",
+    "steps": [
+      {
+        "anchor": "step-1-cover-the-route-with-food-first",
+        "title": "Cover the route with food first"
+      },
+      {
+        "anchor": "step-2-set-food-rations-on-the-cohesion-tab",
+        "title": "Set food rations on the Cohesion tab"
+      },
+      {
+        "anchor": "step-3-turn-on-ale-ration-when-you-have-stock",
+        "title": "Turn on ale ration when you have stock"
+      },
+      {
+        "anchor": "step-4-hit-payday-with-enough-silver",
+        "title": "Hit payday with enough Silver"
+      },
+      {
+        "anchor": "step-5-use-share-loot-after-big-wins",
+        "title": "Use Share Loot after big wins"
+      },
+      {
+        "anchor": "step-6-bail-to-town-before--10",
+        "title": "Bail to town before -10"
+      }
+    ],
+    "title": "Sword and Banner Cohesion Food Rations and Desertion",
     "summary": "Below -10 Cohesion, soldiers start deserting at night."
   },
   {
@@ -24,6 +78,29 @@
     "art": "/images/catalog/silver.webp",
     "need": "Start in a town with a Jobs board. Check the route before accepting a bounty.",
     "group": "Economy",
+    "steps": [
+      {
+        "anchor": "step-1-open-jobs-in-a-nearby-town",
+        "title": "Open Jobs in a nearby town"
+      },
+      {
+        "anchor": "step-2-chain-jobs-on-the-same-route",
+        "title": "Chain jobs on the same route"
+      },
+      {
+        "anchor": "step-3-ransom-prisoners-after-the-fight",
+        "title": "Ransom Prisoners after the fight"
+      },
+      {
+        "anchor": "step-4-recheck-payroll-reserve",
+        "title": "Recheck payroll reserve"
+      },
+      {
+        "anchor": "step-5-compare-a-mercenary-contract-later",
+        "title": "Compare a mercenary contract later"
+      }
+    ],
+    "title": "Sword and Banner Early Silver Loop: Jobs, Prisoners, and Ransoms",
     "summary": "Choose nearby Jobs and bounties you can finish on one trip."
   },
   {
@@ -33,6 +110,25 @@
     "art": "/images/catalog/recruit.webp",
     "need": "Visit a settlement with room in your warband and enough Silver to pay the new recruits.",
     "group": "Recruitment",
+    "steps": [
+      {
+        "anchor": "step-1-estimate-the-new-daily-pay",
+        "title": "Estimate the new daily pay"
+      },
+      {
+        "anchor": "step-2-check-the-local-roster",
+        "title": "Check the local roster"
+      },
+      {
+        "anchor": "step-3-choose-an-upgrade-route-after-combat",
+        "title": "Choose an upgrade route after combat"
+      },
+      {
+        "anchor": "step-4-check-the-garrison-limit-if-you-are-stocking-a-settlement",
+        "title": "Check the garrison limit if you are stocking a settlement"
+      }
+    ],
+    "title": "Sword and Banner Recruitment Guide for Knights and Other Troops",
     "summary": "Open Recruit, read the Settlement Recruits tooltip and check the local list for a Knight."
   },
   {
@@ -42,6 +138,29 @@
     "art": "/images/catalog/siege.webp",
     "need": "Check your available Silver after setting aside food and wages.",
     "group": "Siege",
+    "steps": [
+      {
+        "anchor": "step-1-lock-the-payroll-reserve-first",
+        "title": "Lock the payroll reserve first"
+      },
+      {
+        "anchor": "step-2-buy-the-engine-at-a-siege-workshop",
+        "title": "Buy the engine at a siege workshop"
+      },
+      {
+        "anchor": "step-3-save-then-lay-siege",
+        "title": "Save, then Lay Siege"
+      },
+      {
+        "anchor": "step-4-load-a-deployment-preset",
+        "title": "Load a deployment preset"
+      },
+      {
+        "anchor": "step-5-keep-paying-wages-and-food-during-the-siege",
+        "title": "Keep paying wages and food during the siege"
+      }
+    ],
+    "title": "Sword and Banner Siege Prep: Engines and Silver Costs",
     "summary": "Demo 0.4.0 listed a Catapult at 2,250 Silver and a Mantlet at 450 Silver."
   },
   {
@@ -51,6 +170,25 @@
     "art": "/images/catalog/garrison.webp",
     "need": "Check the settlement size and whether a Barracks is present.",
     "group": "Garrisons",
+    "steps": [
+      {
+        "anchor": "step-1-read-the-settlement-size",
+        "title": "Read the settlement size"
+      },
+      {
+        "anchor": "step-2-add-the-barracks-bonus",
+        "title": "Add the barracks bonus"
+      },
+      {
+        "anchor": "step-3-leave-troops-only-up-to-that-number",
+        "title": "Leave troops only up to that number"
+      },
+      {
+        "anchor": "step-4-recheck-daily-wages-after-you-split-the-warband",
+        "title": "Recheck daily Wages after you split the Warband"
+      }
+    ],
+    "title": "Sword and Banner Garrison Limits by Settlement Size",
     "summary": "In Sword and Banner, a Hamlet holds 25 troops, a Village 75, a Town 150 and a City 300, plus 40 for a completed Barracks."
   },
   {
@@ -60,6 +198,25 @@
     "art": "/images/catalog/upgrades.webp",
     "need": "Select an experienced Human soldier in Army → Units. Check the equipment shown on the upgrade button.",
     "group": "Recruitment",
+    "steps": [
+      {
+        "anchor": "step-1-earn-experience-in-combat",
+        "title": "Earn experience in combat"
+      },
+      {
+        "anchor": "step-2-open-the-units-page",
+        "title": "Open the Units page"
+      },
+      {
+        "anchor": "step-3-pick-the-branch-that-matches-the-role-you-need",
+        "title": "Pick the branch that matches the role you need"
+      },
+      {
+        "anchor": "step-4-recheck-daily-pay-after-the-upgrade",
+        "title": "Recheck daily pay after the upgrade"
+      }
+    ],
+    "title": "Sword and Banner Human Troop Upgrade Routes",
     "summary": "Upgrade eligible Light Cavalry into a Knight or Mounted Archer in Army → Units."
   },
   {
@@ -69,6 +226,29 @@
     "art": "/images/catalog/contracts.webp",
     "need": "Compare the offered retainer with your current daily pay and food costs.",
     "group": "Economy",
+    "steps": [
+      {
+        "anchor": "step-1-lock-the-payroll-reserve",
+        "title": "Lock the payroll reserve"
+      },
+      {
+        "anchor": "step-2-finish-the-jobs-and-ransom-loop",
+        "title": "Finish the jobs and ransom loop"
+      },
+      {
+        "anchor": "step-3-open-a-mercenary-contract-in-the-mid-game",
+        "title": "Open a mercenary contract in the mid-game"
+      },
+      {
+        "anchor": "step-4-compare-the-daily-retainer-with-the-wage-gap",
+        "title": "Compare the daily retainer with the wage gap"
+      },
+      {
+        "anchor": "step-5-recheck-pay-during-the-60-days",
+        "title": "Recheck pay during the 60 days"
+      }
+    ],
+    "title": "Sword and Banner Mercenary Contracts: Pay and Duration",
     "summary": "In Demo 0.4.11, mercenary contracts pay the full wage bill plus 5 Silver per soldier."
   },
   {
@@ -78,6 +258,25 @@
     "art": "/images/catalog/demo.webp",
     "need": "Check the app name in your Steam library. The demo and full game have separate listings.",
     "group": "Release",
+    "steps": [
+      {
+        "anchor": "step-1-check-which-build-you-are-playing",
+        "title": "Check which build you are playing"
+      },
+      {
+        "anchor": "step-2-read-the-demo-0410-changes",
+        "title": "Read the Demo 0.4.10 changes"
+      },
+      {
+        "anchor": "step-3-keep-the-current-economy-numbers",
+        "title": "Keep the current economy numbers"
+      },
+      {
+        "anchor": "step-4-separate-the-demo-from-the-full-game-window",
+        "title": "Separate the demo from the full-game window"
+      }
+    ],
+    "title": "Sword and Banner Demo 0.4.11 vs Full Game (Q1 2027)",
     "summary": "Steam lists Q1 2027 for the full game, with no exact day announced."
   },
   {
@@ -87,6 +286,25 @@
     "art": "/images/catalog/wounds.webp",
     "need": "Check who is wounded and whether you can rest in a town.",
     "group": "Recovery",
+    "steps": [
+      {
+        "anchor": "step-1-count-the-baseline-heal-time",
+        "title": "Count the baseline heal time"
+      },
+      {
+        "anchor": "step-2-rest-in-a-town",
+        "title": "Rest in a town"
+      },
+      {
+        "anchor": "step-3-use-field-surgeon-if-you-have-it",
+        "title": "Use Field Surgeon if you have it"
+      },
+      {
+        "anchor": "step-4-keep-the-roster-you-meant-to-keep",
+        "title": "Keep the roster you meant to keep"
+      }
+    ],
+    "title": "Sword and Banner Wound Healing and Field Surgeon",
     "summary": "Use herbs to heal a wounded soldier immediately or rest in town to double the normal healing rate."
   },
   {
@@ -96,6 +314,25 @@
     "art": "/images/catalog/garrison.webp",
     "need": "Check your available soldiers, supplies and the destination shown on the map.",
     "group": "Garrisons",
+    "steps": [
+      {
+        "anchor": "step-1-buy-supplies-and-reserve-an-escort",
+        "title": "Buy supplies and reserve an escort"
+      },
+      {
+        "anchor": "step-2-open-factions-on-the-campaign-map",
+        "title": "Open Factions on the campaign map"
+      },
+      {
+        "anchor": "step-3-pick-the-site-and-send-your-settlers",
+        "title": "Pick the site and send your settlers"
+      },
+      {
+        "anchor": "step-4-check-the-garrison-and-food-supply",
+        "title": "Check the garrison and food supply"
+      }
+    ],
+    "title": "How to Found a Settlement in Sword and Banner",
     "summary": "Open Factions and choose a reachable site to found a settlement."
   },
   {
@@ -105,6 +342,17 @@
     "art": "/images/catalog/upgrades.webp",
     "need": "Check Skills and find the candidate in your warband.",
     "group": "Recruitment",
+    "steps": [
+      {
+        "anchor": "step-1-match-the-skill-to-the-soldier",
+        "title": "Match the skill to the soldier"
+      },
+      {
+        "anchor": "step-2-promote-one-veteran-and-check-the-trait",
+        "title": "Promote one veteran and check the trait"
+      }
+    ],
+    "title": "How to Promote a Lieutenant in Sword and Banner",
     "summary": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote."
   },
   {
@@ -114,6 +362,21 @@
     "art": "/images/catalog/siege.webp",
     "need": "Check your current bindings and whether you are in battle or on the campaign map.",
     "group": "Siege",
+    "steps": [
+      {
+        "anchor": "step-1-select-your-front-line",
+        "title": "Select your front line"
+      },
+      {
+        "anchor": "step-2-place-the-formation",
+        "title": "Place the formation"
+      },
+      {
+        "anchor": "step-3-bring-archers-into-range-and-charge-from-the-side",
+        "title": "Bring archers into range and charge from the side"
+      }
+    ],
+    "title": "Sword and Banner Controls and Hotkeys",
     "summary": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry."
   },
   {
@@ -123,6 +386,21 @@
     "art": "/images/catalog/wounds.webp",
     "need": "Note your build and the last action before the crash. Back up saves first.",
     "group": "Release",
+    "steps": [
+      {
+        "anchor": "step-1-preserve-the-crash-details",
+        "title": "Preserve the crash details"
+      },
+      {
+        "anchor": "step-2-check-the-steam-installation",
+        "title": "Check the Steam installation"
+      },
+      {
+        "anchor": "step-3-repeat-only-the-failing-action",
+        "title": "Repeat only the failing action"
+      }
+    ],
+    "title": "Sword and Banner Demo Crash Fixes and Log Locations",
     "summary": "Copy the latest game log before relaunching."
   }
 ]

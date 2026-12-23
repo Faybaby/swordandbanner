@@ -1,6 +1,7 @@
 [
   {
     "id": "/guides/troop-pay-payroll-reserve/",
+    "ref": "troop-pay-payroll-reserve",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -21,6 +22,7 @@
   },
   {
     "id": "/guides/cohesion-food-desertion/",
+    "ref": "cohesion-food-desertion",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -45,6 +47,7 @@
   },
   {
     "id": "/guides/early-silver-jobs-ransoms/",
+    "ref": "early-silver-jobs-ransoms",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -65,6 +68,7 @@
   },
   {
     "id": "/guides/recruitment-settlement-specialty/",
+    "ref": "recruitment-settlement-specialty",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -93,6 +97,7 @@
   },
   {
     "id": "/guides/siege-prep-engines-costs/",
+    "ref": "siege-prep-engines-costs",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -117,6 +122,7 @@
   },
   {
     "id": "/guides/garrison-limits/",
+    "ref": "garrison-limits",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -149,6 +155,7 @@
   },
   {
     "id": "/guides/human-troop-upgrade-routes/",
+    "ref": "human-troop-upgrade-routes",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -169,6 +176,7 @@
   },
   {
     "id": "/guides/mercenary-contracts/",
+    "ref": "mercenary-contracts",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -185,6 +193,7 @@
   },
   {
     "id": "/guides/demo-vs-full-game/",
+    "ref": "demo-vs-full-game",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -225,6 +234,7 @@
   },
   {
     "id": "/guides/wound-healing-field-surgeon/",
+    "ref": "wound-healing-field-surgeon",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -245,6 +255,7 @@
   },
   {
     "id": "/guides/found-a-settlement/",
+    "ref": "found-a-settlement",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -277,6 +288,7 @@
   },
   {
     "id": "/guides/lieutenants-promotion/",
+    "ref": "lieutenants-promotion",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -309,6 +321,7 @@
   },
   {
     "id": "/guides/controls-hotkeys/",
+    "ref": "controls-hotkeys",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -361,6 +374,7 @@
   },
   {
     "id": "/guides/demo-crash-fixes/",
+    "ref": "demo-crash-fixes",
     "version": "Steam Demo 0.4.11",
     "checked": "2026-12-22",
     "sources": [
@@ -410,5 +424,70 @@
       }
     ],
     "status": "pending gameplay check"
+  },
+  {
+    "id": "/wiki/",
+    "ref": "wiki",
+    "version": "Steam Demo 0.4.11",
+    "checked": "2026-12-22",
+    "status": "source reviewed",
+    "sources": [
+      {
+        "label": "How much Silver should I keep for wages?",
+        "url": "/guides/troop-pay-payroll-reserve/"
+      },
+      {
+        "label": "How can I stop desertions?",
+        "url": "/guides/cohesion-food-desertion/"
+      },
+      {
+        "label": "Where can I earn Silver early?",
+        "url": "/guides/early-silver-jobs-ransoms/"
+      },
+      {
+        "label": "Where can I recruit troops?",
+        "url": "/guides/recruitment-settlement-specialty/"
+      },
+      {
+        "label": "How much do siege engines cost?",
+        "url": "/guides/siege-prep-engines-costs/"
+      },
+      {
+        "label": "How many troops fit in a garrison?",
+        "url": "/guides/garrison-limits/"
+      },
+      {
+        "label": "Which upgrade leads to a Knight?",
+        "url": "/guides/human-troop-upgrade-routes/"
+      },
+      {
+        "label": "Will a mercenary contract cover my wages?",
+        "url": "/guides/mercenary-contracts/"
+      },
+      {
+        "label": "When is the full game due on Steam?",
+        "url": "/guides/demo-vs-full-game/"
+      },
+      {
+        "label": "How do I heal wounded troops faster?",
+        "url": "/guides/wound-healing-field-surgeon/"
+      },
+      {
+        "label": "How do I found a settlement?",
+        "url": "/guides/found-a-settlement/"
+      },
+      {
+        "label": "How do I promote a lieutenant?",
+        "url": "/guides/lieutenants-promotion/"
+      },
+      {
+        "label": "Which hotkeys control my army?",
+        "url": "/guides/controls-hotkeys/"
+      },
+      {
+        "label": "How can I troubleshoot a demo crash?",
+        "url": "/guides/demo-crash-fixes/"
+      }
+    ]
   }
 ]

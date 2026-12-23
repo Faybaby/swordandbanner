@@ -6,6 +6,7 @@ import "../styles/catalog.css";
 import "../styles/field-reading.css";
 import "../styles/knowledge.css";
 import Header from "../components/Header.astro";
+import SearchLauncher from "../components/SearchLauncher.astro";
 import Footer from "../components/Footer.astro";
 import { absoluteUrl, siteConfig, sitePath, siteUrl, themeCss } from "../lib/config";
 import { publishedGuides } from "../lib/guides";
@@ -142,7 +143,7 @@ const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePu
           <div class="reading-topbar-inner">
             <button
               type="button"
-              class="reading-pill reading-contents-toggle"
+              class="reading-pill reading-contents-toggle" aria-label="Contents"
               data-reading-contents-toggle
               aria-expanded="false"
               aria-controls="reading-contents"
@@ -153,6 +154,7 @@ const adsensePubId = isReading || robots.includes("noindex") ? "" : getAdsensePu
               <span>Contents</span>
             </button>
             <div class="reading-topbar-actions">
+              <SearchLauncher />
               <a class="reading-pill" href={sitePath("/")} data-reading-exit>Exit reading</a>
               <button type="button" class="reading-pill" data-theme-toggle aria-label="Switch theme">
                 <span class="theme-when-dark">Day</span>

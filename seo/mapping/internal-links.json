@@ -28,7 +28,7 @@
     "count": 5,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -82,18 +82,23 @@
   {
     "page": "/404.html",
     "target": "/wiki/",
-    "count": 3,
+    "count": 6,
+    "fragments": [
+      "wiki-index"
+    ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/404.html",
     "target": "/faq/",
-    "count": 2,
+    "count": 4,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -110,6 +115,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/404.html",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -158,14 +171,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/404.html",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -231,7 +236,7 @@
     "count": 6,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides",
       "Economy / Warband / Siege / Reference guides"
     ]
@@ -286,12 +291,13 @@
   {
     "page": "/about/",
     "target": "/wiki/",
-    "count": 5,
+    "count": 6,
     "fragments": [
       "troops-upgrades"
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Looking for troops, buildings, or mechanics? Open the Sword and Banner Wiki →",
       "Troop Wiki",
       "Sword and Banner Wiki"
@@ -300,9 +306,10 @@
   {
     "page": "/about/",
     "target": "/faq/",
-    "count": 3,
+    "count": 4,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -320,6 +327,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/about/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -353,14 +368,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/about/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -420,7 +427,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -468,18 +475,20 @@
   {
     "page": "/category/economy/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/category/economy/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -496,6 +505,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/category/economy/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -552,14 +569,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/category/economy/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -632,7 +641,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -677,18 +686,20 @@
   {
     "page": "/category/reference/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/category/reference/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -710,6 +721,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/category/reference/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -773,14 +792,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/category/reference/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -853,7 +864,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -898,18 +909,20 @@
   {
     "page": "/category/siege/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/category/siege/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -926,6 +939,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/category/siege/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -989,14 +1010,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/category/siege/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -1070,7 +1083,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -1115,18 +1128,20 @@
   {
     "page": "/category/warband/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/category/warband/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -1143,6 +1158,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/category/warband/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -1221,14 +1244,6 @@
   },
   {
     "page": "/category/warband/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/category/warband/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -1289,7 +1304,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -1343,18 +1358,20 @@
   {
     "page": "/contact/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/contact/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -1371,6 +1388,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -1408,14 +1433,6 @@
   },
   {
     "page": "/contact/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/contact/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -1433,7 +1450,7 @@
   {
     "page": "/faq/",
     "target": "/faq/",
-    "count": 8,
+    "count": 9,
     "fragments": [
       "main",
       "topic-0",
@@ -1445,6 +1462,7 @@
     "anchors": [
       "Skip to content",
       "FAQ",
+      "FAQ →",
       "Recruitment & Upgrades",
       "Wages & Economy",
       "Garrisons & Settlements",
@@ -1471,7 +1489,7 @@
     "count": 5,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "Browse all guides",
       "All Guides"
     ]
@@ -1530,9 +1548,10 @@
   {
     "page": "/faq/",
     "target": "/wiki/",
-    "count": 4,
+    "count": 5,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Browse the Wiki →",
       "Sword and Banner Wiki"
     ]
@@ -1557,6 +1576,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -1677,14 +1704,6 @@
   },
   {
     "page": "/faq/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/faq/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -1769,7 +1788,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -1825,7 +1844,7 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/wiki/",
-    "count": 13,
+    "count": 14,
     "fragments": [
       "cohesion",
       "town",
@@ -1836,6 +1855,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Cohesion",
       "town",
       "food",
@@ -1851,9 +1871,10 @@
   {
     "page": "/guides/cohesion-food-desertion/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -1870,6 +1891,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/cohesion-food-desertion/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -1928,14 +1957,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/cohesion-food-desertion/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -2024,7 +2045,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -2078,7 +2099,7 @@
   {
     "page": "/guides/controls-hotkeys/",
     "target": "/wiki/",
-    "count": 8,
+    "count": 9,
     "fragments": [
       "controls",
       "siege",
@@ -2086,6 +2107,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Controls",
       "Browse all →",
       "Siege",
@@ -2096,9 +2118,10 @@
   {
     "page": "/guides/controls-hotkeys/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -2116,6 +2139,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/controls-hotkeys/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -2177,14 +2208,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/controls-hotkeys/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -2280,7 +2303,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -2334,7 +2357,7 @@
   {
     "page": "/guides/demo-crash-fixes/",
     "target": "/wiki/",
-    "count": 9,
+    "count": 10,
     "fragments": [
       "town",
       "food",
@@ -2344,6 +2367,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "town",
       "food",
       "Browse all →",
@@ -2356,9 +2380,10 @@
   {
     "page": "/guides/demo-crash-fixes/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -2377,6 +2402,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/demo-crash-fixes/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -2430,14 +2463,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/demo-crash-fixes/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -2537,7 +2562,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -2595,7 +2620,7 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/wiki/",
-    "count": 11,
+    "count": 12,
     "fragments": [
       "controls",
       "siege",
@@ -2606,6 +2631,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "controls",
       "Siege",
       "Silver",
@@ -2620,9 +2646,10 @@
   {
     "page": "/guides/demo-vs-full-game/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -2631,6 +2658,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/demo-vs-full-game/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -2701,14 +2736,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/demo-vs-full-game/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -2803,7 +2830,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -2860,7 +2887,7 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/wiki/",
-    "count": 10,
+    "count": 11,
     "fragments": [
       "silver",
       "town",
@@ -2869,6 +2896,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Silver",
       "town",
       "wages",
@@ -2881,9 +2909,10 @@
   {
     "page": "/guides/early-silver-jobs-ransoms/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -2900,6 +2929,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/early-silver-jobs-ransoms/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -2943,14 +2980,6 @@
     "count": 1,
     "anchors": [
       "Garrison Limits"
-    ]
-  },
-  {
-    "page": "/guides/early-silver-jobs-ransoms/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -3043,7 +3072,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -3097,7 +3126,7 @@
   {
     "page": "/guides/found-a-settlement/",
     "target": "/wiki/",
-    "count": 10,
+    "count": 11,
     "fragments": [
       "food",
       "town",
@@ -3107,6 +3136,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Food",
       "town",
       "Silver",
@@ -3119,9 +3149,10 @@
   {
     "page": "/guides/found-a-settlement/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -3138,6 +3169,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/found-a-settlement/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -3197,14 +3236,6 @@
     "anchors": [
       "Recruitment Guide for Knights and Other Troops",
       "Recruitment"
-    ]
-  },
-  {
-    "page": "/guides/found-a-settlement/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -3305,7 +3336,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -3360,7 +3391,7 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/wiki/",
-    "count": 14,
+    "count": 15,
     "fragments": [
       "town",
       "barracks",
@@ -3372,6 +3403,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Town",
       "Barracks",
       "Village",
@@ -3386,9 +3418,10 @@
   {
     "page": "/guides/garrison-limits/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -3405,6 +3438,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/garrison-limits/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -3449,14 +3490,6 @@
     "count": 1,
     "anchors": [
       "How to Promote a Lieutenant in Sword and Banner"
-    ]
-  },
-  {
-    "page": "/guides/garrison-limits/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -3560,7 +3593,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -3616,7 +3649,7 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/wiki/",
-    "count": 18,
+    "count": 19,
     "fragments": [
       "wages",
       "crossbowman",
@@ -3632,6 +3665,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "wages",
       "Crossbowman",
       "Longbowman",
@@ -3650,9 +3684,10 @@
   {
     "page": "/guides/human-troop-upgrade-routes/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -3669,6 +3704,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/human-troop-upgrade-routes/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -3722,14 +3765,6 @@
   },
   {
     "page": "/guides/human-troop-upgrade-routes/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/guides/human-troop-upgrade-routes/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -3774,7 +3809,7 @@
     "anchors": [
       "Skip to content",
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "Economy · 4",
       "Warband · 6",
       "Siege · 1",
@@ -3785,7 +3820,7 @@
   {
     "page": "/guides/",
     "target": "/",
-    "count": 8,
+    "count": 7,
     "fragments": [
       "wage-planner"
     ],
@@ -3793,8 +3828,7 @@
       "Sword and Banner Guide",
       "Wage Planner",
       "Home",
-      "wage planner",
-      "Human troop daily wages"
+      "wage planner"
     ]
   },
   {
@@ -3854,31 +3888,31 @@
   {
     "page": "/guides/",
     "target": "/wiki/",
-    "count": 4,
+    "count": 6,
+    "fragments": [
+      "wiki-index"
+    ],
     "anchors": [
       "Wiki",
-      "Browse Wiki →",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/guides/",
     "target": "/faq/",
-    "count": 2,
+    "count": 4,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
     "page": "/guides/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 5,
-    "fragments": [
-      "quick-answer"
-    ],
+    "count": 4,
     "anchors": [
       "Demo vs Full Game",
-      "Demo 0.4.11 vs Full Game",
       "When is the full game due on Steam?"
     ]
   },
@@ -3893,14 +3927,18 @@
   },
   {
     "page": "/guides/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/guides/",
     "target": "/guides/recruitment-settlement-specialty/",
-    "count": 4,
-    "fragments": [
-      "how-to-recruit-knights"
-    ],
+    "count": 3,
     "anchors": [
       "Recruitment and local rosters",
-      "Where to recruit knights",
       "Where can I recruit troops?",
       "Recruitment"
     ]
@@ -3912,44 +3950,6 @@
     "anchors": [
       "Siege prep and engine costs",
       "How much do siege engines cost?"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/garrison-limits/",
-    "count": 3,
-    "fragments": [
-      "quick-answer"
-    ],
-    "anchors": [
-      "Garrison limit by town size",
-      "How many troops fit in a garrison?",
-      "Garrison Limits"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/human-troop-upgrade-routes/",
-    "count": 3,
-    "fragments": [
-      "quick-answer"
-    ],
-    "anchors": [
-      "Peasant upgrade tree",
-      "Which upgrade leads to a Knight?",
-      "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/guides/found-a-settlement/",
-    "count": 2,
-    "fragments": [
-      "quick-answer"
-    ],
-    "anchors": [
-      "How to found a settlement",
-      "How do I found a settlement?"
     ]
   },
   {
@@ -3978,10 +3978,36 @@
   },
   {
     "page": "/guides/",
+    "target": "/guides/garrison-limits/",
+    "count": 2,
+    "anchors": [
+      "How many troops fit in a garrison?",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 2,
+    "anchors": [
+      "Which upgrade leads to a Knight?",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/guides/",
     "target": "/guides/wound-healing-field-surgeon/",
     "count": 1,
     "anchors": [
       "How do I heal wounded troops faster?"
+    ]
+  },
+  {
+    "page": "/guides/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How do I found a settlement?"
     ]
   },
   {
@@ -4006,14 +4032,6 @@
     "count": 1,
     "anchors": [
       "How can I troubleshoot a demo crash?"
-    ]
-  },
-  {
-    "page": "/guides/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -4104,7 +4122,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -4158,7 +4176,7 @@
   {
     "page": "/guides/lieutenants-promotion/",
     "target": "/wiki/",
-    "count": 11,
+    "count": 12,
     "fragments": [
       "lieutenant",
       "archer",
@@ -4169,6 +4187,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Lieutenants",
       "Archer",
       "Crossbowman",
@@ -4182,9 +4201,10 @@
   {
     "page": "/guides/lieutenants-promotion/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -4201,6 +4221,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/lieutenants-promotion/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -4252,14 +4280,6 @@
     "anchors": [
       "Garrison Limits by Settlement Size",
       "Garrison Limits"
-    ]
-  },
-  {
-    "page": "/guides/lieutenants-promotion/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -4356,7 +4376,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -4412,7 +4432,7 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/wiki/",
-    "count": 8,
+    "count": 9,
     "fragments": [
       "silver",
       "contracts",
@@ -4420,6 +4440,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Silver",
       "Browse all →",
       "Mercenary contracts",
@@ -4430,9 +4451,10 @@
   {
     "page": "/guides/mercenary-contracts/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -4449,6 +4471,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/mercenary-contracts/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -4498,14 +4528,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/mercenary-contracts/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -4609,7 +4631,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -4664,7 +4686,7 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/wiki/",
-    "count": 22,
+    "count": 23,
     "fragments": [
       "town",
       "demo",
@@ -4684,6 +4706,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Town",
       "Steam demo",
       "Village",
@@ -4706,9 +4729,10 @@
   {
     "page": "/guides/recruitment-settlement-specialty/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -4725,6 +4749,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/recruitment-settlement-specialty/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -4774,14 +4806,6 @@
     "count": 1,
     "anchors": [
       "How to Promote a Lieutenant in Sword and Banner"
-    ]
-  },
-  {
-    "page": "/guides/recruitment-settlement-specialty/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -4876,7 +4900,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -4932,7 +4956,7 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/wiki/",
-    "count": 13,
+    "count": 14,
     "fragments": [
       "siege",
       "silver",
@@ -4943,6 +4967,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "siege",
       "Silver",
       "food",
@@ -4958,9 +4983,10 @@
   {
     "page": "/guides/siege-prep-engines-costs/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -4977,6 +5003,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/siege-prep-engines-costs/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -5026,14 +5060,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/siege-prep-engines-costs/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -5140,7 +5166,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -5183,7 +5209,7 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/wiki/",
-    "count": 12,
+    "count": 13,
     "fragments": [
       "silver",
       "wages",
@@ -5193,6 +5219,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Silver",
       "Wages",
       "Cohesion",
@@ -5205,9 +5232,10 @@
   {
     "page": "/guides/troop-pay-payroll-reserve/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -5224,6 +5252,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/troop-pay-payroll-reserve/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -5297,14 +5333,6 @@
     "count": 1,
     "anchors": [
       "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/guides/troop-pay-payroll-reserve/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -5395,7 +5423,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -5449,7 +5477,7 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/wiki/",
-    "count": 11,
+    "count": 12,
     "fragments": [
       "town",
       "controls",
@@ -5459,6 +5487,7 @@
     ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "town",
       "controls",
       "Cohesion",
@@ -5473,9 +5502,10 @@
   {
     "page": "/guides/wound-healing-field-surgeon/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -5492,6 +5522,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/guides/wound-healing-field-surgeon/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -5551,14 +5589,6 @@
   },
   {
     "page": "/guides/wound-healing-field-surgeon/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/guides/wound-healing-field-surgeon/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -5592,7 +5622,7 @@
   {
     "page": "/",
     "target": "/",
-    "count": 10,
+    "count": 9,
     "fragments": [
       "main",
       "wage-planner",
@@ -5605,7 +5635,6 @@
       "Wage Planner",
       "Calculate troop pay",
       "First steps ↓",
-      "Human troop daily wages",
       "Wage Planner Calculate your daily payroll"
     ]
   },
@@ -5615,7 +5644,7 @@
     "count": 8,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All 14 guides →",
       "Guides Recruitment, wages & siege",
       "More guides →",
@@ -5686,8 +5715,9 @@
   {
     "page": "/",
     "target": "/wiki/",
-    "count": 12,
+    "count": 14,
     "fragments": [
+      "wiki-index",
       "troops-upgrades",
       "settlements-garrisons",
       "economy-wages",
@@ -5697,7 +5727,8 @@
     ],
     "anchors": [
       "Wiki",
-      "Browse Wiki →",
+      "Wiki →",
+      "Sword and Banner Wiki",
       "Game Wiki Troops, buildings & resources",
       "All entries →",
       "Troops & Upgrades Follow the Human upgrade tree.",
@@ -5705,30 +5736,28 @@
       "Economy & Wages Plan pay, food and Silver reserves.",
       "Siege & Battles Budget engines and heal soldiers.",
       "Demo & Controls Find hotkeys and patch changes.",
-      "Explore troop and settlement connections",
-      "Sword and Banner Wiki"
+      "Explore troop and settlement connections"
     ]
   },
   {
     "page": "/",
     "target": "/faq/",
-    "count": 3,
+    "count": 5,
     "anchors": [
       "FAQ",
+      "FAQ →",
       "All 22 questions →"
     ]
   },
   {
     "page": "/",
     "target": "/guides/demo-vs-full-game/",
-    "count": 8,
+    "count": 7,
     "fragments": [
-      "quick-answer",
       "when-did-the-demo-launch"
     ],
     "anchors": [
       "Demo vs Full Game",
-      "Demo 0.4.11 vs Full Game",
       "When is the full game due on Steam?",
       "Read full steps →",
       "Full game status →",
@@ -5745,64 +5774,10 @@
   },
   {
     "page": "/",
-    "target": "/guides/recruitment-settlement-specialty/",
-    "count": 6,
-    "fragments": [
-      "how-to-recruit-knights",
-      "garrison-and-wages-check"
-    ],
-    "anchors": [
-      "Where to recruit knights",
-      "Recruit costs →",
-      "Hire your first troops",
-      "Read guide →",
-      "Where can I recruit troops?",
-      "Recruitment"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/garrison-limits/",
-    "count": 6,
-    "fragments": [
-      "quick-answer",
-      "what-is-the-garrison-limit-for-each-settlement-size",
-      "how-fast-do-garrisons-refill",
-      "what-do-i-need-to-build-a-barracks"
-    ],
-    "anchors": [
-      "Garrison limit by town size",
-      "How many troops fit in a garrison?",
-      "Read full steps →",
-      "Garrison Limits"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/human-troop-upgrade-routes/",
-    "count": 5,
-    "fragments": [
-      "quick-answer",
-      "what-can-a-peasant-upgrade-into",
-      "how-do-light-cavalry-upgrades-split"
-    ],
-    "anchors": [
-      "Peasant upgrade tree",
-      "Which upgrade leads to a Knight?",
-      "Read full steps →",
-      "Upgrade Routes"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/guides/found-a-settlement/",
+    "target": "/search/",
     "count": 2,
-    "fragments": [
-      "quick-answer"
-    ],
     "anchors": [
-      "How to found a settlement",
-      "How do I found a settlement?"
+      "Search"
     ]
   },
   {
@@ -5855,6 +5830,21 @@
   },
   {
     "page": "/",
+    "target": "/guides/recruitment-settlement-specialty/",
+    "count": 5,
+    "fragments": [
+      "garrison-and-wages-check"
+    ],
+    "anchors": [
+      "Recruit costs →",
+      "Hire your first troops",
+      "Read guide →",
+      "Where can I recruit troops?",
+      "Recruitment"
+    ]
+  },
+  {
+    "page": "/",
     "target": "/guides/wound-healing-field-surgeon/",
     "count": 2,
     "anchors": [
@@ -5864,10 +5854,47 @@
   },
   {
     "page": "/",
+    "target": "/guides/garrison-limits/",
+    "count": 5,
+    "fragments": [
+      "what-is-the-garrison-limit-for-each-settlement-size",
+      "how-fast-do-garrisons-refill",
+      "what-do-i-need-to-build-a-barracks"
+    ],
+    "anchors": [
+      "How many troops fit in a garrison?",
+      "Read full steps →",
+      "Garrison Limits"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/human-troop-upgrade-routes/",
+    "count": 4,
+    "fragments": [
+      "what-can-a-peasant-upgrade-into",
+      "how-do-light-cavalry-upgrades-split"
+    ],
+    "anchors": [
+      "Which upgrade leads to a Knight?",
+      "Read full steps →",
+      "Upgrade Routes"
+    ]
+  },
+  {
+    "page": "/",
     "target": "/guides/mercenary-contracts/",
     "count": 1,
     "anchors": [
       "Will a mercenary contract cover my wages?"
+    ]
+  },
+  {
+    "page": "/",
+    "target": "/guides/found-a-settlement/",
+    "count": 1,
+    "anchors": [
+      "How do I found a settlement?"
     ]
   },
   {
@@ -5892,14 +5919,6 @@
     "count": 1,
     "anchors": [
       "How can I troubleshoot a demo crash?"
-    ]
-  },
-  {
-    "page": "/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {
@@ -5964,7 +5983,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -6018,18 +6037,20 @@
   {
     "page": "/privacy/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/privacy/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -6046,6 +6067,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -6074,14 +6103,6 @@
   },
   {
     "page": "/privacy/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/privacy/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -6102,6 +6123,93 @@
     "count": 1,
     "anchors": [
       "Terms & DMCA"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/search/",
+    "count": 1,
+    "anchors": [
+      "Search"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/guides/",
+    "count": 1,
+    "anchors": [
+      "All guides →"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/wiki/",
+    "count": 73,
+    "fragments": [
+      "silver",
+      "wages",
+      "cohesion",
+      "food",
+      "town",
+      "controls",
+      "demo",
+      "village",
+      "peasant",
+      "spearman",
+      "hamlet",
+      "city",
+      "light-cavalry",
+      "knight",
+      "mounted-archer",
+      "garrison",
+      "crossbowman",
+      "archer",
+      "siege",
+      "workshop",
+      "barracks",
+      "longbowman",
+      "swordsman",
+      "lieutenant"
+    ],
+    "anchors": [
+      "Wiki →",
+      "Silver",
+      "Wages",
+      "Cohesion",
+      "food",
+      "town",
+      "controls",
+      "wages",
+      "Town",
+      "Steam demo",
+      "Village",
+      "Peasant",
+      "Spearman",
+      "Hamlet",
+      "City",
+      "Light Cavalry",
+      "Knight",
+      "Mounted Archer",
+      "garrison",
+      "Crossbowman",
+      "Archer",
+      "siege",
+      "siege workshop",
+      "Barracks",
+      "Longbowman",
+      "Swordsman",
+      "Siege",
+      "Food",
+      "Lieutenants",
+      "Controls"
+    ]
+  },
+  {
+    "page": "/read/",
+    "target": "/faq/",
+    "count": 1,
+    "anchors": [
+      "FAQ →"
     ]
   },
   {
@@ -6184,68 +6292,6 @@
       "Next guide → Sword and Banner Demo Crash Fixes and Log Locations",
       "game log",
       "← Previous guide Sword and Banner Controls and Hotkeys"
-    ]
-  },
-  {
-    "page": "/read/",
-    "target": "/wiki/",
-    "count": 72,
-    "fragments": [
-      "silver",
-      "wages",
-      "cohesion",
-      "food",
-      "town",
-      "controls",
-      "demo",
-      "village",
-      "peasant",
-      "spearman",
-      "hamlet",
-      "city",
-      "light-cavalry",
-      "knight",
-      "mounted-archer",
-      "garrison",
-      "crossbowman",
-      "archer",
-      "siege",
-      "workshop",
-      "barracks",
-      "longbowman",
-      "swordsman",
-      "lieutenant"
-    ],
-    "anchors": [
-      "Silver",
-      "Wages",
-      "Cohesion",
-      "food",
-      "town",
-      "controls",
-      "wages",
-      "Town",
-      "Steam demo",
-      "Village",
-      "Peasant",
-      "Spearman",
-      "Hamlet",
-      "City",
-      "Light Cavalry",
-      "Knight",
-      "Mounted Archer",
-      "garrison",
-      "Crossbowman",
-      "Archer",
-      "siege",
-      "siege workshop",
-      "Barracks",
-      "Longbowman",
-      "Swordsman",
-      "Siege",
-      "Food",
-      "Lieutenants",
-      "Controls"
     ]
   },
   {
@@ -6432,7 +6478,7 @@
   {
     "page": "/search/",
     "target": "/search/",
-    "count": 2,
+    "count": 3,
     "fragments": [
       "main"
     ],
@@ -6460,7 +6506,7 @@
     "count": 5,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -6514,18 +6560,23 @@
   {
     "page": "/search/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 6,
+    "fragments": [
+      "wiki-index"
+    ],
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/search/",
     "target": "/faq/",
-    "count": 2,
+    "count": 4,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -6630,7 +6681,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -6684,18 +6735,20 @@
   {
     "page": "/terms/",
     "target": "/wiki/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "Wiki",
+      "Wiki →",
       "Sword and Banner Wiki"
     ]
   },
   {
     "page": "/terms/",
     "target": "/faq/",
-    "count": 2,
+    "count": 3,
     "anchors": [
-      "FAQ"
+      "FAQ",
+      "FAQ →"
     ]
   },
   {
@@ -6712,6 +6765,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -6758,14 +6819,6 @@
   },
   {
     "page": "/terms/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
-    ]
-  },
-  {
-    "page": "/terms/",
     "target": "/about/",
     "count": 1,
     "anchors": [
@@ -6775,7 +6828,7 @@
   {
     "page": "/wiki/",
     "target": "/wiki/",
-    "count": 134,
+    "count": 135,
     "fragments": [
       "main",
       "relations",
@@ -6813,6 +6866,7 @@
     "anchors": [
       "Skip to content",
       "Wiki",
+      "Wiki →",
       "Explore connections ↓",
       "upgrades to · Archer",
       "upgrades to · Spearman",
@@ -6916,7 +6970,7 @@
     "count": 4,
     "anchors": [
       "All guides (14)",
-      "Browse guides →",
+      "All guides →",
       "All Guides"
     ]
   },
@@ -6973,9 +7027,10 @@
   {
     "page": "/wiki/",
     "target": "/faq/",
-    "count": 3,
+    "count": 4,
     "anchors": [
       "FAQ",
+      "FAQ →",
       "Player FAQ →"
     ]
   },
@@ -6999,6 +7054,14 @@
     "count": 3,
     "anchors": [
       "Reading mode"
+    ]
+  },
+  {
+    "page": "/wiki/",
+    "target": "/search/",
+    "count": 2,
+    "anchors": [
+      "Search"
     ]
   },
   {
@@ -7171,14 +7234,6 @@
     "anchors": [
       "View guide →",
       "Crash fixes see also Steam demo · Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets."
-    ]
-  },
-  {
-    "page": "/wiki/",
-    "target": "/search/",
-    "count": 1,
-    "anchors": [
-      "Search"
     ]
   },
   {

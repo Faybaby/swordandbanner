@@ -18,7 +18,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Peasant line in Army → Units. Upgrade choices include Crossbowman or Longbowman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Upgrade choices include Crossbowman or Longbowman. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "peasant-spearman",
@@ -39,7 +40,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "peasant-swordsman",
@@ -60,7 +62,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Peasant line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "archer-crossbowman",
@@ -81,7 +84,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "archer-longbowman",
@@ -102,7 +106,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Archer line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "light-cavalry-knight",
@@ -123,7 +128,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "light-cavalry-mounted-archer",
@@ -144,7 +150,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified."
+    "description": "Upgrade a soldier from the Light Cavalry line in Army → Units. Human tiers pay 0.75–7.5 Silver/day. Individual tier unverified.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "founding-garrison",
@@ -165,7 +172,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/found-a-settlement/#getting-started",
-    "description": "Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies."
+    "description": "Open Factions and choose a reachable site to found a settlement. Players report sending 100 soldiers with 40 Wood, 24 Stone and 75 Bread. Check the costs in your 0.4.11 founding panel before buying supplies.",
+    "evidenceId": "/guides/found-a-settlement/"
   },
   {
     "id": "lieutenant-upgrades",
@@ -186,7 +194,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/lieutenants-promotion/#getting-started",
-    "description": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants."
+    "description": "In Skills → Lieutenants, unlock the tier of the veteran you want to promote. Open Your Warband → Army → Units, expand the group and click the star beside that soldier. Check the new trait under Army → Lieutenants.",
+    "evidenceId": "/guides/lieutenants-promotion/"
   },
   {
     "id": "controls-siege",
@@ -207,7 +216,8 @@
     "category": "Siege",
     "image": "/images/catalog/siege.webp",
     "url": "/guides/controls-hotkeys/#getting-started",
-    "description": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route."
+    "description": "In battle, F2 selects all, F3 infantry, F4 ranged troops and F5 cavalry. Press X and left-click a destination to attack-move. On the campaign map, Shift-click requests the fastest road route.",
+    "evidenceId": "/guides/controls-hotkeys/"
   },
   {
     "id": "crashes-demo",
@@ -228,7 +238,8 @@
     "category": "Release",
     "image": "/images/catalog/wounds.webp",
     "url": "/guides/demo-crash-fixes/#getting-started",
-    "description": "Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets."
+    "description": "Copy the latest game log before relaunching. Update Sword and Banner Demo in Steam and verify its files. Patch 0.4.9 fixed specific menu and tutorial crashes, 0.4.10 fixed armies stuck by bridges and 0.4.11 fixed a crash when renaming deployment presets.",
+    "evidenceId": "/guides/demo-crash-fixes/"
   },
   {
     "id": "wounds-food",
@@ -249,7 +260,8 @@
     "category": "Supplies",
     "image": "/images/catalog/food.webp",
     "url": "/guides/cohesion-food-desertion/#quick-answer",
-    "description": "Wounded soldiers eat too. Include them in your food budget."
+    "description": "Wounded soldiers eat too. Include them in your food budget.",
+    "evidenceId": "/guides/cohesion-food-desertion/"
   },
   {
     "id": "demo-recruitment",
@@ -270,7 +282,8 @@
     "category": "Release",
     "image": "/images/catalog/demo.webp",
     "url": "/guides/demo-vs-full-game/#getting-started",
-    "description": "Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed."
+    "description": "Steam lists Q1 2027 for the full game, with no exact day announced. The free Sword and Banner demo launched on December 3, 2026, and the latest announced build is 0.4.11. You can save and reload a demo campaign. Save transfer to the full game remains unconfirmed.",
+    "evidenceId": "/guides/demo-vs-full-game/"
   },
   {
     "id": "barracks-garrison",
@@ -291,7 +304,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/garrison-limits/#getting-started",
-    "description": "Adds 40 garrison slots. Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own."
+    "description": "Adds 40 garrison slots. Demo 0.4.2 lists 1,000 Silver, 80 timber and 15 days for a Barracks. Check for a free building cell in a settlement you own.",
+    "evidenceId": "/guides/garrison-limits/"
   },
   {
     "id": "wages-silver",
@@ -312,7 +326,8 @@
     "category": "Economy",
     "image": "/images/catalog/pay.webp",
     "url": "/guides/troop-pay-payroll-reserve/#quick-answer",
-    "description": "Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5."
+    "description": "Use HUD Pay/d for your current army. Human tier rates in Silver per day are 0.75, 1.5, 2.25, 4.5, 7.5.",
+    "evidenceId": "/guides/troop-pay-payroll-reserve/"
   },
   {
     "id": "food-cohesion",
@@ -333,7 +348,8 @@
     "category": "Supplies",
     "image": "/images/catalog/food.webp",
     "url": "/guides/cohesion-food-desertion/#quick-answer",
-    "description": "Keep food and wages covered. Below -10 cohesion, men start deserting at night."
+    "description": "Keep food and wages covered. Below -10 cohesion, men start deserting at night.",
+    "evidenceId": "/guides/cohesion-food-desertion/"
   },
   {
     "id": "workshop-siege",
@@ -354,7 +370,8 @@
     "category": "Siege",
     "image": "/images/catalog/siege.webp",
     "url": "/guides/siege-prep-engines-costs/#getting-started",
-    "description": "Visit a workshop selling siege engines. Check the listed price against your spendable Silver."
+    "description": "Visit a workshop selling siege engines. Check the listed price against your spendable Silver.",
+    "evidenceId": "/guides/siege-prep-engines-costs/"
   },
   {
     "id": "contracts-wages",
@@ -375,7 +392,8 @@
     "category": "Economy",
     "image": "/images/catalog/contracts.webp",
     "url": "/guides/mercenary-contracts/#what-does-a-mercenary-contract-pay",
-    "description": "Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11."
+    "description": "Mercenary contracts cover the full wage bill plus 5 Silver per soldier in Demo 0.4.11.",
+    "evidenceId": "/guides/mercenary-contracts/"
   },
   {
     "id": "recruitment-upgrades",
@@ -396,7 +414,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#quick-answer",
-    "description": "Read the Settlement Recruits tooltip and check the local roster before hiring."
+    "description": "Read the Settlement Recruits tooltip and check the local roster before hiring.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "knight-wages",
@@ -417,7 +436,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/upgrades.webp",
     "url": "/guides/human-troop-upgrade-routes/#getting-started",
-    "description": "Read Pay/d after promoting a soldier to see the daily cost."
+    "description": "Read Pay/d after promoting a soldier to see the daily cost.",
+    "evidenceId": "/guides/human-troop-upgrade-routes/"
   },
   {
     "id": "hamlet-garrison",
@@ -438,7 +458,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/garrison-limits/#getting-started",
-    "description": "Base garrison of 25 troops, or 65 with a Barracks."
+    "description": "Base garrison of 25 troops, or 65 with a Barracks.",
+    "evidenceId": "/guides/garrison-limits/"
   },
   {
     "id": "village-garrison",
@@ -459,7 +480,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/garrison-limits/#getting-started",
-    "description": "Base garrison of 75 troops, or 115 with a Barracks."
+    "description": "Base garrison of 75 troops, or 115 with a Barracks.",
+    "evidenceId": "/guides/garrison-limits/"
   },
   {
     "id": "town-garrison",
@@ -480,7 +502,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/garrison-limits/#getting-started",
-    "description": "Base garrison of 150 troops, or 190 with a Barracks."
+    "description": "Base garrison of 150 troops, or 190 with a Barracks.",
+    "evidenceId": "/guides/garrison-limits/"
   },
   {
     "id": "city-garrison",
@@ -501,7 +524,8 @@
     "category": "Garrisons",
     "image": "/images/catalog/garrison.webp",
     "url": "/guides/garrison-limits/#getting-started",
-    "description": "Base garrison of 300 troops, or 340 with a Barracks."
+    "description": "Base garrison of 300 troops, or 340 with a Barracks.",
+    "evidenceId": "/guides/garrison-limits/"
   },
   {
     "id": "peasant-village",
@@ -522,7 +546,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "archer-village",
@@ -543,7 +568,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "spearman-village",
@@ -564,7 +590,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "longbowman-village",
@@ -585,7 +612,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Thornholt Village. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "peasant-town",
@@ -606,7 +634,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "archer-town",
@@ -627,7 +656,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "spearman-town",
@@ -648,7 +678,8 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
     "id": "crossbowman-town",
@@ -669,6 +700,7 @@
     "category": "Recruitment",
     "image": "/images/catalog/recruit.webp",
     "url": "/guides/recruitment-settlement-specialty/#recruiting-by-settlement",
-    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability."
+    "description": "Earlier screenshot at Linden Town. Check the live Recruit list for availability.",
+    "evidenceId": "/guides/recruitment-settlement-specialty/"
   }
 ]

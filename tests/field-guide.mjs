@@ -21,7 +21,7 @@ try {
     assert.equal(await questions.count(),5);
     assert.equal(await page.locator('#updates a[href^="https://store.steampowered.com/news/app/4574370/view/"]').count(),3);
     await page.evaluate(()=>document.fonts.ready);
-    const order=['.campaign','#answers','.field-links','#tool','#start','.browse-wiki','#library','#ledger','#videos','.field-notes','#updates'];
+    const order=['.campaign','#answers','#tool','.field-links','#start','.browse-wiki','#library','#ledger','#videos','.field-notes','#updates'];
     const sections=await page.locator(order.join(',')).evaluateAll((nodes,selectors)=>
       nodes.map(node=>selectors.find(selector=>node.matches(selector))),order);
     assert.deepEqual(sections,order);
@@ -126,7 +126,9 @@ try {
     await box.fill('qzxjy');
     await one('.site-header .search-panel').getByText('No matching',{exact:false}).waitFor();
     await box.press('Escape');
-    assert.equal(await box.getAttribute('aria-expanded'),'false');
+    await one('.site-header dialog').waitFor({state:'hidden'});
+    await one('.site-header input[aria-expanded=false]').waitFor({state:'attached'});
+    await one('.find-toggle').click();
     await box.fill('recruit');
     await one('.site-header .finder-result').waitFor();
     await box.press('Enter');
@@ -175,7 +177,7 @@ try {
     await page.keyboard.press('Escape');
     assert(await zoom.evaluate(el=>document.activeElement===el));
     await page.goto(new URL('search/',base).href);
-    for(const button of await page.locator('[data-suggestions] button').all()){
+    for(const button of await page.locator('main [data-suggestions] a').all()){
       await button.click();
       await one('main .finder-result').waitFor();
       await one('main input[type=search]').fill('');

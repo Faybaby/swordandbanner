@@ -92,7 +92,7 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 27,
+    "incomingPages": 28,
     "outgoingPages": 23
   },
   {
@@ -200,7 +200,7 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 27,
+    "incomingPages": 28,
     "outgoingPages": 27
   },
   {
@@ -309,7 +309,7 @@
     "modified": null,
     "depth": 1,
     "incomingPages": 28,
-    "outgoingPages": 16
+    "outgoingPages": 19
   },
   {
     "page": "/search/",
@@ -320,7 +320,7 @@
     "lang": "en",
     "modified": null,
     "depth": 1,
-    "incomingPages": 27,
+    "incomingPages": 28,
     "outgoingPages": 18
   },
   {

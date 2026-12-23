@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSiteConfig } from "../src/lib/site-config.mjs";
+import { verifySearch } from "./verify-search.mjs";
 import { writeBuildAudit } from "./write-build-audit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -127,6 +128,7 @@ if (indexJson) {
   if (!Array.isArray(records) || records.length < minimumRecords) {
     fail(`search-index.json needs at least ${minimumRecords} records`);
   } else {
+    if (mixedMode) verifySearch({root,dist,records,prefix:site.pathPrefix || ""});
     for (const record of records) {
       if (!record.title || !record.url || !Array.isArray(record.keywords) || record.keywords.length === 0) {
         fail(`search record is incomplete: ${JSON.stringify(record)}`);

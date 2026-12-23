@@ -28,7 +28,7 @@ const schema = collectionPageSchema({title, path, description:wikiDescription,
 <BaseLayout title={title + ": Troops, Settlements, Buildings & Mechanics [" + siteConfig.currentDemoVersion.split(" ").at(-1) + "]"} path={path} description={wikiDescription} jsonLd={schema}>
   <div class="directory mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={sitePath("/")}>Home</a> / <span aria-current="page">Wiki</span></nav>
-    <div class="directory-head">
+    <div class="directory-head" id="wiki-index">
       <p class="eyebrow">Independent reference · {siteConfig.patchLabel}</p>
       <h1>{title}</h1>
       <p>{wikiDescription}</p>
