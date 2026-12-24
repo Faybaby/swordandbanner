@@ -4,6 +4,8 @@
 
 首页横幅与计算器之间只显示搜索输入和通过筛选的 Popular searches。标签按长度排列，窄屏自动换行。点击标签会把原查询填入搜索框。未启用脚本时，首页、攻略目录和搜索页的推荐标签仍能直接进入正文锚点。全站页头和阅读模式支持放大镜及斜线快捷键。
 
+空搜索框聚焦时显示本设备最多八条已提交／选中查询的历史，一键清空，不写入未提交的逐键输入。输入联想同时支持经核验的标题或别名的一次字母拼写纠正。
+
 输入后默认显示最多四个结果，按类型过滤或点 Show more 继续查看。方向键移动，Enter 访问，Esc 收起。输入框首次聚焦或输入时才请求静态索引。标题、正文、图片、Wiki、FAQ 和计算器保留在独立页面。带参数的搜索页沿用 `/search/` 的 canonical 和 `noindex, follow`。
 
 ## 每周复核推荐词
@@ -51,7 +53,7 @@ node tests/home-layout.mjs
 
 ## 站内反馈和复盘
 
-`guide:event` 用于本地回归。只有站点已配置 GA4 且 `gtag` 可用时才转发。输入暂停 750 毫秒或点击结果后按搜索 ID 记一次 `view_search_results`，携带 `search_term`、`result_count` 和 `search_id`。疑似联系方式或网址的词会被移除。推荐点击用 `query_click`，零结果用 `zero_result`，结果点击用 `card_click` 并记录 `target_url`。目录过滤、GA4 自动采集和旧事件缺少搜索 ID 时单独排除，避免重复统计。
+`guide:event` 用于本地回归。当前 GA4 ID 未配置，只有本地 QA 事件；后续只有站点已配置 GA4、`gtag` 可用且明确同意时才转发，尚无正式采集数据。输入暂停 750 毫秒或点击结果后按搜索 ID 记一次 `view_search_results`，携带 `search_term`、`result_count` 和 `search_id`。疑似联系方式或网址的词会被移除。推荐点击用 `query_click`，零结果用 `zero_result`，结果点击用 `card_click` 并记录 `target_url`。目录过滤、GA4 自动采集和旧事件缺少搜索 ID 时单独排除，避免重复统计。
 
 ```bash
 npm run search:feedback -- ../gsc-private/events.ndjson

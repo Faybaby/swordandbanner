@@ -65,6 +65,11 @@ const adsOn = adsensePubId.length > 0;
       warning checkbox. Reset on the calculator deletes this key. The calculator then shows the default values, and the key is written again only after the next edit.
     </li>
     <li>
+      <strong><code>sb-search-recent-v22</code></strong> (localStorage). Saves up to eight confirmed recent searches
+      on this browser, not every keystroke. Contact-like text or web addresses are excluded. The recent
+      search list is device-local and is never sent to a search server. Clear history removes the stored list.
+    </li>
+    <li>
       <strong><code>sb-theme</code></strong> (localStorage). Saves the Day or Night theme preference. An older
       key, <code>sb-reading-theme</code>, is still read as a fallback when <code>sb-theme</code> is missing and
       is rewritten whenever you toggle the theme.

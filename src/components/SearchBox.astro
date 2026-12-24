@@ -52,6 +52,7 @@ const popular = siteConfig.isMixed ? recommended_queries : [];
 </div>
 <script>
   import { track } from "../lib/events";
+  import { rememberSearch } from "../lib/search-history";
   import { recommended_queries } from "../data/recommended-queries.json";
   for (const root of document.querySelectorAll<HTMLElement>("[data-search]")) {
     const input=root.querySelector("input")!;
@@ -111,6 +112,7 @@ const popular = siteConfig.isMixed ? recommended_queries : [];
       if (!item || !(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       input.value=item.dataset.query!;
+      rememberSearch(input.value);
       track("query_click",{search_term:input.value,item_id:item.dataset.answer!,target_url:item.getAttribute("href")!});
       input.focus({preventScroll:true});
       input.dispatchEvent(new Event("input"));

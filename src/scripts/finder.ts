@@ -1,5 +1,6 @@
-import { rank, type Hit } from "../lib/rank";
+import { rank, correctionSuggestions, type Hit } from "../lib/rank";
 import { track } from "../lib/events";
+import { recentSearches, rememberSearch, clearRecentSearches } from "../lib/search-history";
 import { categories } from "../lib/topics";
 
 const base=import.meta.env.BASE_URL;
@@ -88,6 +89,39 @@ export function mount(root:HTMLElement) {
   const popular=root.querySelector<HTMLElement>("[data-suggestions]");
   const fullPage=!!root.closest(".finder-page");
   const pageSize=4;
+  const historyPanel=el("section","finder-history");
+  historyPanel.hidden=true;
+  historyPanel.setAttribute("aria-label","Recent searches on this device");
+  (popular || input.form!).after(historyPanel);
+  function hideHistory() { historyPanel.hidden=true; }
+  function showHistory() {
+    const terms=recentSearches();
+    if (input.value.trim() || !terms.length || (dialog && !dialog.open)) { hideHistory(); return; }
+    historyPanel.replaceChildren();
+    const head=el("div","finder-history-head");
+    head.append(el("strong","","Recent searches"));
+    const erase=el("button","finder-history-clear","Clear history");
+    erase.type="button";
+    erase.addEventListener("click",()=>{
+      clearRecentSearches(); hideHistory(); input.focus({preventScroll:true});
+    });
+    head.append(erase); historyPanel.append(head);
+    const recent=el("div","finder-history-items");
+    for (const value of terms) {
+      const button=el("button","finder-history-term",value);
+      button.type="button";
+      button.addEventListener("click",()=>{
+        input.value=value; rememberSearch(value); input.focus({preventScroll:true}); void run();
+      });
+      recent.append(button);
+    }
+    historyPanel.append(recent); historyPanel.hidden=false;
+  }
+  root.addEventListener("focusout",()=>setTimeout(()=>{
+    if (!root.contains(document.activeElement)) hideHistory();
+  },0));
+  input.addEventListener("pointerdown",()=>{ if (!input.value.trim()) showHistory(); });
+
   let active=-1, ticket=0, timer=0;
   let term="", searchId="", reported=false, waitingForEnter=false;
   let hits: Hit[]=[], links: HTMLAnchorElement[]=[];
@@ -109,6 +143,7 @@ export function mount(root:HTMLElement) {
     input.removeAttribute("aria-activedescendant");
   }
   function close() {
+    hideHistory();
     ++ticket;
     clearTimeout(timer);
     root.removeAttribute("aria-busy");
@@ -125,6 +160,7 @@ export function mount(root:HTMLElement) {
     clear.hidden=true;
     close();
     if (fullPage && location.search) history.replaceState(history.state,"",location.pathname);
+    if (input===document.activeElement && (!dialog || dialog.open)) showHistory();
   }
   function select(i:number,scroll=true) {
     if (active>=0) links[active]?.setAttribute("aria-selected","false");
@@ -144,6 +180,7 @@ export function mount(root:HTMLElement) {
   }
   function follow(link:HTMLAnchorElement, hit:Hit) {
     link.addEventListener("click", event=>{
+      rememberSearch(term);
       report();
       track("card_click",{search_term:term,search_id:searchId,result_count:hits.length,
         item_id:hit.id || hit.url,content_type:hit.kind || "guide",target_url:link.getAttribute("href")!});
@@ -220,12 +257,23 @@ export function mount(root:HTMLElement) {
       button.type="button";
       button.addEventListener("click",()=>{
         input.value=candidate;
+        rememberSearch(candidate);
         input.focus({preventScroll:true});
         void run();
       });
       suggest.append(button);
       seen.add(candidate.toLowerCase());
       if (seen.size===3) break;
+    }
+    for (const candidate of correctionSuggestions(hits,term)) {
+      if (seen.size===3 || seen.has(candidate.toLowerCase())) continue;
+      const button=el("button","finder-correction",candidate);
+      button.type="button";
+      button.setAttribute("aria-label","Search instead for "+candidate);
+      button.addEventListener("click",()=>{
+        input.value=candidate; rememberSearch(candidate); input.focus({preventScroll:true}); void run();
+      });
+      suggest.append(button); seen.add(candidate.toLowerCase());
     }
     suggest.hidden=!seen.size;
   }
@@ -263,7 +311,10 @@ export function mount(root:HTMLElement) {
         if (request===ticket) root.removeAttribute("aria-busy");
       }
     }
-    if (!query || request!==ticket || !index) return;
+    if (!query || request!==ticket || !index) {
+      if (!query && request===ticket && input===document.activeElement) showHistory();
+      return;
+    }
     hits=rank(index,query);
     if (!searchId) searchId=crypto.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
     if (restore) reported=true;
@@ -305,10 +356,11 @@ export function mount(root:HTMLElement) {
     if (fullPage && location.search) history.replaceState(history.state,"",location.pathname);
     void run();
   });
-  input.addEventListener("focus",()=>{ if (panel.hidden && (!index || input.value)) void run(); });
-  input.addEventListener("click",()=>{ if (panel.hidden && input.value) void run(); });
+  input.addEventListener("focus",()=>{ if (!input.value.trim()) showHistory(); if (panel.hidden && (!index || input.value)) void run(); });
+  input.addEventListener("click",()=>{ if (!input.value.trim()) showHistory(); if (panel.hidden && input.value) void run(); });
   input.form!.addEventListener("submit",event=>{
     event.preventDefault();
+    rememberSearch(input.value);
     if (links.length) links[Math.max(0,active)].click();
     else if (input.value.trim()) { waitingForEnter=true;void run(); }
   });
@@ -317,7 +369,17 @@ export function mount(root:HTMLElement) {
     if (event.key==="Escape") {
       event.preventDefault();
       if (dialog) dialog.close();
-      else {reset();input.focus({preventScroll:true});}
+      else {reset();input.focus({preventScroll:true});hideHistory();}
+    } else if (event.key==="ArrowDown" && event.target===input && !historyPanel.hidden) {
+      event.preventDefault();
+      historyPanel.querySelector<HTMLButtonElement>(".finder-history-term")?.focus({preventScroll:true});
+    } else if (["ArrowDown","ArrowUp"].includes(event.key) && historyPanel.contains(document.activeElement)) {
+      event.preventDefault();
+      const buttons=Array.from(historyPanel.querySelectorAll<HTMLButtonElement>("button"));
+      const at=buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const next=event.key==="ArrowDown"?at+1:at-1;
+      if (next<0 || next>=buttons.length) input.focus({preventScroll:true});
+      else buttons[next].focus({preventScroll:true});
     } else if (event.target===input && links.length) {
       if (event.key==="Enter") {
         event.preventDefault();
@@ -332,7 +394,7 @@ export function mount(root:HTMLElement) {
   if (!fullPage && !dialog) {
     // A pointer press must not move a tool button before its click fires.
     document.addEventListener("click",e=>{
-      if (!e.composedPath().includes(root) && !panel.hidden) reset();
+      if (!e.composedPath().includes(root)) { if (!panel.hidden) reset(); hideHistory(); }
     });
   }
   const saved=!dialog && history.state?.finder;

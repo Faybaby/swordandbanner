@@ -159,3 +159,14 @@ html:has(.site-header-search[open]) { overflow:hidden }
   .search[aria-busy=true] .finder-lens { animation:looking .75s ease-in-out .15s infinite alternate }
   @keyframes looking { to { opacity:.45 } }
 }
+
+.finder-history {
+  position:relative; width:100%; margin-top:.5rem;
+  padding:.65rem .9rem; background:var(--bg-surface); color:var(--text-main);
+  border:var(--rule-thin); border-radius:var(--radius-md); box-shadow:0 6px 16px #100d0825;
+}
+.finder-history-head,.finder-history-items { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem .6rem }
+.finder-history-head { justify-content:space-between; font-size:.9rem }
+.finder-history .finder-history-clear { padding-inline:.55rem; text-decoration:underline; text-underline-offset:3px }
+.finder-history .finder-history-term { border:var(--rule-thin); padding:.3rem .65rem; overflow-wrap:anywhere; max-width:100%; text-align:left }
+.finder-correction { text-decoration:underline; text-underline-offset:3px }

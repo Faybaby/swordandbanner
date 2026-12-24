@@ -180,3 +180,22 @@ export function rank<T extends Hit>(records: readonly T[], query: string): T[] {
     return true;
   });
 }
+
+/** Correct only a spelling mistake in an otherwise matching title/alias; never rewrite an unrelated query. */
+export function correctionSuggestions(records: readonly Hit[], query: string): string[] {
+  const terms=words(query).map(canonical);
+  if (!terms.length) return [];
+  const out:string[]=[];
+  for (const hit of records.slice(0,12)) {
+    for (const candidate of [hit.title,...hit.keywords]) {
+      if (candidate.length>70 || candidate.toLowerCase()===query.toLowerCase()) continue;
+      const candidateTerms=words(candidate).map(canonical);
+      if (candidateTerms.length!==terms.length) continue;
+      const changed=terms.some((x,i)=>x!==candidateTerms[i] && near(x,candidateTerms[i]));
+      if (changed && terms.every((x,i)=>x===candidateTerms[i] || near(x,candidateTerms[i])) &&
+          !out.some(x=>x.toLowerCase()===candidate.toLowerCase())) out.push(candidate);
+      if (out.length===3) return out;
+    }
+  }
+  return out;
+}

@@ -9,5 +9,6 @@ export function track(name: string, params: Record<string, string | number>) {
   }
   window.dispatchEvent(new CustomEvent("guide:event", { detail: { name, params: clean } }));
   const site = window as Window & { gtag?: (type: string, event: string, fields: typeof clean) => void };
-  site.gtag?.("event", name, clean);
+  // GA4 is optional and disabled for this deployment. Never forward search events without consent.
+  try { if (localStorage.getItem("sgf_cookie_consent_v1") === "all") site.gtag?.("event", name, clean); } catch {}
 }
