@@ -1,11 +1,11 @@
 {
-  "revision": "52397bfb66b2e97b73e9579fea93bd3a6e5c9474",
+  "revision": "5af31e97e8297ce2cee0ca76fc5c83bc3729b21f",
   "bytes": {
-    "home": 79405,
-    "largestPage": 98302,
-    "totalHtml": 864173,
-    "css": 95143,
-    "hero": 110326,
-    "executableJs": 166664
+    "home": 90887,
+    "largestPage": 128900,
+    "totalHtml": 1273564,
+    "css": 119488,
+    "hero": 99796,
+    "executableJs": 127737
   }
 }

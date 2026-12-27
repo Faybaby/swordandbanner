@@ -12,7 +12,7 @@
     "prebuild": "node scripts/generate-assets.mjs",
     "dev": "astro dev",
     "build": "astro build && node scripts/prune-subdir.mjs && node scripts/ensure-img-dims.mjs",
-    "postbuild": "node scripts/verify-dist.mjs && node seo/scripts/validation/check.mjs --build",
+    "postbuild": "node player-guide-update/apply.mjs && node scripts/verify-dist.mjs && node seo/scripts/validation/check.mjs --build",
     "preview": "astro preview",
     "search:refresh": "node scripts/search-demand.mjs",
     "search:feedback": "node scripts/search-feedback.mjs",
