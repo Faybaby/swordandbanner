@@ -51,7 +51,26 @@ def deploy():
     check()
     cli = str(Path(os.environ['RUNNER_TEMP']) / 'cf-cli/node_modules/.bin/wrangler')
     message = 'GitHub ' + os.environ['GITHUB_SHA'][:12]
-    matches = [p for p in api('pages/projects?per_page=100') if HOST in p.get('domains', [])]
+    # The Pages API rejects a page size of 100. Only active domain bindings
+    # from the Cloudflare project may identify the production target.
+    matches = []
+    seen = set()
+    for page in range(1, 101):
+        batch = api(f'pages/projects?page={page}&per_page=10')
+        if not batch:
+            break
+        for entry in batch:
+            if entry['name'] in seen:
+                raise RuntimeError('Unstable project list. Retry the release.')
+            seen.add(entry['name'])
+            if HOST in (entry.get('domains') or []):
+                domains = api('pages/projects/' + entry['name'] + '/domains')
+                if any(d.get('name') == HOST and d.get('status') == 'active' for d in domains):
+                    matches.append(entry)
+        if len(batch) < 10:
+            break
+    else:
+        raise RuntimeError('Read the complete Pages project list before deploying.')
     if len(matches) != 1 or matches[0].get('source'):
         raise RuntimeError('Confirm the existing direct-upload Pages project for ' + HOST)
     project = matches[0]
