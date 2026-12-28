@@ -44,6 +44,7 @@ test("long questions, common misspellings and action versus subject",()=>{
     "troop-pay-payroll-reserve-what-are-current-human-daily-wages-by-tier":["how much do Human troops cost per day", "wages by tier"],
     "demo-vs-full-game-when-did-the-demo-launch":["demo release date","when did the Sword & Banner demo launch on Steam?"],
     "demo-vs-full-game-quick-answer":["when is the full game coming out", "when will Sword and Banner be released?"],
+    "first-warband":["sword and banner tips","first steps","beginner tips"],
     "wiki":["sword and banner wiki","sword & banner wiki","Game wiki"],
     "human-troop-upgrade-routes-what-can-a-peasant-upgrade-into":["Peasant upgrade tree","What can a peasant upgrade into?"],
     "archer-longbowman":["peasant archer longbowman","can you upgrade archers to longbowmen"],
@@ -55,7 +56,7 @@ test("long questions, common misspellings and action versus subject",()=>{
     "lieutenants-promotion-quick-answer":["unlock lieutenant"],
     "upgrade-gear":["why can't I upgrade?"],"found-a-settlement-quick-answer":["how to found a settlement"]
   })) for (const term of terms) ask(term,id);
-  for (const term of ["", "  ? ", "mercenary contract swtor","shadow of war garrison limit","qzxjy","how to get more workers","sword and banner xzqfoo"]) ask(term,undefined);
+  for (const term of ["", "  ? ", "mercenary contract swtor","mercenary contract SW TOR","shadow of war garrison limit","qzxjy","how to get more workers","sword and banner xzqfoo"]) ask(term,undefined);
 });
 
 const url="https://swordandbannerguide.com/about/";

@@ -178,6 +178,10 @@ function compile(guides: Guide[]) {
   const supplemental: Hit[] = [
     { id:"recruit-knight", kind:"answer", image:recruit.art, category:"Recruitment",
       title:"How to recruit Knights", url:recruit.path+"#how-to-recruit-knights", keywords:["recruit knight", "hire a knight","where to recruit knights"],description:recruit.main.description },
+    {id:"first-warband",kind:"answer",title:"Tips for your first warband",url:sitePath("/#start"),category:"Economy",
+      source:page("silver").path+"#getting-started",image:image("silver"),
+      keywords:["tips","beginner tips","first steps","starting tips","beginner guide","getting started"],
+      description:"Choose nearby Jobs, keep Silver for wages and food, and check your free warband slots before confirming a hire."},
     {id:"payroll",kind:"tool",title:"Troop wage planner",url:sitePath("/#wage-planner"),category:"Economy",
       keywords:["payroll","troop wages","troop pay","payroll calculator","wage calculator","calculate daily payroll","how long will my silver last"],
       description:"Enter HUD Pay/d or Human tier counts to calculate your payroll reserve and spendable Silver."},
@@ -189,7 +193,7 @@ function compile(guides: Guide[]) {
   const referencePage = (id: string) => id === "wiki" ? sitePath("/wiki/") : page("pay").path;
   const access = supplemental.map(hit => {
     const [path,anchor] = hit.url.split("#");
-    return {...hit, page:path, anchor, evidenceId:hit.kind === "answer" ? path : referencePage(hit.id!)};
+    return {...hit, page:path, anchor, evidenceId:hit.kind === "answer" ? (hit.source || path).split("#")[0] : referencePage(hit.id!)};
   });
 
   // Additional cards point directly into the source article. Never infer a permanent roster from a screenshot.

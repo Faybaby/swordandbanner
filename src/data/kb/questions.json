@@ -1035,6 +1035,27 @@
     "evidenceId": "/guides/recruitment-settlement-specialty/"
   },
   {
+    "id": "first-warband",
+    "kind": "answer",
+    "title": "Tips for your first warband",
+    "url": "/#start",
+    "category": "Economy",
+    "source": "/guides/early-silver-jobs-ransoms/#getting-started",
+    "image": "/images/catalog/silver.webp",
+    "keywords": [
+      "tips",
+      "beginner tips",
+      "first steps",
+      "starting tips",
+      "beginner guide",
+      "getting started"
+    ],
+    "description": "Choose nearby Jobs, keep Silver for wages and food, and check your free warband slots before confirming a hire.",
+    "page": "/",
+    "anchor": "start",
+    "evidenceId": "/guides/early-silver-jobs-ransoms/"
+  },
+  {
     "id": "payroll",
     "kind": "tool",
     "title": "Troop wage planner",
