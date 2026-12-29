@@ -1048,7 +1048,11 @@
       "first steps",
       "starting tips",
       "beginner guide",
-      "getting started"
+      "getting started",
+      "early game tips",
+      "beginner walkthrough",
+      "new player guide",
+      "starting out"
     ],
     "description": "Choose nearby Jobs, keep Silver for wages and food, and check your free warband slots before confirming a hire.",
     "page": "/",
@@ -1068,7 +1072,10 @@
       "payroll calculator",
       "wage calculator",
       "calculate daily payroll",
-      "how long will my silver last"
+      "how long will my silver last",
+      "army wage calculator",
+      "troop upkeep calculator",
+      "daily wage planner"
     ],
     "description": "Enter HUD Pay/d or Human tier counts to calculate your payroll reserve and spendable Silver.",
     "page": "/",
@@ -1085,7 +1092,11 @@
       "ledger",
       "tier rates",
       "wage table",
-      "costs table"
+      "costs table",
+      "army upkeep",
+      "troop upkeep",
+      "army maintenance cost",
+      "army upkeep costs"
     ],
     "description": "Filter the wage, food and siege cost reference table.",
     "page": "/",
